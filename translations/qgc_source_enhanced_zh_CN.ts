@@ -12660,6 +12660,11 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
       <translation>重置为默认值</translation>
     </message>
     <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="149"/>
+      <source>Reset To Default</source>
+      <translation>恢复默认值</translation>
+    </message>
+    <message>
       <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="209"/>
       <source>Min: </source>
       <translation>最小： </translation>
@@ -12678,6 +12683,11 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
       <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="225"/>
       <source>Parameter name: </source>
       <translation>参数名称： </translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="226"/>
+      <source>Application restart required after change</source>
+      <translation>更改后需要重启应用</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="242"/>
@@ -14507,6 +14517,11 @@ sudo apt-get 移除调制解调器管理器</translation>
       <location filename="../src/QmlControls/QGCPopupDialog.qml" line="159"/>
       <source>Ok</source>
       <translation>确定</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="165"/>
+      <source>Save</source>
+      <translation>保存</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/QGCPopupDialog.qml" line="177"/>
