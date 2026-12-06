@@ -10,6 +10,7 @@
 #pragma once
 
 #include <QObject>
+#include <QStringList>
 #include <QTimer>
 #include <QList>
 #include <QLocale>
@@ -45,6 +46,7 @@ private:
     struct Utterance {
         QString text;
         QString englishText;
+        QStringList clipParts;
     };
 
     struct NativeVoice {
@@ -52,7 +54,7 @@ private:
         QVoice voice;
     };
 
-    void _queueSpeech(const QString& text, const QString& englishText);
+    void _queueSpeech(const QString& text, const QString& englishText, QStringList clipParts = {});
     void _speak(const Utterance& utterance);
     void _languageChanged();
     void _restoreOriginalVoice();
