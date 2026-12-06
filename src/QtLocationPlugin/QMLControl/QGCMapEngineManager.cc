@@ -188,6 +188,7 @@ void
 QGCMapEngineManager::_tileSetSaved(QGCCachedTileSet *set)
 {
     qCDebug(QGCMapEngineManagerLog) << "New tile set saved (" << set->name() << "). Starting download...";
+    set->setManager(this);
     _tileSets.append(set);
     emit tileSetsChanged();
     //-- Start downloading tiles
