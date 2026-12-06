@@ -8,6 +8,7 @@
  ****************************************************************************/
 
 #include "AudioOutput.h"
+#include "XiaoxiaoAudio.h"
 #include "Fact.h"
 #include "QGCLoggingCategory.h"
 #include "QGCApplication.h"
@@ -15,6 +16,8 @@
 #include <QtCore/QRegularExpression>
 #include <QtCore/qapplicationstatic.h>
 #include <QtTextToSpeech/QTextToSpeech>
+
+#include <algorithm>
 
 QGC_LOGGING_CATEGORY(AudioOutputLog, "qgc.audio.audiooutput");
 // qt.speech.tts.flite
@@ -68,15 +71,8 @@ void AudioOutput::init(Fact *mutedFact)
         return;
     }
 
-    if (QTextToSpeech::availableEngines().isEmpty()) {
-        qCWarning(AudioOutputLog) << "No available QTextToSpeech engines found.";
-        return;
-    }
-
-    // Autoselect engine by priority
-    if (!_engine->setEngine(QString())) {
+    if (!QTextToSpeech::availableEngines().isEmpty() && !_engine->setEngine(QString())) {
         qCWarning(AudioOutputLog) << "Failed to set the TTS engine.";
-        return;
     }
 
     (void) connect(_engine, &QTextToSpeech::engineChanged, this, [this](const QString &engine) {
@@ -87,11 +83,14 @@ void AudioOutput::init(Fact *mutedFact)
         }
     });
 
-    (void) connect(_engine, &QTextToSpeech::aboutToSynthesize, this, [this](qsizetype id) {
-        qCDebug(AudioOutputLog) << "TTS About To Synthesize ID:" << id;
-        _textQueueSize--;
-        qCDebug(AudioOutputLog) << "Queue Size:" << _textQueueSize;
+    // Android may acknowledge say() asynchronously and an unsuccessful start may lack a state change.
+    _speechStartTimer.setSingleShot(true);
+    _speechStartTimer.setInterval(3000);
+    (void) connect(_engine, &QTextToSpeech::stateChanged, this, [this] {
+        _speechStartTimer.stop();
+        _resumeSpeech();
     });
+    (void) connect(&_speechStartTimer, &QTimer::timeout, this, &AudioOutput::_resumeSpeech);
 
     (void) connect(mutedFact, &Fact::valueChanged, this, [this](QVariant value) {
         setMuted(value.toBool());
@@ -123,13 +122,74 @@ void AudioOutput::init(Fact *mutedFact)
 
 void AudioOutput::setMuted(bool muted)
 {
-    if (_muted.exchange(muted) != muted) {
-        (void) QMetaObject::invokeMethod(_engine, "setVolume", Qt::AutoConnection, muted ? 0.0 : 1.0);
-        qCDebug(AudioOutputLog) << "AudioOutput muted state set to:" << muted;
+    if (_muted.exchange(muted) == muted) {
+        return;
     }
+    (void) QMetaObject::invokeMethod(this, [this, muted] {
+        if (_muted != muted) {
+            return;
+        }
+        _engine->setVolume(muted ? 0.0 : 1.0);
+        if (muted) {
+            _texts.clear();
+            if (_xiaoxiao) {
+                _xiaoxiao->stop();
+            }
+            if (_speechStartTimer.isActive() || _engine->state() == QTextToSpeech::Speaking) {
+                _speechStartTimer.stop();
+                _engine->stop();
+            }
+        }
+        qCDebug(AudioOutputLog) << "AudioOutput muted state set to:" << muted;
+    }, Qt::AutoConnection);
 }
 
 void AudioOutput::say(const QString &text, TextMods textMods)
+{
+    _queueSpeech(text, QString(), textMods);
+}
+
+void AudioOutput::sayLocalized(const QString &text, const QString &englishText)
+{
+    _queueSpeech(text, englishText, TextMod::None);
+}
+
+void AudioOutput::sayArduPilotStatusText(const QString & text)
+{
+    if (_useSimplifiedChinese()) {
+        static const QRegularExpression pattern(QStringLiteral(
+            "^(PreArm|Arm): (Safety Switch|GPS positions differ by +([0-9]+)\\.([0-9])m)\\z"));
+        const auto match = pattern.match(text);
+        if (match.hasMatch()) {
+            const char* checkKey = match.captured(1) == QStringLiteral("PreArm")
+                ? QT_TR_NOOP("Pre-arm check") : QT_TR_NOOP("Arming check");
+            const QString check = tr(checkKey);
+            const bool safetySwitch = match.captured(2) == QStringLiteral("Safety Switch");
+            const char* detailKey = safetySwitch ? QT_TR_NOOP("%1: Safety switch engaged")
+                : QT_TR_NOOP("%1: GPS positions differ by %2 meters");
+            const QString detail = tr(detailKey);
+            if (check != QString::fromLatin1(checkKey) && detail != QString::fromLatin1(detailKey)) {
+                if (safetySwitch) {
+                    sayLocalized(detail.arg(check), text.toLower());
+                } else {
+                    const QString digits = QStringLiteral("零一二三四五六七八九");
+                    const QString distance = match.captured(3) + QStringLiteral("点") + digits.at(match.captured(4).toInt());
+                    sayLocalized(detail.arg(check, distance), text.toLower());
+                }
+                return;
+            }
+        }
+    }
+    say(text.toLower());
+}
+
+bool AudioOutput::_useSimplifiedChinese() const
+{
+    const QLocale locale = qgcApp()->getCurrentLanguage();
+    return locale.language() == QLocale::Chinese && locale.script() == QLocale::SimplifiedHanScript;
+}
+
+void AudioOutput::_queueSpeech(const QString &text, const QString &englishText, TextMods textMods)
 {
     if (!_initialized) {
         if (!qgcApp()->runningUnitTests()) {
@@ -142,31 +202,84 @@ void AudioOutput::say(const QString &text, TextMods textMods)
         return;
     }
 
-    if (!_engine->engineCapabilities().testFlag(QTextToSpeech::Capability::Speak)) {
-        qCWarning(AudioOutputLog) << "Speech Not Supported:" << text;
+    const bool chinese = _useSimplifiedChinese();
+    const bool hasChineseText = chinese && !englishText.isNull() && std::any_of(text.cbegin(), text.cend(), [](QChar ch) {
+        return ch.script() == QChar::Script_Han;
+    });
+    const QString &fallback = chinese && !englishText.isNull() ? englishText : text;
+    Utterance utterance {
+        hasChineseText ? text : _fixTextMessageForAudio(fallback),
+        hasChineseText ? _fixTextMessageForAudio(englishText) : QString()
+    };
+    if (textMods.testFlag(TextMod::Translate)) {
+        utterance.text = tr("%1").arg(utterance.text);
+    }
+    if (utterance.text.trimmed().isEmpty()) {
         return;
     }
 
-    if (_textQueueSize >= kMaxTextQueueSize) {
-        (void) QMetaObject::invokeMethod(_engine, "stop", Qt::AutoConnection, QTextToSpeech::BoundaryHint::Default);
-        _textQueueSize = 0;
+    if (_texts.size() >= kMaxTextQueueSize) {
+        _texts.clear();
+        _speechStartTimer.stop();
+        if (_xiaoxiao) {
+            _xiaoxiao->stop();
+        }
+        _engine->stop();
         qCWarning(AudioOutputLog) << "Text queue exceeded maximum size. Stopped current speech.";
     }
-
-    QString outText = _fixTextMessageForAudio(text);
-
-    if (textMods.testFlag(TextMod::Translate)) {
-        outText = tr("%1").arg(outText);
-    }
-
-    qsizetype index;
-    if (QMetaObject::invokeMethod(_engine, "enqueue", Qt::AutoConnection, qReturnArg(index), outText)) {
-        if (index != -1) {
-            _textQueueSize++;
-            qCDebug(AudioOutputLog) << "Enqueued text with index:" << index << ", Queue Size:" << _textQueueSize;
-        }
+    if (!_speechBusy()) {
+        _speak(utterance);
     } else {
-        qCWarning(AudioOutputLog) << "Failed to invoke Enqueue method.";
+        _texts.append(utterance);
+    }
+}
+
+void AudioOutput::_speak(const Utterance &utterance)
+{
+    if (_useSimplifiedChinese() && !utterance.englishText.isNull()) {
+        const QUrl clip = XiaoxiaoAudio::clipFor(utterance.text.simplified());
+        if (!clip.isEmpty()) {
+            if (!_xiaoxiao) {
+                _xiaoxiao = new XiaoxiaoAudio([this](bool played) {
+                    if (played) {
+                        _resumeSpeech();
+                    } else {
+                        _speakEnglish(_speechFallback);
+                    }
+                }, this);
+            }
+            _speechFallback = utterance.englishText;
+            _xiaoxiao->play(clip);
+            return;
+        }
+    }
+    _speakEnglish(utterance.englishText.isNull() ? utterance.text : utterance.englishText);
+}
+
+void AudioOutput::_speakEnglish(const QString &text)
+{
+    if (_muted) {
+        return;
+    }
+    if (!_engine->engineCapabilities().testFlag(QTextToSpeech::Capability::Speak)) {
+        QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
+        return;
+    }
+    _speechStartTimer.start();
+    _engine->say(text);
+}
+
+bool AudioOutput::_speechBusy() const
+{
+    const auto state = _engine->state();
+    return _speechStartTimer.isActive() || (_xiaoxiao && _xiaoxiao->isActive())
+        || state == QTextToSpeech::Speaking || state == QTextToSpeech::Paused || state == QTextToSpeech::Synthesizing;
+}
+
+void AudioOutput::_resumeSpeech()
+{
+    if (!_muted && !_speechBusy() && !_texts.isEmpty()) {
+        _speak(_texts.takeFirst());
     }
 }
 

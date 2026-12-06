@@ -9,10 +9,14 @@
 
 #pragma once
 
+#include <QtCore/QList>
+#include <QtCore/QLocale>
 #include <QtCore/QLoggingCategory>
 #include <QtCore/QObject>
+#include <QtCore/QTimer>
 
 class QTextToSpeech;
+class XiaoxiaoAudio;
 class Fact;
 class AudioOutputTest;
 
@@ -60,10 +64,27 @@ public:
     ///     @param text The text to be read.
     ///     @param textMods The text modifications to apply.
     void say(const QString &text, TextMods textMods = TextMod::None);
+    void sayLocalized(const QString &text, const QString &englishText);
+    void sayArduPilotStatusText(const QString &text);
 
 private:
+    struct Utterance {
+        QString text;
+        QString englishText;
+    };
+
+    void _queueSpeech(const QString &text, const QString &englishText, TextMods textMods);
+    void _speak(const Utterance &utterance);
+    bool _useSimplifiedChinese() const;
+    bool _speechBusy() const;
+    void _resumeSpeech();
+    void _speakEnglish(const QString &text);
+
     QTextToSpeech *_engine = nullptr;
-    QAtomicInteger<qsizetype> _textQueueSize = 0;
+    QList<Utterance> _texts;
+    QTimer _speechStartTimer;
+    XiaoxiaoAudio *_xiaoxiao = nullptr;
+    QString _speechFallback;
     bool _initialized = false;
     std::atomic_bool _muted = false;
 

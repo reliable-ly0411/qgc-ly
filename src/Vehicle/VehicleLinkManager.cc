@@ -70,11 +70,15 @@ void VehicleLinkManager::_commRegainedOnLink(LinkInterface *link)
 
     // Notify the user of communication regained
     QString commRegainedMessage;
+    QString englishRegainedMessage;
     const bool isPrimaryLink = link == _primaryLink.lock().get();
     if (_rgLinkInfo.count() > 1) {
         commRegainedMessage = tr("%1Communication regained on %2 link").arg(_vehicle->_vehicleIdSpeech()).arg(isPrimaryLink ? tr("primary") : tr("secondary"));
+        englishRegainedMessage = QStringLiteral("%1Communication regained on %2 link")
+            .arg(_vehicle->_vehicleIdSpeech(false), isPrimaryLink ? QStringLiteral("primary") : QStringLiteral("secondary"));
     } else {
         commRegainedMessage = tr("%1Communication regained").arg(_vehicle->_vehicleIdSpeech());
+        englishRegainedMessage = QStringLiteral("%1Communication regained").arg(_vehicle->_vehicleIdSpeech(false));
     }
 
     // Try to switch to another link
@@ -84,11 +88,13 @@ void VehicleLinkManager::_commRegainedOnLink(LinkInterface *link)
     }
 
     if (!commRegainedMessage.isEmpty()) {
-        AudioOutput::instance()->say(commRegainedMessage.toLower());
+        AudioOutput::instance()->sayLocalized(commRegainedMessage.toLower(), englishRegainedMessage.toLower());
     }
 
     if (!primarySwitchMessage.isEmpty()) {
-        AudioOutput::instance()->say(primarySwitchMessage.toLower());
+        AudioOutput::instance()->sayLocalized(
+            primarySwitchMessage.toLower(),
+            QStringLiteral("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech(false)).toLower());
         qgcApp()->showAppMessage(primarySwitchMessage);
     }
 
@@ -129,7 +135,9 @@ void VehicleLinkManager::_commLostCheck()
             const bool isPrimaryLink = linkInfo.link.get() == _primaryLink.lock().get();
             if (_rgLinkInfo.count() > 1) {
                 const QString msg = tr("%1Communication lost on %2 link.").arg(_vehicle->_vehicleIdSpeech()).arg(isPrimaryLink ? tr("primary") : tr("secondary"));
-                AudioOutput::instance()->say(msg.toLower());
+                const QString english = QStringLiteral("%1Communication lost on %2 link.")
+                    .arg(_vehicle->_vehicleIdSpeech(false), isPrimaryLink ? QStringLiteral("primary") : QStringLiteral("secondary"));
+                AudioOutput::instance()->sayLocalized(msg.toLower(), english.toLower());
             }
         }
     }
@@ -140,7 +148,8 @@ void VehicleLinkManager::_commLostCheck()
 
     if (_updatePrimaryLink()) {
         QString msg = tr("%1Switching communication to secondary link.").arg(_vehicle->_vehicleIdSpeech());
-        AudioOutput::instance()->say(msg.toLower());
+        const QString english = QStringLiteral("%1Switching communication to secondary link.").arg(_vehicle->_vehicleIdSpeech(false));
+        AudioOutput::instance()->sayLocalized(msg.toLower(), english.toLower());
         qgcApp()->showAppMessage(msg);
     }
 
@@ -163,7 +172,9 @@ void VehicleLinkManager::_commLostCheck()
             return;
         }
 
-        AudioOutput::instance()->say(tr("%1Communication lost").arg(_vehicle->_vehicleIdSpeech()).toLower());
+        AudioOutput::instance()->sayLocalized(
+            tr("%1Communication lost").arg(_vehicle->_vehicleIdSpeech()).toLower(),
+            QStringLiteral("%1Communication lost").arg(_vehicle->_vehicleIdSpeech(false)).toLower());
 
         _communicationLost = true;
         emit communicationLostChanged(_communicationLost);

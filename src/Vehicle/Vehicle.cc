@@ -1041,7 +1041,7 @@ void Vehicle::_handleBatteryStatus(mavlink_message_t& message)
         _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
     }
 
-    QString batteryMessage;
+    const char* batteryMessage = nullptr;
 
     switch (batteryStatus.charge_state) {
     case MAV_BATTERY_CHARGE_STATE_OK:
@@ -1050,44 +1050,46 @@ void Vehicle::_handleBatteryStatus(mavlink_message_t& message)
     case MAV_BATTERY_CHARGE_STATE_LOW:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
-            batteryMessage = tr("battery %1 level low");
+            batteryMessage = QT_TR_NOOP("battery %1 level low");
         }
         break;
     case MAV_BATTERY_CHARGE_STATE_CRITICAL:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
-            batteryMessage = tr("battery %1 level is critical");
+            batteryMessage = QT_TR_NOOP("battery %1 level is critical");
         }
         break;
     case MAV_BATTERY_CHARGE_STATE_EMERGENCY:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
-            batteryMessage = tr("battery %1 level emergency");
+            batteryMessage = QT_TR_NOOP("battery %1 level emergency");
         }
         break;
     case MAV_BATTERY_CHARGE_STATE_FAILED:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
-            batteryMessage = tr("battery %1 failed");
+            batteryMessage = QT_TR_NOOP("battery %1 failed");
         }
         break;
     case MAV_BATTERY_CHARGE_STATE_UNHEALTHY:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
-            batteryMessage = tr("battery %1 unhealthy");
+            batteryMessage = QT_TR_NOOP("battery %1 unhealthy");
         }
         break;
     }
 
-    if (!batteryMessage.isEmpty()) {
+    if (batteryMessage) {
         QString batteryIdStr("%1");
         if (_batteryFactGroupListModel.count() > 1) {
             batteryIdStr = batteryIdStr.arg(batteryStatus.id);
         } else {
             batteryIdStr = batteryIdStr.arg("");
         }
-        _say(tr("warning"));
-        _say(QStringLiteral("%1 %2 ").arg(_vehicleIdSpeech()).arg(batteryMessage.arg(batteryIdStr)));
+        _say(tr("warning"), QStringLiteral("warning"));
+        const QString announcement = QStringLiteral("%1 %2 ");
+        _say(announcement.arg(_vehicleIdSpeech(), tr(batteryMessage).arg(batteryIdStr)),
+             announcement.arg(_vehicleIdSpeech(false), QString::fromLatin1(batteryMessage).arg(batteryIdStr)));
     }
 }
 
@@ -1923,9 +1925,13 @@ void Vehicle::virtualTabletJoystickValue(double roll, double pitch, double yaw, 
     }
 }
 
-void Vehicle::_say(const QString& text)
+void Vehicle::_say(const QString& text, const QString& englishText)
 {
-    AudioOutput::instance()->say(text.toLower());
+    if (englishText.isNull()) {
+        AudioOutput::instance()->say(text.toLower());
+    } else {
+        AudioOutput::instance()->sayLocalized(text.toLower(), englishText.toLower());
+    }
 }
 
 bool Vehicle::airship() const
@@ -1999,10 +2005,10 @@ QString Vehicle::vehicleClassInternalName() const
 }
 
 /// Returns the string to speak to identify the vehicle
-QString Vehicle::_vehicleIdSpeech()
+QString Vehicle::_vehicleIdSpeech(bool localized)
 {
     if (MultiVehicleManager::instance()->vehicles()->count() > 1) {
-        return tr("Vehicle %1 ").arg(id());
+        return (localized ? tr("Vehicle %1 ") : QStringLiteral("Vehicle %1 ")).arg(id());
     } else {
         return QString();
     }
@@ -2016,7 +2022,10 @@ void Vehicle::_handleFlightModeChanged(const QString& flightMode)
 
 void Vehicle::_announceArmedChanged(bool armed)
 {
-    _say(QString("%1 %2").arg(_vehicleIdSpeech()).arg(armed ? tr("armed") : tr("disarmed")));
+    const char* state = armed ? QT_TR_NOOP("armed") : QT_TR_NOOP("disarmed");
+    const QString announcement = QStringLiteral("%1 %2");
+    _say(announcement.arg(_vehicleIdSpeech(), tr(state)),
+         announcement.arg(_vehicleIdSpeech(false), QString::fromLatin1(state)));
     if(armed) {
         //-- Keep track of armed coordinates
         _armedPosition = _coordinate;
@@ -3789,24 +3798,26 @@ void Vehicle::_handleFenceStatus(const mavlink_message_t& message)
     if (fenceStatus.breach_status == 1) {
         if (now - lastUpdate > 3000) {
             lastUpdate = now;
-            QString breachTypeStr;
+            const char* breachTypeStr = "";
             switch (fenceStatus.breach_type) {
                 case FENCE_BREACH_NONE:
                     return;
                 case FENCE_BREACH_MINALT:
-                    breachTypeStr = tr("minimum altitude");
+                    breachTypeStr = QT_TR_NOOP("minimum altitude");
                     break;
                 case FENCE_BREACH_MAXALT:
-                    breachTypeStr = tr("maximum altitude");
+                    breachTypeStr = QT_TR_NOOP("maximum altitude");
                     break;
                 case FENCE_BREACH_BOUNDARY:
-                    breachTypeStr = tr("boundary");
+                    breachTypeStr = QT_TR_NOOP("boundary");
                     break;
                 default:
                     break;
             }
 
-            _say(breachTypeStr + " " + tr("fence breached"));
+            _say(
+                (breachTypeStr[0] ? tr(breachTypeStr) : QString()) + ' ' + tr("fence breached"),
+                QString::fromLatin1(breachTypeStr) + QStringLiteral(" fence breached"));
         }
     } else {
         lastUpdate = now;
@@ -4319,7 +4330,11 @@ void Vehicle::_textMessageReceived(MAV_COMPONENT componentid, MAV_SEVERITY sever
     }
 
     if (readAloud && !skipSpoken) {
-        _say(text);
+        if (apmFirmware() && componentid == _defaultComponentId) {
+            AudioOutput::instance()->sayArduPilotStatusText(text);
+        } else {
+            _say(text);
+        }
     }
 
     emit textMessageReceived(id(), componentid, severity, text, description);
