@@ -17768,6 +17768,31 @@ Confirm change?</source>
       <translation>华氏度</translation>
     </message>
     <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="31"/>
+      <source>Distance units</source>
+      <translation>水平距离单位</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="62"/>
+      <source>Altitude units</source>
+      <translation>高度单位</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="97"/>
+      <source>Area units</source>
+      <translation>面积单位</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="136"/>
+      <source>Speed units</source>
+      <translation>速度单位</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="166"/>
+      <source>Temperature units</source>
+      <translation>温度单位</translation>
+    </message>
+    <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="196"/>
       <source>Weight units</source>
       <translation>重量单位</translation>
