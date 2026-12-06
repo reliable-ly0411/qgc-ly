@@ -15,6 +15,9 @@
 #include "ComponentInformationManager.h"
 #include "EventHandler.h"
 #include "FirmwarePlugin.h"
+#include "APM/ArduCopterFirmwarePlugin.h"
+#include "APM/ArduPlaneFirmwarePlugin.h"
+#include "PX4/px4_custom_mode.h"
 #include "FirmwarePluginManager.h"
 #include "FTPManager.h"
 #include "GeoFenceManager.h"
@@ -67,7 +70,9 @@
 #include "MockLink.h"
 #endif
 
+#include <QtCore/QCoreApplication>
 #include <QtCore/QDateTime>
+#include <QtCore/QLocale>
 
 QGC_LOGGING_CATEGORY(VehicleLog, "VehicleLog")
 
@@ -2014,9 +2019,115 @@ QString Vehicle::_vehicleIdSpeech(bool localized)
     }
 }
 
+namespace {
+
+struct ModeSpeech {
+    uint32_t mode;
+    const char* name;
+    struct {
+        const char* source;
+        const char* disambiguation = nullptr;
+    } speech;
+    const char* alternateName = nullptr;
+};
+
+struct ModeAnnouncement {
+    QString localized;
+    QString englishModeName;
+};
+
+// Match the advertised name as well as the mode ID, since firmware can supply its own mode names.
+constexpr ModeSpeech px4ModeSpeech[] = {
+    { PX4CustomMode::MANUAL, "Manual", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Manual flight mode")} },
+    { PX4CustomMode::STABILIZED, "Stabilized", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Stabilized flight mode")} },
+    { PX4CustomMode::ALTCTL, "Altitude", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Altitude flight mode")} },
+    { PX4CustomMode::POSCTL_POSCTL, "Position", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Position flight mode")} },
+    { PX4CustomMode::AUTO_LOITER, "Hold", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Hold flight mode")} },
+    { PX4CustomMode::AUTO_MISSION, "Mission", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Mission flight mode")} },
+    { PX4CustomMode::AUTO_RTL, "Return", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Return flight mode")}, "Safe Recovery" },
+    { PX4CustomMode::AUTO_LAND, "Land", QT_TRANSLATE_NOOP3("FlightModeSpeech", "Land flight mode", "PX4") },
+    { PX4CustomMode::AUTO_TAKEOFF, "Takeoff", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Takeoff flight mode")} },
+    { PX4CustomMode::OFFBOARD, "Offboard", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Offboard flight mode")} },
+};
+
+constexpr ModeSpeech copterModeSpeech[] = {
+    { APMCopterMode::STABILIZE, "Stabilize", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Stabilize flight mode")} },
+    { APMCopterMode::ALT_HOLD, "Altitude Hold", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Altitude Hold flight mode")} },
+    { APMCopterMode::AUTO, "Auto", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Auto flight mode")} },
+    { APMCopterMode::GUIDED, "Guided", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Guided flight mode")} },
+    { APMCopterMode::LOITER, "Loiter", QT_TRANSLATE_NOOP3("FlightModeSpeech", "Loiter flight mode", "ArduCopter") },
+    { APMCopterMode::RTL, "RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "RTL flight mode")} },
+    { APMCopterMode::LAND, "Land", QT_TRANSLATE_NOOP3("FlightModeSpeech", "Land flight mode", "ArduCopter") },
+    { APMCopterMode::POS_HOLD, "Position Hold", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Position Hold flight mode")} },
+    { APMCopterMode::BRAKE, "Brake", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Brake flight mode")} },
+    { APMCopterMode::SMART_RTL, "Smart RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Smart RTL flight mode")} },
+};
+
+constexpr ModeSpeech planeModeSpeech[] = {
+    { APMPlaneMode::MANUAL, "Manual", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Manual flight mode")} },
+    { APMPlaneMode::STABILIZE, "Stabilize", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Stabilize flight mode")} },
+    { APMPlaneMode::AUTO, "Auto", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Auto flight mode")} },
+    { APMPlaneMode::GUIDED, "Guided", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Guided flight mode")} },
+    { APMPlaneMode::LOITER, "Loiter", QT_TRANSLATE_NOOP3("FlightModeSpeech", "Loiter flight mode", "ArduPlane") },
+    { APMPlaneMode::RTL, "RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "RTL flight mode")} },
+    { APMPlaneMode::TAKEOFF, "Takeoff", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Takeoff flight mode")} },
+};
+
+template<size_t Size>
+ModeAnnouncement findModeAnnouncement(const ModeSpeech (&table)[Size], uint32_t mode,
+                                      const char* labelContext, const QString& currentName)
+{
+    for (const ModeSpeech& entry : table) {
+        if (entry.mode != mode) {
+            continue;
+        }
+        const bool englishName = currentName == QLatin1String(entry.name)
+            || (entry.alternateName && currentName == QLatin1String(entry.alternateName));
+        if (!englishName && currentName != QCoreApplication::translate(labelContext, entry.name)) {
+            return {};
+        }
+
+        const QString localized = QCoreApplication::translate("FlightModeSpeech", entry.speech.source, entry.speech.disambiguation);
+        if (localized == QLatin1String(entry.speech.source)) {
+            return {};
+        }
+        return {localized, englishName ? currentName : QString::fromLatin1(entry.name)};
+    }
+    return {};
+}
+
+ModeAnnouncement flightModeAnnouncement(const Vehicle& vehicle, uint32_t customMode, const QString& currentName)
+{
+    if (vehicle.px4Firmware()) {
+        return findModeAnnouncement(px4ModeSpeech, customMode, "PX4FirmwarePlugin", currentName);
+    }
+    if (vehicle.apmFirmware()) {
+        if (vehicle.multiRotor()) {
+            return findModeAnnouncement(copterModeSpeech, customMode, "ArduCopterFirmwarePlugin", currentName);
+        }
+        if (vehicle.fixedWing() || vehicle.vtol()) {
+            return findModeAnnouncement(planeModeSpeech, customMode, "ArduPlaneFirmwarePlugin", currentName);
+        }
+    }
+    return {};
+}
+
+} // namespace
+
 void Vehicle::_handleFlightModeChanged(const QString& flightMode)
 {
-    _say(tr("%1 %2 flight mode").arg(_vehicleIdSpeech()).arg(flightMode));
+    const QLocale locale = qgcApp()->getCurrentLanguage();
+    const bool simplifiedChinese = locale.language() == QLocale::Chinese && locale.script() == QLocale::SimplifiedHanScript;
+    const bool singleVehicle = MultiVehicleManager::instance()->vehicles()->count() == 1;
+    ModeAnnouncement announcement;
+    if (simplifiedChinese && singleVehicle && (_base_mode & MAV_MODE_FLAG_CUSTOM_MODE_ENABLED)) {
+        announcement = flightModeAnnouncement(*this, _custom_mode, flightMode);
+    }
+    if (announcement.localized.isEmpty()) {
+        _say(tr("%1 %2 flight mode").arg(_vehicleIdSpeech()).arg(flightMode));
+    } else {
+        _say(announcement.localized, QStringLiteral(" %1 flight mode").arg(announcement.englishModeName));
+    }
     emit guidedModeChanged(_firmwarePlugin->isGuidedMode(this));
 }
 
