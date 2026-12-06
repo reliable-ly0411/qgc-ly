@@ -279,7 +279,7 @@ SettingsPage {
                 LabelledLabel {
                     id :                armStatusLabel
                     label:              qsTr("Arm Status Error")
-                    labelText:          _remoteIDManager?_remoteIDManager.armStatusError:"Vehicle Not Connected"
+                    labelText:          _remoteIDManager ? _remoteIDManager.armStatusError : qsTr("Vehicle Not Connected")
                     visible:            labelText !== ""
                     Layout.fillWidth:   true
                 }
@@ -344,7 +344,7 @@ SettingsPage {
                 Layout.fillWidth:   true
 
                 FactCheckBoxSlider {
-                    text:               qsTr("Broadcast%1").arg(isEURegion ? " (EU Required)" : "")
+                    text:               qsTr("Broadcast%1").arg(isEURegion ? qsTr(" (EU Required)") : "")
                     fact:               sendOperatorIdFact
                     visible:            sendOperatorIdFact.visible
                     enabled:            isFAARegion
@@ -542,35 +542,36 @@ SettingsPage {
                         id:                     nmeaPortCombo
                         Layout.preferredWidth:  _comboFieldWidth
 
-                        model:  ListModel {
-                        }
+                        model:                  ListModel {}
+                        textRole:               "label"
+                        valueRole:              "port"
 
                         onActivated: (index) => {
-                                         if (index !== -1) {
-                                             QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.value = textAt(index);
-                                         }
-                                     }
-                        Component.onCompleted: {
-                            model.append({text: gpsDisabled})
-                            model.append({text: gpsUdpPort})
-
-                            for (var i in QGroundControl.linkManager.serialPorts) {
-                                nmeaPortCombo.model.append({text:QGroundControl.linkManager.serialPorts[i]})
+                            if (index !== -1) {
+                                QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.value = model.get(index).port
                             }
-                            var index = nmeaPortCombo.find(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString);
-                            nmeaPortCombo.currentIndex = index;
-                            if (QGroundControl.linkManager.serialPorts.length === 0) {
-                                nmeaPortCombo.model.append({text: "Serial <none available>"})
+                        }
+                        Component.onCompleted: {
+                            model.append({ label: qsTr("Disabled"), port: gpsDisabled })
+                            model.append({ label: qsTr("UDP Port"), port: gpsUdpPort })
+
+                            const serialPorts = QGroundControl.linkManager.serialPorts
+                            for (const port of serialPorts) {
+                                model.append({ label: port, port: port })
+                            }
+                            currentIndex = indexOfValue(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString)
+                            if (serialPorts.length === 0) {
+                                model.append({ label: qsTr("Serial <none available>"), port: "Serial <none available>" })
                             }
                         }
                     }
 
                     QGCLabel {
-                        visible:          nmeaPortCombo.currentText !== gpsUdpPort && nmeaPortCombo.currentText !== gpsDisabled
+                        visible:          nmeaPortCombo.currentValue !== gpsUdpPort && nmeaPortCombo.currentValue !== gpsDisabled
                         text:             qsTr("NMEA GPS Baudrate")
                     }
                     QGCComboBox {
-                        visible:                nmeaPortCombo.currentText !== gpsUdpPort && nmeaPortCombo.currentText !== gpsDisabled
+                        visible:                nmeaPortCombo.currentValue !== gpsUdpPort && nmeaPortCombo.currentValue !== gpsDisabled
                         id:                     nmeaBaudCombo
                         Layout.preferredWidth:  _comboFieldWidth
                         model:                  [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600]
@@ -588,10 +589,10 @@ SettingsPage {
 
                     QGCLabel {
                         text:       qsTr("NMEA stream UDP port")
-                        visible:    nmeaPortCombo.currentText === gpsUdpPort
+                        visible:    nmeaPortCombo.currentValue === gpsUdpPort
                     }
                     FactTextField {
-                        visible:                nmeaPortCombo.currentText === gpsUdpPort
+                        visible:                nmeaPortCombo.currentValue === gpsUdpPort
                         Layout.preferredWidth:  _valueFieldWidth
                         fact:                   QGroundControl.settingsManager.autoConnectSettings.nmeaUdpPort
                     }
