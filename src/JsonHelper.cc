@@ -261,8 +261,8 @@ QStringList JsonHelper::_addDefaultLocKeys(QJsonObject& jsonObject)
             if (jsonObject.contains(_translateKeysKey)) {
                 translateKeys = jsonObject[_translateKeysKey].toString();
             } else {
-                translateKeys = "shortDescription,longDescription,enumStrings";
-                jsonObject[_translateKeysKey] = "shortDescription,longDescription,enumStrings";
+                translateKeys = "shortDesc,longDesc,enumStrings";
+                jsonObject[_translateKeysKey] = translateKeys;
             }
             if (!jsonObject.contains(_arrayIDKeysKey)) {
                 jsonObject[_arrayIDKeysKey] = "name";
