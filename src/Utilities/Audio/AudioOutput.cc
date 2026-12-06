@@ -265,7 +265,13 @@ void AudioOutput::_speakEnglish(const QString &text)
         QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
         return;
     }
-    const bool needsEnglishVoice = _useSimplifiedChinese()
+    const bool chinese = _useSimplifiedChinese();
+    if (!chinese && _originalNativeVoice) {
+        _engine->setLocale(_originalNativeVoice->locale);
+        _engine->setVoice(_originalNativeVoice->voice);
+        _originalNativeVoice.reset();
+    }
+    const bool needsEnglishVoice = chinese
         || (_engine->voice().name().isEmpty() && qgcApp()->getCurrentLanguage().language() == QLocale::English);
     if (needsEnglishVoice && _engine->locale().language() != QLocale::English) {
         const auto locales = _engine->availableLocales();
@@ -274,7 +280,12 @@ void AudioOutput::_speakEnglish(const QString &text)
             return locale.language() == QLocale::English;
         });
         if (english != locales.cend()) {
+            const NativeVoice nativeVoice {_engine->locale(), _engine->voice()};
             _engine->setLocale(locales.contains(preferred) ? preferred : *english);
+            if (chinese && !_originalNativeVoice && !nativeVoice.voice.name().isEmpty()
+                && _engine->locale().language() == QLocale::English) {
+                _originalNativeVoice = nativeVoice;
+            }
         }
     }
     _speechStartTimer.start();
