@@ -361,6 +361,8 @@ CustomBuild {
         $$PWD/resources/InstrumentValueIcons/InstrumentValueIcons.qrc \
 }
 
+RESOURCES += $$PWD/src/Audio/XiaoxiaoAudio.qrc
+
 #
 # Main QGroundControl portion of project file
 #

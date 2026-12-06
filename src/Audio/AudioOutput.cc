@@ -155,7 +155,7 @@ void AudioOutput::_queueSpeech(const QString& text, const QString& englishText)
 void AudioOutput::_speak(const Utterance&utterance)
 {
     if (_useSimplifiedChinese() && !utterance.englishText.isNull()) {
-        const QUrl clip = XiaoxiaoAudio::clipFor(utterance.text.simplified());
+        const QUrl clip = XiaoxiaoAudio::clipFor(utterance.text.trimmed());
         if (!clip.isEmpty()) {
             if (!_xiaoxiao) {
                 _xiaoxiao = new XiaoxiaoAudio([this](bool played) {
@@ -182,6 +182,16 @@ void AudioOutput::_speakEnglish(const QString &text)
     if (_tts->state() == QTextToSpeech::BackendError) {
         QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
         return;
+    }
+    if (_useSimplifiedChinese() && _tts->locale().language() != QLocale::English) {
+        const auto locales = _tts->availableLocales();
+        const QLocale preferred(QStringLiteral("en_US"));
+        const auto english = std::find_if(locales.cbegin(), locales.cend(), [](const QLocale &locale) {
+            return locale.language() == QLocale::English;
+        });
+        if (english != locales.cend()) {
+            _tts->setLocale(locales.contains(preferred) ? preferred : *english);
+        }
     }
     _speechStartTimer.start();
     _tts->say(text);
