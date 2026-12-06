@@ -82,6 +82,12 @@ void QGCFileDialogController::deleteFile(const QString& filename)
     QFile::remove(filename);
 }
 
+QUrl QGCFileDialogController::localFileToUrl(const QString &filePath)
+{
+    // Keep the root directory as the base for empty and relative paths.
+    return QUrl::fromLocalFile(QDir(QStringLiteral("/")).absoluteFilePath(filePath));
+}
+
 QString QGCFileDialogController::fullFolderPathToShortMobilePath(const QString& fullFolderPath)
 {
 #ifdef __mobile__
