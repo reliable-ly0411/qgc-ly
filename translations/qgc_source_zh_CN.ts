@@ -6965,6 +6965,97 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>FlightModeSpeech</name>
+    <message>
+      <source>Manual flight mode</source>
+      <translation>手动飞行模式</translation>
+    </message>
+    <message>
+      <source>Stabilized flight mode</source>
+      <translation>自稳飞行模式</translation>
+    </message>
+    <message>
+      <source>Altitude flight mode</source>
+      <translation>高度飞行模式</translation>
+    </message>
+    <message>
+      <source>Position flight mode</source>
+      <translation>定点飞行模式</translation>
+    </message>
+    <message>
+      <source>Hold flight mode</source>
+      <translation>等待飞行模式</translation>
+    </message>
+    <message>
+      <source>Mission flight mode</source>
+      <translation>任务飞行模式</translation>
+    </message>
+    <message>
+      <source>Return flight mode</source>
+      <translation>返航飞行模式</translation>
+    </message>
+    <message>
+      <source>Land flight mode</source>
+      <comment>PX4</comment>
+      <translation>降落飞行模式</translation>
+    </message>
+    <message>
+      <source>Takeoff flight mode</source>
+      <translation>起飞飞行模式</translation>
+    </message>
+    <message>
+      <source>Offboard flight mode</source>
+      <translation>外部控制飞行模式</translation>
+    </message>
+    <message>
+      <source>Stabilize flight mode</source>
+      <translation>增稳飞行模式</translation>
+    </message>
+    <message>
+      <source>Altitude Hold flight mode</source>
+      <translation>定高飞行模式</translation>
+    </message>
+    <message>
+      <source>Auto flight mode</source>
+      <translation>自动飞行模式</translation>
+    </message>
+    <message>
+      <source>Guided flight mode</source>
+      <translation>引导飞行模式</translation>
+    </message>
+    <message>
+      <source>Loiter flight mode</source>
+      <comment>ArduCopter</comment>
+      <translation>悬停飞行模式</translation>
+    </message>
+    <message>
+      <source>RTL flight mode</source>
+      <translation>返航飞行模式</translation>
+    </message>
+    <message>
+      <source>Land flight mode</source>
+      <comment>ArduCopter</comment>
+      <translation>着陆飞行模式</translation>
+    </message>
+    <message>
+      <source>Position Hold flight mode</source>
+      <translation>保持位置飞行模式</translation>
+    </message>
+    <message>
+      <source>Brake flight mode</source>
+      <translation>制动飞行模式</translation>
+    </message>
+    <message>
+      <source>Smart RTL flight mode</source>
+      <translation>智能返航飞行模式</translation>
+    </message>
+    <message>
+      <source>Loiter flight mode</source>
+      <comment>ArduPlane</comment>
+      <translation>盘旋飞行模式</translation>
+    </message>
+  </context>
+  <context>
     <name>FlyViewAirspaceIndicator</name>
     <message>
       <location filename="../src/FlightDisplay/FlyViewAirspaceIndicator.qml" line="46"/>
