@@ -86,13 +86,13 @@ void AudioOutput::sayArduPilotStatusText(const QString& text)
 {
     if (qgcApp()->isEnhancedSimplifiedChinese()) {
         static const QRegularExpression pattern(QStringLiteral(
-            "^(PreArm|Arm): (Safety Switch|GPS positions differ by +([0-9]+)\\.([0-9])m)\\z"));
+            "^(PreArm|Arm): (?:(Safety Switch|Hardware safety switch)|GPS positions differ by +([0-9]+)\\.([0-9])m)\\z"));
         const auto match = pattern.match(text);
         if (match.hasMatch()) {
             const char* checkKey = match.captured(1) == QStringLiteral("PreArm")
                 ? QT_TR_NOOP("Pre-arm check") : QT_TR_NOOP("Arming check");
             const QString check = tr(checkKey);
-            const bool safetySwitch = match.captured(2) == QStringLiteral("Safety Switch");
+            const bool safetySwitch = !match.captured(2).isEmpty();
             const char* detailKey = safetySwitch ? QT_TR_NOOP("%1: Safety switch engaged")
                 : QT_TR_NOOP("%1: GPS positions differ by %2 meters");
             const QString detail = tr(detailKey);
