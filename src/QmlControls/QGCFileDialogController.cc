@@ -104,6 +104,12 @@ QString QGCFileDialogController::fullFolderPathToShortMobilePath(const QString &
     return fullFolderPath;
 }
 
+QUrl QGCFileDialogController::localFileToUrl(const QString &filePath)
+{
+    // Keep the root directory as the base for empty and relative paths.
+    return QUrl::fromLocalFile(QDir(QStringLiteral("/")).absoluteFilePath(filePath));
+}
+
 QString QGCFileDialogController::urlToLocalFile(QUrl url)
 {
     // For some strange reason on Qt6 running on Linux files returned by FileDialog are not returned as local file urls.
