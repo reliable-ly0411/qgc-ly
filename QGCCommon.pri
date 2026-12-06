@@ -187,12 +187,24 @@ exists ($$PWD/.git) {
     DailyBuild {
         APP_VERSION_STR = "Daily $${GIT_BRANCH}:$${GIT_HASH} $${GIT_TIME}"
     }
+}
 
+# A shallow release checkout can provide the pinned upstream version explicitly.
+!isEmpty(QGC_UPSTREAM_VERSION) {
+    !contains(QGC_UPSTREAM_VERSION, ^[0-9]+[.][0-9]+[.][0-9]+$) {
+        error(Invalid QGC_UPSTREAM_VERSION: $${QGC_UPSTREAM_VERSION})
+    }
+    VERSION = $$QGC_UPSTREAM_VERSION
+    !DailyBuild: APP_VERSION_STR = v$${QGC_UPSTREAM_VERSION}
+}
+
+exists($$PWD/.git)|!isEmpty(QGC_UPSTREAM_VERSION) {
     message(QGroundControl APP_VERSION_STR VERSION $${APP_VERSION_STR} $${VERSION})
 
     MacBuild {
         MAC_VERSION  = $$section(VERSION, ".", 0, 2)
         MAC_BUILD    = $$section(VERSION, ".", 3, 3)
+        !isEmpty(QGC_UPSTREAM_VERSION): MAC_BUILD = 0
         message(QGroundControl MAC_VERSION MAC_BUILD $${MAC_VERSION} $${MAC_BUILD})
     }
 }
@@ -254,9 +266,17 @@ AndroidBuild {
     ANDROID_VERSION_CODE = $$replace(ANDROID_VERSION_CODE, "PP", $$PATCH_VERSION)
     ANDROID_VERSION_CODE = $$replace(ANDROID_VERSION_CODE, "DDD", $$DEV_VERSION)
 
-    message(Android version info: $${ANDROID_VERSION_CODE} bitness:$${ANDROID_VERSION_BITNESS} major:$${MAJOR_VERSION} minor:$${MINOR_VERSION} patch:$${PATCH_VERSION} dev:$${DEV_VERSION})
+    # Release packaging can allocate its own increasing Android version codes.
+    !isEmpty(QGC_ANDROID_VERSION_CODE) {
+        !contains(QGC_ANDROID_VERSION_CODE, "^[1-9][0-9]{0,9}$") | greaterThan(QGC_ANDROID_VERSION_CODE, 2100000000) {
+            error(Invalid QGC_ANDROID_VERSION_CODE: $${QGC_ANDROID_VERSION_CODE})
+        }
+        ANDROID_VERSION_CODE = $$QGC_ANDROID_VERSION_CODE
+    }
 
-    ANDROID_VERSION_NAME    = APP_VERSION_STR
+    ANDROID_VERSION_NAME = $$APP_VERSION_STR
+    !isEmpty(QGC_DERIVATIVE_VERSION): ANDROID_VERSION_NAME = $$QGC_DERIVATIVE_VERSION
+    message(Android version info: $${ANDROID_VERSION_NAME} $${ANDROID_VERSION_CODE})
 }
 
 DEFINES += EIGEN_MPL2_ONLY
