@@ -89,12 +89,23 @@ Item {
 
     FileDialog {
         id:             fullFileDialog
-        folder:         controller.localFileToUrl(_root.folder)
+        folder:         _configuredFolder
         nameFilters:    _root.nameFilters ? _root.nameFilters : []
         title:          _root.title
         selectExisting: _root.selectExisting
         selectMultiple: false
         selectFolder:   _root.selectFolder
+
+        readonly property url _configuredFolder: controller.localFileToUrl(_root.folder)
+        property bool _folderInitialized: false
+
+        onVisibleChanged: {
+            if (visible && !_folderInitialized) {
+                _folderInitialized = true
+                // Qt 5 creates the Widgets dialog on first show, after the initial binding.
+                folder = Qt.binding(function() { return _configuredFolder })
+            }
+        }
 
         onAccepted: {
             if (_openForLoad) {
