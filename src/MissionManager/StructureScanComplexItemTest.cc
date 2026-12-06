@@ -115,6 +115,8 @@ void StructureScanComplexItemTest::_validateItem(StructureScanComplexItem* item)
 void StructureScanComplexItemTest::_testSaveLoad(void)
 {
     _initItem();
+    _structureScanItem->entranceAlt()->setRawValue(67.5);
+    _structureScanItem->startFromTop()->setRawValue(false);
 
     QJsonArray  items;
     _structureScanItem->save(items);
@@ -124,6 +126,8 @@ void StructureScanComplexItemTest::_testSaveLoad(void)
     QVERIFY(newItem->load(items[0].toObject(), 10, errorString));
     QVERIFY(errorString.isEmpty());
     _validateItem(newItem);
+    QCOMPARE(newItem->entranceAlt()->rawValue().toDouble(), 67.5);
+    QCOMPARE(newItem->startFromTop()->rawValue().toBool(), false);
     newItem->deleteLater();
 }
 
