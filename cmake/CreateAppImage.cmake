@@ -2,6 +2,10 @@ message(STATUS "Creating AppImage")
 # TODO: https://github.com/AppImageCommunity/AppImageUpdate
 
 set(APPDIR_PATH "${CMAKE_BINARY_DIR}/AppDir")
+set(folderlistmodel_override "$ENV{QGC_QT6_FOLDERLISTMODEL_LIBRARY}")
+if(NOT folderlistmodel_override STREQUAL "" AND NOT EXISTS "${folderlistmodel_override}")
+    message(FATAL_ERROR "Qt FolderListModel override does not exist: ${folderlistmodel_override}")
+endif()
 set(APPIMAGETOOL_PATH "${CMAKE_BINARY_DIR}/appimagetool-x86_64.AppImage")
 set(LD_PATH "${CMAKE_BINARY_DIR}/linuxdeploy-x86_64.AppImage")
 # set(LD_APPIMAGEPLUGIN_PATH "${CMAKE_BINARY_DIR}/linuxdeploy-plugin-appimage-x86_64.AppImage")
@@ -43,6 +47,19 @@ execute_process(COMMAND ${LD_PATH}
     COMMAND_ERROR_IS_FATAL ANY)
 # --exclude-library "libgst*"
 # --plugin qt --plugin gtk --plugin gstreamer
+
+if(NOT folderlistmodel_override STREQUAL "")
+    # Deployment may copy the SDK library. Apply the downstream fix to AppDir only.
+    file(REAL_PATH "${APPDIR_PATH}" appdir_root)
+    set(versioned_model "${appdir_root}/usr/lib/libQt6LabsFolderListModel.so.6.8.3")
+    file(REAL_PATH "${appdir_root}/usr/lib/libQt6LabsFolderListModel.so.6" model_soname_target)
+    if(IS_SYMLINK "${versioned_model}" OR NOT EXISTS "${versioned_model}"
+            OR NOT model_soname_target STREQUAL versioned_model)
+        message(FATAL_ERROR "Unexpected Qt 6.8.3 FolderListModel layout in AppDir")
+    endif()
+    file(COPY_FILE "${folderlistmodel_override}" "${versioned_model}" ONLY_IF_DIFFERENT)
+    message(STATUS "Staged downstream Qt 6.8.3 FolderListModel")
+endif()
 
 set(ENV{ARCH} x86_64)
 # set(ENV{VERSION} 5.0)
