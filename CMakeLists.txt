@@ -509,7 +509,11 @@ target_compile_definitions(${CMAKE_PROJECT_NAME}
 )
 
 if(NOT "${QGC_DERIVATIVE_VERSION}" STREQUAL "")
-    target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE QGC_DERIVATIVE_VERSION="${QGC_DERIVATIVE_VERSION}")
+    set_property(SOURCE
+        src/QGCApplication.cc
+        src/QmlControls/QGroundControlQmlGlobal.cc
+        APPEND PROPERTY COMPILE_DEFINITIONS QGC_DERIVATIVE_VERSION="${QGC_DERIVATIVE_VERSION}"
+    )
 endif()
 
 set_target_properties(${CMAKE_PROJECT_NAME}
