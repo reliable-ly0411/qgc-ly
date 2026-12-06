@@ -265,7 +265,9 @@ void AudioOutput::_speakEnglish(const QString &text)
         QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
         return;
     }
-    if (_useSimplifiedChinese() && _engine->locale().language() != QLocale::English) {
+    const bool needsEnglishVoice = _useSimplifiedChinese()
+        || (_engine->voice().name().isEmpty() && qgcApp()->getCurrentLanguage().language() == QLocale::English);
+    if (needsEnglishVoice && _engine->locale().language() != QLocale::English) {
         const auto locales = _engine->availableLocales();
         const QLocale preferred(QStringLiteral("en_US"));
         const auto english = std::find_if(locales.cbegin(), locales.cend(), [](const QLocale &locale) {
