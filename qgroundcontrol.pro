@@ -244,6 +244,7 @@ QT += \
     concurrent \
     gui \
     location \
+    multimedia \
     network \
     opengl \
     positioning \
@@ -257,12 +258,6 @@ QT += \
     xml \
     texttospeech \
     core-private
-
-# Multimedia only used if QVC is enabled
-!contains (DEFINES, QGC_DISABLE_UVC) {
-    QT += \
-        multimedia
-}
 
 AndroidBuild || iOSBuild {
     # Android and iOS don't unclude these
@@ -580,6 +575,7 @@ HEADERS += \
     src/AnalyzeView/ULogParser.h \
     src/AnalyzeView/MavlinkConsoleController.h \
     src/Audio/AudioOutput.h \
+    src/Audio/XiaoxiaoAudio.h \
     src/Vehicle/Autotune.h \
     src/Camera/QGCCameraControl.h \
     src/Camera/QGCCameraIO.h \

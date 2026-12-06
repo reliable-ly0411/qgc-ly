@@ -14,9 +14,11 @@
 #include <algorithm>
 
 #include "AudioOutput.h"
+#include "XiaoxiaoAudio.h"
 #include "QGCApplication.h"
 #include "QGC.h"
 #include "SettingsManager.h"
+#include "Fact.h"
 
 AudioOutput::AudioOutput(QGCApplication* app, QGCToolbox* toolbox)
     : QGCTool   (app, toolbox)
@@ -35,11 +37,36 @@ AudioOutput::AudioOutput(QGCApplication* app, QGCToolbox* toolbox)
 #ifdef Q_OS_LINUX
     _tts->setLocale(QLocale("en_US"));
 #endif
-    connect(_tts, &QTextToSpeech::stateChanged, this, &AudioOutput::_stateChanged);
+    connect(_tts, &QTextToSpeech::stateChanged, this, [this] {
+        _speechStartTimer.stop();
+        _resumeSpeech();
+    });
     // Some Qt 5 backends acknowledge say() asynchronously and may never signal a failed start.
     _speechStartTimer.setSingleShot(true);
     _speechStartTimer.setInterval(3000);
-    connect(&_speechStartTimer, &QTimer::timeout, this, [this] { _stateChanged(_tts->state()); });
+    connect(&_speechStartTimer, &QTimer::timeout, this, &AudioOutput::_resumeSpeech);
+}
+
+void AudioOutput::setToolbox(QGCToolbox* toolbox)
+{
+    QGCTool::setToolbox(toolbox);
+    if (!_tts) {
+        return;
+    }
+    const auto* mutedFact = toolbox->settingsManager()->appSettings()->audioMuted();
+    connect(mutedFact, &Fact::rawValueChanged, this, [this](const QVariant& value) {
+        if (!value.toBool()) {
+            return;
+        }
+        _texts.clear();
+        if (_xiaoxiao) {
+            _xiaoxiao->stop();
+        }
+        if (_speechStartTimer.isActive() || _tts->state() == QTextToSpeech::Speaking) {
+            _speechStartTimer.stop();
+            _tts->stop();
+        }
+    });
 }
 
 void AudioOutput::say(const QString& text)
@@ -87,56 +114,13 @@ bool AudioOutput::_useSimplifiedChinese() const
     return locale.language() == QLocale::Chinese && locale.script() == QLocale::SimplifiedHanScript;
 }
 
-bool AudioOutput::_setChineseSpeechLocale()
-{
-#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
-    // eSpeak NG reports ISO 639-3 "cmn" through Speech Dispatcher. Qt groups it under C.
-    const QString mandarinVoice = QStringLiteral("Chinese (Mandarin, latin as English)");
-    if (_tts->voice().name() == mandarinVoice) {
-        return true;
-    }
-#endif
-    if (_setSpeechLocale(QLocale::Chinese, QLocale::SimplifiedHanScript)) {
-        return true;
-    }
-#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
-    if (_setSpeechLocale(QLocale::C)) {
-        const auto voices = _tts->availableVoices();
-        const auto it = std::find_if(voices.cbegin(), voices.cend(), [&mandarinVoice](const QVoice &voice) {
-            return voice.name() == mandarinVoice;
-        });
-        if (it != voices.cend()) {
-            _tts->setVoice(*it);
-            return _tts->voice() == *it;
-        }
-    }
-#endif
-    return false;
-}
-
-bool AudioOutput::_setSpeechLocale(QLocale::Language language, QLocale::Script script)
-{
-    const auto matches = [language, script](const QLocale& locale) {
-        return locale.language() == language && (script == QLocale::AnyScript || locale.script() == script);
-    };
-    if (!matches(_tts->locale())) {
-        const auto locales = _tts->availableLocales();
-        const QLocale preferred(language, script, language == QLocale::Chinese ? QLocale::China : QLocale::UnitedStates);
-        const auto it = std::find_if(locales.cbegin(), locales.cend(), matches);
-        if (it != locales.cend()) {
-            _tts->setLocale(locales.contains(preferred) ? preferred : *it);
-        }
-    }
-    return matches(_tts->locale());
-}
-
 void AudioOutput::_queueSpeech(const QString& text, const QString& englishText)
 {
     if (!_tts) {
         qDebug() << "say" << text;
         return;
     }
-    if (qgcApp()->toolbox()->settingsManager()->appSettings()->audioMuted()->rawValue().toBool()) {
+    if (_isMuted()) {
         return;
     }
 
@@ -152,7 +136,7 @@ void AudioOutput::_queueSpeech(const QString& text, const QString& englishText)
     if (utterance.text.trimmed().isEmpty()) {
         return;
     }
-    if (_tts->state() != QTextToSpeech::Ready || _speechStartTimer.isActive()) {
+    if (_speechBusy()) {
         const auto duplicate = std::find_if(_texts.cbegin(), _texts.cend(), [&utterance](const Utterance& pending) {
             return pending.text == utterance.text && pending.englishText == utterance.englishText;
         });
@@ -170,34 +154,54 @@ void AudioOutput::_queueSpeech(const QString& text, const QString& englishText)
 
 void AudioOutput::_speak(const Utterance&utterance)
 {
-    const bool chinese = _useSimplifiedChinese();
-    if (chinese && !_savedSpeechLocale && _tts->state() == QTextToSpeech::Ready) {
-        _originalSpeechLocale = _tts->locale();
-        _originalSpeechVoice = _tts->voice();
-        _savedSpeechLocale = true;
-    }
-
-    const bool localized = chinese && !utterance.englishText.isNull() && _setChineseSpeechLocale();
-    if (!localized) {
-        if (_savedSpeechLocale && (!chinese || _originalSpeechLocale.language() == QLocale::English)) {
-            _tts->setLocale(_originalSpeechLocale);
-            if (!_originalSpeechVoice.name().isEmpty()) {
-                _tts->setVoice(_originalSpeechVoice);
+    if (_useSimplifiedChinese() && !utterance.englishText.isNull()) {
+        const QUrl clip = XiaoxiaoAudio::clipFor(utterance.text.simplified());
+        if (!clip.isEmpty()) {
+            if (!_xiaoxiao) {
+                _xiaoxiao = new XiaoxiaoAudio([this](bool played) {
+                    if (played) {
+                        _resumeSpeech();
+                    } else {
+                        _speakEnglish(_speechFallback);
+                    }
+                }, this);
             }
-            _savedSpeechLocale = chinese;
-        } else if (chinese) {
-            _setSpeechLocale(QLocale::English);
+            _speechFallback = utterance.englishText;
+            _xiaoxiao->play(clip);
+            return;
         }
     }
-
-    _speechStartTimer.start();
-    _tts->say(localized || utterance.englishText.isNull() ? utterance.text : utterance.englishText);
+    _speakEnglish(utterance.englishText.isNull() ? utterance.text : utterance.englishText);
 }
 
-void AudioOutput::_stateChanged(QTextToSpeech::State state)
+void AudioOutput::_speakEnglish(const QString &text)
 {
-    _speechStartTimer.stop();
-    if (state == QTextToSpeech::Ready && !_texts.isEmpty()) {
+    if (_isMuted()) {
+        return;
+    }
+    if (_tts->state() == QTextToSpeech::BackendError) {
+        QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
+        return;
+    }
+    _speechStartTimer.start();
+    _tts->say(text);
+}
+
+bool AudioOutput::_isMuted() const
+{
+    return _toolbox->settingsManager()->appSettings()->audioMuted()->rawValue().toBool();
+}
+
+bool AudioOutput::_speechBusy() const
+{
+    const auto state = _tts->state();
+    return _speechStartTimer.isActive() || (_xiaoxiao && _xiaoxiao->isActive())
+        || state == QTextToSpeech::Speaking || state == QTextToSpeech::Paused;
+}
+
+void AudioOutput::_resumeSpeech()
+{
+    if (!_isMuted() && !_speechBusy() && !_texts.isEmpty()) {
         _speak(_texts.takeFirst());
     }
 }
