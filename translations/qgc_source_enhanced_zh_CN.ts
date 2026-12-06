@@ -1,0 +1,18651 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="zh-CN" sourcelanguage="en">
+  <context>
+    <name>APMAirframeComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="71"/>
+      <source>Airframe is currently not set.</source>
+      <translation>当前没有设置机体类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="72"/>
+      <source>Currently set to frame class &apos;%1&apos;</source>
+      <translation>当前设置为框架类 &apos;%1&apos;</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="73"/>
+      <source> and frame type &apos;%2&apos;</source>
+      <translation>和帧类型 &apos;%2&apos;</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="74"/>
+      <source>.</source>
+      <comment>period for end of sentence</comment>
+      <translation>。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="75"/>
+      <source> To change this configuration, select the desired frame class below and then reboot the vehicle.</source>
+      <translation>如需更改配置，请在下方选择机架类型，然后重启飞行器。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="166"/>
+      <source>Frame Type</source>
+      <translation>机架类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="209"/>
+      <source>Invalid setting for FRAME_TYPE. Click to Reset.</source>
+      <translation>FRAME_TYPE 参数设置无效。点击重置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.h" line="35"/>
+      <source>Frame</source>
+      <translation>机架</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.h" line="26"/>
+      <source>Frame Setup is used to select the airframe which matches your vehicle.</source>
+      <translation>用机架设置来选择适合你目前机架的配置</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMAirframeComponentController</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponentController.cc" line="145"/>
+      <source>Param file github json download failed: %1</source>
+      <translation>从github下载json参数文件失败：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponentController.cc" line="155"/>
+      <source>Param file download failed: %1</source>
+      <translation>参数文件下载失败：%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMAirframeComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponentSummary.qml" line="23"/>
+      <source>Frame Class</source>
+      <translation>机架种类</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponentSummary.qml" line="29"/>
+      <source>Frame Type</source>
+      <translation>机架类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponentSummary.qml" line="35"/>
+      <source>Firmware Version</source>
+      <translation>固件版本</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponentSummary.qml" line="36"/>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMAutoPilotPlugin</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAutoPilotPlugin.cc" line="220"/>
+      <source>WARNING: The flight board you are using has a critical service bulletin against it which advises against flying. For details see: https://discuss.cubepilot.org/t/sb-0000002-critical-service-bulletin-for-cubes-purchased-between-january-2019-to-present-do-not-fly/406</source>
+      <translation>警告！您正在使用的飞控板有一个紧急的不建议飞行的警告，详情请见： https://discuss.cubepilot.org/t/sb-0000002-critical-service-bulletin-for-cubes-purchased-between-january-2019-to-present-do-not-fly/406</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMBatteryIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="30"/>
+      <source>- disabled</source>
+      <translation>禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="34"/>
+      <source>Low Voltage Failsafe</source>
+      <translation>低电压故障保护</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="38"/>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="68"/>
+      <source>Vehicle Action</source>
+      <translation>载具动作</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="45"/>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="75"/>
+      <source>Voltage Trigger</source>
+      <translation>电压触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="54"/>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="84"/>
+      <source>mAh Trigger</source>
+      <translation>mAh 触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMBatteryIndicator.qml" line="64"/>
+      <source>Critical Voltage Failsafe</source>
+      <translation>临界电压故障保护</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMCameraComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="175"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="183"/>
+      <source>Channel </source>
+      <translation>通道 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="225"/>
+      <source>Gimbal </source>
+      <translation>云台</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="243"/>
+      <source>Stabilize</source>
+      <translation>增稳</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="255"/>
+      <source>Servo reverse</source>
+      <translation>舵机反向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="269"/>
+      <source>Output channel:</source>
+      <translation>输出通道：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="290"/>
+      <source>Input channel:</source>
+      <translation>输入通道：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="310"/>
+      <source>Gimbal angle limits:</source>
+      <translation>云台角度限制：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="319"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="363"/>
+      <source>min</source>
+      <translation>最小</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="337"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="382"/>
+      <source>max</source>
+      <translation>最大</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="355"/>
+      <source>Servo PWM limits:</source>
+      <translation>舵机PWM极限：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="410"/>
+      <source>Gimbal Settings</source>
+      <translation>云台设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="427"/>
+      <source>Type:</source>
+      <translation>类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="449"/>
+      <source>Gimbal Type changes takes affect next reboot of autopilot</source>
+      <translation>云台类型的改变将在飞控下次重启后生效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="457"/>
+      <source>Default Mode:</source>
+      <translation>默认模式：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="477"/>
+      <source>Tilt</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="495"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.qml" line="513"/>
+      <source>Pan</source>
+      <translation>平移</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.h" line="32"/>
+      <source>Camera</source>
+      <translation>相机</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponent.h" line="24"/>
+      <source>Camera setup is used to adjust camera and gimbal settings.</source>
+      <translation>相机设置，用于调整相机和云台的设置。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMCameraComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponentSummary.qml" line="27"/>
+      <source>Gimbal type</source>
+      <translation>云台类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponentSummary.qml" line="32"/>
+      <source>Tilt input channel</source>
+      <translation>俯仰输入通道</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponentSummary.qml" line="37"/>
+      <source>Pan input channel</source>
+      <translation>平移输入通道</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraComponentSummary.qml" line="42"/>
+      <source>Roll input channel</source>
+      <translation>横滚输入通道</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMCameraSubComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="186"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="187"/>
+      <source>Channel 5</source>
+      <translation>通道5</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="188"/>
+      <source>Channel 6</source>
+      <translation>通道6</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="189"/>
+      <source>Channel 7</source>
+      <translation>通道7</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="190"/>
+      <source>Channel 8</source>
+      <translation>通道8</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="191"/>
+      <source>Channel 9</source>
+      <translation>通道9</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="192"/>
+      <source>Channel 10</source>
+      <translation>通道10</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="193"/>
+      <source>Channel 11</source>
+      <translation>通道11</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="194"/>
+      <source>Channel 12</source>
+      <translation>通道12</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="195"/>
+      <source>Channel 13</source>
+      <translation>通道13</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="196"/>
+      <source>Channel 14</source>
+      <translation>通道14</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="197"/>
+      <source>Channel 15</source>
+      <translation>通道 15</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="198"/>
+      <source>Channel 16</source>
+      <translation>通道 16</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="203"/>
+      <source>Show all settings (advanced)</source>
+      <translation>显示所有设置（高级）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="208"/>
+      <source>Camera mount tilt speed:</source>
+      <translation>相机云台俯仰速度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="290"/>
+      <source>Gimbal </source>
+      <translation>云台 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="323"/>
+      <source>Output channel:</source>
+      <translation>输出通道</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="348"/>
+      <source>Servo reverse</source>
+      <translation>舵机反向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="358"/>
+      <source>Stabilize</source>
+      <translation>自稳</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="376"/>
+      <source>Servo PWM limits:</source>
+      <translation>舵机PWM限制：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="382"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="417"/>
+      <source>min</source>
+      <translation>最小值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="392"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="427"/>
+      <source>max</source>
+      <translation>最大值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="412"/>
+      <source>Gimbal angle limits:</source>
+      <translation>云台角度限制</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="453"/>
+      <source>Gimbal Settings</source>
+      <translation>云台设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="470"/>
+      <source>Type:</source>
+      <translation>类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="492"/>
+      <source>Gimbal Type changes takes affect next reboot of autopilot</source>
+      <translation>云台类型设置将在下一次重启后生效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="500"/>
+      <source>Default Mode:</source>
+      <translation>默认模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="521"/>
+      <source>Tilt</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="541"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMCameraSubComponent.qml" line="561"/>
+      <source>Pan</source>
+      <translation>跟随</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMCopterMode</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="79"/>
+      <source>Stabilize</source>
+      <translation>增稳</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="80"/>
+      <source>Acro</source>
+      <translation>特技</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="81"/>
+      <source>Altitude Hold</source>
+      <translation>定高</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="82"/>
+      <source>Auto</source>
+      <translation>自动</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="83"/>
+      <source>Guided</source>
+      <translation>引导</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="84"/>
+      <source>Loiter</source>
+      <translation>悬停</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="85"/>
+      <source>RTL</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="86"/>
+      <source>Circle</source>
+      <translation>绕圈</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="87"/>
+      <source>Land</source>
+      <translation>着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="88"/>
+      <source>Drift</source>
+      <translation>漂移</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="89"/>
+      <source>Sport</source>
+      <translation>运动</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="90"/>
+      <source>Flip</source>
+      <translation>翻滚</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="91"/>
+      <source>Autotune</source>
+      <translation>自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="92"/>
+      <source>Position Hold</source>
+      <translation>保持位置</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="93"/>
+      <source>Brake</source>
+      <translation>制动</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="94"/>
+      <source>Throw</source>
+      <translation>投掷</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="95"/>
+      <source>Avoid ADSB</source>
+      <translation>关闭ADSB</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="96"/>
+      <source>Guided No GPS</source>
+      <translation>无GPS引导</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="97"/>
+      <source>Smart RTL</source>
+      <translation>智能返航</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="98"/>
+      <source>Flow Hold</source>
+      <translation>光流定高（Flow Hold）</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="99"/>
+      <source>Follow</source>
+      <translation>跟随</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="100"/>
+      <source>ZigZag</source>
+      <translation>之字形（ZigZag）</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="101"/>
+      <source>SystemID</source>
+      <translation>系统 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="102"/>
+      <source>AutoRotate</source>
+      <translation>自动旋转</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="103"/>
+      <source>AutoRTL</source>
+      <translation>自动返航</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduCopterFirmwarePlugin.h" line="104"/>
+      <source>Turtle</source>
+      <translation>海龟模式</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMCustomMode</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.h" line="102"/>
+      <source>Guided</source>
+      <translation>引导</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.h" line="103"/>
+      <source>RTL</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.h" line="104"/>
+      <source>Smart RTL</source>
+      <translation>智能返航</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.h" line="105"/>
+      <source>Auto</source>
+      <translation>自动</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMFirmwarePlugin</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="695"/>
+      <source>Error during Solo video link setup: %1</source>
+      <translation>Solo视频链路设置时出错：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="852"/>
+      <source>Unable to change altitude, vehicle altitude not known.</source>
+      <translation>无法改变高度，飞行器的高度未知。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="857"/>
+      <source>Unable to pause vehicle.</source>
+      <translation>无法暂停飞行器。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="933"/>
+      <source>Vehicle does not support guided rotate</source>
+      <translation>飞行器不支持引导模式下转向。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="987"/>
+      <source>Vehicle does not support guided takeoff</source>
+      <translation>飞行器不支持引导模式下起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="993"/>
+      <source>Unable to takeoff, vehicle position not known.</source>
+      <translation>无法起飞，飞行器位置未知。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1003"/>
+      <source>Unable to takeoff: Vehicle failed to change to Guided mode.</source>
+      <translation>无法起飞：飞行器无法进入引导模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1008"/>
+      <source>Unable to takeoff: Vehicle failed to arm.</source>
+      <translation>无法起飞：飞行器解锁失败。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1026"/>
+      <source>Unable to start takeoff: Vehicle is already in the air.</source>
+      <translation>无法开始起飞：飞行器已在空中。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1032"/>
+      <source>Unable to start takeoff: Vehicle failed to change to Takeoff mode.</source>
+      <translation>无法开始起飞：飞行器未能切换到起飞模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1037"/>
+      <source>Unable to start takeoff: Vehicle failed to arm.</source>
+      <translation>无法开始起飞：飞行器未能解锁。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1048"/>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1059"/>
+      <source>Unable to start mission: Vehicle failed to change to Auto mode.</source>
+      <translation>无法开始任务：飞行器进入自动模式失败。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1064"/>
+      <source>Unable to start mission: Vehicle failed to change to Guided mode.</source>
+      <translation>无法开始任务：飞行器进入引导模式失败。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/APMFirmwarePlugin.cc" line="1070"/>
+      <source>Unable to start mission: Vehicle failed to arm.</source>
+      <translation>无法开始任务：飞行器解锁失败。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMFlightModeIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/APMFlightModeIndicator.qml" line="33"/>
+      <source>Return to Launch</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMFlightModeIndicator.qml" line="46"/>
+      <source>Return At</source>
+      <translation>返航高度</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMFlightModeIndicator.qml" line="52"/>
+      <source>Current alttiude</source>
+      <translation>当前高度</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMFlightModeIndicator.qml" line="52"/>
+      <source>Specified altitude</source>
+      <translation>指定高度</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMFlightModeDisplay</name>
+    <message>
+      <location filename="../src/QmlControls/FlightModeIndicator.qml" line="36"/>
+      <source>%1 (%2)</source>
+      <translation>%1（%2）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1672"/>
+      <source>Stabilize</source>
+      <translation>增稳</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1673"/>
+      <source>Altitude Hold</source>
+      <translation>定高</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1674"/>
+      <source>Auto</source>
+      <translation>自动</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1675"/>
+      <source>Guided</source>
+      <translation>引导</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1676"/>
+      <source>Loiter</source>
+      <comment>ArduCopter</comment>
+      <translation>悬停</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1677"/>
+      <source>Loiter</source>
+      <comment>ArduPlane</comment>
+      <translation>盘旋</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1678"/>
+      <source>RTL</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1679"/>
+      <source>Land</source>
+      <translation>着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1680"/>
+      <source>Position Hold</source>
+      <translation>保持位置</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1681"/>
+      <source>Brake</source>
+      <translation>制动</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1682"/>
+      <source>Smart RTL</source>
+      <translation>智能返航</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1683"/>
+      <source>Manual</source>
+      <translation>手动</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1684"/>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMFlightModesComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="58"/>
+      <source>Flight Mode Settings</source>
+      <translation>飞行模式设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="58"/>
+      <source> (Channel 5)</source>
+      <translation>（通道5）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="82"/>
+      <source>Flight mode channel:</source>
+      <translation>飞行模式通道：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="88"/>
+      <source>Not assigned</source>
+      <translation>未分配</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="88"/>
+      <source>Channel 1</source>
+      <translation>通道1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="88"/>
+      <source>Channel 2</source>
+      <translation>通道2</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="89"/>
+      <source>Channel 3</source>
+      <translation>通道3</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="89"/>
+      <source>Channel 4</source>
+      <translation>通道4</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="89"/>
+      <source>Channel 5</source>
+      <translation>通道5</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="90"/>
+      <source>Channel 6</source>
+      <translation>通道6</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="90"/>
+      <source>Channel 7</source>
+      <translation>通道7</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="90"/>
+      <source>Channel 8</source>
+      <translation>通道8</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="106"/>
+      <source>Flight Mode </source>
+      <translation>飞行模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="127"/>
+      <source>Simple</source>
+      <translation>简单</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="142"/>
+      <source>Super-Simple</source>
+      <translation>超简单</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="168"/>
+      <source>Simple Mode</source>
+      <translation>简单模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="185"/>
+      <source>Switch Options</source>
+      <translation>开关选项</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="213"/>
+      <source>Channel option %1 :</source>
+      <translation>通道选项 %1 ：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.h" line="32"/>
+      <source>Flight Modes</source>
+      <translation>飞行模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.h" line="24"/>
+      <source>Flight Modes Setup is used to configure the transmitter switches associated with Flight Modes.</source>
+      <translation>飞行模式设置，用于将遥控器上的开关与飞行模式相关联。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMFlightModesComponentController</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentController.h" line="72"/>
+      <source>Off</source>
+      <translation>关闭</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentController.h" line="72"/>
+      <source>Simple</source>
+      <translation>简单</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentController.h" line="72"/>
+      <source>Super-Simple</source>
+      <translation>超简单</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentController.h" line="72"/>
+      <source>Custom</source>
+      <translation>自定义</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMFlightModesComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentSummary.qml" line="28"/>
+      <source>Flight Mode 1</source>
+      <translation>飞行模式1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentSummary.qml" line="33"/>
+      <source>Flight Mode 2</source>
+      <translation>飞行模式2</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentSummary.qml" line="38"/>
+      <source>Flight Mode 3</source>
+      <translation>飞行模式3</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentSummary.qml" line="43"/>
+      <source>Flight Mode 4</source>
+      <translation>飞行模式4</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentSummary.qml" line="48"/>
+      <source>Flight Mode 5</source>
+      <translation>飞行模式5</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponentSummary.qml" line="53"/>
+      <source>Flight Mode 6</source>
+      <translation>飞行模式6</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMFollowComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="193"/>
+      <source>Enable Follow Me</source>
+      <translation>启用跟随模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="212"/>
+      <source>Waiting for Vehicle to update</source>
+      <translation>等待载具更新</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="224"/>
+      <source>The vehicle parameters required for follow me are currently set in a way which is not supported. Using follow with this setup may lead to unpredictable/hazardous results.</source>
+      <translation>跟随模式的车辆参数设置不支持。使用此设置可能将导致不可预测或危险的结果。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="230"/>
+      <source>Reset To Supported Settings</source>
+      <translation>重置到支持的设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="248"/>
+      <source>Vehicle Position</source>
+      <translation>载具位置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="252"/>
+      <source>Maintain Current Offsets</source>
+      <translation>保持当前补偿值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="252"/>
+      <source>Specify Offsets</source>
+      <translation>指定补偿量</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="265"/>
+      <source>Point Vehicle</source>
+      <translation>点式车辆</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="275"/>
+      <source>Maintain current vehicle orientation</source>
+      <translation>保持目前的载具方向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="275"/>
+      <source>Point at ground station location</source>
+      <translation>朝向地面站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="275"/>
+      <source>Same direction as ground station movement</source>
+      <translation>与地面站的移动方向相同</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="288"/>
+      <source>Vehicle Offsets</source>
+      <translation>车辆补偿值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="291"/>
+      <source>Angle</source>
+      <translation>角度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="297"/>
+      <source>Distance</source>
+      <translation>距离</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="305"/>
+      <source>Height</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="346"/>
+      <source>Click in the graphic to change angle</source>
+      <translation>单击图形以更改角度设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.qml" line="507"/>
+      <source>L</source>
+      <translation>L</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponent.h" line="34"/>
+      <source>Follow Me</source>
+      <translation>跟随</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMFollowComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="29"/>
+      <source>Follow Enabled</source>
+      <translation>启用跟随</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="30"/>
+      <source>Follow System ID</source>
+      <translation>跟随目标系统 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="31"/>
+      <source>Max Distance</source>
+      <translation>最大距离</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="32"/>
+      <source>Offset X</source>
+      <translation>X 轴偏移</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="33"/>
+      <source>Offset Y</source>
+      <translation>Y 轴偏移</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="34"/>
+      <source>Offset Z</source>
+      <translation>Z 轴偏移</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="35"/>
+      <source>Offset Type</source>
+      <translation>偏移类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="36"/>
+      <source>Altitude Type</source>
+      <translation>高度类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMFollowComponentSummary.qml" line="37"/>
+      <source>Yaw Behavior</source>
+      <translation>偏航行为</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMHeliComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="83"/>
+      <source>Servo Setup</source>
+      <translation>舵机设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="88"/>
+      <source>Servo</source>
+      <translation>舵机</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="89"/>
+      <source>Function</source>
+      <translation>功能</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="90"/>
+      <source>Min</source>
+      <translation>最小</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="91"/>
+      <source>Max</source>
+      <translation>最大</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="92"/>
+      <source>Trim</source>
+      <translation>微调</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="93"/>
+      <source>Reversed</source>
+      <translation>反向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="95"/>
+      <source>1</source>
+      <translation>1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="118"/>
+      <source>2</source>
+      <translation>2</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="141"/>
+      <source>3</source>
+      <translation>3</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="164"/>
+      <source>4</source>
+      <translation>4</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="187"/>
+      <source>5</source>
+      <translation>5</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="210"/>
+      <source>6</source>
+      <translation>6</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="233"/>
+      <source>7</source>
+      <translation>7</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="256"/>
+      <source>8</source>
+      <translation>8</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="282"/>
+      <source>Swashplate Setup</source>
+      <translation>旋转斜盘设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="341"/>
+      <source>Throttle Settings</source>
+      <translation>油门设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="388"/>
+      <source>Governor Settings</source>
+      <translation>调节器设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="414"/>
+      <source>Miscellaneous Settings</source>
+      <translation>其他设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="419"/>
+      <source>* Stabilize Collective Curve *</source>
+      <translation>集体（直升机特有部件）稳定曲线</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="401"/>
+      <source/>
+      <translation type="unfinished"/>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.qml" line="434"/>
+      <source>* Tail &amp; Gyros *</source>
+      <translation>*尾翼&amp;陀螺仪*</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.h" line="33"/>
+      <source>Heli</source>
+      <translation>直升机</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMHeliComponent.h" line="24"/>
+      <source>Heli Setup is used to setup parameters which are specific to a helicopter.</source>
+      <translation>直升机设置，用于设置一架直升机参数。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMLightsComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponent.qml" line="137"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponent.qml" line="145"/>
+      <source>Channel </source>
+      <translation>通道 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponent.qml" line="169"/>
+      <source>Light Output Channels</source>
+      <translation>灯光输出通道</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponent.qml" line="186"/>
+      <source>Lights 1:</source>
+      <translation>灯1：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponent.qml" line="207"/>
+      <source>Lights 2:</source>
+      <translation>灯2：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponent.qml" line="228"/>
+      <source>Brightness Steps:</source>
+      <translation>亮度级别：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponent.h" line="32"/>
+      <source>Lights</source>
+      <translation>指示灯</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponent.h" line="24"/>
+      <source>Lights setup is used to adjust light output channels.</source>
+      <translation>指示灯设置，用于调节指示灯的输出通道。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMLightsComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="63"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="64"/>
+      <source>Channel 5</source>
+      <translation>通道5</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="65"/>
+      <source>Channel 6</source>
+      <translation>通道6</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="66"/>
+      <source>Channel 7</source>
+      <translation>通道7</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="67"/>
+      <source>Channel 8</source>
+      <translation>通道8</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="68"/>
+      <source>Channel 9</source>
+      <translation>通道9</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="69"/>
+      <source>Channel 10</source>
+      <translation>通道10</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="70"/>
+      <source>Channel 11</source>
+      <translation>通道11</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="71"/>
+      <source>Channel 12</source>
+      <translation>通道12</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="72"/>
+      <source>Channel 13</source>
+      <translation>通道13</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="73"/>
+      <source>Channel 14</source>
+      <translation>通道14</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="89"/>
+      <source>Lights Output 1</source>
+      <translation>指示灯输出1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMLightsComponentSummary.qml" line="94"/>
+      <source>Lights Output 2</source>
+      <translation>指示灯输出2</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMMainStatusIndicatorContentItem</name>
+    <message>
+      <location filename="../src/UI/toolbar/APMMainStatusIndicatorContentItem.qml" line="28"/>
+      <source>Ground Control Comm Loss Failsafe</source>
+      <translation>地面站通信丢失保护</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMMainStatusIndicatorContentItem.qml" line="32"/>
+      <source>Vehicle Action</source>
+      <translation>飞行器动作</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMMainStatusIndicatorContentItem.qml" line="40"/>
+      <source>Loss Timeout</source>
+      <translation>通信丢失超时</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMMainStatusIndicatorContentItem.qml" line="47"/>
+      <source>Failsafe Options</source>
+      <translation>故障保护选项</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMMotorComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMMotorComponent.h" line="25"/>
+      <source>Motors</source>
+      <translation>电机</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMNotSupported</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMNotSupported.qml" line="17"/>
+      <source>Not supported</source>
+      <translation>不支持</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMPlaneMode</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="67"/>
+      <source>Manual</source>
+      <translation type="unfinished">Manual</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="68"/>
+      <source>Circle</source>
+      <translation type="unfinished">Circle</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="69"/>
+      <source>Stabilize</source>
+      <translation type="unfinished">Stabilize</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="70"/>
+      <source>Training</source>
+      <translation type="unfinished">Training</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="71"/>
+      <source>Acro</source>
+      <translation type="unfinished">Acro</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="72"/>
+      <source>FBW A</source>
+      <translation type="unfinished">FBW A</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="73"/>
+      <source>FBW B</source>
+      <translation type="unfinished">FBW B</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="74"/>
+      <source>Cruise</source>
+      <translation type="unfinished">Cruise</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="75"/>
+      <source>Autotune</source>
+      <translation type="unfinished">Autotune</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="76"/>
+      <source>Auto</source>
+      <translation type="unfinished">Auto</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="77"/>
+      <source>RTL</source>
+      <translation type="unfinished">RTL</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="78"/>
+      <source>Loiter</source>
+      <translation type="unfinished">Loiter</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="79"/>
+      <source>Takeoff</source>
+      <translation type="unfinished">Takeoff</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="80"/>
+      <source>Avoid ADSB</source>
+      <translation type="unfinished">Avoid ADSB</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="81"/>
+      <source>Guided</source>
+      <translation type="unfinished">Guided</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="82"/>
+      <source>Initializing</source>
+      <translation type="unfinished">Initializing</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="83"/>
+      <source>QuadPlane Stabilize</source>
+      <translation type="unfinished">QuadPlane Stabilize</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="84"/>
+      <source>QuadPlane Hover</source>
+      <translation type="unfinished">QuadPlane Hover</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="85"/>
+      <source>QuadPlane Loiter</source>
+      <translation type="unfinished">QuadPlane Loiter</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="86"/>
+      <source>QuadPlane Land</source>
+      <translation type="unfinished">QuadPlane Land</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="87"/>
+      <source>QuadPlane RTL</source>
+      <translation type="unfinished">QuadPlane RTL</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="88"/>
+      <source>QuadPlane AutoTune</source>
+      <translation type="unfinished">QuadPlane AutoTune</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="89"/>
+      <source>QuadPlane Acro</source>
+      <translation type="unfinished">QuadPlane Acro</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="90"/>
+      <source>Thermal</source>
+      <translation type="unfinished">Thermal</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="91"/>
+      <source>Loiter to QLand</source>
+      <translation type="unfinished">Loiter to QLand</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduPlaneFirmwarePlugin.h" line="92"/>
+      <source>Autoland</source>
+      <translation type="unfinished">Autoland</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMPowerComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="50"/>
+      <source>Requires vehicle reboot</source>
+      <translation>需要重启飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="60"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="110"/>
+      <source>Battery 1</source>
+      <translation>电池1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="80"/>
+      <source>Battery1 monitor:</source>
+      <translation>电池1监控器：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="95"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="182"/>
+      <source>Reboot vehicle</source>
+      <translation>重启飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="147"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="197"/>
+      <source>Battery 2</source>
+      <translation>电池2</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="167"/>
+      <source>Battery2 monitor:</source>
+      <translation>电池2监控器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="233"/>
+      <source>ESC Calibration</source>
+      <translation>电调校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="252"/>
+      <source>WARNING: Remove props prior to calibration!</source>
+      <translation>警告：在校准前拆除螺旋桨！</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="260"/>
+      <source>Calibrate</source>
+      <translation>校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="267"/>
+      <source>Now perform these steps:</source>
+      <translation>现在执行这些步骤：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="267"/>
+      <source>Click Calibrate to start, then:</source>
+      <translation>点击校准以开始，然后：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="268"/>
+      <source>- Disconnect USB and battery so flight controller powers down</source>
+      <translation>- 断开 USB 和电池，切断飞控电源</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="269"/>
+      <source>- Connect the battery</source>
+      <translation>- 连接电池</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="270"/>
+      <source>- The arming tone will be played (if the vehicle has a buzzer attached)</source>
+      <translation>解锁的声音将会播放（如果设备有接蜂鸣器的话）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="271"/>
+      <source>- If using a flight controller with a safety button press it until it displays solid red</source>
+      <translation>-如果飞控上有接安全开关的话，长按直到红灯常亮</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="272"/>
+      <source>- You will hear a musical tone then two beeps</source>
+      <translation>-你会听到滴响一声然后滴滴两声</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="273"/>
+      <source>- A few seconds later you should hear a number of beeps (one for each battery cell you&apos;re using)</source>
+      <translation>- 几秒钟之后你应该听到一系列哔哔声（所用的电池是多少S就响几声）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="274"/>
+      <source>- And finally a single long beep indicating the end points have been set and the ESC is calibrated</source>
+      <translation>-最后一声长滴声说明终点值已经被设置且电调已经校准完毕</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="275"/>
+      <source>- Disconnect the battery and power up again normally</source>
+      <translation>-断开电池然后重新正常上电</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="317"/>
+      <source>Power Module 90A</source>
+      <translation>90A电源模块</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="326"/>
+      <source>Power Module HV</source>
+      <translation>高压电源模块</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="335"/>
+      <source>3DR Iris</source>
+      <translation>3DR Iris</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="362"/>
+      <source>Other</source>
+      <translation>其他</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="372"/>
+      <source>Battery monitor:</source>
+      <translation>电池监控：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="384"/>
+      <source>Battery capacity:</source>
+      <translation>电池容量：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="396"/>
+      <source>Minimum arming voltage:</source>
+      <translation>最小解锁电压：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="408"/>
+      <source>Power sensor:</source>
+      <translation>电源传感器：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="433"/>
+      <source>Current pin:</source>
+      <translation>电流测量端口：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="448"/>
+      <source>Voltage pin:</source>
+      <translation>电压测量端口：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="463"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="569"/>
+      <source>Voltage multiplier:</source>
+      <translation>电压告警：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="474"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="500"/>
+      <source>Calculate</source>
+      <translation>计算</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="542"/>
+      <source>Calculate Voltage Multiplier</source>
+      <translation>计算电压告警值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="484"/>
+      <source>If the battery voltage reported by the vehicle is largely different than the voltage read externally using a voltmeter you can adjust the voltage multiplier value to correct this. Click the Calculate button for help with calculating a new value.</source>
+      <translation>如果报告的电池电压比使用万用表测量出的电压不一致，那么你可以调整你的电压系数修正，点击’计算‘按钮获取新的电压值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="489"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="622"/>
+      <source>Amps per volt:</source>
+      <translation>安培/伏特</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="595"/>
+      <source>Calculate Amps per Volt</source>
+      <translation>计算安培/伏特</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="510"/>
+      <source>If the current draw reported by the vehicle is largely different than the current read externally using a current meter you can adjust the amps per volt value to correct this. Click the Calculate button for help with calculating a new value.</source>
+      <translation>如果飞机所报告的电流与使用电流表的电流读数有较大偏差的话，你可以调整“安培/伏特”的值来修正它。点击“计算”按钮可以帮助你计算新的参数值。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="344"/>
+      <source>Blue Robotics Power Sense Module</source>
+      <translation>Blue Robotics 电源检测模块</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="353"/>
+      <source>Navigator w/ Blue Robotics Power Sense Module</source>
+      <translation>Navigator 与 Blue Robotics 电源检测模块</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="515"/>
+      <source>Amps Offset:</source>
+      <translation>电流补偿</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="530"/>
+      <source>If the vehicle reports a high current read when there is little or no current going through it, adjust the Amps Offset. It should be equal to the voltage reported by the sensor when the current is zero.</source>
+      <translation>若车辆没有电流通过而传感器读数过高，请调整电流补偿。此值应等于零电流时传感器报告的电压值。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="554"/>
+      <source>Measure battery voltage using an external voltmeter and enter the value below. Click Calculate to set the new adjusted voltage multiplier.</source>
+      <translation>使用外部电压表测量电池电压，并在下方输入测量值。点击“计算”设置调整后的电压乘数。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="562"/>
+      <source>Measured voltage:</source>
+      <translation>测量电压：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="566"/>
+      <source>Vehicle voltage:</source>
+      <translation>飞行器电压：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="574"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="627"/>
+      <source>Calculate And Set</source>
+      <translation>计算并设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="607"/>
+      <source>Measure current draw using an external current meter and enter the value below. Click Calculate to set the new amps per volt value.</source>
+      <translation>使用外部电流计测量当前牵引电流并输入。单击“计算”义设置新安培数。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="615"/>
+      <source>Measured current:</source>
+      <translation>测量电流：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.qml" line="619"/>
+      <source>Vehicle current:</source>
+      <translation>飞行器电流：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.h" line="33"/>
+      <source>Power</source>
+      <translation>电源</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponent.h" line="24"/>
+      <source>The Power Component is used to setup battery parameters.</source>
+      <translation>电源组件用来设置电池相关的参数。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMPowerComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponentSummary.qml" line="36"/>
+      <source>Batt1 monitor</source>
+      <translation>电池1监控器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponentSummary.qml" line="41"/>
+      <source>Batt1 capacity</source>
+      <translation>电池1电量</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponentSummary.qml" line="47"/>
+      <source>Batt2 monitor</source>
+      <translation>电池2监控器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMPowerComponentSummary.qml" line="53"/>
+      <source>Batt2 capacity</source>
+      <translation>电池2电量</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMRadioComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponent.h" line="41"/>
+      <source>Radio</source>
+      <translation>遥控器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponent.h" line="26"/>
+      <source>The Radio Component is used to setup which channels on your RC Transmitter you will use for each vehicle control such as Roll, Pitch, Yaw and Throttle. It also allows you to assign switches and dials to the various flight modes. Prior to flight you must also calibrate the extents for all of your channels.</source>
+      <translation>遥控器组件用来设置你的遥控器上的各个控制通道如：横滚，俯仰，偏航和油门。另外还可以分配开关通道映射飞行模式。在起飞之前您必须先校准遥控器的各个通道。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMRadioComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="23"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="24"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="29"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="34"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="39"/>
+      <source>Setup required</source>
+      <translation>需要设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="24"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="29"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="34"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="39"/>
+      <source>Channel %1</source>
+      <translation>通道 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="28"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="33"/>
+      <source>Yaw</source>
+      <translation>水平</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="38"/>
+      <source>Throttle</source>
+      <translation>油门</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMRemoteSupportComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRemoteSupportComponent.qml" line="46"/>
+      <source>Host name:</source>
+      <translation>主机名：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRemoteSupportComponent.qml" line="54"/>
+      <source>Connect</source>
+      <translation>连接</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRemoteSupportComponent.qml" line="63"/>
+      <source>Forwarding traffic: Mavlink traffic will keep being forwarded until application restarts</source>
+      <translation>正在转发 MAVLink 数据。转发会持续到应用重启。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRemoteSupportComponent.h" line="32"/>
+      <source>Remote Support</source>
+      <translation>远程支持</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMRemoteSupportComponent.h" line="24"/>
+      <source>On this menu you can forward mavlink telemetry to an ardupilot support engineer.</source>
+      <translation>在此可将 MAVLink 遥测数据转发给 ArduPilot 技术支持工程师。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMRoverMode</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="58"/>
+      <source>Manual</source>
+      <translation type="unfinished">Manual</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="59"/>
+      <source>Acro</source>
+      <translation type="unfinished">Acro</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="60"/>
+      <source>Learning</source>
+      <translation type="unfinished">Learning</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="61"/>
+      <source>Steering</source>
+      <translation type="unfinished">Steering</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="62"/>
+      <source>Hold</source>
+      <translation type="unfinished">Hold</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="63"/>
+      <source>Loiter</source>
+      <translation type="unfinished">Loiter</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="64"/>
+      <source>Follow</source>
+      <translation type="unfinished">Follow</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="65"/>
+      <source>Simple</source>
+      <translation type="unfinished">Simple</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="66"/>
+      <source>Dock</source>
+      <translation type="unfinished">Dock</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="67"/>
+      <source>Circle</source>
+      <translation type="unfinished">Circle</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="68"/>
+      <source>Auto</source>
+      <translation type="unfinished">Auto</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="69"/>
+      <source>RTL</source>
+      <translation type="unfinished">RTL</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="70"/>
+      <source>Smart RTL</source>
+      <translation type="unfinished">Smart RTL</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="71"/>
+      <source>Guided</source>
+      <translation type="unfinished">Guided</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduRoverFirmwarePlugin.h" line="72"/>
+      <source>Initializing</source>
+      <translation type="unfinished">Initializing</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="65"/>
+      <source>Requires vehicle reboot</source>
+      <translation>需要重启飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="78"/>
+      <source>Low action:</source>
+      <translation>低位动作：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="85"/>
+      <source>Critical action:</source>
+      <translation>临界值动作：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="92"/>
+      <source>Low voltage threshold:</source>
+      <translation>低电压阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="100"/>
+      <source>Critical voltage threshold:</source>
+      <translation>临界电压阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="107"/>
+      <source>Low mAh threshold:</source>
+      <translation>低毫安时阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="114"/>
+      <source>Critical mAh threshold:</source>
+      <translation>临界毫安时阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="135"/>
+      <source>Reboot vehicle</source>
+      <translation>重启飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="146"/>
+      <source>Battery1 Failsafe Triggers</source>
+      <translation>电池1故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="180"/>
+      <source>Battery2 Failsafe Triggers</source>
+      <translation>电池1故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="219"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="278"/>
+      <source>Failsafe Triggers</source>
+      <translation>故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="237"/>
+      <source>Throttle PWM threshold:</source>
+      <translation>油门PWM阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="251"/>
+      <source>GCS failsafe</source>
+      <translation>地面站故障保护</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="295"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="365"/>
+      <source>Ground Station failsafe:</source>
+      <translation>地面站故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="302"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="372"/>
+      <source>Throttle failsafe:</source>
+      <translation>油门故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="309"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="382"/>
+      <source>PWM threshold:</source>
+      <translation>PWM门限</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="315"/>
+      <source>Failsafe Crash Check:</source>
+      <translation>故障保护坠毁检查：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="344"/>
+      <source>General Failsafe Triggers</source>
+      <translation>通用故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="374"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="374"/>
+      <source>Always RTL</source>
+      <translation>始终返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="375"/>
+      <source>Continue with Mission in Auto Mode</source>
+      <translation>自动模式下继续任务</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="375"/>
+      <source>Always Land</source>
+      <translation>默认降落</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="416"/>
+      <source>GeoFence</source>
+      <translation>地理围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="433"/>
+      <source>Enabled</source>
+      <translation>已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="442"/>
+      <source>Maximum Altitude</source>
+      <translation>最高高度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="459"/>
+      <source>Circle centered on Home</source>
+      <translation>以返航点为圆心的圆形围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="477"/>
+      <source>Inclusion/Exclusion Circles+Polygons</source>
+      <translation>包含区和排除区（圆形及多边形）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="505"/>
+      <source>Breach action</source>
+      <translation>越界动作</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="514"/>
+      <source>Fence margin</source>
+      <translation>围栏边距</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="543"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="672"/>
+      <source>Return to Launch</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="573"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="686"/>
+      <source>Return at current altitude</source>
+      <translation>维持当前高度返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="584"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="697"/>
+      <source>Return at specified altitude:</source>
+      <translation>爬升到特定高度返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="605"/>
+      <source>Loiter above Home for:</source>
+      <translation>在Home点上方留待：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="623"/>
+      <source>Final land stage altitude:</source>
+      <translation>最终降落前高度设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="638"/>
+      <source>Final land stage descent speed:</source>
+      <translation>最终降落阶段下降速度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="724"/>
+      <source>Arming Checks</source>
+      <translation>解锁检查</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.qml" line="755"/>
+      <source>Warning: Turning off arming checks can lead to loss of Vehicle control.</source>
+      <translation>警告：关闭解锁检查有可能导致飞机失控</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.h" line="34"/>
+      <source>Safety</source>
+      <translation>安全</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.cc" line="24"/>
+      <source>Safety Setup is used to setup failsafe actions, leak detection, and arming checks.</source>
+      <translation>安全设置用来设置失控保护动作，异常检测和解锁检查。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponent.cc" line="34"/>
+      <source>Safety Setup is used to setup triggers for Return to Land as well as the settings for Return to Land itself.</source>
+      <translation>安全设置，用于设置返航和着陆功能的触发器，同时也用于设置返航和着陆功能本身。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentCopter</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="84"/>
+      <source>Battery1 Failsafe Triggers</source>
+      <translation>电池1故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="105"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="177"/>
+      <source>Battery low action:</source>
+      <translation>电池低电压动作：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="113"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="185"/>
+      <source>Battery critical action:</source>
+      <translation>电池临界电压动作：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="124"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="194"/>
+      <source>Voltage threshold:</source>
+      <translation>电压门限</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="135"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="205"/>
+      <source>MAH threshold:</source>
+      <translation>毫安时阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="154"/>
+      <source>Battery2 Failsafe Triggers</source>
+      <translation>电池2故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="223"/>
+      <source>General Failsafe Triggers</source>
+      <translation>通用故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="244"/>
+      <source>Ground Station failsafe:</source>
+      <translation>地面站故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="251"/>
+      <source>Throttle failsafe:</source>
+      <translation>油门故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="253"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="253"/>
+      <source>Always RTL</source>
+      <translation>始终返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="254"/>
+      <source>Continue with Mission in Auto Mode</source>
+      <translation>自动模式下继续任务</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="254"/>
+      <source>Always Land</source>
+      <translation>始终着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="261"/>
+      <source>PWM threshold:</source>
+      <translation>PWM门限</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="277"/>
+      <source>GeoFence</source>
+      <translation>地理围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="292"/>
+      <source>Circle GeoFence enabled</source>
+      <translation>圆形地理围栏已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="317"/>
+      <source>Altitude GeoFence enabled</source>
+      <translation>高度地理围栏已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="342"/>
+      <source>Report only</source>
+      <translation>仅报告</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="354"/>
+      <source>RTL or Land</source>
+      <translation>返航或者降落</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="365"/>
+      <source>Max radius:</source>
+      <translation>最大半径</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="381"/>
+      <source>Max altitude:</source>
+      <translation>最大高度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="401"/>
+      <source>Return to Launch</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="437"/>
+      <source>Return at current altitude</source>
+      <translation>维持当前高度返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="449"/>
+      <source>Return at specified altitude:</source>
+      <translation>指定高度返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="471"/>
+      <source>Loiter above Home for:</source>
+      <translation>在HOME点上方留待：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="490"/>
+      <source>Land with descent speed:</source>
+      <translation>以这个下降速度着陆：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="511"/>
+      <source>Final loiter altitude:</source>
+      <translation>最终留待高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="533"/>
+      <source>Arming Checks</source>
+      <translation>解锁检查</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="564"/>
+      <source>Warning: Turning off arming checks can lead to loss of Vehicle control.</source>
+      <translation>警告：关闭解锁检查有可能导致飞机失控。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentPlane</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentPlane.qml" line="58"/>
+      <source>Failsafe Triggers</source>
+      <translation>故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentPlane.qml" line="72"/>
+      <source>Throttle PWM threshold:</source>
+      <translation>油门PWM阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentPlane.qml" line="93"/>
+      <source>Voltage threshold:</source>
+      <translation>电压阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentPlane.qml" line="114"/>
+      <source>MAH threshold:</source>
+      <translation>电量阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentPlane.qml" line="135"/>
+      <source>GCS failsafe</source>
+      <translation>地面站故障保护</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentPlane.qml" line="147"/>
+      <source>Return to Launch</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentPlane.qml" line="161"/>
+      <source>Return at current altitude</source>
+      <translation>维持当前高度返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentPlane.qml" line="173"/>
+      <source>Return at specified altitude:</source>
+      <translation>爬升到特定高度返航</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentRover</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="52"/>
+      <source>Failsafe Triggers</source>
+      <translation>故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="67"/>
+      <source>Ground Station failsafe:</source>
+      <translation>地面站故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="86"/>
+      <source>Throttle failsafe:</source>
+      <translation>油门故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="104"/>
+      <source>PWM threshold:</source>
+      <translation>PWM门限</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="121"/>
+      <source>Failsafe Crash Check:</source>
+      <translation>故障保护坠毁检查：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="130"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="130"/>
+      <source>Hold</source>
+      <translation>保持</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="130"/>
+      <source>Hold and Disarm</source>
+      <translation>保持并加锁</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="142"/>
+      <source>Arming Checks</source>
+      <translation>解锁检查</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="173"/>
+      <source>Warning: Turning off arming checks can lead to loss of Vehicle control.</source>
+      <translation>警告：关闭解锁检查有可能导致飞机失控</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentSub</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="69"/>
+      <source>Failsafe Actions</source>
+      <translation>故障保护动作</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="95"/>
+      <source>GCS Heartbeat:</source>
+      <translation>地面站心跳包：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="114"/>
+      <source>Leak:</source>
+      <translation>泄漏：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="126"/>
+      <source>Detector Pin:</source>
+      <translation>探测针脚：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="141"/>
+      <source>Logic when Dry:</source>
+      <translation>干燥时的检测逻辑：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="164"/>
+      <source>Battery:</source>
+      <translation>电池：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="177"/>
+      <source>Power module not set up</source>
+      <translation>尚未配置电源模块</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="185"/>
+      <source>Voltage:</source>
+      <translation>电压：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="199"/>
+      <source>Remaining Capacity:</source>
+      <translation>剩余容量：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="221"/>
+      <source>EKF:</source>
+      <translation>EKF：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="255"/>
+      <source>Pilot Input:</source>
+      <translation>操纵者输入：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="267"/>
+      <source>Timeout:</source>
+      <translation>超时时间：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="290"/>
+      <source>Internal Temperature:</source>
+      <translation>内部温度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="323"/>
+      <source>Internal Pressure:</source>
+      <translation>内部压力：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="302"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="335"/>
+      <source>Threshold:</source>
+      <translation>阈值：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="356"/>
+      <source>Arming Checks</source>
+      <translation>解锁检查</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSub.qml" line="387"/>
+      <source>Warning: Turning off arming checks can lead to loss of Vehicle control.</source>
+      <translation>警告：关闭解锁检查有可能导致飞机失控</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="37"/>
+      <source>Arming Checks:</source>
+      <translation>解锁检查：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="38"/>
+      <source>Enabled</source>
+      <translation>已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="38"/>
+      <source>Some disabled</source>
+      <translation>一些已禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="44"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="52"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="60"/>
+      <source>Throttle failsafe:</source>
+      <translation>油门故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="68"/>
+      <source>Failsafe Action:</source>
+      <translation>故障保护动作：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="76"/>
+      <source>Failsafe Crash Check:</source>
+      <translation>故障保护坠毁检查：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="84"/>
+      <source>Batt1 low failsafe:</source>
+      <translation>电池1低电量故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="90"/>
+      <source>Batt1 critical failsafe:</source>
+      <translation>电池1临界电量故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="96"/>
+      <source>Batt2 low failsafe:</source>
+      <translation>电池2低电量故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="102"/>
+      <source>Batt2 critical failsafe:</source>
+      <translation>电池2临界电量故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="108"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="129"/>
+      <source>GeoFence:</source>
+      <translation>地理围栏：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="112"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="115"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="118"/>
+      <source>Circle</source>
+      <translation>绕圈</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="120"/>
+      <source>Altitude,Circle</source>
+      <translation>定高，绕圈</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="131"/>
+      <source>Report only</source>
+      <translation>仅报告</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="132"/>
+      <source>RTL or Land</source>
+      <translation>返航或者降落</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="132"/>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="137"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="145"/>
+      <source>RTL min alt:</source>
+      <translation>返航最小高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="138"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="146"/>
+      <source>current</source>
+      <translation>电流</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentSummaryCopter</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="41"/>
+      <source>Arming Checks:</source>
+      <translation>解锁检查：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="42"/>
+      <source>Enabled</source>
+      <translation>已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="42"/>
+      <source>Some disabled</source>
+      <translation>一些已禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="46"/>
+      <source>Throttle failsafe:</source>
+      <translation>油门故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="51"/>
+      <source>Batt1 low failsafe:</source>
+      <translation>电池1低电量故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="57"/>
+      <source>Batt1 critical failsafe:</source>
+      <translation>电池1临界电量故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="63"/>
+      <source>Batt2 low failsafe:</source>
+      <translation>电池2低电量故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="69"/>
+      <source>Batt2 critical failsafe:</source>
+      <translation>电池2临界电量故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="75"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="84"/>
+      <source>GeoFence:</source>
+      <translation>地理围栏：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="77"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="79"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="80"/>
+      <source>Circle</source>
+      <translation>绕圈</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="80"/>
+      <source>Altitude,Circle</source>
+      <translation>定高，绕圈</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="86"/>
+      <source>Report only</source>
+      <translation>仅报告</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="87"/>
+      <source>RTL or Land</source>
+      <translation>返航或者降落</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="87"/>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="92"/>
+      <source>RTL min alt:</source>
+      <translation>返航最小高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryCopter.qml" line="93"/>
+      <source>current</source>
+      <translation>电流</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentSummaryPlane</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryPlane.qml" line="33"/>
+      <source>Throttle failsafe:</source>
+      <translation>油门故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryPlane.qml" line="34"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryPlane.qml" line="39"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryPlane.qml" line="44"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryPlane.qml" line="38"/>
+      <source>Voltage failsafe:</source>
+      <translation>电压故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryPlane.qml" line="43"/>
+      <source>mAh failsafe:</source>
+      <translation>电能故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryPlane.qml" line="48"/>
+      <source>RTL min alt:</source>
+      <translation>返航最小高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryPlane.qml" line="49"/>
+      <source>current</source>
+      <translation>电流</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentSummaryRover</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="54"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="70"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="93"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="57"/>
+      <source>Always RTL</source>
+      <translation>始终返航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="60"/>
+      <source>Always Hold</source>
+      <translation>始终保持</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="63"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="79"/>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="73"/>
+      <source>Hold</source>
+      <translation>等待</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="76"/>
+      <source>Hold and Disarm</source>
+      <translation>保持并加锁</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="87"/>
+      <source>Arming Checks:</source>
+      <translation>解锁检查：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="88"/>
+      <source>Enabled</source>
+      <translation>已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="88"/>
+      <source>Some disabled</source>
+      <translation>一些已禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="92"/>
+      <source>Throttle failsafe:</source>
+      <translation>油门故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="97"/>
+      <source>Failsafe Action:</source>
+      <translation>故障保护动作：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummaryRover.qml" line="102"/>
+      <source>Failsafe Crash Check:</source>
+      <translation>故障保护坠毁检查：</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSafetyComponentSummarySub</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="42"/>
+      <source>Arming Checks:</source>
+      <translation>解锁检查：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="43"/>
+      <source>Enabled</source>
+      <translation>已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="43"/>
+      <source>Some disabled</source>
+      <translation>一些已禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="46"/>
+      <source>GCS failsafe:</source>
+      <translation>地面站故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="50"/>
+      <source>Leak failsafe:</source>
+      <translation>漏水故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="55"/>
+      <source>Battery failsafe:</source>
+      <translation>电源失效保护</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="70"/>
+      <source>EKF failsafe:</source>
+      <translation>EKF故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="75"/>
+      <source>Pilot Input failsafe:</source>
+      <translation>操纵者输入故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="79"/>
+      <source>Int. Temperature failsafe:</source>
+      <translation>内部温度故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="83"/>
+      <source>Int. Pressure failsafe:</source>
+      <translation>内部压力故障保护：</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSensorsComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="40"/>
+      <source>If mounted in the direction of flight, select None.</source>
+      <translation>如果安装与飞行方向一致, 请选择 "None"。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="41"/>
+      <source>Before calibrating make sure rotation settings are correct. </source>
+      <translation>校准前，请确保方向设置正确无误。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="42"/>
+      <source>If the compass or GPS module is mounted in flight direction, leave the default value (None)</source>
+      <translation>如果罗盘和GPS模块都是以飞行方向安装的话，直接用默认值（None）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="44"/>
+      <source>For Compass calibration you will need to rotate your vehicle through a number of positions.</source>
+      <translation>要校准罗盘，你需要在几个不同的位置旋转你的飞机。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="45"/>
+      <source>For Gyroscope calibration you will need to place your vehicle on a surface and leave it still.</source>
+      <translation>要校准陀螺仪，你需要将你的飞机放在平面上，并保持静止。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="46"/>
+      <source>For Accelerometer calibration you will need to place your vehicle on all six sides on a perfectly level surface and hold it still in each orientation for a few seconds.</source>
+      <translation>要校准加速度计，你需要将你的飞机6个面分别置于水平位置上，并静止数秒。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="47"/>
+      <source>To level the horizon you need to place the vehicle in its level flight position and press OK.</source>
+      <translation>要校平地平线，你需要将飞机置于平飞位置，然后点OK。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="49"/>
+      <source>Start the individual calibration steps by clicking one of the buttons to the left.</source>
+      <translation>要开始某个校准步骤，请点击左侧的一个按钮。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="57"/>
+      <source>The calibration for Compass %1 appears to be poor. </source>
+      <translation>罗盘 %1 的校准似乎不佳。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="58"/>
+      <source>Check the compass position within your vehicle and re-do the calibration.</source>
+      <translation>请检查你飞机内的罗盘位置，然后重做校准。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="99"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="682"/>
+      <source>Calibrate Compass</source>
+      <translation>校准罗盘</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="105"/>
+      <source>Calibrate Accelerometer</source>
+      <translation>校准加速度计</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="111"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="739"/>
+      <source>Sensor Settings</source>
+      <translation>传感器设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="188"/>
+      <source>Calibration Cancel</source>
+      <translation>校准取消</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="272"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="311"/>
+      <source>Calibration complete</source>
+      <translation>校准完毕</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="189"/>
+      <source>Waiting for Vehicle to response to Cancel. This may take a few seconds.</source>
+      <translation>等待飞机响应以取消。这可能需要几秒钟。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="127"/>
+      <source>(primary</source>
+      <translation>（首要</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="127"/>
+      <source>(secondary</source>
+      <translation>（次要</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="360"/>
+      <source>Use Compass</source>
+      <translation>使用罗盘</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="288"/>
+      <source>Shown in the indicator bars is the quality of the calibration for each compass.
+
+</source>
+      <translation>在指示条中显示的是每个罗盘校准的精度。
+
+</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="123"/>
+      <source>Compass %1 </source>
+      <translation>罗盘%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="136"/>
+      <source>, </source>
+      <translation>、</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="138"/>
+      <source>external</source>
+      <translation>外部</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="138"/>
+      <source>internal</source>
+      <translation>内部</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="289"/>
+      <source>- Green indicates a well functioning compass.
+</source>
+      <translation>- 绿色表示罗盘工作状态良好。
+</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="290"/>
+      <source>- Yellow indicates a questionable compass or calibration.
+</source>
+      <translation>- 黄色代表罗盘硬件或者校准有问题。
+</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="291"/>
+      <source>- Red indicates a compass which should not be used.
+
+</source>
+      <translation>- 红色表示不应使用的罗盘。
+
+</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="292"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="321"/>
+      <source>YOU MUST REBOOT YOUR VEHICLE AFTER EACH CALIBRATION.</source>
+      <translation>每次校准后，您必须重新启动飞机！</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="296"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="325"/>
+      <source>Reboot Vehicle</source>
+      <translation>重启飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="366"/>
+      <source>Priority 1</source>
+      <translation>優先級別 1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="366"/>
+      <source>Priority 2</source>
+      <translation>優先級別 2</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="366"/>
+      <source>Priority 3</source>
+      <translation>優先級別 3</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="366"/>
+      <source>Not Set</source>
+      <translation>未设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="399"/>
+      <source>Orientation:</source>
+      <translation>方向：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="459"/>
+      <source>Autopilot Rotation:</source>
+      <translation>飞控方向：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="476"/>
+      <source>Simple accelerometer calibration is less precise but allows calibrating without rotating the vehicle. Check this if you have a large/heavy vehicle.</source>
+      <translation>简易加速度计校准的精度较低，但无需转动飞行器。飞行器较大或较重时可启用。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="494"/>
+      <source>Magnetic Declination</source>
+      <translation>磁偏角</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="506"/>
+      <source>Manual Magnetic Declination</source>
+      <translation>手动设置磁偏角</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="528"/>
+      <source>Fast compass calibration given vehicle position and yaw. This </source>
+      <translation>利用飞行器位置和偏航角快速校准罗盘。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="529"/>
+      <source>results in zero diagonal and off-diagonal elements, so is only </source>
+      <translation>这种方式将对角和非对角分量都设为零，</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="530"/>
+      <source>suitable for vehicles where the field is close to spherical. It is </source>
+      <translation>仅适用于磁场近似球形的飞行器。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="531"/>
+      <source>useful for large vehicles where moving the vehicle to calibrate it </source>
+      <translation>对于难以移动或转动的大型飞行器，</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="532"/>
+      <source>is difficult. Point the vehicle North before using it.</source>
+      <translation>可使用这种校准方式。使用前请将机头朝北。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="545"/>
+      <source>Fast Calibration</source>
+      <translation>快速校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="553"/>
+      <source>Vehicle has no Valid positon, please provide it</source>
+      <translation>飞行器没有有效位置，请提供位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="559"/>
+      <source>Use GCS position instead</source>
+      <translation>改用地面站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="565"/>
+      <source>Use current map position instead</source>
+      <translation>改用当前地图位置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="572"/>
+      <source>Lat: </source>
+      <translation>纬度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="599"/>
+      <source>Compass Motor Interference Calibration</source>
+      <translation>罗盘电机干扰校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="612"/>
+      <source>This is recommended for vehicles that have only an internal compass and on vehicles where there is significant interference on the compass from the motors, power wires, etc. </source>
+      <translation>推荐在飞机上只装了一个内置罗盘，而且特别容易被电机、电源线等干扰的的情况下，采取这种措施。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="613"/>
+      <source>CompassMot only works well if you have a battery current monitor because the magnetic interference is linear with current drawn. </source>
+      <translation>CompassMot罗盘电机补偿只有配合电流监测模块时才能良好工作，因为电磁干扰与电流的关系是线性的。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="614"/>
+      <source>It is technically possible to set-up CompassMot using throttle but this is not recommended.</source>
+      <translation>技术上来说是可以使用油门来设定CompassMot补偿，但不推荐。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="621"/>
+      <source>Disconnect your props, flip them over and rotate them one position around the frame. </source>
+      <translation>拆下螺旋桨，翻个面，然后以机架为中心把它们串动一个位置装好。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="622"/>
+      <source>In this configuration they should push the copter down into the ground when the throttle is raised.</source>
+      <translation>在这种装配下，推油门时，飞行器会被推向地面。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="629"/>
+      <source>Secure the copter (perhaps with tape) so that it does not move.</source>
+      <translation>固定好飞行器（可以使用胶带）使其不能移动。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="636"/>
+      <source>Turn on your transmitter and keep throttle at zero.</source>
+      <translation>打开遥控发射机，并保持油门杆在最低位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="643"/>
+      <source>Click Ok to start CompassMot calibration.</source>
+      <translation>点击OK键启动CompassMot罗盘电机校准。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="700"/>
+      <source>To level the horizon you need to place the vehicle in its level flight position and press Ok.</source>
+      <translation>要校平地平线，你需要将飞机置于平飞位置，然后点OK。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="725"/>
+      <source>depth</source>
+      <translation>深度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="725"/>
+      <source>altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="721"/>
+      <source>Pressure calibration will set the %1 to zero at the current pressure reading. %2</source>
+      <translation>压力校准会将现在的压力读数%1设置为0。%2</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="726"/>
+      <source>To calibrate the airspeed sensor shield it from the wind. Do not touch the sensor or obstruct any holes during the calibration.</source>
+      <translation>要校准空速传感器，需要将它遮住，避免风的干扰。在校准过程中，请勿触摸传感器或堵塞任何孔。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="712"/>
+      <source>For Gyroscope calibration you will need to place your vehicle on a surface and leave it still.
+
+Click Ok to start calibration.</source>
+      <translation>要校准陀螺仪，你需要将你的飞机放在平面上，并保持静止。
+
+点击“OK”开始校准。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="666"/>
+      <source>Accelerometer</source>
+      <translation>加速度计</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="677"/>
+      <source>Compass</source>
+      <translation>罗盘</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="682"/>
+      <source>Accelerometer must be calibrated prior to Compass.</source>
+      <translation>加速度计必须在罗盘之前校准。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="693"/>
+      <source>Level Horizon</source>
+      <translation>校平地平线</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="697"/>
+      <source>Accelerometer must be calibrated prior to Level Horizon.</source>
+      <translation>加速度计必须在飞机校平地平线之前校准。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="709"/>
+      <source>Gyro</source>
+      <translation>陀螺仪</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="711"/>
+      <source>Calibrate Gyro</source>
+      <translation>校准陀螺仪</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="727"/>
+      <source>Baro/Airspeed</source>
+      <translation>校准气压/空速计</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="727"/>
+      <source>Pressure</source>
+      <translation>气压</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="732"/>
+      <source>CompassMot</source>
+      <translation>罗盘电机补偿CompassMot</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="754"/>
+      <source>Next</source>
+      <translation>下一步</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="762"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="832"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="841"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="850"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="859"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="868"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="877"/>
+      <source>Rotate</source>
+      <translation>旋转</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="832"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="841"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="850"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="859"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="868"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="877"/>
+      <source>Hold Still</source>
+      <translation>保持静止</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.h" line="35"/>
+      <source>Sensors</source>
+      <translation>传感器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.h" line="27"/>
+      <source>Sensors Setup is used to calibrate the sensors within your vehicle.</source>
+      <translation>传感器设置，用于校准你的飞机内的传感器。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSensorsComponentController</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="144"/>
+      <source>Calibration complete</source>
+      <translation>校准完毕</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="158"/>
+      <source>Calibration failed. Calibration log will be displayed.</source>
+      <translation>校准失败。将显示校准日志。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="222"/>
+      <source>Rotate the vehicle randomly around all axes until the progress bar fills all the way to the right .</source>
+      <translation>在每个轴向上随机旋转飞机，一直到进度条完全填满。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="329"/>
+      <source>Raise the throttle slowly to between 50% ~ 75% (the props will spin!) for 5 ~ 10 seconds.</source>
+      <translation>慢慢提高油门到 50% ~ 75% （螺旋桨将会旋转！） 5 ~ 10 秒。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="330"/>
+      <source>Quickly bring the throttle back down to zero</source>
+      <translation>快速将油门降至零</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="331"/>
+      <source>Press the Next button to complete the calibration</source>
+      <translation>点击下一步按钮完成校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="340"/>
+      <source>Hold the vehicle in its level flight position.</source>
+      <translation>将飞机保持在其水平飞行位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="349"/>
+      <source>Requesting pressure calibration...</source>
+      <translation>需要进行压力校准...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="358"/>
+      <source>Requesting gyro calibration...</source>
+      <translation>需要进行陀螺儀校准...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="243"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="486"/>
+      <source>Successfully completed</source>
+      <translation>成功完成</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="246"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="490"/>
+      <source>Failed</source>
+      <translation>失败</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="284"/>
+      <source>Hold still in the current orientation and press Next when ready</source>
+      <translation>稳定保持当前方向，准备好后点击下一步</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="483"/>
+      <source>In progress</source>
+      <translation>进行中</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="545"/>
+      <source>Compass %1 calibration complete</source>
+      <translation>罗盘 %1 校准完成</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="547"/>
+      <source>Compass %1 calibration below quality threshold</source>
+      <translation>罗盘 %1 校准质量在阈值以下</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="566"/>
+      <source>All compasses calibrated successfully</source>
+      <translation>所有罗盘校准成功</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="567"/>
+      <source>YOU MUST REBOOT YOUR VEHICLE NOW FOR NEW SETTINGS TO TAKE AFFECT</source>
+      <translation>您现在必须重新启动您的飞机，才能使新的设置生效！</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="570"/>
+      <source>Compass calibration failed</source>
+      <translation>罗盘校准失败</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="571"/>
+      <source>YOU MUST REBOOT YOUR VEHICLE NOW AND RETRY COMPASS CALIBRATION PRIOR TO FLIGHT</source>
+      <translation>您现在必须重新启动您的飞机，并在飞行前重试罗盘校准！</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentController.cc" line="575"/>
+      <source>Continue rotating...</source>
+      <translation>继续旋转...</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSensorsComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="28"/>
+      <source>Compasses:</source>
+      <translation>罗盘：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="46"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="74"/>
+      <source>Setup required</source>
+      <translation>需要设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="47"/>
+      <source>Not installed</source>
+      <translation>未安装</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="73"/>
+      <source>Accelerometer(s):</source>
+      <translation>加速度计：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="86"/>
+      <source>Barometer(s):</source>
+      <translation>气压计：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="87"/>
+      <source>Not Supported(Over APM 4.1)</source>
+      <translation>当前固件不支持（需高于 APM 4.1）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="74"/>
+      <source>Ready</source>
+      <translation>就绪</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSubFrameComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.h" line="35"/>
+      <source>Frame</source>
+      <translation>机架</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.h" line="24"/>
+      <source>Frame setup allows you to choose your vehicle&apos;s motor configuration. Install &lt;b&gt;clockwise&lt;/b&gt;&lt;br&gt;propellers on the &lt;b&gt;green thrusters&lt;/b&gt; and &lt;b&gt;counter-clockwise&lt;/b&gt; propellers on the &lt;b&gt;blue thrusters&lt;/b&gt;&lt;br&gt;(or vice-versa). The flight controller will need to be rebooted to apply changes.&lt;br&gt;When selecting a frame, you can choose to load the default parameter set for that frame configuration if available.</source>
+      <translation>机架设置用于选择载具的电机配置。将&lt;b&gt;顺时针&lt;/b&gt;螺旋桨装到&lt;br&gt;&lt;b&gt;绿色推进器&lt;/b&gt;上，将&lt;b&gt;逆时针&lt;/b&gt;螺旋桨装到&lt;b&gt;蓝色推进器&lt;/b&gt;上&lt;br&gt;（也可反向搭配）。需重启飞控才能应用更改。&lt;br&gt;选定机架后，如有对应的默认参数集，可选择加载。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="202"/>
+      <source>Frame selection</source>
+      <translation>机架选择</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="211"/>
+      <source>Would you like to load the default parameters for the frame?</source>
+      <translation>是否加载此机架的默认参数？</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="212"/>
+      <source>Would you like to set the desired frame?</source>
+      <translation>是否设置为所选机架？</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="218"/>
+      <source>Yes, Load default parameter set for %1</source>
+      <translation>是，加载 %1 的默认参数集</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="231"/>
+      <source>No, set frame only</source>
+      <translation>否，仅设置机架</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="232"/>
+      <source>Confirm frame %1</source>
+      <translation>确认机架 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSubFrameComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponentSummary.qml" line="44"/>
+      <source>Frame Type</source>
+      <translation>机架类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponentSummary.qml" line="49"/>
+      <source>Firmware Version</source>
+      <translation>固件版本</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponentSummary.qml" line="50"/>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponentSummary.qml" line="55"/>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponentSummary.qml" line="54"/>
+      <source>Git Revision</source>
+      <translation>Git 修订版</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSubMode</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="125"/>
+      <source>Manual</source>
+      <translation type="unfinished">Manual</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="126"/>
+      <source>Stabilize</source>
+      <translation type="unfinished">Stabilize</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="127"/>
+      <source>Acro</source>
+      <translation type="unfinished">Acro</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="128"/>
+      <source>Depth Hold</source>
+      <translation type="unfinished">Depth Hold</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="129"/>
+      <source>Auto</source>
+      <translation type="unfinished">Auto</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="130"/>
+      <source>Guided</source>
+      <translation type="unfinished">Guided</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="131"/>
+      <source>Circle</source>
+      <translation type="unfinished">Circle</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="132"/>
+      <source>Surface</source>
+      <translation type="unfinished">Surface</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="133"/>
+      <source>Position Hold</source>
+      <translation type="unfinished">Position Hold</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="134"/>
+      <source>Motor Detection</source>
+      <translation type="unfinished">Motor Detection</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/APM/ArduSubFirmwarePlugin.h" line="135"/>
+      <source>Surftrak</source>
+      <translation type="unfinished">Surftrak</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSubMotorComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="116"/>
+      <source>Reverse Motor Direction</source>
+      <translation>反转电机方向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="163"/>
+      <source>Moving the sliders will cause the motors to spin. Make sure the motors and propellers are clear from obstructions! The direction of the motor rotation is dependent on how the three phases of the motor are physically connected to the ESCs (if any two wires are swapped, the direction of rotation will flip). Because we cannot guarantee what order the phases are connected, the motor directions must be configured in software. When a slider is moved DOWN, the thruster should push air/water TOWARD the cable entering the housing. Click the checkbox to reverse the direction of the corresponding thruster.
+
+Blue Robotics thrusters are lubricated by water and are not designed to be run in air. Testing the thrusters in air is ok at low speeds for short periods of time. Extended operation of Blue Robotics in air may lead to overheating and permanent damage. Without water lubrication, Blue Robotics thrusters may also make some unpleasant noises when operated in air; this is normal.</source>
+      <translation>拖动滑块会使电机开始工作。确保电机和桨叶没有被阻塞住！电机旋转的方向取决于电机的三根线是以何顺序连接到电调的（任意交换两根线都会使电机转向反转）。我们无法保证电机是以什么相位与电调连接，所以电机方向必须支持软件配置。当滑块拖动到低时，电机应当将水或者空气吸入管道并流进设备。勾选复选框可以反转该电机的转向。
+Blue Robotics的设备设计使用水来润滑，并非可以空转。但是可以在低速下空转进行短时间的测试。其它空转操作可能会使设备过热并导致永久损坏。在没有水作为润滑时，设备产生一些噪音是正常的。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="206"/>
+      <source>A 10 second coooldown is required before testing again, please stand by...</source>
+      <translation>再次测试之前需要进行10秒钟的冷却时间，请稍后...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="207"/>
+      <source>Slide this switch to arm the vehicle and enable the motor test (CAUTION!)</source>
+      <translation>滑动此开关以解锁载具，并且启动电机电机测试(小心!)</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="217"/>
+      <source>Automatic Motor Direction Detection</source>
+      <translation>自动电机转向检测</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="225"/>
+      <source>This will attempt to automatically detect the direction (normal/reversed) of your thrusters.
+Please place your vehicle in water, click the button, and wait. Note that the thrusters still need to be connected to the correct outputs (thrusters 2 and 3 can&apos;t be swapped, for example).</source>
+      <translation>这将尝试自动检测推进器的方向（正常/反向）。
+请将你的模型放在水中，点击按钮后等待。请注意，推进器必须连接到正确相对应的输出（例如：推进器2和3不可以被交换）</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMSupportForwardingIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/APMSupportForwardingIndicator.qml" line="33"/>
+      <source>Mavlink traffic is being forwarded to a support server</source>
+      <translation>正在向技术支持服务器转发 MAVLink 数据</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/APMSupportForwardingIndicator.qml" line="36"/>
+      <source>Server name:</source>
+      <translation>服务器名称：</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMTuningComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponent.h" line="33"/>
+      <source>Tuning</source>
+      <translation>调参</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponent.h" line="24"/>
+      <source>Tuning Setup is used to tune the flight characteristics of the Vehicle.</source>
+      <translation>调试设置，用于调整飞机的飞行特性。</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMTuningComponentCopter</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="127"/>
+      <source>Basic Tuning</source>
+      <translation>基本调整</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="151"/>
+      <source>Roll/Pitch Sensitivity</source>
+      <translation>横滚/俯仰灵敏度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="156"/>
+      <source>Slide to the right if the copter is sluggish or slide to the left if the copter is twitchy</source>
+      <translation>如果飞行器反应较慢则向右滑动，反应太快则向左滑动。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="184"/>
+      <source>Climb Sensitivity</source>
+      <translation>爬升灵敏度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="189"/>
+      <source>Slide to the right to climb more aggressively or slide to the left to climb more gently</source>
+      <translation>向右滑动让爬升更激进，向左让爬升更温柔。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="217"/>
+      <source>RC Roll/Pitch Feel</source>
+      <translation>遥控横滚/俯仰感度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="222"/>
+      <source>Slide to the left for soft control, slide to the right for crisp control</source>
+      <translation>向左滑动获得更柔和的控制感，向右则产生更利落的控制感。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="247"/>
+      <source>Spin While Armed</source>
+      <translation>解锁时旋转</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="252"/>
+      <source>Adjust the amount the motors spin to indicate armed</source>
+      <translation>调整电机旋转的量使其能够标识已解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="277"/>
+      <source>Minimum Thrust</source>
+      <translation>最小油门</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="282"/>
+      <source>Adjust the minimum amount of thrust require for the vehicle to move</source>
+      <translation>调整载具移动所需的最小推力值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="286"/>
+      <source>Warning: This setting should be higher than &apos;Spin While Armed&apos;</source>
+      <translation>警告：这些设置应该高于&apos;当解锁时旋转速度为&apos;</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="322"/>
+      <source>AutoTune</source>
+      <translation>自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="343"/>
+      <source>Axes to AutoTune:</source>
+      <translation>需要自动调参的轴：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="352"/>
+      <source>Channel for AutoTune switch:</source>
+      <translation>自动调参开关通道：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="358"/>
+      <source>None</source>
+      <translation>无</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="358"/>
+      <source>Channel 7</source>
+      <translation>通道7</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="358"/>
+      <source>Channel 8</source>
+      <translation>通道8</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="358"/>
+      <source>Channel 9</source>
+      <translation>通道9</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="358"/>
+      <source>Channel 10</source>
+      <translation>通道10</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="358"/>
+      <source>Channel 11</source>
+      <translation>通道11</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="358"/>
+      <source>Channel 12</source>
+      <translation>通道12</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="382"/>
+      <source>In Flight Tuning</source>
+      <translation>飞行中调参</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="406"/>
+      <source>RC Channel 6 Option (Tuning):</source>
+      <translation>通道选项 6（调参）：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="424"/>
+      <source>Min:</source>
+      <translation>最小：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="436"/>
+      <source>Max:</source>
+      <translation>最大：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="467"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="474"/>
+      <source>Roll axis angle controller P gain</source>
+      <translation>横滚角控制器 P 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="482"/>
+      <source>Roll axis rate controller P gain</source>
+      <translation>横滚角速度控制器 P 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="490"/>
+      <source>Roll axis rate controller I gain</source>
+      <translation>横滚角速度控制器 I 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="498"/>
+      <source>Roll axis rate controller D gain</source>
+      <translation>横滚角速度控制器 D 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="508"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="515"/>
+      <source>Pitch axis angle controller P gain</source>
+      <translation>俯仰角控制器 P 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="523"/>
+      <source>Pitch axis rate controller P gain</source>
+      <translation>俯仰角速度控制器 P 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="531"/>
+      <source>Pitch axis rate controller I gain</source>
+      <translation>俯仰角速度控制器 I 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="539"/>
+      <source>Pitch axis rate controller D gain</source>
+      <translation>俯仰角速度控制器 D 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="549"/>
+      <source>Yaw</source>
+      <translation>水平</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="556"/>
+      <source>Yaw axis angle controller P gain</source>
+      <translation>偏航角控制器 P 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="564"/>
+      <source>Yaw axis rate controller P gain</source>
+      <translation>偏航角速度控制器 P 增益</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="572"/>
+      <source>Yaw axis rate controller I gain</source>
+      <translation>偏航角速度控制器 I 增益</translation>
+    </message>
+  </context>
+  <context>
+    <name>APMTuningComponentSub</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentSub.qml" line="41"/>
+      <source>Attitude Controller Parameters</source>
+      <translation>姿态控制器参数</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentSub.qml" line="49"/>
+      <source>Position Controller Parameters</source>
+      <translation>位置控制器参数</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentSub.qml" line="56"/>
+      <source>Waypoint navigation parameters</source>
+      <translation>航点导航参数</translation>
+    </message>
+  </context>
+  <context>
+    <name>ActuatorAction</name>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorActions.cc" line="18"/>
+      <source>Beep</source>
+      <translation>鸣响</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorActions.cc" line="19"/>
+      <source>3D mode: On</source>
+      <translation>开启 3D 模式</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorActions.cc" line="20"/>
+      <source>3D mode: Off</source>
+      <translation>关闭 3D 模式</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorActions.cc" line="21"/>
+      <source>Set Spin Direction 1</source>
+      <translation>设为旋转方向 1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorActions.cc" line="22"/>
+      <source>Set Spin Direction 2</source>
+      <translation>设为旋转方向 2</translation>
+    </message>
+  </context>
+  <context>
+    <name>ActuatorActions::Action</name>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorActions.cc" line="54"/>
+      <source>Actuator action command failed</source>
+      <translation>执行器操作指令失败</translation>
+    </message>
+  </context>
+  <context>
+    <name>ActuatorComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="39"/>
+      <source>Geometry</source>
+      <translation>几何布局</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="177"/>
+      <source>Actuator Testing</source>
+      <translation>执行器测试</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="196"/>
+      <source>Configure some outputs in order to test them.</source>
+      <translation>配置输出后即可测试。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="233"/>
+      <source>Careful: Actuator sliders are enabled</source>
+      <translation>警告：执行器滑块已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="233"/>
+      <source>Propellers are removed - Enable sliders</source>
+      <translation>已拆除螺旋桨，启用滑块</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="322"/>
+      <source>Actuator Outputs</source>
+      <translation>执行器输出</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="327"/>
+      <source>One or more actuator still needs to be assigned to an output.</source>
+      <translation>仍有执行器未分配输出通道。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="369"/>
+      <source>Identify &amp; Assign Motors</source>
+      <translation>识别并分配电机</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="385"/>
+      <source>Motor Order Identification and Assignment</source>
+      <translation>识别和分配电机顺序</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="401"/>
+      <source>Error</source>
+      <translation>错误</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="406"/>
+      <source>Spin Motor Again</source>
+      <translation>再次转动电机</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.qml" line="413"/>
+      <source>Abort</source>
+      <translation>中止</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorComponent.cc" line="21"/>
+      <source>Actuators</source>
+      <translation>执行器</translation>
+    </message>
+  </context>
+  <context>
+    <name>ActuatorFact</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/ActuatorFact.qml" line="46"/>
+      <source>(Param not available)</source>
+      <translation>（参数不可用）</translation>
+    </message>
+  </context>
+  <context>
+    <name>ActuatorTesting::ActuatorTest</name>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorTesting.cc" line="49"/>
+      <source>All Motors</source>
+      <translation>所有电机</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorTesting.cc" line="148"/>
+      <source>Actuator test command temporarily rejected</source>
+      <translation>执行器测试指令暂时被拒绝</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorTesting.cc" line="150"/>
+      <source>Actuator test command denied</source>
+      <translation>执行器测试指令被拒绝</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorTesting.cc" line="152"/>
+      <source>Actuator test command not supported</source>
+      <translation>不支持执行器测试指令</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/ActuatorTesting.cc" line="154"/>
+      <source>Actuator test command failed</source>
+      <translation>执行器测试指令失败</translation>
+    </message>
+  </context>
+  <context>
+    <name>AirLinkConfiguration</name>
+    <message>
+      <location filename="../src/Comms/AirLink/AirLinkLink.h" line="37"/>
+      <source>AirLink Link Settings</source>
+      <translation>AirLink 链路设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>AirLinkSettings</name>
+    <message>
+      <location filename="../src/Comms/AirLink/AirLinkSettings.qml" line="42"/>
+      <source>Login:</source>
+      <translation>账号：</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/AirLink/AirLinkSettings.qml" line="51"/>
+      <source>Password:</source>
+      <translation>密码：</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/AirLink/AirLinkSettings.qml" line="79"/>
+      <source>Don&apos;t have an account?</source>
+      <translation>还没有账号？</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/AirLink/AirLinkSettings.qml" line="85"/>
+      <source>Register</source>
+      <translation>注册</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/AirLink/AirLinkSettings.qml" line="95"/>
+      <source>List of available devices</source>
+      <translation>可用设备列表</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/AirLink/AirLinkSettings.qml" line="119"/>
+      <source>Refresh</source>
+      <translation>刷新</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/AirLink/AirLinkSettings.qml" line="133"/>
+      <source>Click &quot;Refresh&quot; to authorize</source>
+      <translation>点击“刷新”进行授权</translation>
+    </message>
+  </context>
+  <context>
+    <name>AirframeComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="44"/>
+      <source>Your vehicle is using a custom airframe configuration. </source>
+      <translation>您的飞机正在使用自定义机身配置。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="45"/>
+      <source>This configuration can only be modified through the Parameter Editor.
+
+</source>
+      <translation>此配置只能通过参数编辑器进行修改。
+</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="46"/>
+      <source>If you want to reset your airframe configuration and select a standard configuration, click &apos;Reset&apos; below.</source>
+      <translation>如果你想重置你的机身配置，并且同时选择一个标准配置，点击上方“重置”。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="49"/>
+      <source>Reset</source>
+      <translation>重设</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="121"/>
+      <source>Clicking &apos;Apply&apos; will save the changes you have made to your airframe configuration.&lt;br&gt;&lt;br&gt;                                                                        All vehicle parameters other than Radio Calibration will be reset.&lt;br&gt;&lt;br&gt;                                                                        Your vehicle will also be restarted in order to complete the process.</source>
+      <translation>点击“应用”将保存机架配置的更改。&lt;br&gt;&lt;br&gt;除遥控校准外，飞行器的所有参数都会被重置。&lt;br&gt;&lt;br&gt;飞行器也会重启以完成设置。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="111"/>
+      <source>To change this configuration, select the desired airframe below then click &apos;Apply and Restart&apos;.</source>
+      <translation>要更改此配置，请在下方选择所需的机型，然后点击“应用并重启”。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="109"/>
+      <source>You&apos;ve connected a %1.</source>
+      <translation>你已经连接了 %1。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="110"/>
+      <source>Airframe is not set.</source>
+      <translation>未设定机架。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="119"/>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.qml" line="120"/>
+      <source>Apply and Restart</source>
+      <translation>应用并重启</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.cc" line="20"/>
+      <source>Airframe</source>
+      <translation>机架</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponent.cc" line="32"/>
+      <source>Airframe Setup is used to select the airframe that matches your vehicle. This will in turn set up the various tuning values for flight parameters.</source>
+      <translation>机架设置可用于选择与您的设备相匹配的机架构型。这将设置并可能改变一些飞行参数的数值。</translation>
+    </message>
+  </context>
+  <context>
+    <name>AirframeComponentController</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentController.cc" line="89"/>
+      <source>You cannot change airframe configuration while connected to multiple vehicles.</source>
+      <translation>你不能在同时连接多部飞机时，改变机身配置。</translation>
+    </message>
+  </context>
+  <context>
+    <name>AirframeComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentSummary.qml" line="23"/>
+      <source>System ID</source>
+      <translation>系统 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentSummary.qml" line="27"/>
+      <source>Airframe type</source>
+      <translation>机架类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentSummary.qml" line="28"/>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentSummary.qml" line="32"/>
+      <source>Setup required</source>
+      <translation>需要设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentSummary.qml" line="31"/>
+      <source>Vehicle</source>
+      <translation>飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentSummary.qml" line="36"/>
+      <source>Firmware Version</source>
+      <translation>固件版本</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentSummary.qml" line="37"/>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/AirframeComponentSummary.qml" line="41"/>
+      <source>Custom Fw. Ver.</source>
+      <translation>自定义固件. 版本.</translation>
+    </message>
+  </context>
+  <context>
+    <name>AirmapSettings</name>
+    <message>
+      <location filename="../src/Airmap/AirmapSettings.qml" line="208"/>
+      <source/>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>AltModeDialog</name>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="20"/>
+      <source>Select Altitude Mode</source>
+      <translation>选择高度模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="51"/>
+      <source>Relative To Launch</source>
+      <translation>相对起飞点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="52"/>
+      <source>Specified altitudes are relative to launch position height.</source>
+      <translation>高度以起飞点为基准。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="56"/>
+      <source>AMSL</source>
+      <translation>平均海平面以上（AMSL）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="57"/>
+      <source>Specified altitudes are Above Mean Sea Level.</source>
+      <translation>高度以平均海平面为基准。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="61"/>
+      <source>Calculated Above Terrain</source>
+      <translation>按地形计算</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="62"/>
+      <source>Specified altitudes are distance above terrain. Actual altitudes sent to vehicle are calculated from terrain data and sent as AMSL values.</source>
+      <translation>输入的是距地高度。地面站根据地形数据换算为平均海平面以上高度，再发送给飞行器。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="66"/>
+      <source>Terrain Frame</source>
+      <translation>地形坐标系</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="67"/>
+      <source>Specified altitudes are distance above terrain. The actual altitude flown is controlled by the vehicle either from terrain height maps being sent to vehicle or a distance sensor.</source>
+      <translation>输入的是距地高度。飞行器根据收到的地形数据或测距传感器调整实际飞行高度。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="71"/>
+      <source>Mixed Modes</source>
+      <translation>混合高度模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AltModeDialog.qml" line="72"/>
+      <source>The altitude mode can differ for each individual item.</source>
+      <translation>每个任务项可以使用不同的高度模式。</translation>
+    </message>
+  </context>
+  <context>
+    <name>AppMessages</name>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="115"/>
+      <source>GStreamer Debug Level</source>
+      <translation>GStreamer 调试级别</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="159"/>
+      <source>Logging categories</source>
+      <translation>日志类别</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="197"/>
+      <source>Search:</source>
+      <translation>搜索：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="208"/>
+      <source>Clear</source>
+      <translation>清除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="231"/>
+      <source>Clear All</source>
+      <translation>清除全部</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="88"/>
+      <source>Log files (*.txt)</source>
+      <translation>日志文件(*.txt)</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="88"/>
+      <source>All Files (*)</source>
+      <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="89"/>
+      <source>Select log save file</source>
+      <translation>选择日志保存文件</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="107"/>
+      <source>Save App Log</source>
+      <translation>保存应用日志</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="134"/>
+      <source>Show Latest</source>
+      <translation>显示最新</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AppMessages.qml" line="149"/>
+      <source>Set Logging</source>
+      <translation>设置日志记录</translation>
+    </message>
+  </context>
+  <context>
+    <name>AppSettings</name>
+    <message>
+      <location filename="../src/Settings/AppSettings.h" line="107"/>
+      <source>Parameters</source>
+      <translation>参数</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.h" line="108"/>
+      <source>Telemetry</source>
+      <translation>遥测</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.h" line="109"/>
+      <source>Missions</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.h" line="110"/>
+      <source>Logs</source>
+      <translation>日志</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.h" line="111"/>
+      <source>Video</source>
+      <translation>视频</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.h" line="112"/>
+      <source>Photo</source>
+      <translation>照片</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.h" line="113"/>
+      <source>CrashLogs</source>
+      <translation type="unfinished">CrashLogs</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.h" line="114"/>
+      <source>MavlinkActions</source>
+      <translation type="unfinished">MavlinkActions</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.cc" line="117"/>
+      <source>Save to SD card specified for application data. But no SD card present. Using internal storage.</source>
+      <translation>应用设置为将数据保存到 SD 卡，但未检测到 SD 卡。将使用内部存储。</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.cc" line="120"/>
+      <source>Save to SD card specified for application data. But SD card is write protected. Using internal storage.</source>
+      <translation>应用设置为将数据保存到 SD 卡，但 SD 卡处于写保护状态。将使用内部存储。</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.cc" line="204"/>
+      <source> (Partial)</source>
+      <translation>（部分翻译）</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.cc" line="212"/>
+      <source> (Test Only)</source>
+      <translation>（仅供测试）</translation>
+    </message>
+  </context>
+  <context>
+    <name>ArmedIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/ArmedIndicator.qml" line="24"/>
+      <source>Armed</source>
+      <translation>已解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/ArmedIndicator.qml" line="24"/>
+      <source>Disarmed</source>
+      <translation>未解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/ArmedIndicator.qml" line="25"/>
+      <source>Arm</source>
+      <translation>电机解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/ArmedIndicator.qml" line="25"/>
+      <source>Disarm</source>
+      <translation>电机上锁</translation>
+    </message>
+  </context>
+  <context>
+    <name>AudioOutput</name>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="159"/>
+      <source>%1</source>
+      <translation type="unfinished">%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="160"/>
+      <source>Pre-arm check</source>
+      <translation>解锁前检查</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="160"/>
+      <source>Arming check</source>
+      <translation>解锁检查</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="163"/>
+      <source>%1: Safety switch engaged</source>
+      <translation>%1：安全开关未解除</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="164"/>
+      <source>%1: GPS positions differ by %2 meters</source>
+      <translation>%1：GPS 位置相差 %2 米</translation>
+    </message>
+  </context>
+  <context>
+    <name>AutoPilotPlugin</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/AutoPilotPlugin.cc" line="74"/>
+      <source>One or more vehicle components require setup prior to flight.</source>
+      <translation>一个或多个飞机组件需要在飞行前设置。</translation>
+    </message>
+  </context>
+  <context>
+    <name>Autotune</name>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="31"/>
+      <source>Autotune: In progress</source>
+      <translation>正在自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="85"/>
+      <source>Autotune: initializing</source>
+      <translation>正在初始化自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="88"/>
+      <source>Autotune: roll</source>
+      <translation>正在自动调节横滚参数</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="91"/>
+      <source>Autotune: pitch</source>
+      <translation>正在自动调节俯仰参数</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="94"/>
+      <source>Autotune: yaw</source>
+      <translation>正在自动调节偏航参数</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="97"/>
+      <source>Wait for disarm</source>
+      <translation>等待上锁</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="100"/>
+      <source>Land and disarm the vehicle in order to apply the parameters.</source>
+      <translation>请让飞行器着陆并上锁，以应用参数。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="105"/>
+      <source>Autotune: in progress</source>
+      <translation>正在自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="112"/>
+      <source>Autotune: Success</source>
+      <translation>自动调参成功</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="114"/>
+      <source>Autotune successful.</source>
+      <translation>自动调参成功。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="117"/>
+      <source>Autotune: Unknown error</source>
+      <translation>自动调参遇到未知错误</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="129"/>
+      <source>Autotune: Failed</source>
+      <translation>自动调参失败</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.cpp" line="139"/>
+      <source>Autotune: Ack error %1</source>
+      <translation>自动调参指令应答错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Autotune.h" line="56"/>
+      <source>Autotune: Not performed</source>
+      <translation>尚未执行自动调参</translation>
+    </message>
+  </context>
+  <context>
+    <name>AutotuneUI</name>
+    <message>
+      <location filename="../src/QmlControls/AutotuneUI.qml" line="31"/>
+      <source>Start AutoTune</source>
+      <translation>启动自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AutotuneUI.qml" line="35"/>
+      <source>WARNING!        
+
+The auto-tuning procedure should be executed with caution and requires the vehicle to fly stable enough before attempting the procedure!         
+
+Before starting the auto-tuning process, make sure that:         
+1. You have read the auto-tuning guide and have followed the preliminary steps         
+2. The current control gains are good enough to stabilize the drone in presence of medium disturbances         
+3. You are ready to abort the auto-tuning sequence by moving the RC sticks, if anything unexpected happens.         
+
+Click Ok to start the auto-tuning process.
+</source>
+      <translation>警告！
+
+自动调参需要谨慎操作。开始前，飞行器必须能稳定飞行。
+
+启动自动调参前，请确认：
+1. 已阅读自动调参指南，并完成准备步骤。
+2. 当前控制增益能让飞行器在中等扰动下保持稳定。
+3. 如出现异常，您已准备好移动遥控摇杆以中止调参。
+
+点击“确定”开始自动调参。
+</translation>
+    </message>
+  </context>
+  <context>
+    <name>AxisMonitor</name>
+    <message>
+      <location filename="../src/QmlControls/AxisMonitor.qml" line="69"/>
+      <source>Not Mapped</source>
+      <translation>未抓取</translation>
+    </message>
+  </context>
+  <context>
+    <name>BatteryIndicator</name>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="142"/>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="319"/>
+      <source>100%</source>
+      <translation>100%</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="151"/>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="160"/>
+      <source>n/a</source>
+      <translation>不可用</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="224"/>
+      <source>Battery %1</source>
+      <translation>电池 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="224"/>
+      <source>Status</source>
+      <translation>状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="238"/>
+      <source>Charge State</source>
+      <translation>充电状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="244"/>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="250"/>
+      <source>Remaining</source>
+      <translation>剩余电量</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="256"/>
+      <source>Voltage</source>
+      <translation>电压</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="261"/>
+      <source>Consumed</source>
+      <translation>已用容量</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="267"/>
+      <source>Temperature</source>
+      <translation>温度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="273"/>
+      <source>Function</source>
+      <translation>用途</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="291"/>
+      <source>Battery Display</source>
+      <translation>电池显示</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="296"/>
+      <source>Value</source>
+      <translation>显示内容</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="304"/>
+      <source>Coloring</source>
+      <translation>颜色设置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="377"/>
+      <source>Low</source>
+      <translation>低电量</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="390"/>
+      <source>Critical</source>
+      <translation>严重低电量</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="406"/>
+      <source>Vehicle Power</source>
+      <translation>飞行器电源</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/BatteryIndicator.qml" line="407"/>
+      <source>Configure</source>
+      <translation>配置</translation>
+    </message>
+  </context>
+  <context>
+    <name>BlankPlanCreator</name>
+    <message>
+      <location filename="../src/MissionManager/BlankPlanCreator.cc" line="14"/>
+      <source>Empty Plan</source>
+      <translation>空白计划</translation>
+    </message>
+  </context>
+  <context>
+    <name>BluetoothConfiguration</name>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="108"/>
+      <source>Bluetooth Link Settings</source>
+      <translation>蓝牙连接设置</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="111"/>
+      <source>Bluetooth Not Available</source>
+      <translation>蓝牙不可用</translation>
+    </message>
+  </context>
+  <context>
+    <name>BluetoothLink</name>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="431"/>
+      <source>Bluetooth Link Error</source>
+      <translation>蓝牙连接错误</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="431"/>
+      <source>Link %1: (Device: %2) %3</source>
+      <translation>链路 %1（设备：%2）：%3</translation>
+    </message>
+  </context>
+  <context>
+    <name>BluetoothSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/BluetoothSettings.qml" line="31"/>
+      <source>Device</source>
+      <translation>设备</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/BluetoothSettings.qml" line="37"/>
+      <source>Address</source>
+      <translation>地址</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/BluetoothSettings.qml" line="44"/>
+      <source>Bluetooth Devices</source>
+      <translation>蓝牙设备</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/BluetoothSettings.qml" line="67"/>
+      <source>Scan</source>
+      <translation>扫描</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/BluetoothSettings.qml" line="73"/>
+      <source>Stop</source>
+      <translation>停止</translation>
+    </message>
+  </context>
+  <context>
+    <name>BluetoothWorker</name>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="265"/>
+      <source>Data to Send is Empty</source>
+      <translation>没有要发送的数据</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="270"/>
+      <source>Socket is not connected</source>
+      <translation>套接字未连接</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="275"/>
+      <source>Socket is not Writable</source>
+      <translation>套接字不可写</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="283"/>
+      <source>Could Not Send Data - Write Failed: %1</source>
+      <translation>无法发送数据，写入失败：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/BluetoothLink.cc" line="286"/>
+      <source>Could Not Send Data - Write Returned 0 Bytes</source>
+      <translation>无法发送数据，写入返回 0 字节</translation>
+    </message>
+  </context>
+  <context>
+    <name>Bootloader</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="226"/>
+      <source>Write failed: %1</source>
+      <translation>写入失败: %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="231"/>
+      <source>Incorrect number of bytes returned for write: actual(%1) expected(%2)</source>
+      <translation>为写入返回的字节数不正确：实际（%1）预期（%2）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="252"/>
+      <source>Timeout waiting for bytes to be available</source>
+      <translation>等待字节变为可用超时</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="262"/>
+      <source>Read failed: error: %1</source>
+      <translation>读取失败：错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="276"/>
+      <source>Get Command Response: </source>
+      <translation>获取命令响应： </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="282"/>
+      <source>Invalid sync response: 0x%1 0x%2</source>
+      <translation>同步响应无效：0x%1 0x%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="285"/>
+      <source>This board is using a microcontroller with faulty silicon and an incorrect configuration and should be put out of service.</source>
+      <translation>该主板使用的微控制器芯片存在缺陷且配置错误，应该停止使用。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="288"/>
+      <source>Unknown response code</source>
+      <translation>未知的返回码</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="294"/>
+      <source>Command failed: 0x%1 (%2)</source>
+      <translation>命令失败：0x%1 (%2)</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="158"/>
+      <source>Get Board Info: </source>
+      <translation>获取飞控板信息： </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="344"/>
+      <source>Send Command: </source>
+      <translation>发送命令： </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="352"/>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="518"/>
+      <source>Unable to open firmware file %1: %2</source>
+      <translation>无法打开固件文件“%1”：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="373"/>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="543"/>
+      <source>Firmware file read failed: %1</source>
+      <translation>固件文件读取失败：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="389"/>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="472"/>
+      <source>Flash failed: %1 at address 0x%2</source>
+      <translation>闪存故障：%1 位于地址 0x%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="423"/>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="595"/>
+      <source>Unable to retrieve block from ihx: index %1</source>
+      <translation>无法从ihx取回区块：索引%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="443"/>
+      <source>Unable to set flash start address: 0x%2</source>
+      <translation>无法设置闪存启始地址：0x%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="561"/>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="646"/>
+      <source>Read failed: %1 at address: 0x%2</source>
+      <translation>读取失败：%1 位于地址：0x%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="567"/>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="654"/>
+      <source>Compare failed: expected(0x%1) actual(0x%2) at address: 0x%3</source>
+      <translation>对比失败：预期（0 x%1）实际（0 x%2）位于地址：0x%3</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="615"/>
+      <source>Unable to set read start address: 0x%2</source>
+      <translation>无法设置读取启始地址：0x%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="691"/>
+      <source>CRC mismatch: board(0x%1) file(0x%2)</source>
+      <translation>CRC不匹配：飞控板（0x%1）文件（0x%2）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="42"/>
+      <source>Open failed on port %1: %2</source>
+      <translation>在端口 %1上打开失败：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="94"/>
+      <source>Unable to put radio into command mode +++</source>
+      <translation>无法让数传电台通过 +++ 进入命令模式</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="99"/>
+      <source>Radio did not respond to command mode</source>
+      <translation>数传电台未响应命令模式请求</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="107"/>
+      <source>Radio did not respond to ATI2 command</source>
+      <translation>数传电台未响应 ATI2 命令</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="114"/>
+      <source>Radio did not return board id</source>
+      <translation>数传电台未返回板卡 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="131"/>
+      <source>Found unsupported bootloader version: %1</source>
+      <translation>找到不支持的引导程序版本：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="167"/>
+      <source>Unable to reboot radio (ready read)</source>
+      <translation>无法重启数传电台（等待可读取）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="183"/>
+      <source>Erase failed: %1</source>
+      <translation>擦除失败： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="321"/>
+      <source>Get Device: </source>
+      <translation>获取设备：</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/Bootloader.cc" line="749"/>
+      <source>Get Board Id: </source>
+      <translation>获取飞控板ID：</translation>
+    </message>
+  </context>
+  <context>
+    <name>CameraCalc</name>
+    <message>
+      <location filename="../src/MissionManager/CameraCalc.cc" line="225"/>
+      <source>CameraCalc section version %1 not supported</source>
+      <translation>不支持的相机校准部件版本 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/CameraCalc.cc" line="297"/>
+      <source>Custom Camera</source>
+      <translation>自定义相机</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/CameraCalc.cc" line="302"/>
+      <source>Manual (no camera specs)</source>
+      <translation>手动（无相机参数）</translation>
+    </message>
+  </context>
+  <context>
+    <name>CameraCalcCamera</name>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcCamera.qml" line="107"/>
+      <source>Width</source>
+      <translation>宽</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcCamera.qml" line="111"/>
+      <source>Height</source>
+      <translation>高</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcCamera.qml" line="119"/>
+      <source>Sensor</source>
+      <translation>传感器</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcCamera.qml" line="134"/>
+      <source>Image</source>
+      <translation>图像</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcCamera.qml" line="149"/>
+      <source>Focal length</source>
+      <translation>焦距</translation>
+    </message>
+  </context>
+  <context>
+    <name>CameraCalcGrid</name>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcGrid.qml" line="45"/>
+      <source>Front Lap</source>
+      <translation>航向重叠</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcGrid.qml" line="49"/>
+      <source>Side Lap</source>
+      <translation>侧向重叠</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcGrid.qml" line="57"/>
+      <source>Overlap</source>
+      <translation>重叠度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcGrid.qml" line="70"/>
+      <source>Select one:</source>
+      <translation>选择一项</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcGrid.qml" line="100"/>
+      <source>Grnd Res</source>
+      <translation>地面分辨率</translation>
+    </message>
+  </context>
+  <context>
+    <name>CameraSection</name>
+    <message>
+      <location filename="../src/QmlControls/CameraSection.qml" line="29"/>
+      <source>Camera</source>
+      <translation>相机</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraSection.qml" line="54"/>
+      <source>Time</source>
+      <translation>时间</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraSection.qml" line="70"/>
+      <source>Distance</source>
+      <translation>距离</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraSection.qml" line="87"/>
+      <source>Mode</source>
+      <translation>模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraSection.qml" line="107"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraSection.qml" line="108"/>
+      <source>Yaw</source>
+      <translation>偏航</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraSection.qml" line="106"/>
+      <source>Gimbal</source>
+      <translation>云台</translation>
+    </message>
+  </context>
+  <context>
+    <name>CenterMapDropButton</name>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropButton.qml" line="162"/>
+      <source>Center map on:</source>
+      <translation>置中地图于：</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropButton.qml" line="165"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropButton.qml" line="177"/>
+      <source>All items</source>
+      <translation>所有项目</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropButton.qml" line="189"/>
+      <source>Launch</source>
+      <translation>发射，起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropButton.qml" line="200"/>
+      <source>Current Location</source>
+      <translation>当前位置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropButton.qml" line="212"/>
+      <source>Specified Location</source>
+      <translation>指定位置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropButton.qml" line="222"/>
+      <source>Vehicle</source>
+      <translation>飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropButton.qml" line="234"/>
+      <source>Follow Vehicle</source>
+      <translation>跟随飞机</translation>
+    </message>
+  </context>
+  <context>
+    <name>CenterMapDropPanel</name>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropPanel.qml" line="29"/>
+      <source>Center map on:</source>
+      <translation>置中地图于：</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropPanel.qml" line="32"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropPanel.qml" line="43"/>
+      <source>All items</source>
+      <translation>所有项目</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropPanel.qml" line="54"/>
+      <source>Launch</source>
+      <translation>发射，起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropPanel.qml" line="64"/>
+      <source>Vehicle</source>
+      <translation>飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropPanel.qml" line="75"/>
+      <source>Current Location</source>
+      <translation>当前位置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/CenterMapDropPanel.qml" line="86"/>
+      <source>Specified Location</source>
+      <translation>指定位置</translation>
+    </message>
+  </context>
+  <context>
+    <name>CompInfoParam</name>
+    <message>
+      <location filename="../src/Vehicle/ComponentInformation/CompInfoParam.cc" line="135"/>
+      <source>Component %1</source>
+      <translation>组件 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/ComponentInformation/CompInfoParam.cc" line="270"/>
+      <source>Internal Error: Parameter MetaData major must be 1</source>
+      <translation>内部错误：参数元数据主版本必须为 1</translation>
+    </message>
+  </context>
+  <context>
+    <name>ComplexMissionItem</name>
+    <message>
+      <location filename="../src/MissionManager/ComplexMissionItem.cc" line="53"/>
+      <location filename="../src/MissionManager/ComplexMissionItem.cc" line="59"/>
+      <source>This Pattern does not support Presets.</source>
+      <translation>该模式不支持预设</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/ComplexMissionItem.cc" line="65"/>
+      <source>&apos;%1&apos; is a built-in preset which cannot be deleted.</source>
+      <translation>‘%1’ 是一个内置预设，不能删除。</translation>
+    </message>
+  </context>
+  <context>
+    <name>ComponentInformationTranslation</name>
+    <message>
+      <location filename="../src/Vehicle/ComponentInformation/ComponentInformationTranslation.cc" line="209"/>
+      <source>File open failed: file:error %1 %2</source>
+      <translation>无法打开文件“%1”。错误：%2</translation>
+    </message>
+  </context>
+  <context>
+    <name>CorridorScanComplexItem</name>
+    <message>
+      <location filename="../src/MissionManager/CorridorScanComplexItem.cc" line="115"/>
+      <source>%1 does not support loading this complex mission item type: %2:%3</source>
+      <translation>%1 不支持加载此复杂任务项目类型：%2:%3</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/CorridorScanComplexItem.cc" line="122"/>
+      <source>%1 complex item version %2 not supported</source>
+      <translation>版本 %2 不支持 %1 复杂项目</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/CorridorScanComplexItem.cc" line="22"/>
+      <location filename="../src/MissionManager/CorridorScanComplexItem.h" line="51"/>
+      <location filename="../src/MissionManager/CorridorScanComplexItem.h" line="52"/>
+      <source>Corridor Scan</source>
+      <translation>走廊扫描</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/CorridorScanComplexItem.h" line="53"/>
+      <source>C</source>
+      <translation>C</translation>
+    </message>
+  </context>
+  <context>
+    <name>CorridorScanEditor</name>
+    <message>
+      <location filename="../src/QmlControls/CorridorScanEditor.qml" line="17"/>
+      <source>Corridor</source>
+      <translation>走廊</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CorridorScanEditor.qml" line="36"/>
+      <source>Width</source>
+      <translation>宽度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CorridorScanEditor.qml" line="43"/>
+      <source>Turnaround dist</source>
+      <translation>转角距离</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CorridorScanEditor.qml" line="16"/>
+      <source>Use the Polyline Tools to create the polyline which defines the corridor.</source>
+      <translation>使用多段线工具可以创建定义道路的多段线。 </translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CorridorScanEditor.qml" line="54"/>
+      <source>Images in turnarounds</source>
+      <translation>转弯时拍照</translation>
+    </message>
+  </context>
+  <context>
+    <name>DebugWindow</name>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="37"/>
+      <source>Qt Platform:</source>
+      <translation>Qt 平台：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="47"/>
+      <source>Font Point Size 10</source>
+      <translation>10 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="53"/>
+      <source>Default font width:</source>
+      <translation>默认字体宽度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="63"/>
+      <source>Font Point Size 10.5</source>
+      <translation>10.5 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="69"/>
+      <source>Default font height:</source>
+      <translation>默认字体高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="79"/>
+      <source>Font Point Size 11</source>
+      <translation>11 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="85"/>
+      <source>Default font pixel size:</source>
+      <translation>默认字体像素大小：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="95"/>
+      <source>Font Point Size 11.5</source>
+      <translation>11.5 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="101"/>
+      <source>Default font point size:</source>
+      <translation>默认字体字号：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="111"/>
+      <source>Font Point Size 12</source>
+      <translation>12 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="117"/>
+      <source>QML Screen Desktop:</source>
+      <translation>QML 桌面：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="127"/>
+      <source>Font Point Size 12.5</source>
+      <translation>12.5 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="133"/>
+      <source>QML Screen Size:</source>
+      <translation>QML 屏幕尺寸：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="143"/>
+      <source>Font Point Size 13</source>
+      <translation>13 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="149"/>
+      <source>QML Pixel Density:</source>
+      <translation>QML 像素密度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="159"/>
+      <source>Font Point Size 13.5</source>
+      <translation>13.5 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="165"/>
+      <source>QML Pixel Ratio:</source>
+      <translation>QML 像素比：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="175"/>
+      <source>Font Point Size 14</source>
+      <translation>14 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="181"/>
+      <source>Default Point:</source>
+      <translation>默认字号：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="191"/>
+      <source>Font Point Size 14.5</source>
+      <translation>14.5 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="197"/>
+      <source>Computed Font Height:</source>
+      <translation>计算出的字体高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="207"/>
+      <source>Font Point Size 15</source>
+      <translation>15 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="213"/>
+      <source>Computed Screen Height:</source>
+      <translation>计算出的屏幕高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="223"/>
+      <source>Font Point Size 15.5</source>
+      <translation>15.5 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="229"/>
+      <source>Computed Screen Width:</source>
+      <translation>计算出的屏幕宽度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="239"/>
+      <source>Font Point Size 16</source>
+      <translation>16 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="245"/>
+      <source>Desktop Available Width:</source>
+      <translation>桌面可用宽度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="255"/>
+      <source>Font Point Size 16.5</source>
+      <translation>16.5 磅字号</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="261"/>
+      <source>Desktop Available Height:</source>
+      <translation>桌面可用高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/DebugWindow.qml" line="271"/>
+      <source>Font Point Size 17</source>
+      <translation>17 磅字号</translation>
+    </message>
+  </context>
+  <context>
+    <name>DefaultChecklist</name>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="25"/>
+      <source>Generic Initial checks</source>
+      <translation>常规初始检查</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="28"/>
+      <source>Hardware</source>
+      <translation>硬件</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="29"/>
+      <source>Props mounted? Wings secured? Tail secured?</source>
+      <translation>螺旋桨是否安装正确？机翼是否安全？尾部是否安全？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="50"/>
+      <source>Please arm the vehicle here</source>
+      <translation>请在这儿解锁飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="53"/>
+      <source>Actuators</source>
+      <translation>执行器</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="54"/>
+      <source>Move all control surfaces. Did they work properly?</source>
+      <translation>请尝试移动所有舵面。它们都能正常工作吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="58"/>
+      <source>Motors</source>
+      <translation>电机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="59"/>
+      <source>Propellers free? Then throttle up gently. Working properly?</source>
+      <translation>螺旋桨周围是否有足够的空间？轻推油门，观察是否一切正常？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="63"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="64"/>
+      <source>Please confirm mission is valid (waypoints valid, no terrain collision).</source>
+      <translation>请确认飞行任务是否可用（航点有效，没有地形障碍）。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="72"/>
+      <source>Last preparations before launch</source>
+      <translation>起飞前的最后准备工作</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="76"/>
+      <source>Payload</source>
+      <translation>有效荷载</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="77"/>
+      <source>Configured and started? Payload lid closed?</source>
+      <translation>已配置并已启动？载荷舱盖是否已关闭？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="81"/>
+      <source>Wind &amp; weather</source>
+      <translation>风力和天气信息</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="82"/>
+      <source>OK for your platform? Lauching into the wind?</source>
+      <translation>你的平台准备好了吗？起飞？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="86"/>
+      <source>Flight area</source>
+      <translation>飞行区域</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/DefaultChecklist.qml" line="87"/>
+      <source>Launch area and path free of obstacles/people?</source>
+      <translation>起飞场地和飞行路径上有没有人或障碍物？</translation>
+    </message>
+  </context>
+  <context>
+    <name>ESP8266Component</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="33"/>
+      <source>controller WiFi Bridge</source>
+      <translation>控制器 WiFi 桥接</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="66"/>
+      <source>Error fetching WiFi Bridge Status: %1</source>
+      <translation>获取 WiFi 桥接状态时出错: %1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="116"/>
+      <source>ESP WiFi Bridge Settings</source>
+      <translation>ESP WiFi桥接设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="143"/>
+      <source>WiFi Mode</source>
+      <translation>WiFi 模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="159"/>
+      <source>WiFi Channel</source>
+      <translation>WiFi 频道</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="176"/>
+      <source>WiFi AP SSID</source>
+      <translation>WiFi 热点 SSID</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="192"/>
+      <source>WiFi AP Password</source>
+      <translation>Wi-Fi 热点密码</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="208"/>
+      <source>WiFi STA SSID</source>
+      <translation>Wi-Fi 客户端 SSID</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="225"/>
+      <source>WiFi STA Password</source>
+      <translation>Wi-Fi STA 密码</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="242"/>
+      <source>UART Baud Rate</source>
+      <translation>串口波特率</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="258"/>
+      <source>QGC UDP Port</source>
+      <translation>QGC UDP 端口</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="277"/>
+      <source>ESP WiFi Bridge Status</source>
+      <translation>ESP WiFi桥接状态</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="290"/>
+      <source>Bridge/Vehicle Link</source>
+      <translation>桥梁/飞机连接</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="294"/>
+      <source>Bridge/QGC Link</source>
+      <translation>桥/QGC连接</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="298"/>
+      <source>QGC/Bridge Link</source>
+      <translation>QGC/桥连接</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="304"/>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="319"/>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="333"/>
+      <source>Messages Received</source>
+      <translation>消息已收到</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="346"/>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="360"/>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="374"/>
+      <source>Messages Lost</source>
+      <translation>消息丢失</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="388"/>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="402"/>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="416"/>
+      <source>Messages Sent</source>
+      <translation>消息已发送</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="433"/>
+      <source>Restore Defaults</source>
+      <translation>恢复默认值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="440"/>
+      <source>Restart WiFi Bridge</source>
+      <translation>重新开始WiFi桥接</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="450"/>
+      <source>Reboot WiFi Bridge</source>
+      <translation>重启WiFi桥接</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="451"/>
+      <source>This will restart the WiFi Bridge so the settings you&apos;ve changed can take effect. Note that you may have to change your computer WiFi settings and QGroundControl link settings to match these changes. Are you sure you want to restart it?</source>
+      <translation>这将重启WiFi桥，以使你更改的设置生效。请注意，你有可能需要去更改你计算机的WiFi设置和QGroundControl的连接设置去适配这些变更。你确定要重启吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.qml" line="466"/>
+      <source>Reset Counters</source>
+      <translation>重置计数器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.cc" line="14"/>
+      <source>WiFi Bridge</source>
+      <translation>WiFi 桥接</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.h" line="23"/>
+      <source>The ESP8266 WiFi Bridge Component is used to setup the WiFi link.</source>
+      <translation>ESP8266 WiFi 桥接组件用于设置 WiFi 链接。</translation>
+    </message>
+  </context>
+  <context>
+    <name>ESP8266ComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="29"/>
+      <source>Firmware Version</source>
+      <translation>固件版本</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="33"/>
+      <source>WiFi Mode</source>
+      <translation>WiFi 模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="34"/>
+      <source>AP Mode</source>
+      <translation>接入点模式（AP）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="34"/>
+      <source>Station Mode</source>
+      <translation>客户端模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="37"/>
+      <source>WiFi Channel</source>
+      <translation>WiFi 频道</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="42"/>
+      <source>WiFi AP SSID</source>
+      <translation>WiFi 热点 SSID</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="46"/>
+      <source>WiFi AP Password</source>
+      <translation>Wi-Fi 热点密码</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="60"/>
+      <source>UART Baud Rate</source>
+      <translation>串口波特率</translation>
+    </message>
+  </context>
+  <context>
+    <name>EditPositionDialog</name>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="24"/>
+      <source>Edit Position</source>
+      <translation>编辑位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="49"/>
+      <source>Coordinate System</source>
+      <translation>坐标系</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="51"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="52"/>
+      <source>Geographic</source>
+      <translation>地理坐标</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="51"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="52"/>
+      <source>Universal Transverse Mercator</source>
+      <translation>通用横轴墨卡托（UTM）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="51"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="52"/>
+      <source>Military Grid Reference</source>
+      <translation>军事网格参考系（MGRS）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="51"/>
+      <source>Vehicle Position</source>
+      <translation>飞行器位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="56"/>
+      <source>Latitude</source>
+      <translation>纬度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="64"/>
+      <source>Longitude</source>
+      <translation>经度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="72"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="114"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="132"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="142"/>
+      <source>Set position</source>
+      <translation>设置位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="73"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="115"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="133"/>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="143"/>
+      <source>Move</source>
+      <translation>移动</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="82"/>
+      <source>Zone</source>
+      <translation>时区</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="90"/>
+      <source>Hemisphere</source>
+      <translation>球面投影</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="98"/>
+      <source>Easting</source>
+      <translation>东向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="106"/>
+      <source>Northing</source>
+      <translation>北向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/EditPositionDialog.qml" line="124"/>
+      <source>MGRS</source>
+      <translation>军事格网参考系</translation>
+    </message>
+  </context>
+  <context>
+    <name>FTPManager</name>
+    <message>
+      <location filename="../src/Vehicle/FTPManager.cc" line="286"/>
+      <source>Invalid Nak format</source>
+      <translation>NAK 格式无效</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/FTPManager.cc" line="288"/>
+      <source>errno %1</source>
+      <translation>错误码 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/FTPManager.cc" line="547"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="556"/>
+      <source>List directory failed</source>
+      <translation>无法列出目录</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/FTPManager.cc" line="164"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="310"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="332"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="345"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="349"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="458"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="467"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="594"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="629"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="675"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="683"/>
+      <source>Download failed</source>
+      <translation>下载失败</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/FTPManager.cc" line="420"/>
+      <location filename="../src/Vehicle/FTPManager.cc" line="642"/>
+      <source>Download failed: Error saving file</source>
+      <translation>下载失败：保存文件出错</translation>
+    </message>
+  </context>
+  <context>
+    <name>FWLandingPatternEditor</name>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="40"/>
+      <source>Set to vehicle heading</source>
+      <translation>设置为飞机的航向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="41"/>
+      <source>Set to vehicle location</source>
+      <translation>设置为飞机位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="97"/>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="171"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="107"/>
+      <source>Flight Speed</source>
+      <translation>飞行速度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="118"/>
+      <source>Radius</source>
+      <translation>半径</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="132"/>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="355"/>
+      <source>Loiter clockwise</source>
+      <translation>顺时针盘旋</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="148"/>
+      <source>Landing point</source>
+      <translation>着陆点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="164"/>
+      <source>Heading</source>
+      <translation>航向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="195"/>
+      <source>Glide Slope</source>
+      <translation>滑行坡度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="220"/>
+      <source>Altitudes relative to launch</source>
+      <translation>相对发射高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="351"/>
+      <source>Drag the loiter point to adjust landing direction for wind and obstacles.</source>
+      <translation>拖动留待点以抵抗风向和障碍物以此调整着陆方向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="361"/>
+      <source>Done</source>
+      <translation>完成</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="230"/>
+      <source>Camera</source>
+      <translation>相机</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="58"/>
+      <source>Final approach</source>
+      <translation>最后进近</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="70"/>
+      <source>Use loiter to altitude</source>
+      <translation>使用盘旋到指定高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="181"/>
+      <source>Distance</source>
+      <translation>距离</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="268"/>
+      <source>* Approximate glide slope altitudes.</source>
+      <translation>斜坡的大概高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="277"/>
+      <source>* Actual flight path will vary.</source>
+      <translation>* 实际飞行路径将有所不同。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="286"/>
+      <source>* Avoid tailwind on landing.</source>
+      <translation>* 在着陆时避免尾风。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="312"/>
+      <source>Click in map to set landing point.</source>
+      <translation>点击地图以设置着陆点。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternEditor.qml" line="319"/>
+      <source>- or -</source>
+      <translation>-或者-</translation>
+    </message>
+  </context>
+  <context>
+    <name>FWLandingPatternMapVisual</name>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternMapVisual.qml" line="278"/>
+      <source>Loiter</source>
+      <translation>悬停模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternMapVisual.qml" line="278"/>
+      <source>Approach</source>
+      <translation>进近</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternMapVisual.qml" line="332"/>
+      <source>Landing Area</source>
+      <translation>着陆区</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FWLandingPatternMapVisual.qml" line="370"/>
+      <source>Glide Slope</source>
+      <translation>滑行坡度</translation>
+    </message>
+  </context>
+  <context>
+    <name>Fact</name>
+    <message>
+      <location filename="../src/FactSystem/Fact.cc" line="225"/>
+      <source>Unknown: %1</source>
+      <translation>未知：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/Fact.cc" line="339"/>
+      <source>true</source>
+      <translation>真</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/Fact.cc" line="339"/>
+      <source>false</source>
+      <translation>假</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/Fact.cc" line="745"/>
+      <source>Reboot vehicle for changes to take effect.</source>
+      <translation>重启飞行器后，更改生效。</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/Fact.cc" line="747"/>
+      <source>Restart application for changes to take effect.</source>
+      <translation>重启应用后，更改生效。</translation>
+    </message>
+  </context>
+  <context>
+    <name>FactMetaData</name>
+    <message>
+      <location filename="../src/FactSystem/FactMetaData.h" line="224"/>
+      <source>Other</source>
+      <translation>其它</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/FactMetaData.h" line="225"/>
+      <source>Misc</source>
+      <translation>杂项</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="311"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="319"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="329"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="337"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="345"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="354"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="399"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="407"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="417"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="425"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="433"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="442"/>
+      <source>Value must be within %1 and %2</source>
+      <translation>这个值必须处于%1与%2之间</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="373"/>
+      <location filename="../src/FactSystem/FactMetaData.cc" line="461"/>
+      <source>Invalid number</source>
+      <translation>无效数字</translation>
+    </message>
+  </context>
+  <context>
+    <name>FactTextField</name>
+    <message>
+      <location filename="../src/FactSystem/FactControls/FactTextField.qml" line="41"/>
+      <source>Value Details</source>
+      <translation>详细信息</translation>
+    </message>
+  </context>
+  <context>
+    <name>FactTextFieldSlider</name>
+    <message>
+      <location filename="../src/FactSystem/FactControls/FactTextFieldSlider.qml" line="64"/>
+      <source>Value: </source>
+      <translation>数值：</translation>
+    </message>
+  </context>
+  <context>
+    <name>FactValueGrid</name>
+    <message>
+      <location filename="../src/QmlControls/FactValueGrid.cc" line="24"/>
+      <source>Default</source>
+      <translation>默认 </translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FactValueGrid.cc" line="25"/>
+      <source>Small</source>
+      <translation>小</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FactValueGrid.cc" line="26"/>
+      <source>Medium</source>
+      <translation>中</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FactValueGrid.cc" line="27"/>
+      <source>Large</source>
+      <translation>大</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FactValueGrid.cc" line="332"/>
+      <source>Settings version %1 for %2 is not supported. Setup will be reset to defaults.</source>
+      <translation>不支持 %1 的 %2 设置版本。设置将重置为默认值。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FactValueGrid.cc" line="332"/>
+      <source>Load Settings</source>
+      <translation>载入设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>FactValueSlider</name>
+    <message>
+      <location filename="../src/FactSystem/FactControls/FactValueSlider.qml" line="100"/>
+      <source>Value Details</source>
+      <translation>详细信息</translation>
+    </message>
+  </context>
+  <context>
+    <name>Firmware Class</name>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="127"/>
+      <source>PX4 Pro</source>
+      <translation type="unfinished">PX4 Pro</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="129"/>
+      <source>ArduPilot</source>
+      <translation type="unfinished">ArduPilot</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="131"/>
+      <source>Generic</source>
+      <translation type="unfinished">Generic</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="133"/>
+      <source>Unknown</source>
+      <translation>未知</translation>
+    </message>
+  </context>
+  <context>
+    <name>FirmwareImage</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="130"/>
+      <source>Incorrectly formatted line in .ihx file, line too short</source>
+      <translation>.ihx文件中有格式错误的行，行太短了</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="135"/>
+      <source>Unsupported record type in file: %1</source>
+      <translation>文件中有不支持的记录类型：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="205"/>
+      <source>Unable to open firmware file %1, error: %2</source>
+      <translation>无法打开固件文件%1，错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="214"/>
+      <source>Supplied file is not a valid JSON document</source>
+      <translation>提供的文件不是有效的 JSON 文档</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="225"/>
+      <source>Firmware file missing required key: %1</source>
+      <translation>固件文件缺少必需的键：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="235"/>
+      <source>Firmware file has invalid key: %1</source>
+      <translation>固件文件的密钥无效：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="241"/>
+      <source>Downloaded firmware board id does not match hardware board id: %1 != %2</source>
+      <translation>下载的固件主板ID与硬件主板ID不匹配：%1 != %2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="263"/>
+      <source>Write failed for parameter meta data file, error: %1</source>
+      <translation>参数元数据文件写入失败，错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="270"/>
+      <source>Unable to open parameter meta data file %1 for writing, error: %2</source>
+      <translation>无法打开参数元数据文件 %1 以进行写入，错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="292"/>
+      <source>Write failed for airframe meta data file, error: %1</source>
+      <translation>机架元数据文件写入失败，错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="299"/>
+      <source>Unable to open airframe meta data file %1 for writing, error: %2</source>
+      <translation>无法打开机架元数据文件 %1 以进行写入，错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="325"/>
+      <source>Unable to open decompressed file %1 for writing, error: %2</source>
+      <translation>无法打开解压后的文件 %1 用于写入，错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="331"/>
+      <source>Write failed for decompressed image file, error: %1</source>
+      <translation>解压后的图像文件写入失败，错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="355"/>
+      <source>Firmware file has invalid decompressed size for %1</source>
+      <translation>固件文件的解压体积%1无效</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="367"/>
+      <source>Could not find compressed bytes for %1 in Firmware file</source>
+      <translation>在固件文件中找不到位于 %1 的压缩字节</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="372"/>
+      <source>Incorrectly formed compressed bytes section for %1 in Firmware file</source>
+      <translation>固件文件中的压缩字节部分 %1 格式不正确</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="388"/>
+      <source>Firmware file has 0 length %1</source>
+      <translation>固件文件大小为0 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="392"/>
+      <source>Size for decompressed %1 does not match stored size: Expected(%1) Actual(%2)</source>
+      <translation>解压大小%1与存储大小不匹配：预期（%1）实际值（%2）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="396"/>
+      <source>Successfully decompressed %1</source>
+      <translation>解压缩 %1 成功</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="424"/>
+      <source>Unabled to open firmware file %1, %2</source>
+      <translation>无法打开固件文件%1，%2</translation>
+    </message>
+  </context>
+  <context>
+    <name>FirmwarePlugin</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/FirmwarePlugin.cc" line="379"/>
+      <source>Vehicle is not running latest stable firmware! Running %1, latest stable is %2.</source>
+      <translation>模型没有运行最新的稳定固件！运行 %1，最新稳定是 %2。</translation>
+    </message>
+  </context>
+  <context>
+    <name>FirmwareUpgrade</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="27"/>
+      <source>Firmware</source>
+      <translation>固件</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="43"/>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="140"/>
+      <source>Firmware Setup</source>
+      <translation>固件设置</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="47"/>
+      <source>Update the autopilot firmware to the latest version</source>
+      <translation>将飞控固件更新至最新版本。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="51"/>
+      <source>All %1 connections to vehicles must be </source>
+      <translation>必须将 %1 与飞行器的所有连接</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="229"/>
+      <source>Upgrade cancelled</source>
+      <translation>升级已取消</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="75"/>
+      <source>Select Firmware File</source>
+      <translation>选择固件文件</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="46"/>
+      <source>%1 can upgrade the firmware on Pixhawk devices and SiK Radios.</source>
+      <translation>%1 可以升级 Pixhawk 设备和 SiK 数传电台的固件。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="48"/>
+      <source>Plug in your device</source>
+      <translation>请将设备</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="48"/>
+      <source> via USB to </source>
+      <translation>通过 USB 接入，以</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="48"/>
+      <source>start</source>
+      <translation>开始</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="48"/>
+      <source> firmware upgrade.</source>
+      <translation>升级固件。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="49"/>
+      <source>If upgrade failed, make sure to connect </source>
+      <translation>如果升级失败，请将设备</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="49"/>
+      <source>directly</source>
+      <translation>直接</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="49"/>
+      <source> to a powered USB port on your computer, not through a USB hub. </source>
+      <translation>连接到计算机上可供电的 USB 端口，避免使用 USB 集线器。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="50"/>
+      <source>Also make sure you are only powered via USB </source>
+      <translation>确保设备仅由 USB 供电，</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="50"/>
+      <source>not battery</source>
+      <translation>不要接电池</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="51"/>
+      <source> disconnected </source>
+      <translation>断开</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="51"/>
+      <source>prior to firmware upgrade.</source>
+      <translation>，然后再升级固件。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="52"/>
+      <source>Please unplug your Pixhawk and/or Radio from USB.</source>
+      <translation>请拔下 Pixhawk 或数传电台的 USB 线缆。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="76"/>
+      <source>Firmware Files (*.px4 *.apj *.bin *.ihx)</source>
+      <translation>固件文件(*.px4 *.apj *.bin *.ihx)</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="76"/>
+      <source>All Files (*)</source>
+      <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="119"/>
+      <source>Multiple devices detected! Remove all detected devices to perform the firmware upgrade.</source>
+      <translation>检测到多个设备！移除所有检测到的设备，以便进行固件升级。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="120"/>
+      <source>Detected [%1]: </source>
+      <translation>检测到 [%1]: </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="127"/>
+      <source>Found device</source>
+      <translation>发现设备</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="170"/>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="297"/>
+      <source>PX4 Pro </source>
+      <translation>PX4 Pro </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="199"/>
+      <source>Either firmware list is still downloading, or no firmware is available for current selection.</source>
+      <translation>固件列表仍在下载，或当前选择没有可用固件。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="204"/>
+      <source>You must choose a board type.</source>
+      <translation>必须选择板卡类型。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="211"/>
+      <source>No firmware was found for the current selection.</source>
+      <translation>当前选择没有匹配的固件。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="239"/>
+      <source>Standard Version (stable)</source>
+      <translation>标准版（stable）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="243"/>
+      <source>Beta Testing (beta)</source>
+      <translation>Beta测试（beta）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="247"/>
+      <source>Developer Build (master)</source>
+      <translation>开发者编译（master）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="251"/>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="264"/>
+      <source>Custom firmware file...</source>
+      <translation>自定义固件文件...</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="309"/>
+      <source>ArduPilot</source>
+      <translation>ArduPilot</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="260"/>
+      <source>Standard Version</source>
+      <translation>标准版</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="278"/>
+      <source>Detected Pixhawk board. You can select from the following flight stacks:</source>
+      <translation>检测到 Pixhawk 飞控板。您可以从以下飞行栈中进行选择：</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="279"/>
+      <source>Press Ok to upgrade your vehicle.</source>
+      <translation>按“确定”升级您的飞机。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="346"/>
+      <source>Downloading list of available firmwares...</source>
+      <translation>正在下载可用固件列表...</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="353"/>
+      <source>No Firmware Available</source>
+      <translation>没有可用的固件</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="359"/>
+      <source>Advanced settings</source>
+      <translation>高级设置</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="373"/>
+      <source>Select the standard version or one from the file system (previously downloaded):</source>
+      <translation>选择标准版本或者从（之前下载好的）文件系统中选择一个：</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="374"/>
+      <source>Select which version of the above flight stack you would like to install:</source>
+      <translation>请在上方选择要安装的飞行栈版本:</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="388"/>
+      <source>WARNING: BETA FIRMWARE. </source>
+      <translation>警告：BETA 固件。 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="389"/>
+      <source>This firmware version is ONLY intended for beta testers. </source>
+      <translation>此固件版本仅适用于 beta 测试人员！ </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="390"/>
+      <source>Although it has received FLIGHT TESTING, it represents actively changed code. </source>
+      <translation>尽管接受了飞行测试，但代码仍然变动非常活跃。 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="391"/>
+      <source>Do NOT use for normal operation.</source>
+      <translation>不可用于一般操作！</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="394"/>
+      <source>WARNING: CONTINUOUS BUILD FIRMWARE. </source>
+      <translation>警告：连续编译固件。 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="395"/>
+      <source>This firmware has NOT BEEN FLIGHT TESTED. </source>
+      <translation>这个固件“未经飞行测试”！ </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="396"/>
+      <source>It is only intended for DEVELOPERS. </source>
+      <translation>它只针对开发人员！ </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="397"/>
+      <source>Run bench tests without props first. </source>
+      <translation>首先请不要安装桨，进行台架试验。 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="398"/>
+      <source>Do NOT fly this without additional safety precautions. </source>
+      <translation>不要在没有额外安全措施的情况下飞行。 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="399"/>
+      <source>Follow the forums actively when using it.</source>
+      <translation>使用期间请关注论坛动态。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgrade.qml" line="425"/>
+      <source>Flash ChibiOS Bootloader</source>
+      <translation>刷写 ChibiOS Bootloader</translation>
+    </message>
+  </context>
+  <context>
+    <name>FirmwareUpgradeController</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="165"/>
+      <source>Connect not allowed during Firmware Upgrade.</source>
+      <translation>固件升级时不充许连接。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="283"/>
+      <source>Connected to bootloader:</source>
+      <translation>已连接上启动加载器：</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="284"/>
+      <source>  Version: %1</source>
+      <translation>  版本： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="285"/>
+      <source>  Board ID: %1</source>
+      <translation>  飞控板ID：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="286"/>
+      <source>  Flash size: %1</source>
+      <translation>  闪存大小： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="341"/>
+      <source>Custom firmware selected but no filename given.</source>
+      <translation>自定义固件已选，但没有给出文件名。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="346"/>
+      <source>Unable to find specified firmware for board type</source>
+      <translation>无法找到板块类型指定的固件</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="352"/>
+      <source>No firmware file selected</source>
+      <translation>没有选中固件文件</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="363"/>
+      <source>Downloading firmware...</source>
+      <translation>正在下载固件...</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="364"/>
+      <source> From: %1</source>
+      <translation> 来自： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="385"/>
+      <source>Download complete</source>
+      <translation>下载完成</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="393"/>
+      <source>Image load failed</source>
+      <translation>镜像载入失败</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="399"/>
+      <source>Bootloader not found</source>
+      <translation>找不到 Bootloader</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="404"/>
+      <source>Image size of %1 is too large for board flash size %2</source>
+      <translation>镜像体积 %1 太大，无法装到 %2 的飞控板的闪存上</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="436"/>
+      <source>Upgrade complete</source>
+      <translation>升级完成</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="492"/>
+      <source>Upgrade cancelled</source>
+      <translation>升级已取消</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/FirmwareUpgradeController.cc" line="564"/>
+      <source>Choose board type</source>
+      <translation>选择板块类型</translation>
+    </message>
+  </context>
+  <context>
+    <name>FixedWingChecklist</name>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="25"/>
+      <source>Fixed Wing Initial Checks</source>
+      <translation>固定翼初始检查</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="28"/>
+      <source>Hardware</source>
+      <translation>硬件</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="29"/>
+      <source>Props mounted? Wings secured? Tail secured?</source>
+      <translation>螺旋桨是否安装正确？机翼是否安全？尾部是否安全？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="50"/>
+      <source>Please arm the vehicle here</source>
+      <translation>请在这儿解锁飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="53"/>
+      <source>Actuators</source>
+      <translation>执行器</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="54"/>
+      <source>Move all control surfaces. Did they work properly?</source>
+      <translation>请尝试移动所有舵面。它们都能正常工作吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="58"/>
+      <source>Motors</source>
+      <translation>电机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="59"/>
+      <source>Propellers free? Then throttle up gently. Working properly?</source>
+      <translation>螺旋桨周围是否有足够的空间？轻推油门，观察是否一切正常？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="63"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="64"/>
+      <source>Please confirm mission is valid (waypoints valid, no terrain collision).</source>
+      <translation>请确认飞行任务是否可用（航点有效，没有地形障碍）。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="72"/>
+      <source>Last preparations before launch</source>
+      <translation>起飞前的最后准备工作</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="76"/>
+      <source>Payload</source>
+      <translation>有效荷载</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="77"/>
+      <source>Configured and started? Payload lid closed?</source>
+      <translation>已配置并已启动？载荷舱盖是否已关闭？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="81"/>
+      <source>Wind &amp; weather</source>
+      <translation>风力和天气信息</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="82"/>
+      <source>OK for your platform? Lauching into the wind?</source>
+      <translation>你的平台准备好了吗？起飞？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="86"/>
+      <source>Flight area</source>
+      <translation>飞行区域</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FixedWingChecklist.qml" line="87"/>
+      <source>Launch area and path free of obstacles/people?</source>
+      <translation>起飞场地和飞行路径上有没有人或障碍物？</translation>
+    </message>
+  </context>
+  <context>
+    <name>FixedWingLandingComplexItem</name>
+    <message>
+      <location filename="../src/MissionManager/FixedWingLandingComplexItem.cc" line="22"/>
+      <source>Fixed Wing Landing</source>
+      <translation>固定翼着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/FixedWingLandingComplexItem.cc" line="100"/>
+      <source>%1 complex item version %2 not supported</source>
+      <translation>版本 %2 不支持 %1 复杂项目</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlightDisplayViewVideo</name>
+    <message>
+      <location filename="../src/FlightDisplay/FlightDisplayViewVideo.qml" line="73"/>
+      <source>WAITING FOR VIDEO</source>
+      <translation>等待视频中</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlightDisplayViewVideo.qml" line="73"/>
+      <source>VIDEO DISABLED</source>
+      <translation>视频已禁用</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlightMap</name>
+    <message>
+      <location filename="../src/FlightMap/FlightMap.qml" line="74"/>
+      <source>Specify Position</source>
+      <translation>指定位置</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlightModeIndicator</name>
+    <message>
+      <location filename="../src/QmlControls/FlightModeIndicator.qml" line="50"/>
+      <source>N/A</source>
+      <comment>No data to display</comment>
+      <translation>不可用</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlightModeIndicator.qml" line="176"/>
+      <source>Some Modes Hidden</source>
+      <translation>部分模式已隐藏</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlightModeIndicator.qml" line="212"/>
+      <source>Edit Displayed Flight Modes</source>
+      <translation>编辑显示的飞行模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlightModeIndicator.qml" line="222"/>
+      <source>Flight Modes</source>
+      <translation>飞行模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlightModeIndicator.qml" line="223"/>
+      <source>Configure</source>
+      <translation>配置</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlightModeMenu</name>
+    <message>
+      <location filename="../src/QmlControls/FlightModeMenu.qml" line="20"/>
+      <source>N/A</source>
+      <comment>No data to display</comment>
+      <translation>不可用</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlightModeMenuIndicator</name>
+    <message>
+      <location filename="../src/QmlControls/FlightModeMenuIndicator.qml" line="59"/>
+      <source>N/A</source>
+      <comment>No data to display</comment>
+      <translation>不可用</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlightModeMenuIndicator.qml" line="129"/>
+      <source>RTL Altitude</source>
+      <translation>返航高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlightModeMenuIndicator.qml" line="140"/>
+      <source>Land Descent Rate:</source>
+      <translation>着陆下降速率：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlightModeMenuIndicator.qml" line="151"/>
+      <source>Precision Landing</source>
+      <translation>精确着陆</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlightModesComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/FlightModesComponent.cc" line="25"/>
+      <source>Flight Modes</source>
+      <translation>飞行模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/FlightModesComponent.cc" line="36"/>
+      <source>Flight Modes Setup is used to configure the transmitter switches associated with Flight Modes.</source>
+      <translation>飞行模式设置，用于将遥控器上的开关与飞行模式相关联。</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlightModesComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/FlightModesComponentSummary.qml" line="21"/>
+      <source>Mode switch</source>
+      <translation>模式切换开关</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/FlightModesComponentSummary.qml" line="22"/>
+      <source>Setup required</source>
+      <translation>需要设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/FlightModesComponentSummary.qml" line="27"/>
+      <source>Flight Mode %1 </source>
+      <translation>飞行模式 %1 </translation>
+    </message>
+  </context>
+  <context>
+    <name>FlightModeSpeech</name>
+    <message>
+      <source>Manual flight mode</source>
+      <translation>手动飞行模式</translation>
+    </message>
+    <message>
+      <source>Stabilized flight mode</source>
+      <translation>自稳飞行模式</translation>
+    </message>
+    <message>
+      <source>Altitude flight mode</source>
+      <translation>高度飞行模式</translation>
+    </message>
+    <message>
+      <source>Position flight mode</source>
+      <translation>定点飞行模式</translation>
+    </message>
+    <message>
+      <source>Hold flight mode</source>
+      <translation>等待飞行模式</translation>
+    </message>
+    <message>
+      <source>Mission flight mode</source>
+      <translation>任务飞行模式</translation>
+    </message>
+    <message>
+      <source>Return flight mode</source>
+      <translation>返航飞行模式</translation>
+    </message>
+    <message>
+      <source>Land flight mode</source>
+      <comment>PX4</comment>
+      <translation>降落飞行模式</translation>
+    </message>
+    <message>
+      <source>Takeoff flight mode</source>
+      <translation>起飞飞行模式</translation>
+    </message>
+    <message>
+      <source>Offboard flight mode</source>
+      <translation>外部控制飞行模式</translation>
+    </message>
+    <message>
+      <source>Stabilize flight mode</source>
+      <translation>增稳飞行模式</translation>
+    </message>
+    <message>
+      <source>Altitude Hold flight mode</source>
+      <translation>定高飞行模式</translation>
+    </message>
+    <message>
+      <source>Auto flight mode</source>
+      <translation>自动飞行模式</translation>
+    </message>
+    <message>
+      <source>Guided flight mode</source>
+      <translation>引导飞行模式</translation>
+    </message>
+    <message>
+      <source>Loiter flight mode</source>
+      <comment>ArduCopter</comment>
+      <translation>悬停飞行模式</translation>
+    </message>
+    <message>
+      <source>RTL flight mode</source>
+      <translation>返航飞行模式</translation>
+    </message>
+    <message>
+      <source>Land flight mode</source>
+      <comment>ArduCopter</comment>
+      <translation>着陆飞行模式</translation>
+    </message>
+    <message>
+      <source>Position Hold flight mode</source>
+      <translation>保持位置飞行模式</translation>
+    </message>
+    <message>
+      <source>Brake flight mode</source>
+      <translation>制动飞行模式</translation>
+    </message>
+    <message>
+      <source>Smart RTL flight mode</source>
+      <translation>智能返航飞行模式</translation>
+    </message>
+    <message>
+      <source>Loiter flight mode</source>
+      <comment>ArduPlane</comment>
+      <translation>盘旋飞行模式</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewAdditionalActionsButton</name>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewAdditionalActionsButton.qml" line="21"/>
+      <source>Actions</source>
+      <translation>操作</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewMap</name>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="356"/>
+      <source>R</source>
+      <comment>rally point map item label</comment>
+      <translation>R</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="452"/>
+      <source>Go here</source>
+      <comment>Go to location waypoint</comment>
+      <translation>到这里</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="592"/>
+      <source>ROI here</source>
+      <comment>Make this a Region Of Interest</comment>
+      <translation>将此处设为兴趣点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="619"/>
+      <source>Orbit</source>
+      <comment>Orbit waypoint</comment>
+      <translation>盘旋</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="682"/>
+      <source>Go to location</source>
+      <translation>飞往此处</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="699"/>
+      <source>Orbit at location</source>
+      <translation>绕此处盘旋</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="710"/>
+      <source>ROI at location</source>
+      <translation>将此处设为兴趣点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="720"/>
+      <source>Set home here</source>
+      <translation>将此处设为返航点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="730"/>
+      <source>Set Estimator Origin</source>
+      <translation>设置状态估计器原点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="740"/>
+      <source>Set Heading</source>
+      <translation>设置航向</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="750"/>
+      <source>Lat: %1</source>
+      <translation>纬度：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="751"/>
+      <source>Lon: %1</source>
+      <translation>经度：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="627"/>
+      <source>Edit ROI Position</source>
+      <translation>编辑兴趣点位置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="648"/>
+      <source>Cancel ROI</source>
+      <translation>取消兴趣点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMap.qml" line="657"/>
+      <source>Edit Position</source>
+      <translation>编辑位置</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewMissionCompleteDialog</name>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMissionCompleteDialog.qml" line="62"/>
+      <source>Flight Plan complete</source>
+      <translation>飞行计划完成</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMissionCompleteDialog.qml" line="78"/>
+      <source>%1 Images Taken</source>
+      <translation>%1 图像已拍摄</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMissionCompleteDialog.qml" line="85"/>
+      <source>Remove plan from vehicle</source>
+      <translation>从飞机上移除飞行计划</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMissionCompleteDialog.qml" line="96"/>
+      <source>Leave plan on vehicle</source>
+      <translation>在飞机上保留飞行计划</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMissionCompleteDialog.qml" line="115"/>
+      <source>Resume Mission From Waypoint %1</source>
+      <translation>从%1航点恢复任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMissionCompleteDialog.qml" line="126"/>
+      <source>Resume Mission will rebuild the current mission from the last flown waypoint and upload it to the vehicle for the next flight.</source>
+      <translation>恢复飞行任务将从上次飞行航点重建目前的飞行任务，并上载到飞机供下次飞行。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewMissionCompleteDialog.qml" line="134"/>
+      <source>If you are changing batteries for Resume Mission do not disconnect from the vehicle.</source>
+      <translation>如果你为了继续执行任务而更换电池，请不要在地面站里点击“断开设备连接”。</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewPreFlightChecklistPopup</name>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewPreFlightChecklistPopup.qml" line="21"/>
+      <source>Pre-Flight Checklist</source>
+      <translation>飞行前检查清单</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="50"/>
+      <source>&lt;None&gt;</source>
+      <translation>无</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="56"/>
+      <source>General</source>
+      <translation>常规</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="61"/>
+      <source>Use Preflight Checklist</source>
+      <translation>使用飞行前检查清单</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="69"/>
+      <source>Enforce Preflight Checklist</source>
+      <translation>强制完成飞行前检查</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="78"/>
+      <source>Enable Multi-Vehicle Panel</source>
+      <translation>启用多飞行器面板</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="85"/>
+      <source>Keep Map Centered On Vehicle</source>
+      <translation>地图始终以飞行器为中心</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="93"/>
+      <source>Show Telemetry Log Replay Status Bar</source>
+      <translation>显示遥测日志回放状态栏</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="101"/>
+      <source>Show simple camera controls (DIGICAM_CONTROL)</source>
+      <translation>显示简易相机控制（DIGICAM_CONTROL）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="110"/>
+      <source>Update return to home position based on device location.</source>
+      <translation>根据本机位置更新返航点。</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="119"/>
+      <source>Guided Commands</source>
+      <translation>引导模式指令</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="126"/>
+      <source>Minimum Altitude</source>
+      <translation>最低高度</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="133"/>
+      <source>Maximum Altitude</source>
+      <translation>最高高度</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="140"/>
+      <source>Go To Location Max Distance</source>
+      <translation>飞往指定位置的最大距离</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="147"/>
+      <source>Loiter Radius in Forward Flight Guided Mode</source>
+      <translation>前飞引导模式的盘旋半径</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="154"/>
+      <source>Require Confirmation for Go To Location in Guided Mode</source>
+      <translation>在引导模式下飞往指定位置前要求确认</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="163"/>
+      <source>MAVLink Actions</source>
+      <translation>MAVLink 操作</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="164"/>
+      <source>Action JSON files should be created in the &apos;%1&apos; folder.</source>
+      <translation>请将操作 JSON 文件创建在“%1”文件夹中。</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="168"/>
+      <source>Fly View Actions</source>
+      <translation>飞行视图操作</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="181"/>
+      <source>Joystick Actions</source>
+      <translation>摇杆操作</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="195"/>
+      <source>Virtual Joystick</source>
+      <translation>虚拟摇杆</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="200"/>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="249"/>
+      <source>Enabled</source>
+      <translation>启用</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="207"/>
+      <source>Auto-Center Throttle</source>
+      <translation>油门自动回中</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="215"/>
+      <source>Left-Handed Mode (swap sticks)</source>
+      <translation>左手模式（交换摇杆）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="224"/>
+      <source>Instrument Panel</source>
+      <translation>仪表面板</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="229"/>
+      <source>Show additional heading indicators on Compass</source>
+      <translation>在罗盘上显示附加航向指示</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="236"/>
+      <source>Lock Compass Nose-Up</source>
+      <translation>锁定罗盘为机头朝上</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="244"/>
+      <source>3D View</source>
+      <translation>三维视图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="267"/>
+      <source>3D Map File:</source>
+      <translation>三维地图文件：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="287"/>
+      <source>Clear</source>
+      <translation>清除</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="296"/>
+      <source>Select File</source>
+      <translation>选择文件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="310"/>
+      <source>OpenStreetMap files (*.osm)</source>
+      <translation>OpenStreetMap 文件 (*.osm)</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="311"/>
+      <source>Select map file</source>
+      <translation>选择地图文件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="324"/>
+      <source>Average Building Level Height</source>
+      <translation>建筑平均层高</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/FlyViewSettings.qml" line="332"/>
+      <source>Vehicles Altitude Bias</source>
+      <translation>飞行器高度偏移</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewToolBar</name>
+    <message>
+      <location filename="../src/QmlControls/FlyViewToolBar.qml" line="81"/>
+      <source>Disconnect</source>
+      <translation>断开连接</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlyViewToolBar.qml" line="193"/>
+      <source>Downloading</source>
+      <translation>正在下载</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/FlyViewToolBar.qml" line="201"/>
+      <source>Click anywhere to hide</source>
+      <translation>点击任意位置可隐藏</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewToolStripActionList</name>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewToolStripActionList.qml" line="27"/>
+      <location filename="../src/FlightDisplay/FlyViewToolStripActionList.qml" line="43"/>
+      <source>3D View</source>
+      <translation>三维视图</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewToolStripActionList.qml" line="40"/>
+      <source>Fly</source>
+      <translation>飞行</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewTopRightPanel</name>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="66"/>
+      <source>Selected: </source>
+      <translation>已选：</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="138"/>
+      <source>Multi Vehicle Selection</source>
+      <translation>选择飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="147"/>
+      <source>Select All</source>
+      <translation>全选</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="153"/>
+      <source>Deselect All</source>
+      <translation>取消全选</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="162"/>
+      <source>Multi Vehicle Actions</source>
+      <translation>多飞行器操作</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="171"/>
+      <source>Arm</source>
+      <translation>解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="180"/>
+      <source>Disarm</source>
+      <translation>上锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="189"/>
+      <source>Start</source>
+      <translation>开始</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewTopRightPanel.qml" line="198"/>
+      <source>Pause</source>
+      <translation>暂停</translation>
+    </message>
+  </context>
+  <context>
+    <name>FlyViewVideo</name>
+    <message>
+      <location filename="../src/FlightDisplay/FlyViewVideo.qml" line="72"/>
+      <source>Double-click to exit full screen</source>
+      <translation>双击退出全屏</translation>
+    </message>
+  </context>
+  <context>
+    <name>GCSControlIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="110"/>
+      <source>GCS </source>
+      <translation>地面站 </translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="110"/>
+      <source> is requesting control</source>
+      <translation> 正在请求控制权</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="115"/>
+      <source>Allow &lt;br&gt; takeover</source>
+      <translation>允许&lt;br&gt;接管</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="132"/>
+      <source>Ignoring automatically in </source>
+      <translation>自动忽略倒计时：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="132"/>
+      <source> seconds</source>
+      <translation> 秒</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="136"/>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="193"/>
+      <source>Ignore</source>
+      <translation>忽略</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="187"/>
+      <source>Reverting back to takeover not allowed if GCS </source>
+      <translation>若地面站 </translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="188"/>
+      <source> doesn&apos;t take control in </source>
+      <translation> 未在 </translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="189"/>
+      <source> seconds ...</source>
+      <translation> 秒内接管，将恢复为禁止接管…</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="238"/>
+      <source>System in control: </source>
+      <translation>当前控制系统：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="242"/>
+      <source>This GCS</source>
+      <translation>本地地面站</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="250"/>
+      <source>Takeover allowed</source>
+      <translation>允许接管</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="250"/>
+      <source>Takeover NOT allowed</source>
+      <translation>禁止接管</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="266"/>
+      <source>Send Control Request:</source>
+      <translation>发送控制权请求：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="271"/>
+      <source>Change takeover condition:</source>
+      <translation>更改接管条件：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="277"/>
+      <source>Request sent: </source>
+      <translation>请求已发送：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="282"/>
+      <source>Allow takeover</source>
+      <translation>允许接管</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="287"/>
+      <source>Adquire Control</source>
+      <translation>获取控制权</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="287"/>
+      <source>Send Request</source>
+      <translation>发送请求</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="301"/>
+      <source>Request Timeout (sec):</source>
+      <translation>请求超时（秒）：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="311"/>
+      <source>Change</source>
+      <translation>更改</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GCSControlIndicator.qml" line="328"/>
+      <source>This GCS Mavlink System ID: </source>
+      <translation>本地地面站 MAVLink 系统 ID：</translation>
+    </message>
+  </context>
+  <context>
+    <name>GPSIndicator</name>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicator.qml" line="44"/>
+      <source>RTK</source>
+      <translation>RTK</translation>
+    </message>
+  </context>
+  <context>
+    <name>GPSIndicatorPage</name>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="27"/>
+      <source>N/A</source>
+      <comment>No data to display</comment>
+      <translation>不可用</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="28"/>
+      <source>--.--</source>
+      <comment>No data to display</comment>
+      <translation>--.--</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="37"/>
+      <source>Vehicle GPS Status</source>
+      <translation>飞行器 GPS 状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="41"/>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="75"/>
+      <source>Satellites</source>
+      <translation>卫星数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="46"/>
+      <source>GPS Lock</source>
+      <translation>GPS 定位状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="51"/>
+      <source>HDOP</source>
+      <translation>HDOP</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="56"/>
+      <source>VDOP</source>
+      <translation>VDOP</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="61"/>
+      <source>Course Over Ground</source>
+      <translation>地面航迹角</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="67"/>
+      <source>RTK GPS Status</source>
+      <translation>RTK GPS 状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="71"/>
+      <source>Survey-in Active</source>
+      <translation>正在测定基准站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="71"/>
+      <source>RTK Streaming</source>
+      <translation>正在传输 RTK 数据</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="80"/>
+      <source>Duration</source>
+      <translation>时长</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="85"/>
+      <source>Accuracy</source>
+      <translation>精度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="85"/>
+      <source>Current Accuracy</source>
+      <translation>当前精度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="95"/>
+      <source>RTK GPS Settings</source>
+      <translation>RTK GPS 设置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="101"/>
+      <source>AutoConnect</source>
+      <translation>自动连接</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="110"/>
+      <source>Survey-In</source>
+      <translation>测定基准站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="116"/>
+      <source>Specify position</source>
+      <translation>指定基准站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="125"/>
+      <source>Accuracy (u-blox only)</source>
+      <translation>精度（仅限 u-blox）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="134"/>
+      <source>Min Duration</source>
+      <translation>最短观测时间</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="165"/>
+      <source>Current Base Position</source>
+      <translation>当前基准站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="166"/>
+      <source>Save</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GPSIndicatorPage.qml" line="166"/>
+      <source>Not Yet Valid</source>
+      <translation>数据尚无效</translation>
+    </message>
+  </context>
+  <context>
+    <name>GeneralSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="164"/>
+      <source>Units</source>
+      <translation>单位</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="38"/>
+      <source>Language</source>
+      <translation>语言</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="45"/>
+      <source>Color Scheme</source>
+      <translation>配色方案</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="52"/>
+      <source>Stream GCS Position</source>
+      <translation>持续发送地面站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="60"/>
+      <source>Mute all audio output</source>
+      <translation>使所有音频输出静音</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="76"/>
+      <source>Clear all settings on next start</source>
+      <translation>下次启动时清除所有设置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="139"/>
+      <source>Application Load/Save Path</source>
+      <translation>应用程序加载/保存路径</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="149"/>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="206"/>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="242"/>
+      <source>Browse</source>
+      <translation>浏览</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="153"/>
+      <source>Choose the location to save/load files</source>
+      <translation>选择保存/加载文件的位置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="94"/>
+      <source>UI Scaling</source>
+      <translation>界面缩放</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="35"/>
+      <source>General</source>
+      <translation>常规</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="68"/>
+      <source>Save application data to SD Card</source>
+      <translation>将应用数据保存到 SD 卡</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="143"/>
+      <source>&lt;default location&gt;</source>
+      <translation>默认位置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="180"/>
+      <source>Brand Image</source>
+      <translation>品牌图像</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="194"/>
+      <source>Indoor Image</source>
+      <translation>室内图像</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="211"/>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="247"/>
+      <source>Choose custom brand image file</source>
+      <translation>选择自定义品牌图像文件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="230"/>
+      <source>Outdoor Image</source>
+      <translation>室外图像</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="256"/>
+      <source>Reset Images</source>
+      <translation>重置图像</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="257"/>
+      <source>Reset</source>
+      <translation>重置</translation>
+    </message>
+  </context>
+  <context>
+    <name>GeoFenceController</name>
+    <message>
+      <location filename="../src/MissionManager/GeoFenceController.cc" line="148"/>
+      <source>GeoFence supports version %1</source>
+      <translation>地理围栏支持版本 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/GeoFenceController.cc" line="155"/>
+      <source>GeoFence polygon not stored as object</source>
+      <translation>多边形围栏没有作为对象存储</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/GeoFenceController.cc" line="169"/>
+      <source>GeoFence circle not stored as object</source>
+      <translation>圆形围栏没有作为对象存储</translation>
+    </message>
+  </context>
+  <context>
+    <name>GeoFenceEditor</name>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="37"/>
+      <source>GeoFence</source>
+      <translation>地理围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="65"/>
+      <source>GeoFencing allows you to set a virtual fence around the area you want to fly in.</source>
+      <translation>地理栅栏允许你在你想飞入的区域周围设置虚拟栅栏。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="66"/>
+      <source>This vehicle does not support GeoFence.</source>
+      <translation>这个飞机不支持地理围栏。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="116"/>
+      <source>Insert GeoFence</source>
+      <translation>插入地理围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="121"/>
+      <source>Polygon Fence</source>
+      <translation>多边形围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="133"/>
+      <source>Circular Fence</source>
+      <translation>圆形围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="147"/>
+      <source>Polygon Fences</source>
+      <translation>多边形围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="151"/>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="226"/>
+      <source>None</source>
+      <translation>无</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="162"/>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="238"/>
+      <source>Inclusion</source>
+      <translation>包含</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="178"/>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="254"/>
+      <source>Edit</source>
+      <translation>编辑</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="202"/>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="294"/>
+      <source>Delete</source>
+      <translation>删除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="211"/>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="303"/>
+      <source>Del</source>
+      <translation>删除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="222"/>
+      <source>Circular Fences</source>
+      <translation>圆形围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="278"/>
+      <source>Radius</source>
+      <translation>半径</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="314"/>
+      <source>Breach Return Point</source>
+      <translation>越界返回点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="318"/>
+      <source>Add Breach Return Point</source>
+      <translation>增加越界返回点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="327"/>
+      <source>Remove Breach Return Point</source>
+      <translation>移除越界返回点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceEditor.qml" line="342"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+  </context>
+  <context>
+    <name>GeoFenceManager</name>
+    <message>
+      <location filename="../src/MissionManager/GeoFenceManager.cc" line="155"/>
+      <source>GeoFence load: Vertex count change mid-polygon - actual:expected</source>
+      <translation>地理围栏载入：多边形中顶点计数变化 - 实际:预期</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/GeoFenceManager.cc" line="159"/>
+      <source>GeoFence load: Polygon type changed before last load complete - actual:expected</source>
+      <translation>地理围栏载入：在上一次加载完成之前更改的多边形类型 - 实际:预期</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/GeoFenceManager.cc" line="172"/>
+      <source>GeoFence load: Incomplete polygon loaded</source>
+      <translation>加载地理围栏：加载的多边形不完整</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/GeoFenceManager.cc" line="180"/>
+      <source>GeoFence load: Unsupported command %1</source>
+      <translation>地理围栏加载：不支持的命令%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>GeoFenceMapVisuals</name>
+    <message>
+      <location filename="../src/QmlControls/GeoFenceMapVisuals.qml" line="170"/>
+      <source>B</source>
+      <comment>Breach Return Point item indicator</comment>
+      <translation>B</translation>
+    </message>
+  </context>
+  <context>
+    <name>GeoTagController</name>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="76"/>
+      <source>Empty Filename.</source>
+      <translation>文件名为空。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="82"/>
+      <source>Invalid Filename.</source>
+      <translation>文件名无效。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="95"/>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="101"/>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="122"/>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="128"/>
+      <source>Invalid Directory.</source>
+      <translation>目录无效。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="111"/>
+      <source>Images have already been tagged. Existing images will be removed.</source>
+      <translation>这些图像已添加地理标记。将移除已有的输出图像。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="144"/>
+      <source>The save folder already contains images.</source>
+      <translation>保存文件夹已经包含图像。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="157"/>
+      <source>Cannot find the image directory.</source>
+      <translation>找不到图像存储目录</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="166"/>
+      <source>Couldn&apos;t replace the previously tagged images</source>
+      <translation>无法替换以前标记的图像</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagController.cc" line="173"/>
+      <source>Cannot find the save directory.</source>
+      <translation>找不到存诸目录</translation>
+    </message>
+  </context>
+  <context>
+    <name>GeoTagPage</name>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="22"/>
+      <source>Used to tag a set of images from a survey mission with gps coordinates. You must provide the binary log from the flight as well as the directory which contains the images to tag.</source>
+      <translation>为测绘任务的图像添加 GPS 坐标。请选择本次飞行的二进制日志和待标记的图像目录。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="64"/>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="73"/>
+      <source>Select log file</source>
+      <translation>选择日志文件</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="74"/>
+      <source>ULog file (*.ulg)</source>
+      <translation>日志文件(*.ulg)</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="74"/>
+      <source>PX4 log file (*.px4log)</source>
+      <translation>PX4 日志文件 (*.px4log)</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="74"/>
+      <source>All Files (*)</source>
+      <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="91"/>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="100"/>
+      <source>Select image directory</source>
+      <translation>选择镜像目录</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="117"/>
+      <source>(Optionally) Select save directory</source>
+      <translation>（可选）选择保存目录</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="126"/>
+      <source>Select save directory</source>
+      <translation>选择存诸目录</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="142"/>
+      <source>/TAGGED folder in your image folder</source>
+      <translation>图像目录下的 TAGGED 子目录</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="140"/>
+      <source>/TAGGED</source>
+      <translation>/TAGGED</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="151"/>
+      <source>Cancel Tagging</source>
+      <translation>取消标记</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="151"/>
+      <source>Start Tagging</source>
+      <translation>开始标记</translation>
+    </message>
+  </context>
+  <context>
+    <name>GeoTagWorker</name>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="84"/>
+      <source>The image directory doesn&apos;t contain images, make sure your images are of the JPG format</source>
+      <translation>图像目录并没有包含图像，请确保你的图像是 JPG 格式</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="106"/>
+      <source>Geotagging failed. Couldn&apos;t open image: %1</source>
+      <translation>添加地理标记失败。无法打开图像：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="115"/>
+      <source>Geotagging failed. Couldn&apos;t extract time from image: %1</source>
+      <translation>添加地理标记失败。无法从图像中提取拍摄时间：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="172"/>
+      <source>Calibration failed: No triggers or images available.</source>
+      <translation>无法校准，缺少拍摄触发记录或图像。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="194"/>
+      <source>Calibration failed: No matching triggers found for images.</source>
+      <translation>无法校准，找不到与图像匹配的拍摄触发记录。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="221"/>
+      <source>Geotagging failed. Couldn&apos;t open an image.</source>
+      <translation>地理标注失败。无法打开图像。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="229"/>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="241"/>
+      <source>Geotagging failed. Couldn&apos;t write to image: %1</source>
+      <translation>添加地理标记失败。无法写入图像：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="55"/>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="100"/>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="208"/>
+      <source>Tagging cancelled</source>
+      <translation>标记已取消</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="133"/>
+      <source>Geotagging failed. Couldn&apos;t open log file.</source>
+      <translation>地理标注失败。无法打开日志文件。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="149"/>
+      <source>Log parsing failed</source>
+      <translation>日志解析失败</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagWorker.cc" line="214"/>
+      <source>Geotagging failed. Requesting image #%1, but only %2 images present.</source>
+      <translation>地理标签失败。正在请求图像文件 %1，但仅有 %2 图片文件。</translation>
+    </message>
+  </context>
+  <context>
+    <name>GimbalIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="50"/>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="188"/>
+      <source>Gimbal </source>
+      <translation>云台 </translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="52"/>
+      <source>&lt;br&gt; Controls</source>
+      <translation>&lt;br&gt;控制</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="66"/>
+      <source>Yaw &lt;br&gt; Follow</source>
+      <translation>偏航&lt;br&gt;跟随</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="66"/>
+      <source>Yaw &lt;br&gt; Lock</source>
+      <translation>偏航&lt;br&gt;锁定</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="67"/>
+      <source>Center</source>
+      <translation>回中</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="68"/>
+      <source>Tilt 90</source>
+      <translation>俯仰 90°</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="69"/>
+      <source>Point &lt;br&gt; Home</source>
+      <translation>指向&lt;br&gt;返航点</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="70"/>
+      <source>Retract</source>
+      <translation>收起</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="71"/>
+      <source>Release &lt;br&gt; Control</source>
+      <translation>释放&lt;br&gt;控制权</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="71"/>
+      <source>Acquire &lt;br&gt; Control</source>
+      <translation>获取&lt;br&gt;控制权</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="119"/>
+      <source>Active &lt;br&gt; Gimbal: </source>
+      <translation>当前&lt;br&gt;云台：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="131"/>
+      <source>Select &lt;br&gt; Gimbal</source>
+      <translation>选择&lt;br&gt;云台</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="217"/>
+      <source>Settings</source>
+      <translation>设置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="254"/>
+      <source>Control type: </source>
+      <translation>控制方式：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="264"/>
+      <source>Horizontal FOV</source>
+      <translation>水平视场角</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="273"/>
+      <source>Vertical FOV</source>
+      <translation>垂直视场角</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="282"/>
+      <source>Max speed:</source>
+      <translation>最大速度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="300"/>
+      <source>Joystick buttons speed:</source>
+      <translation>摇杆按钮控制速度：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="321"/>
+      <source>Show gimbal Azimuth indicator in map</source>
+      <translation>在地图上显示云台方位角</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="330"/>
+      <source>Use Azimuth instead of local yaw on top toolbar indicator</source>
+      <translation>顶部工具栏显示方位角</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="339"/>
+      <source>Show Acquire/Release control button</source>
+      <translation>显示获取和释放控制权按钮</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="388"/>
+      <source>Retracted</source>
+      <translation>已收起</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="389"/>
+      <source>Yaw locked</source>
+      <translation>偏航锁定</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="389"/>
+      <source>Yaw follow</source>
+      <translation>偏航跟随</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="395"/>
+      <source>P: </source>
+      <translation>俯仰：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="400"/>
+      <source>Az: </source>
+      <translation>方位角：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/GimbalIndicator.qml" line="401"/>
+      <source>Y: </source>
+      <translation>偏航：</translation>
+    </message>
+  </context>
+  <context>
+    <name>GuidedActionConfirm</name>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionConfirm.qml" line="118"/>
+      <source>Slide to confirm</source>
+      <translation>滑动来确认</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionConfirm.qml" line="118"/>
+      <source>Slide or hold spacebar</source>
+      <translation>滑动或按住空格键</translation>
+    </message>
+  </context>
+  <context>
+    <name>GuidedActionsController</name>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="35"/>
+      <source>EMERGENCY STOP</source>
+      <translation>紧急停车</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="36"/>
+      <source>Arm</source>
+      <translation>解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="37"/>
+      <source>Arm (MV)</source>
+      <translation>多机解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="39"/>
+      <source>Disarm</source>
+      <translation>加锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="40"/>
+      <source>Disarm (MV)</source>
+      <translation>多机上锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="41"/>
+      <source>Return</source>
+      <translation>返航|返回</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="42"/>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="44"/>
+      <source>Land</source>
+      <translation>降落</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="45"/>
+      <source>Start Mission</source>
+      <translation>开始任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="46"/>
+      <source>Start Mission (MV)</source>
+      <translation>开始任务 (MV)</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="47"/>
+      <source>Continue Mission</source>
+      <translation>继续任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="48"/>
+      <source>Resume FAILED</source>
+      <translation>恢复失败</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="49"/>
+      <source>Pause</source>
+      <translation>暂停</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="50"/>
+      <source>Pause (MV)</source>
+      <translation>暂停 (MV)</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="51"/>
+      <source>Change Altitude</source>
+      <translation>改变高度</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="55"/>
+      <source>Orbit</source>
+      <translation>盘旋</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="56"/>
+      <source>Land Abort</source>
+      <translation>中止着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="57"/>
+      <source>Set Waypoint</source>
+      <translation>设置航点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="58"/>
+      <source>Go To Location</source>
+      <translation>前往位置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="79"/>
+      <source>Return to the launch position of the vehicle.</source>
+      <translation>让飞机回到起飞点。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="59"/>
+      <source>VTOL Transition</source>
+      <translation>垂直起降转换</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="38"/>
+      <source>Force Arm</source>
+      <translation>强制解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="43"/>
+      <source>Gripper Function</source>
+      <translation>夹爪操作</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="52"/>
+      <source>Change Loiter Radius</source>
+      <translation>更改盘旋半径</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="53"/>
+      <source>Change Max Ground Speed</source>
+      <translation>更改最大地速</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="54"/>
+      <source>Change Airspeed</source>
+      <translation>更改空速</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="60"/>
+      <source>ROI</source>
+      <translation>感兴趣区域</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="61"/>
+      <source>Set Home</source>
+      <translation>设置返航点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="62"/>
+      <source>Set Estimator origin</source>
+      <translation>设置状态估计器原点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="63"/>
+      <source>Set Flight Mode</source>
+      <translation>设置飞行模式</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="64"/>
+      <source>Change Heading</source>
+      <translation>更改航向</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="66"/>
+      <source>Arm the vehicle.</source>
+      <translation>解锁飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="67"/>
+      <source>Arm selected vehicles.</source>
+      <translation>将选中的飞行器解锁。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="68"/>
+      <source>WARNING: This will force arming of the vehicle bypassing any safety checks.</source>
+      <translation>警告：强制解锁将跳过所有安全检查。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="69"/>
+      <source>Disarm the vehicle</source>
+      <translation>飞机加锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="70"/>
+      <source>Disarm selected vehicles.</source>
+      <translation>将选中的飞行器上锁。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="71"/>
+      <source>WARNING: THIS WILL STOP ALL MOTORS. IF VEHICLE IS CURRENTLY IN THE AIR IT WILL CRASH.</source>
+      <translation>警告：这将使所有电机停转！如果飞行器当前正在空中将会导致坠毁！</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="72"/>
+      <source>Takeoff from ground and hold position.</source>
+      <translation>从地面起飞并保持位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="73"/>
+      <source>Grab or Release the cargo</source>
+      <translation>抓取或释放载荷</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="74"/>
+      <source>Takeoff from ground and start the current mission.</source>
+      <translation>从地面起飞并开始当前任务。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="75"/>
+      <source>Takeoff from ground and start the current mission for selected vehicles.</source>
+      <translation>让选中的飞行器从地面起飞，并开始执行当前任务。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="76"/>
+      <source>Continue the mission from the current waypoint.</source>
+      <translation>从当前航点继续任务。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="77"/>
+      <source>Upload of resume mission failed. Confirm to retry upload</source>
+      <translation>上传恢复任务失败。点确认重试上传</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="78"/>
+      <source>Land the vehicle at the current position.</source>
+      <translation>将飞机降落在当前位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="80"/>
+      <source>Change the altitude of the vehicle up or down.</source>
+      <translation>将飞机的高度升高或降低。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="81"/>
+      <source>Change the forward flight loiter radius.</source>
+      <translation>更改前飞时的盘旋半径。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="82"/>
+      <source>Change the maximum horizontal cruise speed.</source>
+      <translation>更改最大水平巡航速度。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="83"/>
+      <source>Change the equivalent airspeed setpoint.</source>
+      <translation>更改当量空速设定值。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="84"/>
+      <source>Move the vehicle to the specified location.</source>
+      <translation>将飞机移动到指定位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="85"/>
+      <source>Adjust current waypoint to %1.</source>
+      <translation>将当前航点调整为 %1。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="86"/>
+      <source>Orbit the vehicle around the specified location.</source>
+      <translation>使飞机绕着指定位置盘旋。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="87"/>
+      <source>Abort the landing sequence.</source>
+      <translation>中止着陆过程。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="88"/>
+      <source>Pause the vehicle at it&apos;s current position, adjusting altitude up or down as needed.</source>
+      <translation>将飞机停在它的当前位置，根据需要上下调整高度。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="89"/>
+      <source>Pause selected vehicles at their current position.</source>
+      <translation>让选中的飞行器在当前位置暂停。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="90"/>
+      <source>Transition VTOL to fixed wing flight.</source>
+      <translation>VTOL切换到固定翼飞行模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="91"/>
+      <source>Transition VTOL to multi-rotor flight.</source>
+      <translation>VTOL切换到多旋翼飞行模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="92"/>
+      <source>Make the specified location a Region Of Interest.</source>
+      <translation>使指定位置成为感兴趣的区域。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="93"/>
+      <source>Set vehicle home as the specified location. This will affect Return to Home position</source>
+      <translation>将指定位置设为飞行器的返航点。这会改变返航目标位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="94"/>
+      <source>Make the specified location the estimator origin.</source>
+      <translation>将指定位置设为状态估计器原点。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="95"/>
+      <source>Set the vehicle flight mode to %1</source>
+      <translation>将飞行器切换到“%1”模式</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="96"/>
+      <source>Set the vehicle heading towards the specified location.</source>
+      <translation>将飞行器的航向转向指定位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="221"/>
+      <source>_activeVehicle(%1) _vehicleArmed(%2) guidedModeSupported(%3) _vehicleFlying(%4) _vehicleWasFlying(%5) _vehicleInRTLMode(%6) pauseVehicleSupported(%7) _vehiclePaused(%8) _flightMode(%9) _missionItemCount(%10) roiSupported(%11) orbitSupported(%12) _missionActive(%13) _hideROI(%14) _hideOrbit(%15)</source>
+      <translation type="unfinished">_activeVehicle(%1) _vehicleArmed(%2) guidedModeSupported(%3) _vehicleFlying(%4) _vehicleWasFlying(%5) _vehicleInRTLMode(%6) pauseVehicleSupported(%7) _vehiclePaused(%8) _flightMode(%9) _missionItemCount(%10) roiSupported(%11) orbitSupported(%12) _missionActive(%13) _hideROI(%14) _hideOrbit(%15)</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="232"/>
+      <source>Height (rel)</source>
+      <translation>相对高度</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="240"/>
+      <source>Airspeed</source>
+      <translation>空速</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="247"/>
+      <source>Speed</source>
+      <translation>速度</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="257"/>
+      <source>Alt (rel)</source>
+      <translation>相对高度</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="497"/>
+      <source>Smart RTL</source>
+      <translation>智能 RTL</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="736"/>
+      <source>Internal error: unknown actionCode</source>
+      <translation>内部错误：未知的动作代码</translation>
+    </message>
+  </context>
+  <context>
+    <name>HeightIndicator</name>
+    <message>
+      <location filename="../src/QmlControls/HeightIndicator.qml" line="13"/>
+      <source>30 ft</source>
+      <translation>30 英尺</translation>
+    </message>
+  </context>
+  <context>
+    <name>HelpSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/HelpSettings.qml" line="37"/>
+      <source>QGroundControl User Guide</source>
+      <translation>QGroundControl用户指南</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/HelpSettings.qml" line="44"/>
+      <source>PX4 Users Discussion Forum</source>
+      <translation>PX4用户论坛</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/HelpSettings.qml" line="51"/>
+      <source>ArduPilot Users Discussion Forum</source>
+      <translation>ArduPilot用户论坛</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/HelpSettings.qml" line="58"/>
+      <source>QGroundControl Discord Channel</source>
+      <translation>QGroundControl Discord 频道</translation>
+    </message>
+  </context>
+  <context>
+    <name>HorizontalFactValueGrid</name>
+    <message>
+      <location filename="../src/QmlControls/HorizontalFactValueGrid.qml" line="124"/>
+      <location filename="../src/QmlControls/HorizontalFactValueGrid.qml" line="155"/>
+      <source>+</source>
+      <translation>+</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/HorizontalFactValueGrid.qml" line="136"/>
+      <location filename="../src/QmlControls/HorizontalFactValueGrid.qml" line="167"/>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+  </context>
+  <context>
+    <name>InstrumentValue</name>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueData.cc" line="20"/>
+      <source>None</source>
+      <translation>无</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueData.cc" line="21"/>
+      <source>Color</source>
+      <translation>颜色</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueData.cc" line="22"/>
+      <source>Opacity</source>
+      <translation>不透明度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueData.cc" line="23"/>
+      <source>Icon</source>
+      <translation>图标</translation>
+    </message>
+  </context>
+  <context>
+    <name>InstrumentValueEditDialog</name>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="41"/>
+      <source>Valuec requires a connected vehicle for setup.</source>
+      <translation>配置数值显示需先连接飞行器。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="102"/>
+      <source>Icon</source>
+      <translation>图标</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="151"/>
+      <source>Text</source>
+      <translation>文本</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="91"/>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="157"/>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="166"/>
+      <source>Label</source>
+      <translation>标签</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="25"/>
+      <source>Telemetry Display</source>
+      <translation>遥测显示</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="55"/>
+      <source>Telemetry</source>
+      <translation>遥测</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="59"/>
+      <source>Group</source>
+      <translation>分组</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="75"/>
+      <source>Value</source>
+      <translation>数值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="136"/>
+      <source>Change</source>
+      <translation>更改</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="173"/>
+      <source>Size</source>
+      <translation>大小</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="181"/>
+      <source>Show Units</source>
+      <translation>显示单位</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="190"/>
+      <source>Value range</source>
+      <translation>数值范围</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="201"/>
+      <source>Type</source>
+      <translation>类型</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="293"/>
+      <source>Specify the color you want to apply based on value ranges. The color will be applied to the icon if available, otherwise to the value itself.</source>
+      <translation>指定您想要根据值范围应用的颜色。 如果可用，颜色将应用于图标，否则将应用于值本身。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="374"/>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="479"/>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="570"/>
+      <source>Add Row</source>
+      <translation>添加行</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="406"/>
+      <source>Specify the icon you want to display based on value ranges.</source>
+      <translation>根据值范围指定要显示的图标。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="511"/>
+      <source>Specify the icon opacity you want based on value ranges.</source>
+      <translation>根据值范围指定要显示的图标。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueEditDialog.qml" line="581"/>
+      <source>Select Icon</source>
+      <translation>选择图标</translation>
+    </message>
+  </context>
+  <context>
+    <name>InstrumentValueValue</name>
+    <message>
+      <location filename="../src/QmlControls/InstrumentValueValue.qml" line="46"/>
+      <source>--.--</source>
+      <translation>--.--</translation>
+    </message>
+  </context>
+  <context>
+    <name>Joystick</name>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="337"/>
+      <source>No Action</source>
+      <translation>无操作</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="338"/>
+      <source>Arm</source>
+      <translation>解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="339"/>
+      <source>Disarm</source>
+      <translation>加锁</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="340"/>
+      <source>Toggle Arm</source>
+      <translation>切换锁定</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="341"/>
+      <source>VTOL: Fixed Wing</source>
+      <translation>VTOL：固定翼</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="342"/>
+      <source>VTOL: Multi-Rotor</source>
+      <translation>VTOL：多旋翼
+</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="343"/>
+      <source>Continuous Zoom In</source>
+      <translation>连续缩放</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="344"/>
+      <source>Continuous Zoom Out</source>
+      <translation>连续缩放</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="345"/>
+      <source>Step Zoom In</source>
+      <translation>步骤缩放</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="346"/>
+      <source>Step Zoom Out</source>
+      <translation>逐步缩小</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="351"/>
+      <source>Trigger Camera</source>
+      <translation>触发相机</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="352"/>
+      <source>Start Recording Video</source>
+      <translation>开始录制视频</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="353"/>
+      <source>Stop Recording Video</source>
+      <translation>停止录制视频</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="354"/>
+      <source>Toggle Recording Video</source>
+      <translation>切换录制视频</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="355"/>
+      <source>Gimbal Down</source>
+      <translation>云台向下</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="356"/>
+      <source>Gimbal Up</source>
+      <translation>云台向上</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="357"/>
+      <source>Gimbal Left</source>
+      <translation>云台向左</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="358"/>
+      <source>Gimbal Right</source>
+      <translation>云台向右</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="359"/>
+      <source>Gimbal Center</source>
+      <translation>云台居中</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="360"/>
+      <source>Gimbal Yaw Lock</source>
+      <translation type="unfinished">Gimbal Yaw Lock</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="361"/>
+      <source>Gimbal Yaw Follow</source>
+      <translation type="unfinished">Gimbal Yaw Follow</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="362"/>
+      <source>Emergency Stop</source>
+      <translation>紧急停止</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="363"/>
+      <source>Gripper Close</source>
+      <translation type="unfinished">Gripper Close</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="364"/>
+      <source>Gripper Open</source>
+      <translation type="unfinished">Gripper Open</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="365"/>
+      <source>Landing gear deploy</source>
+      <translation type="unfinished">Landing gear deploy</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="366"/>
+      <source>Landing gear retract</source>
+      <translation type="unfinished">Landing gear retract</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="367"/>
+      <source>Motor Interlock enable</source>
+      <translation type="unfinished">Motor Interlock enable</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="368"/>
+      <source>Motor Interlock disable</source>
+      <translation type="unfinished">Motor Interlock disable</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="347"/>
+      <source>Next Video Stream</source>
+      <translation>下一个视频流</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="348"/>
+      <source>Previous Video Stream</source>
+      <translation>上一个视频流</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="349"/>
+      <source>Next Camera</source>
+      <translation>下一个相机</translation>
+    </message>
+    <message>
+      <location filename="../src/Joystick/Joystick.h" line="350"/>
+      <source>Previous Camera</source>
+      <translation>上一个相机</translation>
+    </message>
+  </context>
+  <context>
+    <name>JoystickConfig</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfig.qml" line="28"/>
+      <source>Joystick</source>
+      <translation>游戏手柄</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfig.qml" line="79"/>
+      <source>General</source>
+      <translation>基本配置</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfig.qml" line="83"/>
+      <source>Button Assigment</source>
+      <translation>按钮分配</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfig.qml" line="86"/>
+      <source>Calibration</source>
+      <translation>校准</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfig.qml" line="90"/>
+      <source>Advanced</source>
+      <translation>高级设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>JoystickConfigAdvanced</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="36"/>
+      <source>Full down stick is zero throttle</source>
+      <translation>摇杆最低位为零油门</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="42"/>
+      <source>Center stick is zero throttle</source>
+      <translation>摇杆中位时为零油门</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="49"/>
+      <source>Spring loaded throttle smoothing</source>
+      <translation>弹簧式平滑控制油门</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="61"/>
+      <source>Allow negative Thrust</source>
+      <translation>允许负推力</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="73"/>
+      <source>Exponential:</source>
+      <translation>指数：</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="93"/>
+      <source>Enable further advanced settings (careful!)</source>
+      <translation>启用更多高级设置 (隐身!)</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="109"/>
+      <source>Axis frequency (Hz):</source>
+      <translation>轴频率 (Hz)：</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="127"/>
+      <source>Button repeat frequency (Hz):</source>
+      <translation>按钮重复频率 (Hz)：</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="145"/>
+      <source>Enable circle correction</source>
+      <translation>启用圆形校正</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="163"/>
+      <source>Deadbands</source>
+      <translation>死区</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="180"/>
+      <source>Deadband can be set during the first </source>
+      <translation>在一开始就可以设置死区 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="181"/>
+      <source>step of calibration by gently wiggling each axis. </source>
+      <translation>通过缓慢摆动每个轴进行校准步骤。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="182"/>
+      <source>Deadband can also be adjusted by clicking and </source>
+      <translation>死区可以通过点击和 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigAdvanced.qml" line="183"/>
+      <source>dragging vertically on the corresponding axis monitor.</source>
+      <translation>在相应的轴监视器上垂直拖动。</translation>
+    </message>
+  </context>
+  <context>
+    <name>JoystickConfigButtons</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="49"/>
+      <source> Multiple buttons that have the same action must be pressed simultaneously to invoke the action.</source>
+      <translation>如果多个按钮绑定了同一个操作，必须同时按下这些按钮才能触发该操作。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="99"/>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="229"/>
+      <source>Repeat</source>
+      <translation>重复</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="129"/>
+      <source>#</source>
+      <translation>#</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="133"/>
+      <source>Function: </source>
+      <translation>函数</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="138"/>
+      <source>Shift Function: </source>
+      <translation>换挡功能： </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="258"/>
+      <source>QGC functions do not support shift actions</source>
+      <translation>QGC 功能不支持组合键切换操作。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="264"/>
+      <source>No firmware support</source>
+      <translation>固件不支持</translation>
+    </message>
+  </context>
+  <context>
+    <name>JoystickConfigCalibration</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigCalibration.qml" line="169"/>
+      <source>Skip</source>
+      <translation>跳过</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigCalibration.qml" line="175"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigCalibration.qml" line="187"/>
+      <source>Next</source>
+      <translation>下一步</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigCalibration.qml" line="187"/>
+      <source>Start</source>
+      <translation>开始</translation>
+    </message>
+  </context>
+  <context>
+    <name>JoystickConfigController</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigController.cc" line="151"/>
+      <source>Detected %1 joystick axes. To operate PX4, you need at least %2 axes.</source>
+      <translation>检测到 %1 轴游戏手柄。要操作 PX4，至少需要 %2 轴。</translation>
+    </message>
+  </context>
+  <context>
+    <name>JoystickConfigGeneral</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="43"/>
+      <source>Enable joystick input</source>
+      <translation>启用游戏手柄输入</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="43"/>
+      <source>Enable not allowed (Calibrate First)</source>
+      <translation>不允许启用（请先校准）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="75"/>
+      <source>Active joystick:</source>
+      <translation>激活游戏手柄</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="87"/>
+      <source>Active joystick name not in combo</source>
+      <translation>现用游戏手柄名称不在组合中</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="105"/>
+      <source>RC Mode:</source>
+      <translation>摇杆模式</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="162"/>
+      <source>Lateral</source>
+      <translation>横向</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="162"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="176"/>
+      <source>Forward</source>
+      <translation>向前</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="176"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="189"/>
+      <source>Yaw</source>
+      <translation>偏航</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/JoystickConfigGeneral.qml" line="202"/>
+      <source>Throttle</source>
+      <translation>油门</translation>
+    </message>
+  </context>
+  <context>
+    <name>JoystickIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/JoystickIndicator.qml" line="35"/>
+      <source>Joystick Status</source>
+      <translation>游戏手柄状态</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/JoystickIndicator.qml" line="40"/>
+      <source>Connected:</source>
+      <translation>已连接：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/JoystickIndicator.qml" line="42"/>
+      <location filename="../src/UI/toolbar/JoystickIndicator.qml" line="47"/>
+      <source>Yes</source>
+      <translation>是</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/JoystickIndicator.qml" line="42"/>
+      <location filename="../src/UI/toolbar/JoystickIndicator.qml" line="47"/>
+      <source>No</source>
+      <translation>否</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/JoystickIndicator.qml" line="45"/>
+      <source>Enabled:</source>
+      <translation>已启用：</translation>
+    </message>
+  </context>
+  <context>
+    <name>KML</name>
+    <message>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="28"/>
+      <source>File not found: %1</source>
+      <translation>找不到文件：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="33"/>
+      <source>Unable to open file: %1 error: $%2</source>
+      <translation>无法打开文件“%1”。错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="40"/>
+      <source>Unable to parse KML file: %1 error: %2 line: %3</source>
+      <translation>无法解析 KML 文件“%1”。第 %3 行发生错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="66"/>
+      <source>No supported type found in KML file.</source>
+      <translation>KML 文件中没有支持的类型。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="82"/>
+      <source>Unable to find Polygon node in KML</source>
+      <translation>在 KML 中找不到 Polygon 节点</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="88"/>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="143"/>
+      <source>Internal error: Unable to find coordinates node in KML</source>
+      <translation>内部错误：在 KML 中找不到 coordinates 节点</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="137"/>
+      <source>Unable to find LineString node in KML</source>
+      <translation>在 KML 中找不到 LineString 节点</translation>
+    </message>
+  </context>
+  <context>
+    <name>KMLHelper</name>
+    <message>
+      <location filename="../src/Utilities/Shape/KMLHelper.cc" line="19"/>
+      <source>KML file load failed. %1</source>
+      <translation>KML 文件加载失败。 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>KMLOrSHPFileDialog</name>
+    <message>
+      <location filename="../src/QmlControls/KMLOrSHPFileDialog.qml" line="19"/>
+      <source>Select File</source>
+      <translation>选择文件</translation>
+    </message>
+  </context>
+  <context>
+    <name>LandingComplexItem</name>
+    <message>
+      <location filename="../src/MissionManager/LandingComplexItem.cc" line="709"/>
+      <source>%1 does not support loading this complex mission item type: %2:%3</source>
+      <translation>%1 不支持加载此复杂任务项类型：%2:%3</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/LandingComplexItem.cc" line="729"/>
+      <source>Fixed Wing Landing Pattern: Setting the loiter and landing altitudes with different settings for altitude relative is no longer supported. Both have been set to relative altitude. Be sure to adjust/check your plan prior to flight.</source>
+      <translation>固定翼着陆航线的盘旋高度和着陆高度已统一设为相对高度。飞行前，请检查并按需调整计划。</translation>
+    </message>
+  </context>
+  <context>
+    <name>LinkInterface</name>
+    <message>
+      <location filename="../src/Comms/LinkInterface.cc" line="139"/>
+      <source>Signing Failure</source>
+      <translation>签名验证失败</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkInterface.cc" line="139"/>
+      <source>Signing signature mismatch</source>
+      <translation>收到的签名与预期不匹配</translation>
+    </message>
+  </context>
+  <context>
+    <name>LinkManager</name>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="268"/>
+      <source>Connect not allowed: %1</source>
+      <translation>不允许连接：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="891"/>
+      <location filename="../src/Comms/LinkManager.cc" line="895"/>
+      <location filename="../src/Comms/LinkManager.cc" line="898"/>
+      <source>%1 on %2 (AutoConnect)</source>
+      <translation>%2上的%1（自动连接）</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="538"/>
+      <source>Shutdown</source>
+      <translation>关机</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="556"/>
+      <source>Serial</source>
+      <translation>串口</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="558"/>
+      <source>UDP</source>
+      <translation>UDP</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="559"/>
+      <source>TCP</source>
+      <translation>TCP</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="561"/>
+      <source>Bluetooth</source>
+      <translation>蓝牙</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="564"/>
+      <source>Mock Link</source>
+      <translation>模拟链接</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="567"/>
+      <source>AirLink</source>
+      <translation>AirLink</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LinkManager.cc" line="569"/>
+      <location filename="../src/Comms/LinkManager.cc" line="733"/>
+      <source>Log Replay</source>
+      <translation>日志回放</translation>
+    </message>
+  </context>
+  <context>
+    <name>LinkSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="192"/>
+      <source>Add</source>
+      <translation>添加</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="178"/>
+      <source>Connect</source>
+      <translation>连接</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="26"/>
+      <source>AutoConnect</source>
+      <translation>自动连接</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="41"/>
+      <source>Pixhawk</source>
+      <translation>Pixhawk</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="41"/>
+      <source>SiK Radio</source>
+      <translation>SiK 数传电台</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="41"/>
+      <source>LibrePilot</source>
+      <translation>LibrePilot</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="41"/>
+      <source>UDP</source>
+      <translation>UDP</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="41"/>
+      <source>Zero-Conf</source>
+      <translation>零配置网络</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="41"/>
+      <source>RTK</source>
+      <translation>RTK</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="53"/>
+      <source>NMEA GPS</source>
+      <translation>NMEA GPS</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="58"/>
+      <source>Device</source>
+      <translation>设备</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="71"/>
+      <source>Disabled</source>
+      <translation>禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="72"/>
+      <source>UDP Port</source>
+      <translation>UDP 端口</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="75"/>
+      <source>Serial &lt;none available&gt;</source>
+      <translation>无可用串口</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="91"/>
+      <source>Baudrate</source>
+      <translation>波特率</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="108"/>
+      <source>NMEA stream UDP port</source>
+      <translation>NMEA 数据流 UDP 端口</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="114"/>
+      <source>Links</source>
+      <translation>通信链路</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="169"/>
+      <source>Delete Link</source>
+      <translation>删除链路</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="170"/>
+      <source>Are you sure you want to delete &apos;%1&apos;?</source>
+      <translation>确定删除“%1”？</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="178"/>
+      <source>Disconnect</source>
+      <translation>断开连接</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="191"/>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="205"/>
+      <source>Add New Link</source>
+      <translation>添加链路</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="205"/>
+      <source>Edit Link</source>
+      <translation>编辑链路</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="233"/>
+      <source>Name</source>
+      <translation>名称</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="238"/>
+      <source>Enter name</source>
+      <translation>输入名称</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="244"/>
+      <source>Automatically Connect on Start</source>
+      <translation>开始时自动连接</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="251"/>
+      <source>High Latency</source>
+      <translation>高延迟</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LinkSettings.qml" line="257"/>
+      <source>Type</source>
+      <translation>类型</translation>
+    </message>
+  </context>
+  <context>
+    <name>LogDownloadController</name>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadController.cc" line="191"/>
+      <source>Available</source>
+      <translation>可用</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadController.cc" line="495"/>
+      <source>Canceled</source>
+      <translation>已取消</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadController.cc" line="124"/>
+      <location filename="../src/AnalyzeView/LogDownloadController.cc" line="301"/>
+      <source>Error</source>
+      <translation>错误</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadController.cc" line="282"/>
+      <source>Downloaded</source>
+      <translation>已下载 </translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadController.cc" line="77"/>
+      <source>Waiting</source>
+      <translation>等待中</translation>
+    </message>
+  </context>
+  <context>
+    <name>LogDownloadPage</name>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="23"/>
+      <source>Log Download allows you to download binary log files from your vehicle. Click Refresh to get list of available logs.</source>
+      <translation>日志下载功能，可以让你从飞机上下载二进制日志文件。点击刷新查看可用日志列表。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="63"/>
+      <source>Id</source>
+      <translation>ID</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="71"/>
+      <source>Date</source>
+      <translation>日期</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="83"/>
+      <source>Date Unknown</source>
+      <translation>日期未知</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="91"/>
+      <source>Size</source>
+      <translation>大小</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="99"/>
+      <source>Status</source>
+      <translation>状态</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="117"/>
+      <source>Refresh</source>
+      <translation>刷新</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="121"/>
+      <source>Log Refresh</source>
+      <translation>日志刷新</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="121"/>
+      <source>You must be connected to a vehicle in order to download logs.</source>
+      <translation>您必须先连接飞机才能下载日志。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="132"/>
+      <source>Download</source>
+      <translation>下载</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="144"/>
+      <source>Log Download</source>
+      <translation>日志下载</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="144"/>
+      <source>You must select at least one log file to download.</source>
+      <translation>请至少选择一个要下载的日志文件。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="153"/>
+      <source>Select save directory</source>
+      <translation>选择存诸目录</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="171"/>
+      <source>Erase All</source>
+      <translation>擦除全部</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="173"/>
+      <source>Delete All Log Files</source>
+      <translation>删除所有日志文件</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="174"/>
+      <source>All log files will be erased permanently. Is this really what you want?</source>
+      <translation>所有日志文件将被永久擦除。您确定要继续执行吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="182"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+  </context>
+  <context>
+    <name>LogReplayConfiguration</name>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.h" line="42"/>
+      <source>Log Replay Link Settings</source>
+      <translation>日志回放链路设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>LogReplayLink</name>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.cc" line="455"/>
+      <source>Log Replay Link Error</source>
+      <translation>日志回放链路错误</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.cc" line="455"/>
+      <source>Link: %1, %2.</source>
+      <translation>链路：%1，%2。</translation>
+    </message>
+  </context>
+  <context>
+    <name>LogReplaySettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/LogReplaySettings.qml" line="25"/>
+      <source>Log File</source>
+      <translation>日志文件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LogReplaySettings.qml" line="34"/>
+      <source>Browse</source>
+      <translation>浏览</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LogReplaySettings.qml" line="40"/>
+      <source>Select Telemetery Log</source>
+      <translation>选择遥测日志</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LogReplaySettings.qml" line="41"/>
+      <source>Telemetry Logs (*.%1)</source>
+      <translation>遥测日志 (*.%1)</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/LogReplaySettings.qml" line="41"/>
+      <source>All Files (*)</source>
+      <translation>所有文件 (*)</translation>
+    </message>
+  </context>
+  <context>
+    <name>LogReplayStatusBar</name>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="19"/>
+      <source>Log Replay</source>
+      <translation>日志回显</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="19"/>
+      <source>You must close all connections prior to replaying a log.</source>
+      <translation>回放日志前必须关闭所有连接。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="30"/>
+      <source>Select Telemetery Log</source>
+      <translation>选择远程日志</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="31"/>
+      <source>Telemetry Logs (*.%1)</source>
+      <translation>远程日志 (*.%1)</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="31"/>
+      <source>All Files (*)</source>
+      <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="58"/>
+      <source>Pause</source>
+      <translation>暂停</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="58"/>
+      <source>Play</source>
+      <translation>播放</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="106"/>
+      <source>Load Telemetry Log</source>
+      <translation>加载数传日志文件</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/LogReplayStatusBar.qml" line="112"/>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </message>
+  </context>
+  <context>
+    <name>LogReplayWorker</name>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.cc" line="117"/>
+      <source>You must close all connections prior to replaying a log.</source>
+      <translation>回放日志前，必须断开所有连接。</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.cc" line="152"/>
+      <source>Connect not allowed during Flight Data replay.</source>
+      <translation>飞行数据回放期间无法连接。</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.cc" line="197"/>
+      <location filename="../src/Comms/LogReplayLink.cc" line="209"/>
+      <source>Unable to seek to new position</source>
+      <translation>无法跳转到新位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.cc" line="272"/>
+      <source>Attempt to load new log while log being played</source>
+      <translation>当前日志正在回放，无法加载新日志。</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.cc" line="279"/>
+      <source>Unable to open log file: &apos;%1&apos;, error: %2</source>
+      <translation>无法打开日志文件“%1”。错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/LogReplayLink.cc" line="291"/>
+      <source>The log file &apos;%1&apos; is corrupt or empty.</source>
+      <translation>日志文件“%1”已损坏或为空。</translation>
+    </message>
+  </context>
+  <context>
+    <name>MAVLink SYS_STATUS_SENSOR value</name>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="271"/>
+      <source>Gyro</source>
+      <translation>陀螺仪</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="272"/>
+      <source>Accelerometer</source>
+      <translation>加速度计</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="273"/>
+      <source>Magnetometer</source>
+      <translation>磁力计</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="274"/>
+      <source>Absolute pressure</source>
+      <translation>绝对压力</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="275"/>
+      <source>Differential pressure</source>
+      <translation>差压</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="276"/>
+      <source>GPS</source>
+      <translation>GPS</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="277"/>
+      <source>Optical flow</source>
+      <translation>光流</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="278"/>
+      <source>Computer vision position</source>
+      <translation>视觉定位</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="279"/>
+      <source>Laser based position</source>
+      <translation>激光定位</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="280"/>
+      <source>External ground truth</source>
+      <translation>外部位置真值</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="281"/>
+      <source>Angular rate control</source>
+      <translation>角速度控制</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="282"/>
+      <source>Attitude stabilization</source>
+      <translation>姿态稳定</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="283"/>
+      <source>Yaw position</source>
+      <translation>偏航位置</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="284"/>
+      <source>Z/altitude control</source>
+      <translation>Z 轴高度控制</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="285"/>
+      <source>X/Y position control</source>
+      <translation>X/Y 轴位置控制</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="286"/>
+      <source>Motor outputs / control</source>
+      <translation>电机输出与控制</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="287"/>
+      <source>RC receiver</source>
+      <translation>遥控接收机</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="288"/>
+      <source>Gyro 2</source>
+      <translation>陀螺仪 2</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="289"/>
+      <source>Accelerometer 2</source>
+      <translation>加速度计 2</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="290"/>
+      <source>Magnetometer 2</source>
+      <translation>磁力计 2</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="291"/>
+      <source>GeoFence</source>
+      <translation>地理围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="292"/>
+      <source>AHRS</source>
+      <translation>姿态航向参考系统（AHRS）</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="293"/>
+      <source>Terrain</source>
+      <translation>地形</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="294"/>
+      <source>Motors reversed</source>
+      <translation>电机反转</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="295"/>
+      <source>Logging</source>
+      <translation>日志记录</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="296"/>
+      <source>Battery</source>
+      <translation>电池</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="297"/>
+      <source>Proximity</source>
+      <translation>近距探测</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="298"/>
+      <source>Satellite Communication</source>
+      <translation>卫星通信</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="299"/>
+      <source>Pre-Arm Check</source>
+      <translation>解锁前检查</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="300"/>
+      <source>Avoidance/collision prevention</source>
+      <translation>避障与防撞</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="301"/>
+      <source>Propulsion</source>
+      <translation>推进系统</translation>
+    </message>
+  </context>
+  <context>
+    <name>MAVLink unknown SYS_STATUS_SENSOR value</name>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="313"/>
+      <source>Unknown sensor</source>
+      <translation>未知传感器</translation>
+    </message>
+  </context>
+  <context>
+    <name>MAVLinkChart</name>
+    <message>
+      <location filename="../src/QmlControls/MAVLinkChart.qml" line="91"/>
+      <source>Scale:</source>
+      <translation>缩放：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MAVLinkChart.qml" line="104"/>
+      <source>Range:</source>
+      <translation>范围：</translation>
+    </message>
+  </context>
+  <context>
+    <name>MAVLinkConsolePage</name>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkConsolePage.qml" line="22"/>
+      <source>Provides a connection to the vehicle&apos;s system shell.</source>
+      <translation>连接飞行器的系统终端。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkConsolePage.qml" line="247"/>
+      <source>Enter Commands here...</source>
+      <translation>输入命令…</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkConsolePage.qml" line="260"/>
+      <source>Send</source>
+      <translation>发送</translation>
+    </message>
+  </context>
+  <context>
+    <name>MAVLinkInspectorController</name>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="64"/>
+      <source>5 Sec</source>
+      <translation>5 秒</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="65"/>
+      <source>10 Sec</source>
+      <translation>10 秒</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="66"/>
+      <source>30 Sec</source>
+      <translation>30 秒</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="67"/>
+      <source>60 Sec</source>
+      <translation>60 秒</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="70"/>
+      <source>Auto</source>
+      <translation>自动</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="71"/>
+      <source>10,000</source>
+      <translation>10,000</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="72"/>
+      <source>1,000</source>
+      <translation>1,000</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="73"/>
+      <source>100</source>
+      <translation>100</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="74"/>
+      <source>10</source>
+      <translation>10</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="75"/>
+      <source>1</source>
+      <translation>1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="76"/>
+      <source>0.1</source>
+      <translation>0.1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="77"/>
+      <source>0.01</source>
+      <translation>0.01</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="78"/>
+      <source>0.001</source>
+      <translation>0.001</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="79"/>
+      <source>0.0001</source>
+      <translation>0.0001</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="169"/>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="195"/>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorController.cc" line="211"/>
+      <source>System %1</source>
+      <translation>系统 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>MAVLinkInspectorPage</name>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="79"/>
+      <source>Inspect real time MAVLink messages.</source>
+      <translation>查看实时 MAVLink 消息。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="176"/>
+      <source>Message:</source>
+      <translation>信息：</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="184"/>
+      <source>Component:</source>
+      <translation>组件：</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="187"/>
+      <source>Count:</source>
+      <translation>计数：</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="190"/>
+      <source>Actual Rate:</source>
+      <translation>实际频率：</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="191"/>
+      <source>Hz</source>
+      <translation>Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="193"/>
+      <source>Set Rate:</source>
+      <translation>设置频率：</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="199"/>
+      <source>Disabled</source>
+      <translation>禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="200"/>
+      <source>Default</source>
+      <translation>默认</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="201"/>
+      <source>1Hz</source>
+      <translation>1 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="202"/>
+      <source>2Hz</source>
+      <translation>2 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="203"/>
+      <source>3Hz</source>
+      <translation>3 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="204"/>
+      <source>4Hz</source>
+      <translation>4 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="205"/>
+      <source>5Hz</source>
+      <translation>5 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="206"/>
+      <source>6Hz</source>
+      <translation>6 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="207"/>
+      <source>7Hz</source>
+      <translation>7 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="208"/>
+      <source>8Hz</source>
+      <translation>8 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="209"/>
+      <source>9Hz</source>
+      <translation>9 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="210"/>
+      <source>10Hz</source>
+      <translation>10 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="211"/>
+      <source>25Hz</source>
+      <translation>25 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="212"/>
+      <source>50Hz</source>
+      <translation>50 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="213"/>
+      <source>100Hz</source>
+      <translation>100 Hz</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="244"/>
+      <source>Name</source>
+      <translation>名称</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="247"/>
+      <source>Value</source>
+      <translation>值</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="250"/>
+      <source>Type</source>
+      <translation>类型</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="253"/>
+      <source>Plot 1</source>
+      <translation>绘制1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkInspectorPage.qml" line="256"/>
+      <source>Plot 2</source>
+      <translation>绘制2
+</translation>
+    </message>
+  </context>
+  <context>
+    <name>MAVLinkProtocol</name>
+    <message>
+      <location filename="../src/Comms/MAVLinkProtocol.cc" line="415"/>
+      <source>Unable to save telemetry log. Error copying telemetry to &apos;%1&apos;: &apos;%2&apos;.</source>
+      <translation>无法保存遥测日志。将日志复制到“%1”时发生错误：“%2”。</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/MAVLinkProtocol.cc" line="427"/>
+      <source>Unable to save telemetry log. Application save directory is not set.</source>
+      <translation>无法保存遥测日志。尚未设置应用保存目录。</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/MAVLinkProtocol.cc" line="434"/>
+      <source>Unable to save telemetry log. Telemetry save directory &quot;%1&quot; does not exist.</source>
+      <translation>无法保存遥测日志。遥测保存目录“%1”不存在。</translation>
+    </message>
+  </context>
+  <context>
+    <name>MainStatusIndicator</name>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="46"/>
+      <source>Ready To Fly</source>
+      <translation>准备就绪</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="47"/>
+      <source>Not Ready</source>
+      <translation>尚未就绪</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="49"/>
+      <source>Armed</source>
+      <translation>已解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="50"/>
+      <source>Flying</source>
+      <translation>飞行中</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="51"/>
+      <source>Landing</source>
+      <translation>着陆中</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="153"/>
+      <source>FW(vtol)</source>
+      <translation>固定翼（VTOL）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="153"/>
+      <source>MR(vtol)</source>
+      <translation>多旋翼（VTOL）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="228"/>
+      <source>Sensor Status</source>
+      <translation>传感器状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="194"/>
+      <source>Disarm</source>
+      <translation>上锁</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="45"/>
+      <source>Comms Lost</source>
+      <translation>通信中断</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="48"/>
+      <source>Disconnected - Click to manually connect</source>
+      <translation>未连接，点击可手动连接</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="194"/>
+      <source>Force Arm</source>
+      <translation>强制解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="194"/>
+      <source>Arm</source>
+      <translation>解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="218"/>
+      <source>Vehicle Messages</source>
+      <translation>飞行器消息</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="251"/>
+      <source>Overall Status</source>
+      <translation>总体状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="326"/>
+      <source>Edit Parameter</source>
+      <translation>编辑参数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="360"/>
+      <source>Vehicle Parameters</source>
+      <translation>飞行器参数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="362"/>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="371"/>
+      <source>Configure</source>
+      <translation>配置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="369"/>
+      <source>Vehicle Configuration</source>
+      <translation>飞行器配置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="388"/>
+      <source>Transition to Multi-Rotor</source>
+      <translation>切换到多旋翼模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicator.qml" line="388"/>
+      <source>Transition to Fixed Wing</source>
+      <translation>切换到固定翼模式</translation>
+    </message>
+  </context>
+  <context>
+    <name>MainStatusIndicatorOfflinePage</name>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="43"/>
+      <source>Select Link to Connect</source>
+      <translation>选择要连接的链路</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="46"/>
+      <source>No Links Configured</source>
+      <translation>尚未配置链路</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="55"/>
+      <source>Connected</source>
+      <translation>已连接</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="75"/>
+      <source>Communication Links</source>
+      <translation>通信链路</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="76"/>
+      <source>Configure</source>
+      <translation>配置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="79"/>
+      <source>Comm Links</source>
+      <translation>通信链路</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="86"/>
+      <source>AutoConnect</source>
+      <translation>自动连接</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="101"/>
+      <source>Pixhawk</source>
+      <translation>Pixhawk</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="101"/>
+      <source>SiK Radio</source>
+      <translation>SiK 数传电台</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="101"/>
+      <source>LibrePilot</source>
+      <translation>LibrePilot</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="101"/>
+      <source>UDP</source>
+      <translation>UDP</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="101"/>
+      <source>Zero-Conf</source>
+      <translation>零配置网络</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MainStatusIndicatorOfflinePage.qml" line="101"/>
+      <source>RTK</source>
+      <translation>RTK</translation>
+    </message>
+  </context>
+  <context>
+    <name>MainWindow</name>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="143"/>
+      <location filename="../src/UI/MainWindow.qml" line="367"/>
+      <source>Analyze Tools</source>
+      <translation>分析工具</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="147"/>
+      <location filename="../src/UI/MainWindow.qml" line="382"/>
+      <source>Vehicle Configuration</source>
+      <translation>飞行器配置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="164"/>
+      <location filename="../src/UI/MainWindow.qml" line="396"/>
+      <source>Application Settings</source>
+      <translation>应用设置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="226"/>
+      <location filename="../src/UI/MainWindow.qml" line="412"/>
+      <source>Close %1</source>
+      <translation>关闭 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="231"/>
+      <source>You have a mission edit in progress which has not been saved/sent. If you close you will lose changes. Are you sure you want to close?</source>
+      <translation>当前任务有未保存或未发送的更改，关闭后这些更改将丢失。确定关闭吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="244"/>
+      <source>You have pending parameter updates to a vehicle. If you close you will lose changes. Are you sure you want to close?</source>
+      <translation>仍有飞行器参数等待更新，关闭后这些更改将丢失。确定关闭吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="256"/>
+      <source>There are still active connections to vehicles. Are you sure you want to exit?</source>
+      <translation>仍有飞行器处于连接状态。确定退出吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="295"/>
+      <source>Debug Touch Areas</source>
+      <translation>调试触控区域</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="296"/>
+      <source>Touch Area display toggled</source>
+      <translation>已切换触控区域显示</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="302"/>
+      <location filename="../src/UI/MainWindow.qml" line="314"/>
+      <source>Advanced Mode</source>
+      <translation>高级模式</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="315"/>
+      <source>Turn off Advanced Mode?</source>
+      <translation>关闭高级模式？</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="353"/>
+      <source>Plan Flight</source>
+      <translation>规划飞行</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="429"/>
+      <source>%1 Version</source>
+      <translation>%1 版本</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="519"/>
+      <source>Exit</source>
+      <translation>退出</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="600"/>
+      <source>Vehicle Error</source>
+      <translation>飞行器错误</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/MainWindow.qml" line="624"/>
+      <source>Additional errors received</source>
+      <translation>收到其他错误</translation>
+    </message>
+  </context>
+  <context>
+    <name>MapScale</name>
+    <message>
+      <location filename="../src/FlightMap/MapScale.qml" line="46"/>
+      <source> km</source>
+      <translation> 千米</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapScale.qml" line="48"/>
+      <source> m</source>
+      <translation> 米</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapScale.qml" line="59"/>
+      <source> mile</source>
+      <translation>英里</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapScale.qml" line="61"/>
+      <source> miles</source>
+      <translation>英里</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapScale.qml" line="64"/>
+      <source> ft</source>
+      <translation> 英尺</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapScale.qml" line="207"/>
+      <source>+</source>
+      <translation>+</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapScale.qml" line="220"/>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+  </context>
+  <context>
+    <name>MapSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="62"/>
+      <source>Provider</source>
+      <translation>地图提供商</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="78"/>
+      <source>Type</source>
+      <translation>地图类型</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="91"/>
+      <source>Elevation Provider</source>
+      <translation>高程数据提供商</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="106"/>
+      <source>Offline Maps</source>
+      <translation>离线地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="107"/>
+      <source>Download map tiles for use when offline</source>
+      <translation>下载地图瓦片以便离线使用</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="120"/>
+      <source>Add New Set</source>
+      <translation>添加瓦片集</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="121"/>
+      <source>Add</source>
+      <translation>添加</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="127"/>
+      <source>Import Map Tiles</source>
+      <translation>导入地图瓦片</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="128"/>
+      <source>Import</source>
+      <translation>导入</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="138"/>
+      <source>Export Map Tiles</source>
+      <translation>导出地图瓦片</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="139"/>
+      <source>Export</source>
+      <translation>导出</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="151"/>
+      <source>Exporting</source>
+      <translation>正在导出</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="151"/>
+      <source>Importing</source>
+      <translation>正在导入</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="165"/>
+      <source>Tokens</source>
+      <translation>访问令牌</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="166"/>
+      <source>Allows access to additional providers</source>
+      <translation>可用于访问更多地图提供商</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="170"/>
+      <source>Mapbox</source>
+      <translation>Mapbox</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="176"/>
+      <source>Esri</source>
+      <translation>Esri</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="182"/>
+      <source>VWorld</source>
+      <translation>VWorld</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="189"/>
+      <source>Mapbox Login</source>
+      <translation>Mapbox 账户</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="193"/>
+      <source>Account</source>
+      <translation>账户</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="199"/>
+      <source>Map Style</source>
+      <translation>地图样式</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="206"/>
+      <source>Custom Map URL</source>
+      <translation>自定义地图 URL</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="207"/>
+      <source>URL with {x} {y} {z} or {zoom} substitutions</source>
+      <translation>URL 支持使用 {x}、{y}、{z} 或 {zoom} 占位符</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="211"/>
+      <source>Server URL</source>
+      <translation>服务器 URL</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="218"/>
+      <source>Tile Cache</source>
+      <translation>瓦片缓存</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="232"/>
+      <source>Tile Sets (*.%1)</source>
+      <translation>瓦片集 (*.%1)</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="250"/>
+      <source>Export Selected Tile Sets</source>
+      <translation>导出所选瓦片集</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="255"/>
+      <source>Export Tiles</source>
+      <translation>导出瓦片</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="279"/>
+      <source>Import TileSets</source>
+      <translation>导入瓦片集</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="284"/>
+      <source>Import Tiles</source>
+      <translation>导入瓦片</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="292"/>
+      <source>Append to existing sets</source>
+      <translation>追加到现有瓦片集</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="297"/>
+      <source>Replace existing sets</source>
+      <translation>替换现有瓦片集</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="309"/>
+      <source>Error Message</source>
+      <translation>错误信息</translation>
+    </message>
+  </context>
+  <context>
+    <name>MavlinkActionManager</name>
+    <message>
+      <location filename="../src/QmlControls/MavlinkActionManager.cc" line="82"/>
+      <source>Failed to load custom actions file: `%1` error: `%2`</source>
+      <translation>无法加载自定义操作文件“%1”。错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MavlinkActionManager.cc" line="90"/>
+      <location filename="../src/QmlControls/MavlinkActionManager.cc" line="119"/>
+      <source>Custom actions file - incorrect format: %1</source>
+      <translation>自定义操作文件格式错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MavlinkActionManager.cc" line="97"/>
+      <source>Custom actions file - incorrect format: JsonValue not an object</source>
+      <translation>自定义操作文件格式错误：JsonValue 不是对象。</translation>
+    </message>
+  </context>
+  <context>
+    <name>MavlinkActionsSettings</name>
+    <message>
+      <location filename="../src/Settings/MavlinkActionsSettings.cc" line="29"/>
+      <source>Support for Fly View custom actions has changed. The location of the files has changed. You will need to setup up your settings again from Fly View Settings.</source>
+      <translation>飞行视图自定义操作的文件位置已更改。请在飞行视图设置中重新配置。</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/MavlinkActionsSettings.cc" line="35"/>
+      <source>Support for Joystick custom actions has changed. The format and location of the files has changed. New setting is available from Fly View Settings. File format is documented in user guide. Delete the %1 file to disable this warning</source>
+      <translation>摇杆自定义操作的文件格式和位置已更改。请在飞行视图设置中重新配置。文件格式详见用户指南。删除文件“%1”可关闭此提示。</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionCommandDialog</name>
+    <message>
+      <location filename="../src/QmlControls/MissionCommandDialog.qml" line="23"/>
+      <source>Select Mission Command</source>
+      <translation>选择任务指令</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionCommandDialog.qml" line="36"/>
+      <source>Category:</source>
+      <translation>类别：</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionCommandTree</name>
+    <message>
+      <location filename="../src/MissionManager/MissionCommandTree.h" line="93"/>
+      <source>All commands</source>
+      <translation>所有命令</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionController</name>
+    <message>
+      <location filename="../src/MissionManager/MissionController.cc" line="793"/>
+      <source>Mission item %1 is not an object</source>
+      <translation>任务项 %1 不是对象</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionController.cc" line="879"/>
+      <source>Unsupported complex item type: %1</source>
+      <translation>不支持的复杂项类型：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionController.cc" line="882"/>
+      <source>Unknown item type: %1</source>
+      <translation>未知项目类型：“%1”</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionController.cc" line="905"/>
+      <source>Could not find doJumpId: %1</source>
+      <translation>找不到跳转点id（doJumpId）：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionController.cc" line="978"/>
+      <source>The mission file is corrupted.</source>
+      <translation>任务文件已损坏。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionController.cc" line="983"/>
+      <source>The mission file is not compatible with this version of %1.</source>
+      <translation>任务文件与此版本（%1）不兼容。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionController.cc" line="1031"/>
+      <location filename="../src/MissionManager/MissionController.cc" line="1046"/>
+      <location filename="../src/MissionManager/MissionController.cc" line="1070"/>
+      <source>Mission: %1</source>
+      <translation>任务： %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionItem</name>
+    <message>
+      <location filename="../src/MissionManager/MissionItem.cc" line="270"/>
+      <source>Type found: %1 must be: %2</source>
+      <translation>找到的类型：%1 必须为：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionItem.cc" line="276"/>
+      <source>%1 key must contains 7 values</source>
+      <translation>%1 键必须包含7个值</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionItem.cc" line="282"/>
+      <source>Param %1 incorrect type %2, must be double or null</source>
+      <translation>参数 %1 不正确的类型 %2，必须为双精度或null</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionItemEditor</name>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="102"/>
+      <source>?</source>
+      <extracomment>Indicator in Plan view to show mission item is not ready for save/send</extracomment>
+      <translation>?</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="196"/>
+      <source>Move to vehicle position</source>
+      <translation>移动到飞机位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="209"/>
+      <source>Move to previous item position</source>
+      <translation>移动到上一个项目位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="219"/>
+      <source>Edit position...</source>
+      <translation>编辑位置...</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="235"/>
+      <source>Show all values</source>
+      <translation>显示所有值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="245"/>
+      <source>Mission Edit</source>
+      <translation>任务编辑</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="245"/>
+      <source>You have made changes to the mission item which cannot be shown in Simple Mode</source>
+      <translation>您已经对某些任务项目进行了修改，它们无法在简单模式下显示。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="258"/>
+      <source>Item #%1</source>
+      <translation>任务项 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionItemStatus</name>
+    <message>
+      <location filename="../src/QmlControls/MissionItemStatus.qml" line="46"/>
+      <source>Terrain Altitude</source>
+      <translation>地形高度</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionManager</name>
+    <message>
+      <location filename="../src/MissionManager/MissionManager.cc" line="112"/>
+      <source>Unable to generate resume mission due to MAV_CMD_DO_JUMP command.</source>
+      <translation>由于 MAV_CMD_DO_JUMP 命令，无法生成恢复任务。</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionSettingsEditor</name>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="42"/>
+      <source>Firmware</source>
+      <translation>固件</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="43"/>
+      <source>Vehicle</source>
+      <translation>飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="131"/>
+      <source>Flight speed</source>
+      <translation>飞行速度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="158"/>
+      <source>Above camera commands will take affect immediately upon mission start.</source>
+      <translation>以上相机指令将在任务开始时立即生效。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="251"/>
+      <source>Launch Position</source>
+      <translation>起飞位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="287"/>
+      <source>Set To Map Center</source>
+      <translation>设置到地图中心</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="169"/>
+      <source>Vehicle Info</source>
+      <translation>飞机信息</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="68"/>
+      <source>All Altitudes</source>
+      <translation>所有高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="115"/>
+      <source>Initial Waypoint Alt</source>
+      <translation>首个航点高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="220"/>
+      <source>The following speed values are used to calculate total mission time. They do not affect the flight speed for the mission.</source>
+      <translation>以下速度用于估算任务总时长，飞行器仍按任务中的速度飞行。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="225"/>
+      <source>Cruise speed</source>
+      <translation>巡航速度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="236"/>
+      <source>Hover speed</source>
+      <translation>悬停速度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="270"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="282"/>
+      <source>Actual position set by vehicle at flight time.</source>
+      <translation>飞机在起飞时设定的实际位置。</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionSettingsItem</name>
+    <message>
+      <location filename="../src/MissionManager/MissionSettingsItem.cc" line="287"/>
+      <source>L</source>
+      <translation>L</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionSettingsItem.cc" line="287"/>
+      <source>Launch</source>
+      <translation>起飞点</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionSettingsItem.h" line="75"/>
+      <location filename="../src/MissionManager/MissionSettingsItem.h" line="76"/>
+      <source>Mission Start</source>
+      <translation>任务起点</translation>
+    </message>
+  </context>
+  <context>
+    <name>Mixer::ChannelConfigInstanceVirtualAxis</name>
+    <message>
+      <location filename="../src/Vehicle/Actuators/Mixer.cc" line="111"/>
+      <source>Custom</source>
+      <translation>自定义</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/Mixer.cc" line="111"/>
+      <source>Upwards</source>
+      <translation>向上</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/Mixer.cc" line="111"/>
+      <source>Downwards</source>
+      <translation>向下</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/Mixer.cc" line="111"/>
+      <source>Forwards</source>
+      <translation>向前</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/Mixer.cc" line="111"/>
+      <source>Backwards</source>
+      <translation>向后</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/Mixer.cc" line="112"/>
+      <source>Leftwards</source>
+      <translation>向左</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/Mixer.cc" line="112"/>
+      <source>Rightwards</source>
+      <translation>向右</translation>
+    </message>
+  </context>
+  <context>
+    <name>Mixer::Mixers</name>
+    <message>
+      <location filename="../src/Vehicle/Actuators/Mixer.cc" line="489"/>
+      <source>Axis</source>
+      <translation>轴</translation>
+    </message>
+  </context>
+  <context>
+    <name>MockConfiguration</name>
+    <message>
+      <location filename="../src/Comms/MockLink/MockConfiguration.h" line="37"/>
+      <source>Mock Link Settings</source>
+      <translation>模拟连接设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>MockLink</name>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLink.qml" line="43"/>
+      <source>Send status text + voice</source>
+      <translation>发送状态文本和语音</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLink.qml" line="46"/>
+      <source>PX4 Vehicle</source>
+      <translation>PX4 飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLink.qml" line="51"/>
+      <source>APM ArduCopter Vehicle</source>
+      <translation>APM ArduCopter 飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLink.qml" line="57"/>
+      <source>APM ArduPlane Vehicle</source>
+      <translation>APM ArduPlane 飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLink.qml" line="63"/>
+      <source>APM ArduSub Vehicle</source>
+      <translation>APM ArduSub 潜航器</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLink.qml" line="69"/>
+      <source>APM ArduRover Vehicle</source>
+      <translation>APM ArduRover 无人车</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLink.qml" line="75"/>
+      <source>Generic Vehicle</source>
+      <translation>通用载具</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLink.qml" line="80"/>
+      <source>Stop One MockLink</source>
+      <translation>停止一个模拟链路</translation>
+    </message>
+  </context>
+  <context>
+    <name>MockLinkSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="73"/>
+      <source>Send Status Text and Voice</source>
+      <translation>发送状态文本和语音</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="80"/>
+      <source>Increment Vehicle Id</source>
+      <translation>递增飞行器 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="84"/>
+      <source>Firmware</source>
+      <translation>固件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="88"/>
+      <source>PX4 Pro</source>
+      <translation>PX4 Pro</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="88"/>
+      <source>ArduPilot</source>
+      <translation>ArduPilot</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="88"/>
+      <source>Generic MAVLink</source>
+      <translation>通用 MAVLink</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="94"/>
+      <source>Vehicle Type</source>
+      <translation>飞行器类型</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="100"/>
+      <source>ArduCopter</source>
+      <translation>ArduCopter</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MockLinkSettings.qml" line="100"/>
+      <source>ArduPlane</source>
+      <translation>ArduPlane</translation>
+    </message>
+  </context>
+  <context>
+    <name>MotorAssignment</name>
+    <message>
+      <location filename="../src/Vehicle/Actuators/MotorAssignment.cc" line="75"/>
+      <source>&lt;br /&gt;No motors are assigned yet.
+By saying yes, all motors will be assigned to the first %1 channels of the selected output (%2)
+ (you can also first assign all motors, then start the identification).&lt;br /&gt;</source>
+      <translation>&lt;br /&gt;尚未分配电机。
+选择“是”会将所有电机分配至所选输出（%2）的前 %1 个通道。
+（也可先分配所有电机，再开始识别。）&lt;br /&gt;</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/MotorAssignment.cc" line="82"/>
+      <source>&lt;br /&gt;Motors are currently assigned to a different output.
+By saying yes, all motors will be reassigned to the first %1 channels of the selected output (%2).&lt;br /&gt;</source>
+      <translation>&lt;br /&gt;电机目前分配在其他输出上。
+选择“是”会将所有电机重新分配至所选输出（%2）的前 %1 个通道。&lt;br /&gt;</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/MotorAssignment.cc" line="88"/>
+      <source>Not all motors are assigned yet. Either clear all existing assignments or assign all motors to an output.</source>
+      <translation>部分电机尚未分配。请清除现有分配，或为所有电机分配输出通道。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/MotorAssignment.cc" line="93"/>
+      <source>This will automatically spin individual motors at 15% thrust.&lt;br /&gt;&lt;br /&gt;
+&lt;b&gt;Warning: Only proceed if you removed all propellers&lt;/b&gt;.&lt;br /&gt;
+%1
+&lt;br /&gt;
+The procedure is as following:&lt;br /&gt;
+- After confirming, the first motor starts to spin for 0.5 seconds.&lt;br /&gt;
+- Then click on the motor that was spinning.&lt;br /&gt;
+- The above steps are repeated for all motors.&lt;br /&gt;
+- The motor output functions will automatically be reassigned by the selected order.&lt;br /&gt;
+&lt;br /&gt;
+Do you wish to proceed?</source>
+      <translation>此操作会让电机逐一以 15% 推力转动。&lt;br /&gt;&lt;br /&gt;
+&lt;b&gt;警告：仅在已拆除全部螺旋桨后继续&lt;/b&gt;。&lt;br /&gt;
+%1
+&lt;br /&gt;
+步骤如下：&lt;br /&gt;
+- 确认后，第一台电机将转动 0.5 秒。&lt;br /&gt;
+- 然后点击刚才转动的电机。&lt;br /&gt;
+- 对所有电机重复上述步骤。&lt;br /&gt;
+- 电机输出功能将按选择顺序自动重新分配。&lt;br /&gt;
+&lt;br /&gt;
+确定继续吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Actuators/MotorAssignment.cc" line="211"/>
+      <source>Actuator test command failed</source>
+      <translation>执行器测试指令失败</translation>
+    </message>
+  </context>
+  <context>
+    <name>MotorComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.qml" line="50"/>
+      <source>Warning: Unable to determine motor count</source>
+      <translation>警告：无法确定电机计数</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.qml" line="63"/>
+      <source>Throttle</source>
+      <translation>油门</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.qml" line="68"/>
+      <source>%</source>
+      <translation>%</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.qml" line="76"/>
+      <source>Make sure you remove all props.</source>
+      <translation>请确认已拆除全部螺旋桨。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.qml" line="100"/>
+      <source>All</source>
+      <translation>全部</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.qml" line="110"/>
+      <source>Stop</source>
+      <translation>停止</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.qml" line="134"/>
+      <source>Careful : Motors are enabled</source>
+      <translation>警告：电机已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.qml" line="134"/>
+      <source>Propellers are removed - Enable slider and motors</source>
+      <translation>已拆除螺旋桨，启用滑块和电机</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.cc" line="14"/>
+      <source>Motors</source>
+      <translation>电机</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/MotorComponent.h" line="23"/>
+      <source>Motors Setup is used to manually test motor control and direction.</source>
+      <translation>电机设置，用于手动测试电机的控制和方向。</translation>
+    </message>
+  </context>
+  <context>
+    <name>MultiRotorChecklist</name>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="25"/>
+      <source>Multirotor Initial Checks</source>
+      <translation>多旋翼初始检查</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="28"/>
+      <source>Hardware</source>
+      <translation>硬件</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="29"/>
+      <source>Props mounted and secured?</source>
+      <translation>螺旋桨已安装和安全?</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="50"/>
+      <source>Please arm the vehicle here</source>
+      <translation>请在这儿解锁飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="53"/>
+      <source>Motors</source>
+      <translation>电机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="54"/>
+      <source>Propellers free? Then throttle up gently. Working properly?</source>
+      <translation>螺旋桨周围是否有足够的空间？轻推油门，观察是否一切正常？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="58"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="59"/>
+      <source>Please confirm mission is valid (waypoints valid, no terrain collision).</source>
+      <translation>请确认飞行任务是否可用（航点有效，没有地形障碍）。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="67"/>
+      <source>Last preparations before launch</source>
+      <translation>起飞前的最后准备工作</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="71"/>
+      <source>Payload</source>
+      <translation>有效荷载</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="72"/>
+      <source>Configured and started? Payload lid closed?</source>
+      <translation>已配置并已启动？载荷舱盖是否已关闭？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="76"/>
+      <source>Wind &amp; weather</source>
+      <translation>风力和天气信息</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="77"/>
+      <source>OK for your platform?</source>
+      <translation>确定您的平台？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="81"/>
+      <source>Flight area</source>
+      <translation>飞行区域</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiRotorChecklist.qml" line="82"/>
+      <source>Launch area and path free of obstacles/people?</source>
+      <translation>起飞场地和飞行路径上有没有人或障碍物？</translation>
+    </message>
+  </context>
+  <context>
+    <name>MultiVehicleList</name>
+    <message>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="198"/>
+      <source>Armed</source>
+      <translation>已解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="198"/>
+      <source>Disarmed</source>
+      <translation>未解锁</translation>
+    </message>
+  </context>
+  <context>
+    <name>MultiVehicleManager</name>
+    <message>
+      <location filename="../src/Vehicle/MultiVehicleManager.cc" line="141"/>
+      <source>Warning: A vehicle is using the same system id as %1: %2</source>
+      <translation>警告：已经有一架飞机用了同样的系统ID %1：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/MultiVehicleManager.cc" line="159"/>
+      <source>Connected to Vehicle %1</source>
+      <translation>已连接到载具 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>MultiVehicleSelector</name>
+    <message>
+      <location filename="../src/UI/toolbar/MultiVehicleSelector.qml" line="52"/>
+      <location filename="../src/UI/toolbar/MultiVehicleSelector.qml" line="113"/>
+      <source>Vehicle</source>
+      <translation>飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/MultiVehicleSelector.qml" line="52"/>
+      <source>N/A</source>
+      <translation>不可用</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/MultiVehicleSelector.qml" line="97"/>
+      <source>Enable Multi-Vehicle Panel</source>
+      <translation>启用多飞行器面板</translation>
+    </message>
+  </context>
+  <context>
+    <name>OfflineMapEditor</name>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="252"/>
+      <source>System Wide Tile Cache</source>
+      <translation>全局瓦片缓存</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="265"/>
+      <source>Zoom Levels:</source>
+      <translation>缩放级别：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="272"/>
+      <source>Total:</source>
+      <translation>总计：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="279"/>
+      <source>Unique:</source>
+      <translation>去重后：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="287"/>
+      <source>Downloaded:</source>
+      <translation>已下载：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="294"/>
+      <source>Error Count:</source>
+      <translation>错误数：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="302"/>
+      <source>Size:</source>
+      <translation>大小：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="309"/>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="673"/>
+      <source>Tile Count:</source>
+      <translation>瓦片数量：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="316"/>
+      <source>Resume Download</source>
+      <translation>继续下载</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="325"/>
+      <source>Cancel Download</source>
+      <translation>取消下载</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="334"/>
+      <source>Delete</source>
+      <translation>删除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="340"/>
+      <source>Ok</source>
+      <translation>确定</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="352"/>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="352"/>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="718"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="378"/>
+      <source>Show zoom previews</source>
+      <translation>显示各缩放级别的预览</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="413"/>
+      <source>Min Zoom: %1</source>
+      <translation>最低缩放级别：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="452"/>
+      <source>Max Zoom: %1</source>
+      <translation>最高缩放级别：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="483"/>
+      <source>Add New Set</source>
+      <translation>添加瓦片集</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="511"/>
+      <source>Name:</source>
+      <translation>名称：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="529"/>
+      <source>Map type:</source>
+      <translation>地图类型：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="552"/>
+      <source>Fetch elevation data</source>
+      <translation>获取高程数据</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="578"/>
+      <source>Min/Max Zoom Levels</source>
+      <translation>最低和最高缩放级别</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="682"/>
+      <source>Est Size:</source>
+      <translation>预计大小：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="694"/>
+      <source>Too many tiles</source>
+      <translation>瓦片数量超出上限</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="705"/>
+      <source>Download</source>
+      <translation>下载</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="745"/>
+      <source>Error Message</source>
+      <translation>错误信息</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="755"/>
+      <source>Confirm Delete</source>
+      <translation>确认删除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="757"/>
+      <source>This will delete all tiles INCLUDING the tile sets you have created yourself.
+
+Is this really what you want?</source>
+      <translation>此操作将删除所有瓦片，包括您自行创建的瓦片集。
+
+确定要删除吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapEditor.qml" line="758"/>
+      <source>Delete %1 and all its tiles.
+
+Is this really what you want?</source>
+      <translation>将删除“%1”及其中的所有瓦片。
+
+确定要删除吗？</translation>
+    </message>
+  </context>
+  <context>
+    <name>OfflineMapInfo</name>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapInfo.qml" line="47"/>
+      <source>Edit</source>
+      <translation>编辑</translation>
+    </message>
+  </context>
+  <context>
+    <name>OfflineVehicleFirstRunPrompt</name>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/OfflineVehicleFirstRunPrompt.qml" line="21"/>
+      <source>Vehicle Information</source>
+      <translation>车辆信息</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/OfflineVehicleFirstRunPrompt.qml" line="36"/>
+      <source>Specify information about the vehicle you plan to fly. If you are unsure of the correct values leave them as is.</source>
+      <translation>指定您计划飞行的航模信息。如果您不确定正确的值，请将其保留为原样。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/OfflineVehicleFirstRunPrompt.qml" line="56"/>
+      <source>Firmware</source>
+      <translation>固件</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/OfflineVehicleFirstRunPrompt.qml" line="68"/>
+      <source>Vehicle</source>
+      <translation>飞机</translation>
+    </message>
+  </context>
+  <context>
+    <name>OpticalFlowSensor</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/OpticalFlowSensor.qml" line="21"/>
+      <source>Optical Flow Camera</source>
+      <translation>光流相机</translation>
+    </message>
+  </context>
+  <context>
+    <name>PIDTuning</name>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="334"/>
+      <source>Select Tuning:</source>
+      <translation>选择调参轴：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="360"/>
+      <source>Clipboard Values:</source>
+      <translation>剪贴板值：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="386"/>
+      <source>Save To Clipboard</source>
+      <translation>复制到剪贴板</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="391"/>
+      <source>Restore From Clipboard</source>
+      <translation>从剪贴板还原</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="251"/>
+      <source>Clear</source>
+      <translation>清除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="122"/>
+      <source>sec</source>
+      <translation>秒</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="256"/>
+      <source>Stop</source>
+      <translation>停止</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="256"/>
+      <source>Start</source>
+      <translation>开始</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="279"/>
+      <source>Automatic Flight Mode Switching</source>
+      <translation>自动飞行模式切换</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="289"/>
+      <source>Switches to &apos;Stabilized&apos; when you click Start.</source>
+      <translation>点击开始后，切换到 &apos;稳定&apos;。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="294"/>
+      <source>Switches to &apos;%1&apos; when you click Stop.</source>
+      <translation>点击“停止”后，切换到“%1”模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="310"/>
+      <source>Use auto-tuning</source>
+      <translation>使用自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PIDTuning.qml" line="316"/>
+      <source>Use manual tuning</source>
+      <translation>使用手动调参</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4AutoPilotPlugin</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4AutoPilotPlugin.cc" line="147"/>
+      <source>Warning: Hardware In The Loop (HITL) simulation is enabled for this vehicle.</source>
+      <translation>警告：此飞机已启用循环中的硬件模拟(HITL)。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4BatteryIndicator</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4BatteryIndicator.qml" line="28"/>
+      <source>Low Battery Failsafe</source>
+      <translation>低电量故障保护</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4BatteryIndicator.qml" line="33"/>
+      <source>Vehicle Action</source>
+      <translation>飞行器动作</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4BatteryIndicator.qml" line="40"/>
+      <source>Warning Level</source>
+      <translation>警告阈值</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4BatteryIndicator.qml" line="47"/>
+      <source>Critical Level</source>
+      <translation>严重低电量阈值</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4BatteryIndicator.qml" line="54"/>
+      <source>Emergency Level</source>
+      <translation>紧急低电量阈值</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4FirmwarePlugin</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="35"/>
+      <source>Manual</source>
+      <translation>手动Manual</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="36"/>
+      <source>Acro</source>
+      <translation>特技Acro</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="37"/>
+      <source>Stabilized</source>
+      <translation>自稳Stabilized</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="38"/>
+      <source>Rattitude</source>
+      <translation>半自稳Rattitude</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="39"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="40"/>
+      <source>Position</source>
+      <translation>定点Position</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="41"/>
+      <source>Offboard</source>
+      <translation>板外Offboard</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="42"/>
+      <source>Ready</source>
+      <translation>就绪</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="43"/>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="44"/>
+      <source>Hold</source>
+      <translation>等待</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="45"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="46"/>
+      <source>Return</source>
+      <translation>返航Return</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="47"/>
+      <source>Land</source>
+      <translation>降落</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="48"/>
+      <source>Precision Land</source>
+      <translation>精准降落</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="49"/>
+      <source>Return to Groundstation</source>
+      <translation>返回地面站</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="50"/>
+      <source>Follow Me</source>
+      <translation>跟随Follow Me</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="51"/>
+      <source>Simple</source>
+      <translation>简单</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="52"/>
+      <source>Orbit</source>
+      <translation>轨道</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="136"/>
+      <source>Unknown %1:%2</source>
+      <translation>未知 %1:%2</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="342"/>
+      <source>Unable to takeoff, vehicle position not known.</source>
+      <translation>无法起飞，飞行器位置未知。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="410"/>
+      <source>Unable to go to location, vehicle position not known.</source>
+      <translation>无法到达指定位置，飞机位置未知。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="481"/>
+      <source>Unable to pause vehicle.</source>
+      <translation>无法暂停飞行器。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="490"/>
+      <source>Unable to change altitude, home position unknown.</source>
+      <translation>无法改变高度，Home点未知。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="494"/>
+      <source>Unable to change altitude, home position altitude unknown.</source>
+      <translation>无法改变高度，Home点的高度未知。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="555"/>
+      <source>Vehicle does not support guided rotate</source>
+      <translation>飞行器不支持引导模式下转向。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="577"/>
+      <source>Unable to start takeoff: Vehicle rejected arming.</source>
+      <translation>无法开始起飞：飞行器拒绝解锁。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="581"/>
+      <source>Unable to start takeoff: Vehicle not changing to %1 flight mode.</source>
+      <translation>无法开始起飞：飞行器未能切换到“%1”模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="589"/>
+      <source>Unable to start mission: Vehicle rejected arming.</source>
+      <translation>无法开始任务：飞机拒绝解锁。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="593"/>
+      <source>Unable to start mission: Vehicle not changing to %1 flight mode.</source>
+      <translation>无法启动飞行任务：航模没有更改为 %1 飞行模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="710"/>
+      <source>QGroundControl supports PX4 Pro firmware Version %1.%2.%3 and above. You are using a version prior to that which will lead to unpredictable results. Please upgrade your firmware.</source>
+      <translation>QGroundControl 支持 PX4 Pro 固件 %1.%2.%3 及以上版本。您正使用之前的版本，这将导致不可预知的结果。请升级固件。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4FirmwareUpgradeThreadWorker</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/PX4FirmwareUpgradeThread.cc" line="152"/>
+      <source>Programming new version...</source>
+      <translation>正在烧写新版本...</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/PX4FirmwareUpgradeThread.cc" line="162"/>
+      <source>Verifying program...</source>
+      <translation>正在验证程序...</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/PX4FirmwareUpgradeThread.cc" line="166"/>
+      <source>Verify complete</source>
+      <translation>验证完成</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/PX4FirmwareUpgradeThread.cc" line="173"/>
+      <source>Rebooting board</source>
+      <translation>正在重启板卡</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/PX4FirmwareUpgradeThread.cc" line="197"/>
+      <source>Erasing previous program...</source>
+      <translation>正在擦除以前的程序...</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/PX4FirmwareUpgradeThread.cc" line="201"/>
+      <source>Erase complete</source>
+      <translation>擦除完成</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4FlightBehavior</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehavior.cc" line="17"/>
+      <source>Flight Behavior</source>
+      <translation>飞行特性</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehavior.cc" line="28"/>
+      <source>Flight Behavior is used to configure flight characteristics.</source>
+      <translation>用于配置飞行响应与速度等特性。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4FlightBehaviorCopter</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="49"/>
+      <source>Enable responsiveness slider (if enabled, acceleration limit parameters and others are automatically set)</source>
+      <translation>启用响应速度滑块（启用后自动设置加速度限制等参数）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="68"/>
+      <source>Responsiveness</source>
+      <translation>响应速度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="69"/>
+      <source>A higher value makes the vehicle react faster. Be aware that this affects braking as well, and a combination of slow responsiveness with high maximum velocity will lead to long braking distances.</source>
+      <translation>此值越高，飞行器响应越快。该值也影响制动。响应慢且最高速度高时，制动距离会更长。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="80"/>
+      <source>Warning: a high responsiveness requires a vehicle with large thrust-to-weight ratio. The vehicle might lose altitude otherwise.</source>
+      <translation>警告：高响应速度要求飞行器具有较大的推重比，否则可能掉高。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="89"/>
+      <source>Enable horizontal velocity slider (if enabled, individual velocity limit parameters are automatically set)</source>
+      <translation>启用水平速度滑块（启用后自动设置各项速度限制参数）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="108"/>
+      <source>Horizontal velocity (m/s)</source>
+      <translation>水平速度（米/秒）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="109"/>
+      <source>Limit the horizonal velocity (applies to all modes).</source>
+      <translation>限制水平速度，适用于所有模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="124"/>
+      <source>Enable vertical velocity slider (if enabled, individual velocity limit parameters are automatically set)</source>
+      <translation>启用垂直速度滑块（启用后自动设置各项速度限制参数）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="143"/>
+      <source>Vertical velocity (m/s)</source>
+      <translation>垂直速度（米/秒）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="144"/>
+      <source>Limit the vertical velocity (applies to all modes).</source>
+      <translation>限制垂直速度，适用于所有模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="159"/>
+      <source>Mission Turning Radius</source>
+      <translation>任务转弯半径</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="160"/>
+      <source>Increasing this leads to rounder turns in missions (corner cutting). Use the minimum value for accurate corner tracking.</source>
+      <translation>增大该值可让任务转弯更平滑，但会切角。需要贴合拐角航线时，使用最小值。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4FlightModeIndicator</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FlightModeIndicator.qml" line="48"/>
+      <source>RTL Altitude</source>
+      <translation>返航高度</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FlightModeIndicator.qml" line="57"/>
+      <source>GeoFence</source>
+      <translation>地理围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FlightModeIndicator.qml" line="61"/>
+      <source>Breach Action</source>
+      <translation>越界动作</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FlightModeIndicator.qml" line="68"/>
+      <source>Max Distance</source>
+      <translation>最大距离</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4FlightModeIndicator.qml" line="96"/>
+      <source>Max Altitude</source>
+      <translation>最高高度</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4LogTransferSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="83"/>
+      <source>MAVLink Logging</source>
+      <translation>MAVLink 日志记录</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="84"/>
+      <source>Please enter an email address before uploading MAVLink log files.</source>
+      <translation>上传 MAVLink 日志文件前，请填写电子邮箱地址。</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="111"/>
+      <source>MAVLink 2.0 Logging (PX4 Pro Only)</source>
+      <translation>MAVLink 2.0 日志记录（仅限 PX4 Pro）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="133"/>
+      <source>Manual Start/Stop:</source>
+      <translation>手动开始或停止：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="137"/>
+      <source>Start Logging</source>
+      <translation>开始记录</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="144"/>
+      <source>Stop Logging</source>
+      <translation>停止记录</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="154"/>
+      <source>Enable automatic logging</source>
+      <translation>启用自动记录</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="173"/>
+      <source>MAVLink 2.0 Log Uploads (PX4 Pro Only)</source>
+      <translation>MAVLink 2.0 日志上传（仅限 PX4 Pro）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="195"/>
+      <source>Email address for Log Upload:</source>
+      <translation>日志上传使用的邮箱地址：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="216"/>
+      <source>Default Description:</source>
+      <translation>默认描述：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="236"/>
+      <source>Default Upload URL</source>
+      <translation>默认上传网址</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="257"/>
+      <source>Video URL:</source>
+      <translation>视频网址：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="275"/>
+      <source>Wind Speed:</source>
+      <translation>风速：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="284"/>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="322"/>
+      <source>Please Select</source>
+      <translation>请选择</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="285"/>
+      <source>Calm</source>
+      <translation>无风</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="286"/>
+      <source>Breeze</source>
+      <translation>微风</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="287"/>
+      <source>Gale</source>
+      <translation>大风</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="288"/>
+      <source>Storm</source>
+      <translation>暴风</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="313"/>
+      <source>Flight Rating:</source>
+      <translation>飞行评价：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="323"/>
+      <source>Crashed (Pilot Error)</source>
+      <translation>坠机（操作失误）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="324"/>
+      <source>Crashed (Software or Hardware issue)</source>
+      <translation>坠机（软件或硬件故障）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="325"/>
+      <source>Unsatisfactory</source>
+      <translation>不满意</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="326"/>
+      <source>Good</source>
+      <translation>良好</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="327"/>
+      <source>Great</source>
+      <translation>优秀</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="351"/>
+      <source>Additional Feedback:</source>
+      <translation>补充反馈：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="367"/>
+      <source>Make this log publicly available</source>
+      <translation>公开此日志</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="378"/>
+      <source>Enable automatic log uploads</source>
+      <translation>启用日志自动上传</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="390"/>
+      <source>Delete log file after uploading</source>
+      <translation>上传后删除日志文件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="409"/>
+      <source>Saved Log Files</source>
+      <translation>已保存的日志文件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="472"/>
+      <source>Uploaded</source>
+      <translation>已上传</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="495"/>
+      <source>Check All</source>
+      <translation>全选</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="505"/>
+      <source>Check None</source>
+      <translation>取消全选</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="515"/>
+      <source>Delete Selected</source>
+      <translation>删除所选项</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="523"/>
+      <source>Delete Selected Log Files</source>
+      <translation>删除所选日志文件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="524"/>
+      <source>Confirm deleting selected log files?</source>
+      <translation>确定删除所选日志文件？</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="535"/>
+      <source>Upload Selected</source>
+      <translation>上传所选项</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="550"/>
+      <source>Upload Selected Log Files</source>
+      <translation>上传所选日志文件</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="551"/>
+      <source>Confirm uploading selected log files?</source>
+      <translation>确定上传所选日志文件？</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="562"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="571"/>
+      <source>Cancel Upload</source>
+      <translation>取消上传</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PX4LogTransferSettings.qml" line="572"/>
+      <source>Confirm canceling the upload process?</source>
+      <translation>确定取消上传？</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4MainStatusIndicatorContentItem</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4MainStatusIndicatorContentItem.qml" line="28"/>
+      <source>Ground Control Comm Loss Failsafe</source>
+      <translation>地面站通信丢失保护</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4MainStatusIndicatorContentItem.qml" line="37"/>
+      <source>Vehicle Action</source>
+      <translation>飞行器动作</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4MainStatusIndicatorContentItem.qml" line="49"/>
+      <source>Loss Timeout</source>
+      <translation>通信丢失超时</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4ParameterMetaData</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4ParameterMetaData.cc" line="337"/>
+      <source>Enabled</source>
+      <translation>已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/FirmwarePlugin/PX4/PX4ParameterMetaData.cc" line="339"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4RadioComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponent.cc" line="17"/>
+      <source>Radio</source>
+      <translation>遥控器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponent.cc" line="28"/>
+      <source>Radio Setup is used to calibrate your transmitter. It also assign channels for Roll, Pitch, Yaw and Throttle vehicle control as well as determining whether they are reversed.</source>
+      <translation>遥控器设置，用于校准你的遥控发射机。还用于分配横滚、俯仰、偏航和油门通道，同时也可以确定通道的是否反向。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4RadioComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="26"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="27"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="32"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="37"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="42"/>
+      <source>Setup required</source>
+      <translation>需要设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="31"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="36"/>
+      <source>Yaw</source>
+      <translation>水平</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="41"/>
+      <source>Throttle</source>
+      <translation>油门</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="46"/>
+      <source>Flaps</source>
+      <translation>襟翼</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="47"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="53"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="58"/>
+      <source>Disabled</source>
+      <translation>失效</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="52"/>
+      <source>Aux1</source>
+      <translation>辅助1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="57"/>
+      <source>Aux2</source>
+      <translation>辅助2</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4SimpleFlightModes</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4SimpleFlightModes.qml" line="67"/>
+      <source>Flight Mode Settings</source>
+      <translation>飞行模式设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4SimpleFlightModes.qml" line="89"/>
+      <source>Mode Channel</source>
+      <translation>模式频道</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4SimpleFlightModes.qml" line="97"/>
+      <source>Flight Mode %1</source>
+      <translation>飞行模式 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4SimpleFlightModes.qml" line="128"/>
+      <source>Switch Settings</source>
+      <translation>开关设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponent.cc" line="17"/>
+      <source>PID Tuning</source>
+      <translation>PID 调参</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponent.cc" line="28"/>
+      <source>Tuning Setup is used to tune the flight controllers.</source>
+      <translation>用于调整飞行控制器的增益等参数。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentCopterAll</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAll.qml" line="22"/>
+      <source>Rate Controller</source>
+      <translation>角速度控制器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAll.qml" line="26"/>
+      <source>Attitude Controller</source>
+      <translation>姿态控制器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAll.qml" line="30"/>
+      <source>Velocity Controller</source>
+      <translation>速度控制器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAll.qml" line="34"/>
+      <source>Position Controller</source>
+      <translation>位置控制器</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentCopterAttitude</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="31"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="38"/>
+      <source>Proportional Gain (MC_ROLL_P)</source>
+      <translation>比例增益（MC_ROLL_P）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="39"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="56"/>
+      <source>Increase for more responsiveness, reduce if the attitude overshoots.</source>
+      <translation>增大增益可加快响应。如果姿态超调，请减小增益。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="48"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="55"/>
+      <source>Proportional Gain (MC_PITCH_P)</source>
+      <translation>比例增益（MC_PITCH_P）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="65"/>
+      <source>Yaw</source>
+      <translation>偏航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="72"/>
+      <source>Proportional Gain (MC_YAW_P)</source>
+      <translation>比例增益（MC_YAW_P）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterAttitude.qml" line="73"/>
+      <source>Increase for more responsiveness, reduce if the attitude overshoots (there is only a setpoint when yaw is fixed, i.e. when centering the stick).</source>
+      <translation>增大增益可加快响应。如果姿态超调，请减小增益。只在锁定偏航时有设定值，例如摇杆回中时。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentCopterPosition</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="30"/>
+      <source>Position control mode (set this to &apos;simple&apos; during tuning):</source>
+      <translation>位置控制模式（调参期间设为 simple）：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="46"/>
+      <source>Horizontal</source>
+      <translation>水平</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="47"/>
+      <source>Horizontal (Y direction, sidewards)</source>
+      <translation>水平（Y 方向，侧向）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="54"/>
+      <source>Proportional gain (MPC_XY_P)</source>
+      <translation>比例增益（MPC_XY_P）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="55"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="72"/>
+      <source>Increase for more responsiveness, reduce if the position overshoots (there is only a setpoint when hovering, i.e. when centering the stick).</source>
+      <translation>增大增益可加快响应。如果位置超调，请减小增益。只在悬停时有设定值，例如摇杆回中时。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="64"/>
+      <source>Vertical</source>
+      <translation>垂直</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="71"/>
+      <source>Proportional gain (MPC_Z_P)</source>
+      <translation>比例增益（MPC_Z_P）</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentCopterRate</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="32"/>
+      <source>Airmode (disable during tuning) &lt;b&gt;&lt;a href=&quot;https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter.html#airmode-mixer-saturation&quot;&gt;?&lt;/a&gt;&lt;/b&gt;</source>
+      <translation>Airmode（调参期间禁用） &lt;b&gt;&lt;a href="https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter.html#airmode-mixer-saturation"&gt;?&lt;/a&gt;&lt;/b&gt;</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="49"/>
+      <source>Thrust curve &lt;b&gt;&lt;a href=&quot;https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter.html#thrust-curve&quot;&gt;?&lt;/a&gt;&lt;/b&gt;</source>
+      <translation>推力曲线 &lt;b&gt;&lt;a href="https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter.html#thrust-curve"&gt;?&lt;/a&gt;&lt;/b&gt;</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="63"/>
+      <source>Rate</source>
+      <translation>角速度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="65"/>
+      <source>deg/s</source>
+      <translation>度/秒</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="72"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="79"/>
+      <source>Overall Multiplier (MC_ROLLRATE_K)</source>
+      <translation>总增益倍数（MC_ROLLRATE_K）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="80"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="113"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="146"/>
+      <source>Multiplier for P, I and D gains: increase for more responsiveness, reduce if the rates overshoot (and increasing D does not help).</source>
+      <translation>同时缩放 P、I、D 增益。增大可加快响应。角速度超调且增大 D 无效时，可减小倍数。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="87"/>
+      <source>Differential Gain (MC_ROLLRATE_D)</source>
+      <translation>微分增益（MC_ROLLRATE_D）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="88"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="121"/>
+      <source>Damping: increase to reduce overshoots and oscillations, but not higher than really needed.</source>
+      <translation>提供阻尼。增大可减少超调和振荡，增益以够用为宜。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="95"/>
+      <source>Integral Gain (MC_ROLLRATE_I)</source>
+      <translation>积分增益（MC_ROLLRATE_I）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="96"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="129"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="154"/>
+      <source>Generally does not need much adjustment, reduce this when seeing slow oscillations.</source>
+      <translation>通常无需大幅调整。出现低频振荡时，可减小增益。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="105"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="112"/>
+      <source>Overall Multiplier (MC_PITCHRATE_K)</source>
+      <translation>总增益倍数（MC_PITCHRATE_K）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="120"/>
+      <source>Differential Gain (MC_PITCHRATE_D)</source>
+      <translation>微分增益（MC_PITCHRATE_D）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="128"/>
+      <source>Integral Gain (MC_PITCHRATE_I)</source>
+      <translation>积分增益（MC_PITCHRATE_I）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="138"/>
+      <source>Yaw</source>
+      <translation>偏航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="145"/>
+      <source>Overall Multiplier (MC_YAWRATE_K)</source>
+      <translation>总增益倍数（MC_YAWRATE_K）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="153"/>
+      <source>Integral Gain (MC_YAWRATE_I)</source>
+      <translation>积分增益（MC_YAWRATE_I）</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentCopterVelocity</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="30"/>
+      <source>Position control mode (set this to &apos;simple&apos; during tuning):</source>
+      <translation>位置控制模式（调参期间设为 simple）：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="46"/>
+      <source>Horizontal</source>
+      <translation>水平</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="47"/>
+      <source>Horizontal (Y direction, sidewards)</source>
+      <translation>水平（Y 方向，侧向）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="54"/>
+      <source>Proportional gain (MPC_XY_VEL_P_ACC)</source>
+      <translation>比例增益（MPC_XY_VEL_P_ACC）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="55"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="88"/>
+      <source>Increase for more responsiveness, reduce if the velocity overshoots (and increasing D does not help).</source>
+      <translation>增大可加快响应。速度超调且增大 D 无效时，可减小增益。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="62"/>
+      <source>Integral gain (MPC_XY_VEL_I_ACC)</source>
+      <translation>积分增益（MPC_XY_VEL_I_ACC）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="63"/>
+      <source>Increase to reduce steady-state error (e.g. wind)</source>
+      <translation>增大可减小稳态误差，例如风引起的误差。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="70"/>
+      <source>Differential gain (MPC_XY_VEL_D_ACC)</source>
+      <translation>微分增益（MPC_XY_VEL_D_ACC）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="71"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="104"/>
+      <source>Damping: increase to reduce overshoots and oscillations, but not higher than really needed.</source>
+      <translation>提供阻尼。增大可减少超调和振荡，增益以够用为宜。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="80"/>
+      <source>Vertical</source>
+      <translation>垂直</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="87"/>
+      <source>Proportional gain (MPC_Z_VEL_P_ACC)</source>
+      <translation>比例增益（MPC_Z_VEL_P_ACC）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="95"/>
+      <source>Integral gain (MPC_Z_VEL_I_ACC)</source>
+      <translation>积分增益（MPC_Z_VEL_I_ACC）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="96"/>
+      <source>Increase to reduce steady-state error</source>
+      <translation>增大可减小稳态误差。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="103"/>
+      <source>Differential gain (MPC_Z_VEL_D_ACC)</source>
+      <translation>微分增益（MPC_Z_VEL_D_ACC）</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentPlaneAll</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAll.qml" line="22"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAll.qml" line="26"/>
+      <source>Rate Controller</source>
+      <translation>角速度控制器</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentPlaneAttitude</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAttitude.qml" line="31"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAttitude.qml" line="38"/>
+      <source>Time constant (FW_R_TC)</source>
+      <translation>时间常数（FW_R_TC）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAttitude.qml" line="39"/>
+      <source>The latency between a roll step input and the achieved setpoint (inverse to a P gain)</source>
+      <translation>横滚阶跃指令发出后达到设定值的延迟，与 P 增益成反比。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAttitude.qml" line="48"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAttitude.qml" line="55"/>
+      <source>Time Constant (FW_P_TC)</source>
+      <translation>时间常数（FW_P_TC）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAttitude.qml" line="56"/>
+      <source>The latency between a pitch step input and the achieved setpoint (inverse to a P gain)</source>
+      <translation>俯仰阶跃指令发出后达到设定值的延迟，与 P 增益成反比。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentPlaneRate</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="31"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="38"/>
+      <source>Porportional gain (FW_RR_P)</source>
+      <translation>比例增益（FW_RR_P）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="39"/>
+      <source>Porportional gain.</source>
+      <translation>比例增益。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="46"/>
+      <source>Differential Gain (FW_RR_D)</source>
+      <translation>微分增益（FW_RR_D）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="47"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="88"/>
+      <source>Damping: increase to reduce overshoots and oscillations, but not higher than really needed.</source>
+      <translation>提供阻尼。增大可减少超调和振荡，增益以够用为宜。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="54"/>
+      <source>Integral Gain (FW_RR_I)</source>
+      <translation>积分增益（FW_RR_I）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="55"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="96"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="129"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="137"/>
+      <source>Generally does not need much adjustment, reduce this when seeing slow oscillations.</source>
+      <translation>通常无需大幅调整。出现低频振荡时，可减小增益。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="62"/>
+      <source>Feedforward Gain (FW_RR_FF)</source>
+      <translation>前馈增益（FW_RR_FF）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="63"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="104"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="145"/>
+      <source>Feedforward gused to compensate for aerodynamic damping.</source>
+      <translation>用于补偿气动阻尼的前馈增益。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="72"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="79"/>
+      <source>Porportional Gain (FW_PR_P)</source>
+      <translation>比例增益（FW_PR_P）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="80"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="121"/>
+      <source>Porportional Gain.</source>
+      <translation>比例增益。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="87"/>
+      <source>Differential Gain (FW_PR_D)</source>
+      <translation>微分增益（FW_PR_D）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="95"/>
+      <source>Integral Gain (FW_PR_I)</source>
+      <translation>积分增益（FW_PR_I）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="103"/>
+      <source>Feedforward Gain (FW_PR_FF)</source>
+      <translation>前馈增益（FW_PR_FF）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="113"/>
+      <source>Yaw</source>
+      <translation>偏航</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="120"/>
+      <source>Porportional Gain (FW_YR_P)</source>
+      <translation>比例增益（FW_YR_P）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="128"/>
+      <source>Integral Gain (FW_YR_D)</source>
+      <translation>微分增益（FW_YR_D）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="136"/>
+      <source>Integral Gain (FW_YR_I)</source>
+      <translation>积分增益（FW_YR_I）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="144"/>
+      <source>Feedforward Gain (FW_YR_FF)</source>
+      <translation>前馈增益（FW_YR_FF）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="152"/>
+      <source>Roll control to yaw feedforward (FW_RLL_TO_YAW_FF)</source>
+      <translation>横滚到偏航的前馈增益（FW_RLL_TO_YAW_FF）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="153"/>
+      <source>Used to counteract the adverse yaw effect for fixed wings.</source>
+      <translation>用于补偿固定翼飞行器的反向偏航。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentPlaneTECS</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneTECS.qml" line="31"/>
+      <source>Altitude &amp; Airspeed</source>
+      <translation>高度与空速</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneTECS.qml" line="40"/>
+      <source>Height rate feed forward (FW_T_HRATE_FF)</source>
+      <translation>高度变化率前馈（FW_T_HRATE_FF）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneTECS.qml" line="41"/>
+      <source>TODO</source>
+      <translation>说明待补充</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4TuningComponentVTOL</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentVTOL.qml" line="21"/>
+      <source>Multirotor</source>
+      <translation>多旋翼</translation>
+    </message>
+  </context>
+  <context>
+    <name>ParameterDiffDialog</name>
+    <message>
+      <location filename="../src/QmlControls/ParameterDiffDialog.qml" line="23"/>
+      <source>Load Parameters</source>
+      <translation>加载参数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterDiffDialog.qml" line="39"/>
+      <source>The following parameters from the loaded file differ from what is currently set on the Vehicle. Click &apos;Ok&apos; to update them on the Vehicle.</source>
+      <translation>从文件读取的下列参数与飞行器上的当前设置不同。点击“确定”后将更新飞行器上的参数。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterDiffDialog.qml" line="40"/>
+      <source>There are no differences between the file loaded and the current settings on the Vehicle.</source>
+      <translation>文件中的参数与飞行器当前设置一致。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterDiffDialog.qml" line="68"/>
+      <source>Comp ID</source>
+      <translation>组件 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterDiffDialog.qml" line="75"/>
+      <source>Name</source>
+      <translation>名称</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterDiffDialog.qml" line="81"/>
+      <source>File</source>
+      <translation>文件值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterDiffDialog.qml" line="87"/>
+      <source>Vehicle</source>
+      <translation>飞行器当前值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterDiffDialog.qml" line="90"/>
+      <source>N/A</source>
+      <translation>不可用</translation>
+    </message>
+  </context>
+  <context>
+    <name>ParameterEditor</name>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="155"/>
+      <source>Clear</source>
+      <translation>清除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="165"/>
+      <source>Show modified only</source>
+      <translation>只显示修改</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="174"/>
+      <source>Tools</source>
+      <translation>工具</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="54"/>
+      <source>Refresh</source>
+      <translation>刷新</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="58"/>
+      <source>Reset all to firmware&apos;s defaults</source>
+      <translation>全部重置为固件&apos;s 默认值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="59"/>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="67"/>
+      <source>Reset All</source>
+      <translation>全部重置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="65"/>
+      <source>Reset to vehicle&apos;s configuration defaults</source>
+      <translation>重置为载具&apos;的配置默认值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="76"/>
+      <source>Load Parameters</source>
+      <translation>加载参数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="81"/>
+      <source>Save to file...</source>
+      <translation>保存到文件......</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="83"/>
+      <source>Save Parameters</source>
+      <translation>保存参数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="89"/>
+      <source>Clear all RC to Param</source>
+      <translation>清除遥控调整参数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="107"/>
+      <source>All Files (*)</source>
+      <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="150"/>
+      <source>Search</source>
+      <translation>搜索</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="60"/>
+      <source>Select Reset to reset all parameters to their defaults.
+
+Note that this will also completely reset everything, including UAVCAN nodes, all vehicle settings, setup and calibrations.</source>
+      <translation>选择“重置”会将所有参数恢复为默认值。
+
+此操作会完整重置 UAVCAN 节点，以及飞行器的所有设置、配置和校准数据。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="74"/>
+      <source>Load from file for review...</source>
+      <translation>从文件读取并查看差异…</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="95"/>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="96"/>
+      <source>Reboot Vehicle</source>
+      <translation>重启飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="107"/>
+      <source>Parameter Files (*.%1)</source>
+      <translation>参数文件 (*.%1)</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="68"/>
+      <source>Select Reset to reset all parameters to the vehicle&apos;s configuration defaults.</source>
+      <translation>选择重置以将所有参数重置为载具&apos;s 配置默认值。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditor.qml" line="97"/>
+      <source>Select Ok to reboot vehicle.</source>
+      <translation>点击“确定”重新启动飞机。</translation>
+    </message>
+  </context>
+  <context>
+    <name>ParameterEditorController</name>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorController.cc" line="321"/>
+      <source>Unable to create file: %1</source>
+      <translation>无法创建文件：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorController.cc" line="362"/>
+      <source>Unable to open file: %1</source>
+      <translation>无法打开文件：%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>ParameterEditorDialog</name>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="143"/>
+      <source>Reset To Default</source>
+      <translation>恢复默认值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="193"/>
+      <source>Min: </source>
+      <translation>最小： </translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="198"/>
+      <source>Max: </source>
+      <translation>最大： </translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="203"/>
+      <source>Default: </source>
+      <translation>默认： </translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="25"/>
+      <source>Value Editor</source>
+      <translation>数值编辑器</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="210"/>
+      <source>Vehicle reboot required after change</source>
+      <translation>更改后需要重启飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="215"/>
+      <source>Application restart required after change</source>
+      <translation>更改后需要重启应用</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="221"/>
+      <source>Warning: Modifying values while vehicle is in flight can lead to vehicle instability and possible vehicle loss. </source>
+      <translation>警告：在飞机飞行时修改值可能导致飞机不稳定，也可能造成飞机飞丢。 </translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="222"/>
+      <source>Make sure you know what you are doing and double-check your values before Save!</source>
+      <translation>确保你知道你在做什么，并在保存之前仔细检查你设置的值！</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="229"/>
+      <source>Force save (dangerous!)</source>
+      <translation>强制保存（危险！）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="234"/>
+      <source>Advanced settings</source>
+      <translation>高级设置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="242"/>
+      <source>Manual Entry</source>
+      <translation>手动输入</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/ParameterEditorDialog.qml" line="250"/>
+      <source>Set RC to Param</source>
+      <translation>将遥控设到参数...</translation>
+    </message>
+  </context>
+  <context>
+    <name>ParameterManager</name>
+    <message>
+      <location filename="../src/FactSystem/ParameterManager.cc" line="690"/>
+      <source>Parameter write failed: veh:%1 comp:%2 param:%3</source>
+      <translation>参数写入失败：飞机：%1 组件：%2 参数：%3</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/ParameterManager.cc" line="712"/>
+      <source>Parameter read failed: veh:%1 comp:%2 param:%3</source>
+      <translation>参数读取失败：飞机：%1 组件：%2 参数：%3</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/ParameterManager.cc" line="933"/>
+      <source>Parameter cache CRC match failed</source>
+      <translation>参数缓存 CRC 匹配失败</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/ParameterManager.cc" line="984"/>
+      <source>Parameters not loaded since they are not currently on the vehicle: %1
+</source>
+      <translation>参数未加载，因为它们目前不在模型上： %1
+</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/ParameterManager.cc" line="988"/>
+      <source>Parameters not loaded due to type mismatch: %1</source>
+      <translation>由于类型不匹配而未加载参数： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/ParameterManager.cc" line="1133"/>
+      <source>%1 was unable to retrieve the full set of parameters from vehicle %2. This will cause %1 to be unable to display its full user interface. If you are using modified firmware, you may need to resolve any vehicle startup errors to resolve the issue. If you are using standard firmware, you may need to upgrade to a newer version to resolve the issue.</source>
+      <translation>%1 无法从飞机%2检索完整的参数集。这将导致%1无法显示其完整的用户界面。如果使用的是修改后的固件，则可能需要解决所有飞机启动错误以解决此问题。如果使用的是标准固件，则可能需要升级到较新的版本来解决此问题。</translation>
+    </message>
+    <message>
+      <location filename="../src/FactSystem/ParameterManager.cc" line="1158"/>
+      <source>Vehicle %1 did not respond to request for parameters. This will cause %2 to be unable to display its full user interface.</source>
+      <translation>飞机%1未响应对参数的请求。这将导致 %2 无法显示其完整的用户界面。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PhotoVideoControl</name>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="290"/>
+      <source>Camera Tracking</source>
+      <translation>相机跟踪</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="239"/>
+      <source>Free Space: </source>
+      <translation>可用空间：</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="62"/>
+      <source>Zoom</source>
+      <translation>缩放</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="246"/>
+      <source>Battery: </source>
+      <translation>电池：</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="317"/>
+      <source>Settings</source>
+      <translation>设置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="337"/>
+      <source>Camera</source>
+      <translation>相机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="343"/>
+      <source>Video Stream</source>
+      <translation>视频流</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="349"/>
+      <source>Thermal View Mode</source>
+      <translation>热成像显示模式</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="355"/>
+      <source>Blend Opacity</source>
+      <translation>叠加不透明度</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="370"/>
+      <source>Photo Mode</source>
+      <translation>拍照模式</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="376"/>
+      <source>Photo Interval (seconds)</source>
+      <translation>拍照间隔（秒）</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="382"/>
+      <source>Video Grid Lines</source>
+      <translation>视频网格线</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="388"/>
+      <source>Video Screen Fit</source>
+      <translation>视频画面适配</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="394"/>
+      <source>Reset Camera Defaults</source>
+      <translation>恢复相机默认设置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="399"/>
+      <source>Storage</source>
+      <translation>存储</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="426"/>
+      <source>Off</source>
+      <translation>关闭</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="426"/>
+      <source>Blend</source>
+      <translation>叠加</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="426"/>
+      <source>Full</source>
+      <translation>全屏</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="426"/>
+      <source>Picture In Picture</source>
+      <translation>画中画</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="500"/>
+      <source>Single</source>
+      <translation>单张</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="500"/>
+      <source>Time Lapse</source>
+      <translation>定时连拍</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="534"/>
+      <source>Reset</source>
+      <translation>重置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="538"/>
+      <source>Reset Camera to Factory Settings</source>
+      <translation>恢复相机出厂设置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="539"/>
+      <source>Confirm resetting all settings?</source>
+      <translation>确定重置所有设置？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="558"/>
+      <source>Format</source>
+      <translation>格式化</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="563"/>
+      <source>Format Camera Storage</source>
+      <translation>格式化相机存储</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="564"/>
+      <source>Confirm erasing all files?</source>
+      <translation>确定删除所有文件？</translation>
+    </message>
+  </context>
+  <context>
+    <name>PlanManager</name>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="183"/>
+      <source>Internal error occurred during Mission Item communication: _ackTimeOut:_expectedAck == AckNone</source>
+      <translation>任务项通信期间发生内部错误：_ackTimeOut:_expectedAck == AckNone</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="188"/>
+      <source>Mission request list failed, maximum retries exceeded.</source>
+      <translation>任务请求列表失败，超过了最大重试次数。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="192"/>
+      <source>Retrying %1 REQUEST_LIST retry Count</source>
+      <translation>正在重试 %1 REQUEST_LIST 重试计数</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="199"/>
+      <source>Mission read failed, maximum retries exceeded.</source>
+      <translation>任务读取失败，超过了最大重试次数。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="203"/>
+      <source>Retrying %1 MISSION_REQUEST retry Count</source>
+      <translation>正在重试 %1 MISSION_REQUEST 重试计数</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="211"/>
+      <source>Mission write failed, vehicle failed to send final ack.</source>
+      <translation>任务写入失败，飞机发送最终确认信息失败。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="216"/>
+      <source>Mission write mission count failed, maximum retries exceeded.</source>
+      <translation>任务写任务计数失败，超过了最大重试次数。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="225"/>
+      <source>Vehicle did not request all items from ground station: %1</source>
+      <translation>飞机未从地面站请求所有项目：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="233"/>
+      <source>Mission remove all, maximum retries exceeded.</source>
+      <translation>任务全部删除，超过最大重试次数。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="237"/>
+      <source>Retrying %1 MISSION_CLEAR_ALL retry Count</source>
+      <translation>正在重试 %1 MISSION_CLEAR_ALL 重试计数</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="244"/>
+      <source>Vehicle did not respond to mission item communication: %1</source>
+      <translation>飞机未响应任务项目通信：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="357"/>
+      <source>Internal Error: Call to Vehicle _requestNextMissionItem with no more indices to read</source>
+      <translation>内部错误：呼叫车辆_requestNextMission项目没有更多要阅读的索引</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="515"/>
+      <source>Vehicle requested item outside range, count:request %1:%2. Send to Vehicle failed.</source>
+      <translation>飞机请求的项目超出范围，计数：请求 %1:%2。发送到飞机失败。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="629"/>
+      <source>Vehicle remove all failed. Error: %1</source>
+      <translation>车辆移除所有失败。错误： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="704"/>
+      <source>Item #%1 Command: %2</source>
+      <translation>项目 #%1 命令: %2</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="708"/>
+      <source>Frame: %1</source>
+      <translation>坐标系：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="714"/>
+      <location filename="../src/MissionManager/PlanManager.cc" line="717"/>
+      <location filename="../src/MissionManager/PlanManager.cc" line="720"/>
+      <location filename="../src/MissionManager/PlanManager.cc" line="723"/>
+      <location filename="../src/MissionManager/PlanManager.cc" line="726"/>
+      <location filename="../src/MissionManager/PlanManager.cc" line="729"/>
+      <location filename="../src/MissionManager/PlanManager.cc" line="732"/>
+      <source>Value: %1</source>
+      <translation>值: %1%</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="751"/>
+      <source>Mission accepted.</source>
+      <translation>任務已接</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="754"/>
+      <source>Unspecified error.</source>
+      <translation>未知错误。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="757"/>
+      <source>Coordinate frame is not supported.</source>
+      <translation>不支持坐标系。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="760"/>
+      <source>Command is not supported.</source>
+      <translation>不支持该命令</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="763"/>
+      <source>Mission item exceeds storage space.</source>
+      <translation>任务项超出存储空间。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="766"/>
+      <source>One of the parameters has an invalid value.</source>
+      <translation>其中一个参数有一个无效值。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="769"/>
+      <source>Param 1 invalid value.</source>
+      <translation>参数 1 无效值。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="772"/>
+      <source>Param 2 invalid value.</source>
+      <translation>参数 2 无效值。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="775"/>
+      <source>Param 3 invalid value.</source>
+      <translation>参数 3 无效值。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="778"/>
+      <source>Param 4 invalid value.</source>
+      <translation>参数 4 无效值。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="781"/>
+      <source>Param 5 invalid value.</source>
+      <translation>参数 5 值无效。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="784"/>
+      <source>Param 6 invalid value.</source>
+      <translation>参数6无效值。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="787"/>
+      <source>Param 7 invalid value.</source>
+      <translation>参数7 无效值。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="790"/>
+      <source>Received mission item out of sequence.</source>
+      <translation>收到序列以外的任务项目。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="793"/>
+      <source>Not accepting any mission commands.</source>
+      <translation>不接受任何任务命令。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="797"/>
+      <source>Unknown error: %1.</source>
+      <translation>未知的错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanManager.cc" line="640"/>
+      <source>Vehicle returned error: %1. %2Vehicle did not accept guided item.</source>
+      <translation>飞机返回错误：%1。%2飞机未接受引导项目。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PlanMasterController</name>
+    <message>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="207"/>
+      <source>Download not supported on high latency links.</source>
+      <translation>在高延迟链接上不支持下载。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="311"/>
+      <source>Upload not supported on high latency links.</source>
+      <translation>在高延迟链接上不支持上传。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="334"/>
+      <source>Error loading Plan file (%1). %2</source>
+      <translation>加载规划文件时出错（%1）。%2</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="458"/>
+      <source>Plan save error %1 : %2</source>
+      <translation>任务计划保存错误 %1：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="490"/>
+      <source>KML save error %1 : %2</source>
+      <translation>KML 保存错误 %1 ：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="561"/>
+      <source>Supported types (*.%1 *.%2 *.%3 *.%4)</source>
+      <translation>支持的类型 (*.%1 *.%2 *.%3 *.%4)</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="562"/>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="571"/>
+      <source>All Files (*)</source>
+      <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/PlanMasterController.cc" line="571"/>
+      <source>Plan Files (*.%1)</source>
+      <translation>任务计划文件 (*.%1)</translation>
+    </message>
+  </context>
+  <context>
+    <name>PlanToolBarIndicators</name>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="132"/>
+      <source>Selected Waypoint</source>
+      <translation>选定的航点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="137"/>
+      <source>Alt diff:</source>
+      <translation>高度差：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="146"/>
+      <source>Azimuth:</source>
+      <translation>方位：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="190"/>
+      <source>Distance:</source>
+      <translation>距离：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="162"/>
+      <source>Gradient:</source>
+      <translation>倾斜度：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="62"/>
+      <source> deg</source>
+      <translation>°</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="67"/>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="68"/>
+      <source>N/A</source>
+      <translation>不可用</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="155"/>
+      <source>Dist prev WP:</source>
+      <translation>距上一航点：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="171"/>
+      <source>Heading:</source>
+      <translation>航向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="185"/>
+      <source>Total Mission</source>
+      <translation>全局任务</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="199"/>
+      <source>Max telem dist:</source>
+      <translation>最远数传距离：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="206"/>
+      <source>Time:</source>
+      <translation>时间：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="221"/>
+      <source>Battery</source>
+      <translation>电池</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="226"/>
+      <source>Batteries required:</source>
+      <translation>电池需求数量：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="102"/>
+      <source>Upload Required</source>
+      <translation>上传任务</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="102"/>
+      <source>Upload</source>
+      <translation>上传</translation>
+    </message>
+  </context>
+  <context>
+    <name>PlanView</name>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="70"/>
+      <source>Vehicle is currently armed. Do you want to upload the mission to the vehicle?</source>
+      <translation>飞机当前已解锁。您确认想上传任务到飞机吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="108"/>
+      <source>You have changed the default altitude for mission items. Would you like to apply that altitude to all the items in the current mission?</source>
+      <translation>您已经更改了任务项的默认高度。希望应用新的高度设置到当前任务的所有航点吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="1108"/>
+      <source>You need at least one item to create a KML.</source>
+      <translation>您需要至少一个项目来创建KML。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="184"/>
+      <source>Plan is waiting on terrain data from server for correct altitude values.</source>
+      <translation>规划正在等待来自服务器的地形数据，已得到正确的高度值。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="210"/>
+      <source>Plan Upload</source>
+      <translation>任务计划上传</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="222"/>
+      <source>Select Plan File</source>
+      <translation>选择任务计划文件</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="232"/>
+      <source>Save Plan</source>
+      <translation>保存计划</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="246"/>
+      <source>Save KML</source>
+      <translation>保存KML</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="577"/>
+      <source>File</source>
+      <translation>文件</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="598"/>
+      <source>Waypoint</source>
+      <translation>航点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="605"/>
+      <source>ROI</source>
+      <translation>兴趣区域</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="621"/>
+      <source>Pattern</source>
+      <translation>图案</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="648"/>
+      <source>Center</source>
+      <translation>中心</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="107"/>
+      <source>Apply new altitude</source>
+      <translation>应用新高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="118"/>
+      <source>Plan View - Vehicle Disconnected</source>
+      <translation>规划视图：飞行器已断开</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="118"/>
+      <source>Plan View - Vehicle Changed</source>
+      <translation>规划视图：飞行器已切换</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="126"/>
+      <source>The vehicle associated with the plan in the Plan View is no longer available. What would you like to do with that plan?</source>
+      <translation>此规划视图所关联的飞行器已不可用。要如何处理这份计划？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="127"/>
+      <source>The plan being worked on in the Plan View is not from the current vehicle. What would you like to do with that plan?</source>
+      <translation>正在编辑的计划来自另一架飞行器。要如何处理这份计划？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="134"/>
+      <source>Discard Unsaved Changes</source>
+      <translation>放弃未保存的更改</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="135"/>
+      <source>Discard Unsaved Changes, Load New Plan From Vehicle</source>
+      <translation>放弃未保存的更改并从飞行器加载新计划</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="136"/>
+      <source>Load New Plan From Vehicle</source>
+      <translation>从飞行器加载新计划</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="147"/>
+      <source>Keep Current Plan</source>
+      <translation>保留当前计划</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="148"/>
+      <source>Keep Current Plan, Don&apos;t Update From Vehicle</source>
+      <translation>保留当前计划，跳过从飞行器读取更新</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="211"/>
+      <source>This Plan was created for a different firmware or vehicle type than the firmware/vehicle type of vehicle you are uploading to. This can lead to errors or incorrect behavior. It is recommended to recreate the Plan for the correct firmware/vehicle type.
+
+Click &apos;Ok&apos; to upload the Plan anyway.</source>
+      <translation>此计划针对的固件或飞行器类型与上传目标不同，可能导致错误或异常行为。建议按目标的固件和飞行器类型重新创建计划。
+
+如仍要上传，请点击“确定”。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="207"/>
+      <source>Send To Vehicle</source>
+      <translation>发送到飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="207"/>
+      <source>Current mission must be paused prior to uploading a new Plan</source>
+      <translation>上传新计划前，必须暂停当前任务。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="586"/>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="598"/>
+      <source>Rally Point</source>
+      <translation>集结点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="605"/>
+      <source>Cancel ROI</source>
+      <translation>取消ROI</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="635"/>
+      <source>Return</source>
+      <translation>返航|返回</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="637"/>
+      <source>Alt Land</source>
+      <translation>备选着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="638"/>
+      <source>Land</source>
+      <translation>着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="708"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="725"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="711"/>
+      <source>Fence</source>
+      <translation>围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="715"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="728"/>
+      <source>Rally</source>
+      <translation>集结</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="733"/>
+      <source>UTM-Adapter</source>
+      <translation>UTM 适配器</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="838"/>
+      <source>Powered by %1</source>
+      <translation>由 %1 提供支持</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="954"/>
+      <source>You have unsaved/unsent changes. Loading from the Vehicle will lose these changes. Are you sure you want to load from the Vehicle?</source>
+      <translation>您有未保存/未发送的更改。从飞机进行加载操作将会失去这些变更。确定要从飞机上加载吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="877"/>
+      <source>You have unsaved/unsent changes. Loading from a file will lose these changes. Are you sure you want to load from a file?</source>
+      <translation>您有未保存/未发送的更改。从文件进行加载操作将会失去这些变更。确定要从文件中加载吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="898"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="1152"/>
+      <source>Clear</source>
+      <translation>清除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="899"/>
+      <source>Are you sure you want to remove all mission items and clear the mission from the vehicle?</source>
+      <translation>是否确认要删除所有任务项目并清除该飞机上的任务？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="933"/>
+      <source>Create complex pattern:</source>
+      <translation>创建复杂图案：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="977"/>
+      <source>You have unsaved changes.</source>
+      <translation>您有未保存的更改。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="1063"/>
+      <source>Open...</source>
+      <translation>打开...</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="178"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="183"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="1077"/>
+      <source>Save</source>
+      <translation>保存​​</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="179"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="184"/>
+      <source>Unable to %1</source>
+      <translation>无法 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="179"/>
+      <source>Plan has incomplete items. Complete all items and %1 again.</source>
+      <translation>计划有不完整的项目。重新完成所有项目和 %1。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="887"/>
+      <source>Are you sure you want to remove current plan and create a new plan? </source>
+      <translation>您确定要删除当前计划并创建一个新计划吗？ </translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="969"/>
+      <source>Plan overwrite</source>
+      <translation>覆盖计划</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="976"/>
+      <source>You have unsaved changes. You should upload to your vehicle, or save to a file.</source>
+      <translation>您有未保存的更改，应该将其上传到飞机或保存到一个文件中：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="886"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="984"/>
+      <source>Create Plan</source>
+      <translation>创建计划</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="1053"/>
+      <source>Storage</source>
+      <translation>存储</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="1091"/>
+      <source>Save As...</source>
+      <translation>另存为...</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="1103"/>
+      <source>Save Mission Waypoints As KML...</source>
+      <translation>保存路径点为 KML格式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="1108"/>
+      <source>KML</source>
+      <translation>KML</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="178"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="183"/>
+      <location filename="../src/QmlControls/PlanView.qml" line="1129"/>
+      <source>Upload</source>
+      <translation>上传</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="1120"/>
+      <source>Vehicle</source>
+      <translation>飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanView.qml" line="1140"/>
+      <source>Download</source>
+      <translation>下载</translation>
+    </message>
+  </context>
+  <context>
+    <name>PlanViewSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/PlanViewSettings.qml" line="29"/>
+      <source>Default Mission Altitude</source>
+      <translation>默认任务高度</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PlanViewSettings.qml" line="36"/>
+      <source>VTOL TransitionDistance</source>
+      <translation>垂直起降转换距离</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PlanViewSettings.qml" line="43"/>
+      <source>Use MAV_CMD_CONDITION_GATE for pattern generation</source>
+      <translation>生成航线时使用 MAV_CMD_CONDITION_GATE</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PlanViewSettings.qml" line="50"/>
+      <source>Missions do not require takeoff item</source>
+      <translation>允许任务省略起飞项</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/PlanViewSettings.qml" line="57"/>
+      <source>Allow configuring multiple landing sequences</source>
+      <translation>允许配置多条着陆航线</translation>
+    </message>
+  </context>
+  <context>
+    <name>PlanViewToolBar</name>
+    <message>
+      <location filename="../src/QmlControls/PlanViewToolBar.qml" line="58"/>
+      <source>Exit Plan</source>
+      <translation>退出规划</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanViewToolBar.qml" line="131"/>
+      <source>Syncing Mission</source>
+      <translation>正在同步任务</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanViewToolBar.qml" line="138"/>
+      <source>Done</source>
+      <translation>完成</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/PlanViewToolBar.qml" line="147"/>
+      <source>Click anywhere to hide</source>
+      <translation>点击任意位置可隐藏</translation>
+    </message>
+  </context>
+  <context>
+    <name>PowerComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="58"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="59"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="534"/>
+      <source>ESC Calibration</source>
+      <translation>电调校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="58"/>
+      <source>%1 cannot perform ESC Calibration with this version of firmware. You will need to upgrade to a newer firmware.</source>
+      <translation>%1此版本固件不能进行电调校准。你需要升级到一个较新的固件。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="59"/>
+      <source>%1 cannot perform ESC Calibration with this version of firmware. You will need to upgrade %1.</source>
+      <translation>%1 无法使用此版本的固件执行电调校准。您将需要升级 %1。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="541"/>
+      <source>Performing calibration. This will take a few seconds..</source>
+      <translation>执行校准。这需要几秒钟。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="60"/>
+      <source>ESC Calibration failed</source>
+      <translation>电调校准失败</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="542"/>
+      <source>ESC Calibration failed. </source>
+      <translation>电调校准失败。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="543"/>
+      <source>Calibration complete. You can disconnect your battery now if you like.</source>
+      <translation>校准完成。如果您想断开电池，现在可以了。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="550"/>
+      <source>WARNING: Props must be removed from vehicle prior to performing ESC calibration.</source>
+      <translation>警告：在执行电调校准之前，飞机上的螺旋桨必须先拆卸下来。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="550"/>
+      <source> Connect the battery now and calibration will begin.</source>
+      <translation> 现在连接电池，然后校准就会开始。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="60"/>
+      <source>You must disconnect the battery prior to performing ESC Calibration. Disconnect your battery and try again.</source>
+      <translation>在电调校准之前你必须先断开你的电池连接，断开你的电池连接并重试。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="215"/>
+      <source>Battery </source>
+      <translation>电池 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="256"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="271"/>
+      <source>Source</source>
+      <translation>来源</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="436"/>
+      <source>Measure battery voltage using an external voltmeter and enter the value below. Click Calculate to set the new voltage multiplier.</source>
+      <translation>使用外部万用表测量电池电压并输入，点击计算是指新的电压</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="443"/>
+      <source>Measured voltage:</source>
+      <translation>测量电压：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="446"/>
+      <source>Vehicle voltage:</source>
+      <translation>飞行器电压：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="449"/>
+      <source>Voltage divider:</source>
+      <translation>电压分压器：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="494"/>
+      <source>Measure current draw using an external current meter and enter the value below. Click Calculate to set the new amps per volt value.</source>
+      <translation>使用外部电流计测量当前牵引电流并输入。单击“计算”义设置新安培数。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="501"/>
+      <source>Measured current:</source>
+      <translation>测量电流：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="504"/>
+      <source>Vehicle current:</source>
+      <translation>飞行器电流：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="507"/>
+      <source>Amps per volt:</source>
+      <translation>安培/伏特</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="329"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="353"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="454"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="512"/>
+      <source>Calculate</source>
+      <translation>计算</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="293"/>
+      <source>Number of Cells (in Series)</source>
+      <translation>电池芯数</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="312"/>
+      <source>Full Voltage (per cell)</source>
+      <translation>满电电压（每芯）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="299"/>
+      <source>Battery Max:</source>
+      <translation>电池最大：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="302"/>
+      <source>Empty Voltage (per cell)</source>
+      <translation>空电电压（每芯）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="308"/>
+      <source>Battery Min:</source>
+      <translation>电池最小：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="321"/>
+      <source>Voltage divider</source>
+      <translation>电压分压器：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="417"/>
+      <source>Calculate Voltage Divider</source>
+      <translation>计算电压分压器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="340"/>
+      <source>If the battery voltage reported by the vehicle is largely different than the voltage read externally using a voltmeter you can adjust the voltage multiplier value to correct this. </source>
+      <translation>如果飞机所报告的电池电压与使用电压表测量的电压读数有很大差异，那么你可以调整你的电压乘数值来修正。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="341"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="365"/>
+      <source>Click the Calculate button for help with calculating a new value.</source>
+      <translation>单击“计算”按钮帮助计算新值。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="345"/>
+      <source>Amps per volt</source>
+      <translation>安培/伏特</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="475"/>
+      <source>Calculate Amps per Volt</source>
+      <translation>计算安培/伏特</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="364"/>
+      <source>If the current draw reported by the vehicle is largely different than the current read externally using a current meter you can adjust the amps per volt value to correct this. </source>
+      <translation>如果载具所报告的电流与使用电流表的电流读数有较大偏差的话，你可以调整“安培/伏特”的值来修正它。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="110"/>
+      <source>ESC PWM Minimum and Maximum Calibration</source>
+      <translation>电调PWM最大最小值校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="120"/>
+      <source>WARNING: Propellers must be removed from vehicle prior to performing ESC calibration.</source>
+      <translation>警告：在执行电调校准之前，飞机上的螺旋桨必须先拆卸下来。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="125"/>
+      <source>You must use USB connection for this operation.</source>
+      <translation>必须使用 USB 连接进行此操作。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="129"/>
+      <source>Calibrate</source>
+      <translation>校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="138"/>
+      <source>Show UAVCAN Settings</source>
+      <translation>显示UAVCAN设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="144"/>
+      <source>UAVCAN Bus Configuration</source>
+      <translation>UAVCAN总线配置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="160"/>
+      <source>Change required restart</source>
+      <translation>当前的变更需要重新启动</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="167"/>
+      <source>UAVCAN Motor Index and Direction Assignment</source>
+      <translation>UAVCAN电机索引与方向分配</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="178"/>
+      <source>WARNING: Propellers must be removed from vehicle prior to performing UAVCAN ESC configuration.</source>
+      <translation>警告: 在执行 UAVCAN 电调校准之前，飞机上的螺旋桨必须先拆卸下来。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="184"/>
+      <source>ESC parameters will only be accessible in the editor after assignment.</source>
+      <translation>电调参数只有在分配后才能在编辑器中访问。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="190"/>
+      <source>Start the process, then turn each motor into its turn direction, in the order of their motor indices.</source>
+      <translation>开始流程，然后按电机序号的顺序调整每个电机的旋转方向。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="195"/>
+      <source>Start Assignment</source>
+      <translation>开始分配</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="201"/>
+      <source>Stop Assignment</source>
+      <translation>停止分配</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="372"/>
+      <source>Show Advanced Settings</source>
+      <translation>显示高级设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="377"/>
+      <source>Voltage Drop on Full Load (per cell)</source>
+      <translation>满负荷时压降（每芯）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="393"/>
+      <source>Batteries show less voltage at high throttle. Enter the difference in Volts between idle throttle and full </source>
+      <translation>电池在高油门时会显示较低的电压。请输入怠速油门最大油门时的电压压差。 </translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="394"/>
+      <source>throttle, divided by the number of battery cells. Leave at the default if unsure. </source>
+      <translation>油门值，除以电池芯数。如果不确定保持默认值。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="395"/>
+      <source>If this value is set too high, the battery might be deep discharged and damaged.</source>
+      <translation>如果此值设置过高，电池可能会因深度放电而损坏。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="400"/>
+      <source>Compensated Minimum Voltage:</source>
+      <translation>补偿最小电压：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.qml" line="404"/>
+      <source> V</source>
+      <translation> V</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.cc" line="20"/>
+      <source>Power</source>
+      <translation>电源</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponent.cc" line="31"/>
+      <source>Power Setup is used to setup battery parameters as well as advanced settings for propellers.</source>
+      <translation>电源设置，用于设置电池参数以及螺旋桨的高级设置。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PowerComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponentSummary.qml" line="37"/>
+      <source>Battery Full</source>
+      <translation>电池满电</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponentSummary.qml" line="42"/>
+      <source>Battery Empty</source>
+      <translation>电池耗尽</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PowerComponentSummary.qml" line="47"/>
+      <source>Number of Cells</source>
+      <translation>电池芯数</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightBatteryCheck</name>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightBatteryCheck.qml" line="18"/>
+      <source>Battery</source>
+      <translation>电池</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightBatteryCheck.qml" line="19"/>
+      <source>Battery connector firmly plugged?</source>
+      <translation>电池连接器是否接插牢固？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightBatteryCheck.qml" line="22"/>
+      <source>Warning - Battery charge below %1%.</source>
+      <translation>警告 - 电池电量低于 %1%。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightBatteryCheck.qml" line="23"/>
+      <source>Battery charge below %1%. Please recharge.</source>
+      <translation>电池电量低于 %1%。请重新充电。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightCheckButton</name>
+    <message>
+      <location filename="../src/QmlControls/PreFlightCheckButton.qml" line="53"/>
+      <source>Passed</source>
+      <translation>通过</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightCheckGroup</name>
+    <message>
+      <location filename="../src/QmlControls/PreFlightCheckGroup.qml" line="50"/>
+      <source> (passed)</source>
+      <translation> （通过）</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightCheckList</name>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightCheckList.qml" line="134"/>
+      <source>(Passed)</source>
+      <translation>（通过）</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightCheckList.qml" line="134"/>
+      <source>In Progress</source>
+      <translation>进行中</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightCheckListShowAction</name>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightCheckListShowAction.qml" line="14"/>
+      <source>Checklist</source>
+      <translation>清单</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightGPSCheck</name>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightGPSCheck.qml" line="17"/>
+      <source>GPS</source>
+      <translation>GPS</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightGPSCheck.qml" line="20"/>
+      <source>Waiting for 3D lock.</source>
+      <translation>等待3D定位中。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightGPSCheck.qml" line="31"/>
+      <source>Warning - Sat count below %1.</source>
+      <translation>警告 - 卫星数低于%1。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightGPSCheck.qml" line="31"/>
+      <source>Waiting for sat count above %1.</source>
+      <translation>等待卫星数升至 %1 以上。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightRCCheck</name>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightRCCheck.qml" line="17"/>
+      <source>Radio Control</source>
+      <translation>遥控器控制</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightRCCheck.qml" line="18"/>
+      <source>Receiving signal. Perform range test &amp; confirm.</source>
+      <translation>接收信号中。执行拉距测试并确认。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightRCCheck.qml" line="19"/>
+      <source>No signal or invalid autopilot-RC config. Check RC and console.</source>
+      <translation>无信号或无效的自动驾驶仪遥控配置。请检查遥控设备和控制台。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightSensorsHealthCheck</name>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSensorsHealthCheck.qml" line="17"/>
+      <source>Sensors</source>
+      <translation>传感器</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSensorsHealthCheck.qml" line="35"/>
+      <source>Failure. Magnetometer issues. Check console.</source>
+      <translation>失败。磁力计问题。请查看控制台。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSensorsHealthCheck.qml" line="36"/>
+      <source>Failure. Accelerometer issues. Check console.</source>
+      <translation>失败。加速度计问题。请查看控制台。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSensorsHealthCheck.qml" line="37"/>
+      <source>Failure. Gyroscope issues. Check console.</source>
+      <translation>失败。陀螺仪问题。请查看控制台。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSensorsHealthCheck.qml" line="38"/>
+      <source>Failure. Barometer issues. Check console.</source>
+      <translation>失败。气压计问题。请查看控制台。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSensorsHealthCheck.qml" line="39"/>
+      <source>Failure. Airspeed sensor issues. Check console.</source>
+      <translation>失败。空速传感器问题。请查看控制台。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSensorsHealthCheck.qml" line="40"/>
+      <source>Failure. AHRS issues. Check console.</source>
+      <translation>失败。AHRS问题。请查看控制台。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSensorsHealthCheck.qml" line="41"/>
+      <source>Failure. GPS issues. Check console.</source>
+      <translation>失败。GPS问题。请查看控制台。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PreFlightSoundCheck</name>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSoundCheck.qml" line="16"/>
+      <source>Sound output</source>
+      <translation>声音输出</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSoundCheck.qml" line="17"/>
+      <source>QGC audio output enabled. System audio output enabled, too?</source>
+      <translation>QGC 音频输出已启用。系统音频输出也确认启用了吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/PreFlightSoundCheck.qml" line="18"/>
+      <source>QGC audio output is disabled. Please enable it under application settings-&gt;general to hear audio warnings!</source>
+      <translation>QGC 音频输出被禁用。请在”应用程序设置-&gt;常规“下启用它以听到音频警告！</translation>
+    </message>
+  </context>
+  <context>
+    <name>ProximityRadarValues</name>
+    <message>
+      <location filename="../src/FlightDisplay/ProximityRadarValues.qml" line="43"/>
+      <source>--.--</source>
+      <translation>--.--</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCApplication</name>
+    <message>
+      <location filename="../src/QGCApplication.cc" line="377"/>
+      <source>The current user does not have the correct permissions to access serial devices. You should also remove modemmanager since it also interferes.&lt;br/&gt;&lt;br/&gt;If you are using Ubuntu, execute the following commands to fix these issues:&lt;br/&gt;&lt;pre&gt;sudo usermod -a -G dialout $USER&lt;br/&gt;sudo apt-get remove modemmanager&lt;/pre&gt;</source>
+      <translation>当前用户没有访问串行设备的正确权限。您还应该删除调制解调器管理器，因为它也会干扰。
+如果您正在使用 Ubuntu， 执行以下命令来解决这些问题：
+sudo usermod -a -G dialout $USER
+sudo apt-get 移除调制解调器管理器</translation>
+    </message>
+    <message>
+      <location filename="../src/QGCApplication.cc" line="403"/>
+      <source>The format for %1 saved settings has been modified. Your saved settings have been reset to defaults.</source>
+      <translation>%1的格式已被更改。您之前保存的设置已经被重置。</translation>
+    </message>
+    <message>
+      <location filename="../src/QGCApplication.cc" line="451"/>
+      <source>Parameters are missing from firmware. You may be running a version of firmware which is not fully supported or your firmware has a bug in it. Missing params: %1</source>
+      <translation>从固件中缺少参数。 您可能正在运行一个不完全支持的固件版本，或者您的固件里有一个错误。 缺少参数： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/QGCApplication.cc" line="588"/>
+      <source>There is a newer version of %1 available. You can download it from %2.</source>
+      <translation>%1 有新版本，可从 %2 下载。</translation>
+    </message>
+    <message>
+      <location filename="../src/QGCApplication.cc" line="588"/>
+      <source>New Version Available</source>
+      <translation>有新版本</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCCacheWorker</name>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGCTileCacheWorker.cpp" line="51"/>
+      <source>Database Not Initialized</source>
+      <translation>数据库尚未初始化</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCCompassWidget</name>
+    <message>
+      <location filename="../src/FlightMap/Widgets/QGCCompassWidget.qml" line="134"/>
+      <source>L</source>
+      <translation>L</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCCorePlugin</name>
+    <message>
+      <location filename="../src/API/QGCCorePlugin.cc" line="103"/>
+      <source>Vibration</source>
+      <translation>振动</translation>
+    </message>
+    <message>
+      <location filename="../src/API/QGCCorePlugin.cc" line="83"/>
+      <source>Log Download</source>
+      <translation>日志下载</translation>
+    </message>
+    <message>
+      <location filename="../src/API/QGCCorePlugin.cc" line="88"/>
+      <source>GeoTag Images</source>
+      <translation>地理标记图像</translation>
+    </message>
+    <message>
+      <location filename="../src/API/QGCCorePlugin.cc" line="93"/>
+      <source>MAVLink Console</source>
+      <translation>Mavlink 控制台</translation>
+    </message>
+    <message>
+      <location filename="../src/API/QGCCorePlugin.cc" line="98"/>
+      <source>MAVLink Inspector</source>
+      <translation>MAVLink 检测</translation>
+    </message>
+    <message>
+      <location filename="../src/API/QGCCorePlugin.cc" line="152"/>
+      <source>WARNING: You are about to enter Advanced Mode. If used incorrectly, this may cause your vehicle to malfunction thus voiding your warranty. You should do so only if instructed by customer support. Are you sure you want to enable Advanced Mode?</source>
+      <translation>警告：您即将进入高级模式。如果使用不当，这可能导致您的飞机故障，从而使您的保修作废。只有在客户支持的指导下才能这样做。是否确实要启用高级模式？</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCFenceCircle</name>
+    <message>
+      <location filename="../src/QmlControls/QGCFenceCircle.cc" line="73"/>
+      <source>GeoFence Circle only supports version %1</source>
+      <translation>圆形地理围栏只支持版本 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCFencePolygon</name>
+    <message>
+      <location filename="../src/QmlControls/QGCFencePolygon.cc" line="66"/>
+      <source>GeoFence Polygon only supports version %1</source>
+      <translation>多边形地理围栏只支持版本 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCFileDialog</name>
+    <message>
+      <location filename="../src/QmlControls/QGCFileDialog.qml" line="135"/>
+      <source>Path: %1</source>
+      <translation>路径：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCFileDialog.qml" line="166"/>
+      <location filename="../src/QmlControls/QGCFileDialog.qml" line="271"/>
+      <source>Delete</source>
+      <translation>删除</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCFileDialog.qml" line="177"/>
+      <source>No files</source>
+      <translation>没有文件</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCFileDialog.qml" line="217"/>
+      <source>New file name:</source>
+      <translation>新文件名：</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCFileDialog.qml" line="231"/>
+      <source>The file %1 exists. Click Save again to replace it.</source>
+      <translation>文件 %1 存在。再次单击保存来覆盖它。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCFileDialog.qml" line="239"/>
+      <source>Save to existing file:</source>
+      <translation>保存到已有的文件：</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCFileDownload</name>
+    <message>
+      <location filename="../src/Utilities/FileSystem/QGCFileDownload.cc" line="146"/>
+      <source>Unabled to find writable download location. Tried downloads and temp directory.</source>
+      <translation>下载目录和临时目录均不可写，无法保存下载文件。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/FileSystem/QGCFileDownload.cc" line="156"/>
+      <source>Could not save downloaded file to %1. Error: %2</source>
+      <translation>未能保存下载的文件到 %1。错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/FileSystem/QGCFileDownload.cc" line="177"/>
+      <source>Download cancelled</source>
+      <translation>下载已取消</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/FileSystem/QGCFileDownload.cc" line="180"/>
+      <source>Error: File Not Found</source>
+      <translation>错误：无法找到文件</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/FileSystem/QGCFileDownload.cc" line="183"/>
+      <source>Error during download. Error: %1</source>
+      <translation>下载过程中出错。错误：%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCLogging</name>
+    <message>
+      <location filename="../src/Utilities/QGCLogging.cc" line="146"/>
+      <source>Unable to reopen log file %1: %2</source>
+      <translation>无法重新打开日志文件 %1：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/QGCLogging.cc" line="170"/>
+      <source>Open console log output file failed %1 : %2</source>
+      <translation>无法打开控制台日志输出文件 %1：%2</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCMAVLink</name>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="318"/>
+      <source>Generic micro air vehicle</source>
+      <translation>通用微型飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="319"/>
+      <source>Fixed wing aircraft</source>
+      <translation>固定翼飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="320"/>
+      <source>Quadrotor</source>
+      <translation>四旋翼</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="321"/>
+      <source>Coaxial helicopter</source>
+      <translation>共轴直升机</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="322"/>
+      <source>Normal helicopter with tail rotor.</source>
+      <translation>带尾桨的常规直升机</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="323"/>
+      <source>Ground installation</source>
+      <translation>地面设备</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="324"/>
+      <source>Operator control unit / ground control station</source>
+      <translation>操纵控制台或地面站</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="325"/>
+      <source>Airship, controlled</source>
+      <translation>可操控飞艇</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="326"/>
+      <source>Free balloon, uncontrolled</source>
+      <translation>无操控的自由气球</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="327"/>
+      <source>Rocket</source>
+      <translation>火箭</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="328"/>
+      <source>Ground rover</source>
+      <translation>地面无人车</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="329"/>
+      <source>Surface vessel, boat, ship</source>
+      <translation>水面无人艇或船舶</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="330"/>
+      <source>Submarine</source>
+      <translation>潜航器</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="331"/>
+      <source>Hexarotor</source>
+      <translation>六旋翼</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="332"/>
+      <source>Octorotor</source>
+      <translation>八旋翼</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="333"/>
+      <source>trirotor</source>
+      <translation>三旋翼</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="334"/>
+      <source>Flapping wing</source>
+      <translation>扑翼飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="335"/>
+      <source>Kite</source>
+      <translation>风筝</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="336"/>
+      <source>Onboard companion controller</source>
+      <translation>机载伴随计算机</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="337"/>
+      <source>Two-rotor VTOL using control surfaces in vertical operation in addition. Tailsitter</source>
+      <translation>双旋翼尾座式垂直起降飞行器，垂直飞行时也使用舵面</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="338"/>
+      <source>Quad-rotor VTOL using a V-shaped quad config in vertical operation. Tailsitter</source>
+      <translation>V 形四旋翼尾座式垂直起降飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="339"/>
+      <source>Tiltrotor VTOL</source>
+      <translation>倾转旋翼垂直起降飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="340"/>
+      <source>VTOL Fixedrotor</source>
+      <translation>固定旋翼垂直起降飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="341"/>
+      <source>VTOL Tailsitter</source>
+      <translation>尾座式垂直起降飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="342"/>
+      <source>VTOL Tiltwing</source>
+      <translation>倾转机翼垂直起降飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="343"/>
+      <source>VTOL reserved 5</source>
+      <translation>垂直起降保留类型 5</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="344"/>
+      <source>Onboard gimbal</source>
+      <translation>机载云台</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="345"/>
+      <source>Onboard ADSB peripheral</source>
+      <translation>机载 ADS-B 外设</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCMAVLinkSystem</name>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkSystem.cc" line="136"/>
+      <source>Comp All</source>
+      <translation>全部组件</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/MAVLinkSystem.cc" line="142"/>
+      <source>Comp %1</source>
+      <translation>组件 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCMapPolygonVisuals</name>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="224"/>
+      <source>Select Polygon File</source>
+      <translation>选择多边形文件</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="251"/>
+      <source>Remove vertex</source>
+      <translation>移除顶点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="51"/>
+      <source>Polygon Tools</source>
+      <translation>多边形工具</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="52"/>
+      <source>Click in the map to add vertices. Click &apos;Done Tracing&apos; when finished.</source>
+      <translation>点击地图添加顶点。完成后点击 ‘完成追踪’。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="264"/>
+      <source>Set radius...</source>
+      <translation>设置半径...</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="270"/>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="276"/>
+      <source>Edit position...</source>
+      <translation>编辑位置...</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="524"/>
+      <source>Edit Center Position</source>
+      <translation>编辑中心位置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="540"/>
+      <source>Edit Vertex Position</source>
+      <translation>编辑顶点位置</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="593"/>
+      <source>Basic</source>
+      <translation>基本的</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="600"/>
+      <source>Circular</source>
+      <translation>环形</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="607"/>
+      <source>Done Tracing</source>
+      <translation>完成跟踪</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="607"/>
+      <source>Trace</source>
+      <translation>跟踪</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolygonVisuals.qml" line="625"/>
+      <source>Load KML/SHP...</source>
+      <translation>加载 KML/SHP...</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCMapPolylineVisuals</name>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="40"/>
+      <source>Polyline Tools</source>
+      <translation>折线工具</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="41"/>
+      <source>Click in the map to add vertices. Click &apos;Done Tracing&apos; when finished.</source>
+      <translation>点击地图添加顶点。完成后点击 ‘完成追踪’。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="127"/>
+      <source>Select Polyline File</source>
+      <translation>选择折线文件</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="148"/>
+      <source>Remove vertex</source>
+      <translation>移除顶点</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="153"/>
+      <source>Edit position...</source>
+      <translation>编辑航点位置...</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="332"/>
+      <source>Basic</source>
+      <translation>基本的</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="339"/>
+      <source>Done Tracing</source>
+      <translation>完成跟踪</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="339"/>
+      <source>Trace</source>
+      <translation>跟踪</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightMap/MapItems/QGCMapPolylineVisuals.qml" line="356"/>
+      <source>Load KML/SHP...</source>
+      <translation>加载 KML/SHP…</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCOptionsComboBox</name>
+    <message>
+      <location filename="../src/QmlControls/QGCOptionsComboBox.qml" line="24"/>
+      <source>Options</source>
+      <translation>选项</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCPopupDialog</name>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="131"/>
+      <source>Ok</source>
+      <translation>确定</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="134"/>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="143"/>
+      <source>Open</source>
+      <translation>打开</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="137"/>
+      <source>Save</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="140"/>
+      <source>Apply</source>
+      <translation>应用</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="146"/>
+      <source>Save All</source>
+      <translation>全部保存</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="149"/>
+      <source>Yes</source>
+      <translation>是</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="152"/>
+      <source>Yes to All</source>
+      <translation>全部选是</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="155"/>
+      <source>Retry</source>
+      <translation>重试</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="158"/>
+      <source>Reset</source>
+      <translation>重置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="161"/>
+      <source>Restore to Defaults</source>
+      <translation>恢复默认值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="164"/>
+      <source>Ignore</source>
+      <translation>忽略</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="170"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="173"/>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="176"/>
+      <source>No</source>
+      <translation>否</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="179"/>
+      <source>No to All</source>
+      <translation>全部选否</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="182"/>
+      <source>Abort</source>
+      <translation>中止</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCTextField</name>
+    <message>
+      <location filename="../src/QmlControls/QGCTextField.qml" line="120"/>
+      <source>?</source>
+      <translation>?</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGeoFileTileCacheQGC</name>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoFileTileCacheQGC.cpp" line="220"/>
+      <source>The Offline Map Cache database has been upgraded. Your old map cache sets have been reset.</source>
+      <translation>离线地图缓存数据库已升级。旧的地图瓦片集已重置。</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGeoTiledMapReplyQGC</name>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="82"/>
+      <source>Unexpected Error</source>
+      <translation>意外错误</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="92"/>
+      <source>Empty Reply</source>
+      <translation>响应为空</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="104"/>
+      <source>Image is Empty</source>
+      <translation>图像为空</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="112"/>
+      <source>Bing Tile Above Zoom Level</source>
+      <translation>超出 Bing 地图瓦片的缩放级别</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="120"/>
+      <source>Failed to Serialize Terrain Tile</source>
+      <translation>无法序列化地形瓦片</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="128"/>
+      <source>Unknown Format</source>
+      <translation>未知格式</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="143"/>
+      <source>Invalid Reply</source>
+      <translation>无效响应</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="176"/>
+      <source>Invalid Cache Tile</source>
+      <translation>无效的缓存瓦片</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QGeoMapReplyQGC.cpp" line="187"/>
+      <source>Network Not Available</source>
+      <translation>网络不可用</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGroundControlQmlGlobal</name>
+    <message>
+      <source>Simplified Chinese edition %1</source>
+      <translation>简中增强 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="321"/>
+      <source>32 bit</source>
+      <translation>32 位</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="325"/>
+      <source>64 bit</source>
+      <translation>64 位</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="339"/>
+      <source>(AMSL)</source>
+      <translation>（AMSL）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="341"/>
+      <source>(CalcT)</source>
+      <translation>（按地形计算）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="361"/>
+      <source>AMSL</source>
+      <translation>平均海平面以上（AMSL）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="363"/>
+      <source>Calc Above Terrain</source>
+      <translation>按地形计算</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="367"/>
+      <source>Mixed Modes</source>
+      <translation>混合高度模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="343"/>
+      <source>(TerrF)</source>
+      <translation>（地形坐标系）</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="359"/>
+      <source>Relative To Launch</source>
+      <translation>相对起飞点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="365"/>
+      <source>Terrain Frame</source>
+      <translation>地形坐标系</translation>
+    </message>
+  </context>
+  <context>
+    <name>QObject</name>
+    <message>
+      <location filename="../src/FirmwarePlugin/FirmwarePlugin.cc" line="28"/>
+      <location filename="../src/Vehicle/Vehicle.cc" line="84"/>
+      <source>Guided mode not supported by Vehicle.</source>
+      <translation>飞机不支持引导模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="64"/>
+      <source>The following required keys are missing: %1</source>
+      <translation>缺少以下所需密钥：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="74"/>
+      <source>value for coordinate is not array</source>
+      <translation>坐标值不是数组</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="81"/>
+      <source>Coordinate array must contain %1 values</source>
+      <translation>坐标数组必须包含 %1 值</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="87"/>
+      <source>Coordinate array may only contain double values, found: %1</source>
+      <translation>坐标数组可能只包含双精度值，找到：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="153"/>
+      <source>Incorrect value type - key:type:expected %1:%2:%3</source>
+      <translation>值类型不正确 - 键值：类型：期望 | %1：%2：%3</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="183"/>
+      <source>File open failed: file:error %1 %2</source>
+      <translation>无法打开文件“%1”。错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="206"/>
+      <source>Incorrect file type key expected:%1 actual:%2</source>
+      <translation>文件类型密钥不正确，期望：%1 实际：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="212"/>
+      <source>File version %1 is no longer supported</source>
+      <translation>文件版本 %1 不再受支持</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="217"/>
+      <source>File version %1 is newer than current supported version %2</source>
+      <translation>文件版本 %1 比当前支持的版本 %2 更新</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="326"/>
+      <source>Unable to open file: &apos;%1&apos;, error: %2</source>
+      <translation>无法打开文件“%1”。错误：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="335"/>
+      <source>Unable to parse json file: %1 error: %2 offset: %3</source>
+      <translation>无法解析 JSON 文件“%1”。错误：%2，偏移量：%3</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="340"/>
+      <source>Root of json file is not object: %1</source>
+      <translation>JSON 文件的根节点不是对象：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="347"/>
+      <source>Json file: &apos;%1&apos;. %2</source>
+      <translation>JSON 文件“%1”：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="366"/>
+      <source>value for coordinate array is not array</source>
+      <translation>坐标数组的值不是数组</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/JsonHelper.cc" line="468"/>
+      <source>Unknown type: %1</source>
+      <translation>未知类型：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/main.cc" line="109"/>
+      <location filename="../src/main.cc" line="120"/>
+      <source>Error</source>
+      <translation>错误</translation>
+    </message>
+    <message>
+      <location filename="../src/main.cc" line="110"/>
+      <source>A second instance of %1 is already running. Please close the other instance and try again.</source>
+      <translation>%1的第二个实例已经在运行。请关闭其他实例，然后重试。</translation>
+    </message>
+    <message>
+      <location filename="../src/main.cc" line="121"/>
+      <source>You are running %1 as root. You should not do this since it will cause other issues with %1.%1 will now exit.&lt;br/&gt;&lt;br/&gt;</source>
+      <translation>当前正以 root 身份运行 %1。以 root 身份运行可能导致 %1 出错。%1 即将退出。&lt;br/&gt;&lt;br/&gt;</translation>
+    </message>
+  </context>
+  <context>
+    <name>QSerialPort</name>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport.cpp" line="25"/>
+      <source>No error</source>
+      <translation>无错误</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport.cpp" line="28"/>
+      <source>Device is already open</source>
+      <translation>设备已打开</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport.cpp" line="31"/>
+      <source>Device is not open</source>
+      <translation>设备尚未打开</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport.cpp" line="34"/>
+      <source>Operation timed out</source>
+      <translation>操作超时</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport.cpp" line="37"/>
+      <source>Error reading from device</source>
+      <translation>从设备读取时出错</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport.cpp" line="40"/>
+      <source>Error writing to device</source>
+      <translation>向设备写入时出错</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport.cpp" line="43"/>
+      <source>Device disappeared from the system</source>
+      <translation>设备已从系统中移除</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport.cpp" line="454"/>
+      <source>Unsupported open mode</source>
+      <translation>打开方式不受支持</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="77"/>
+      <source>Closing device failed</source>
+      <translation>关闭设备失败</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="100"/>
+      <source>Failed to start async read</source>
+      <translation>无法启动异步读取</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="128"/>
+      <source>Failed to stop async read</source>
+      <translation>无法停止异步读取</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="185"/>
+      <source>Timeout while waiting for ready read</source>
+      <translation>等待数据可读时超时</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="195"/>
+      <source>Timeout while waiting for bytes written</source>
+      <translation>等待写入完成时超时</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="248"/>
+      <source>Invalid data or size</source>
+      <translation>数据或长度无效</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="254"/>
+      <source>Failed to write data</source>
+      <translation>无法写入数据</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="265"/>
+      <source>Failed to flush</source>
+      <translation>无法刷新缓冲区</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="307"/>
+      <source>Failed to set DTR</source>
+      <translation>无法设置 DTR</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="318"/>
+      <source>Failed to set RTS</source>
+      <translation>无法设置 RTS</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="329"/>
+      <source>Failed to set parameters</source>
+      <translation>无法设置串口参数</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="344"/>
+      <source>Invalid baud rate value</source>
+      <translation>波特率值无效</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="350"/>
+      <source>Custom baud rate direction is unsupported</source>
+      <translation>不支持按传输方向自定义波特率</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="357"/>
+      <source>Invalid Baud Rate</source>
+      <translation>波特率无效</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="366"/>
+      <source>Failed to set baud rate</source>
+      <translation>无法设置波特率</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="395"/>
+      <source>Failed to set data bits</source>
+      <translation>无法设置数据位</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="425"/>
+      <source>Failed to set parity</source>
+      <translation>无法设置奇偶校验</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="451"/>
+      <source>Failed to set StopBits</source>
+      <translation>无法设置停止位</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="477"/>
+      <source>Failed to set Flow Control</source>
+      <translation>无法设置流量控制</translation>
+    </message>
+    <message>
+      <location filename="../src/Android/qtandroidserialport/qserialport_android.cpp" line="487"/>
+      <source>Failed to set Break Enabled</source>
+      <translation>无法设置中断信号</translation>
+    </message>
+  </context>
+  <context>
+    <name>RCChannelMonitor</name>
+    <message>
+      <location filename="../src/QmlControls/RCChannelMonitor.qml" line="82"/>
+      <source>Not Mapped</source>
+      <translation>未映射</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCChannelMonitor.qml" line="104"/>
+      <source>Channel Monitor</source>
+      <translation>通道监视器</translation>
+    </message>
+  </context>
+  <context>
+    <name>RCRSSIIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/RCRSSIIndicator.qml" line="39"/>
+      <source>RC RSSI Status</source>
+      <translation>遥控器RSSI状态</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/RCRSSIIndicator.qml" line="42"/>
+      <source>RSSI</source>
+      <translation>RSSI</translation>
+    </message>
+  </context>
+  <context>
+    <name>RCToParamDialog</name>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="23"/>
+      <source>RC To Param</source>
+      <translation>遥控器参数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="41"/>
+      <source>Bind an RC Channel to a parameter value. Tuning IDs can be mapped to an RC Channel from Radio Setup page.</source>
+      <translation>将RC通道绑定到参数值。可以从电台设置页面将id调优映射到RC频道。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="47"/>
+      <source>Waiting on parameter update from Vehicle.</source>
+      <translation>正在等待车辆的参数更新。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="58"/>
+      <source>Parameter</source>
+      <translation>参数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="61"/>
+      <source>Tuning ID</source>
+      <translation>调整 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="69"/>
+      <source>Scale</source>
+      <translation>比例尺</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="75"/>
+      <source>Center Value</source>
+      <translation>中间值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="81"/>
+      <source>Min Value</source>
+      <translation>最小值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="87"/>
+      <source>Max Value</source>
+      <translation>最大值</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RCToParamDialog.qml" line="98"/>
+      <source>Double check that all values are correct prior to confirming dialog.</source>
+      <translation>在确认对话框之前，请仔细检查所有值是否正确。</translation>
+    </message>
+  </context>
+  <context>
+    <name>RadioComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="52"/>
+      <source>Reboot required</source>
+      <translation>需要重启</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="52"/>
+      <source>Your stick mappings have changed, you must reboot the vehicle for correct operation.</source>
+      <translation>你的摇杆映射已经被修改，你必须重启飞机以便正确操作。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="53"/>
+      <source>Throttle channel reversed</source>
+      <translation>油门通道反向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="53"/>
+      <source>Calibration failed. The throttle channel on your transmitter is reversed. You must correct this on your transmitter in order to complete calibration.</source>
+      <translation>校准失败。您遥控器上的油门通道已反向。你需要在你的发射机上修正这个问题来完成校准。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="72"/>
+      <source>Click Ok to place your Spektrum receiver in the bind mode.</source>
+      <translation>点击“确定”，使 Spektrum 接收机进入对频模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="77"/>
+      <source>Select the specific receiver type below:</source>
+      <translation>请选择下方对应的接收机类型：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="392"/>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="393"/>
+      <source>CRSF Bind</source>
+      <translation>CRSF 对频</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="394"/>
+      <source>Click Ok to place your CRSF receiver in the bind mode.</source>
+      <translation>点击“确定”，使 CRSF 接收机进入对频模式。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="402"/>
+      <source>Center your sticks and move throttle all the way down, then press Ok to copy trims. After pressing Ok, reset the trims on your radio back to zero.</source>
+      <translation>将遥控器摇杆居中并将油门放到最低位置，然后按确定开始复制微调量。 按“确定”后，将遥控器上的微调设为0。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="324"/>
+      <source>Before calibrating you should zero all your trims and subtrims. Click Ok to start Calibration.
+
+%1</source>
+      <translation>在校准之前，你应该把所有的微调和辅助微调量设为零。单击“确定”开始校准。
+
+%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="325"/>
+      <source>Please ensure all motor power is disconnected AND all props are removed from the vehicle.</source>
+      <translation>请确保断开所有电机电源，并且从飞机上卸下所有螺旋桨。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="318"/>
+      <source>Please turn on transmitter.</source>
+      <translation>请打开遥控器。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="320"/>
+      <source>%1 channels or more are needed to fly.</source>
+      <translation>需要%1个或者更多通道以进行飞行。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="81"/>
+      <source>DSM2 Mode</source>
+      <translation>DSM2 模式</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="87"/>
+      <source>DSMX (7 channels or less)</source>
+      <translation>DSMX（7通道或更少）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="94"/>
+      <source>DSMX (8 channels or more)</source>
+      <translation>DSMX（8通道或更多）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="150"/>
+      <source>Not Mapped</source>
+      <translation>未映射</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="176"/>
+      <source>Attitude Controls</source>
+      <translation>姿态控制</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="184"/>
+      <source>Roll</source>
+      <translation>横滚</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="213"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="242"/>
+      <source>Yaw</source>
+      <translation>水平</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="271"/>
+      <source>Throttle</source>
+      <translation>油门</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="299"/>
+      <source>Skip</source>
+      <translation>跳过</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="305"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="312"/>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="315"/>
+      <source>Calibrate</source>
+      <translation>校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="317"/>
+      <source>Radio Not Ready</source>
+      <translation>遥控器尚未就绪</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="321"/>
+      <source>Ready to calibrate.</source>
+      <translation>可以开始校准。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="323"/>
+      <source>Zero Trims</source>
+      <translation>微调归零</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="350"/>
+      <source>Additional Radio setup:</source>
+      <translation>其他遥控器设置：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="60"/>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="387"/>
+      <source>Spektrum Bind</source>
+      <translation>Spektrum 对频</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="400"/>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="401"/>
+      <source>Copy Trims</source>
+      <translation>复制微调量</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="427"/>
+      <source>Mode 1</source>
+      <translation>模式1（日本手）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="433"/>
+      <source>Mode 2</source>
+      <translation>模式2（美国手）</translation>
+    </message>
+  </context>
+  <context>
+    <name>RadioComponentController</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="66"/>
+      <source>Lower the Throttle stick all the way down as shown in diagram.
+
+It is recommended to disconnect all motors for additional safety, however, the system is designed to not arm during the calibration.
+
+Click Next to continue</source>
+      <translation>按照图中所示将油门摇杆移动到最低位置。
+
+系统设计为在校准过程中不会解锁，但为了保证安全性，建议将所有电机断开。
+
+单击“下一步”继续</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="71"/>
+      <source>Lower the Throttle stick all the way down as shown in diagram.
+Reset all transmitter trims to center.
+
+Please ensure all motor power is disconnected AND all props are removed from the vehicle.
+
+Click Next to continue</source>
+      <translation>按照图中所示将油门摇杆移动到最低位置。
+将发射机上的所有微调重置回中。
+
+确保断开所有的电机电源并卸下飞机上的所有螺旋桨。
+
+单击“下一步”继续</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="76"/>
+      <source>Move the Throttle stick all the way up and hold it there...</source>
+      <translation>把油门杆向上推到头然后保持住...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="77"/>
+      <source>Move the Throttle stick all the way down and leave it there...</source>
+      <translation>把油门杆向下推到头然后放开它...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="78"/>
+      <source>Move the Yaw stick all the way to the left and hold it there...</source>
+      <translation>把偏航杆向左推到头然后保持住...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="79"/>
+      <source>Move the Yaw stick all the way to the right and hold it there...</source>
+      <translation>把偏航杆向由推到头然后保持住...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="80"/>
+      <source>Move the Roll stick all the way to the left and hold it there...</source>
+      <translation>把横滚杆向左推到头然后保持住...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="81"/>
+      <source>Move the Roll stick all the way to the right and hold it there...</source>
+      <translation>把横滚杆向右推到头然后保持住...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="82"/>
+      <source>Move the Pitch stick all the way down and hold it there...</source>
+      <translation>把俯仰杆向下推到头然后保持住...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="83"/>
+      <source>Move the Pitch stick all the way up and hold it there...</source>
+      <translation>把俯仰杆向上推到头然后保持住...</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="84"/>
+      <source>Allow the Pitch stick to move back to center...</source>
+      <translation>让俯仰杆回到中位</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="85"/>
+      <source>Move all the transmitter switches and/or dials back and forth to their extreme positions.</source>
+      <translation>来回扳动所有发射机上的开关与旋钮开关，达到它们的极限位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="86"/>
+      <source>All settings have been captured. Click Next to write the new parameters to your board.</source>
+      <translation>已获取所有设置，点击下一步将所有参数写入你的飞控板。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="163"/>
+      <source>Center the Throttle stick as shown in diagram.
+Reset all transmitter trims to center.
+
+Please ensure all motor power is disconnected from the vehicle.
+
+Click Next to continue</source>
+      <translation>按照图中所示将油门摇杆移动到中位。
+将发射机上的所有微调重置回中。
+
+请确保断开所有的电机电源。
+
+单击“下一步”继续</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="772"/>
+      <source>Next</source>
+      <translation>下一步</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="796"/>
+      <source>Calibrate</source>
+      <translation>校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/RadioComponentController.cc" line="826"/>
+      <source>The current calibration settings are now displayed for each channel on screen.
+
+Click the Next button to upload calibration to board. Click Cancel if you don&apos;t want to save these values.</source>
+      <translation>当前各通道的校准设置现已显示在屏幕上。
+
+单击下一步按钮上传校准结果到飞控板上。如果你不想保存这些校准值请单击取消按钮。</translation>
+    </message>
+  </context>
+  <context>
+    <name>RallyPointController</name>
+    <message>
+      <location filename="../src/MissionManager/RallyPointController.cc" line="103"/>
+      <source>Rally: %1</source>
+      <translation>集结：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/RallyPointController.cc" line="106"/>
+      <source>Rally Points supports version %1</source>
+      <translation>集结点支持版本%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>RallyPointEditorHeader</name>
+    <message>
+      <location filename="../src/QmlControls/RallyPointEditorHeader.qml" line="30"/>
+      <source>Rally Points</source>
+      <translation>集结点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RallyPointEditorHeader.qml" line="51"/>
+      <source>Rally Points provide alternate landing points when performing a Return to Launch (RTL).</source>
+      <translation>集结点，在执行返回返航模式（RTL）时提供备用着陆点。</translation>
+    </message>
+  </context>
+  <context>
+    <name>RallyPointItemEditor</name>
+    <message>
+      <location filename="../src/QmlControls/RallyPointItemEditor.qml" line="51"/>
+      <source>Rally Point</source>
+      <translation>集结点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RallyPointItemEditor.qml" line="74"/>
+      <source>Delete</source>
+      <translation>删除</translation>
+    </message>
+  </context>
+  <context>
+    <name>RallyPointMapVisuals</name>
+    <message>
+      <location filename="../src/QmlControls/RallyPointMapVisuals.qml" line="72"/>
+      <source>R</source>
+      <comment>rally point map item label</comment>
+      <translation>R</translation>
+    </message>
+  </context>
+  <context>
+    <name>RemoteIDIndicatorPage</name>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="84"/>
+      <source>RemoteID Status</source>
+      <translation>远程识别状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="107"/>
+      <source>ARM STATUS</source>
+      <translation>解锁状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="131"/>
+      <source>RID COMMS</source>
+      <translation>远程识别通信</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="131"/>
+      <source>NOT CONNECTED</source>
+      <translation>未连接</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="156"/>
+      <source>GCS GPS</source>
+      <translation>地面站 GPS</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="181"/>
+      <source>BASIC ID</source>
+      <translation>基本标识</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="206"/>
+      <source>OPERATOR ID</source>
+      <translation>运营人标识</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="232"/>
+      <source>EMERGENCY HAS BEEN DECLARED, Press and Hold for 3 seconds to cancel</source>
+      <translation>已声明紧急情况，长按 3 秒可取消</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="232"/>
+      <source>Press and Hold below button to declare emergency</source>
+      <translation>长按下方按钮可声明紧急情况</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="257"/>
+      <source>Clear Emergency</source>
+      <translation>解除紧急状态</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="257"/>
+      <source>EMERGENCY</source>
+      <translation>紧急情况</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="335"/>
+      <source>Arm Status Error</source>
+      <translation>解锁状态错误</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="342"/>
+      <source>Self ID</source>
+      <translation>自报信息</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="343"/>
+      <source>If an emergency is declared, Emergency Text will be broadcast even if Broadcast setting is not enabled.</source>
+      <translation>声明紧急情况后，即使没有开启广播，也会发送紧急情况文本。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="349"/>
+      <source>Broadcast</source>
+      <translation>广播</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="359"/>
+      <source>Broadcast Message</source>
+      <translation>广播消息</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="412"/>
+      <source>Remote ID</source>
+      <translation>远程识别</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/RemoteIDIndicatorPage.qml" line="414"/>
+      <source>Configure</source>
+      <translation>配置</translation>
+    </message>
+  </context>
+  <context>
+    <name>RemoteIDSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="164"/>
+      <source>ARM STATUS</source>
+      <translation>解锁状态</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="181"/>
+      <source>RID COMMS</source>
+      <translation>远程识别通信</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="181"/>
+      <source>NOT CONNECTED</source>
+      <translation>未连接</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="199"/>
+      <source>GCS GPS</source>
+      <translation>地面站 GPS</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="217"/>
+      <source>BASIC ID</source>
+      <translation>基本标识</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="235"/>
+      <source>OPERATOR ID</source>
+      <translation>运营人标识</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="281"/>
+      <source>Arm Status Error</source>
+      <translation>解锁状态错误</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="289"/>
+      <source>Basic ID</source>
+      <translation>基本标识</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="290"/>
+      <source>If Basic ID is already set on the RID device, this will be registered as Basic ID 2</source>
+      <translation>如果远程识别设备已设置基本标识，此处的标识将登记为基本标识 2。</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="298"/>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="422"/>
+      <source>Broadcast</source>
+      <translation>广播</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="416"/>
+      <source>If an emergency is declared, Emergency Text will be broadcast even if Broadcast setting is not enabled.</source>
+      <translation>声明紧急情况后，即使没有开启广播，也会发送紧急情况文本。</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="432"/>
+      <source>Broadcast Message</source>
+      <translation>广播消息</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="483"/>
+      <source>GroundStation Location</source>
+      <translation>地面站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="603"/>
+      <source>EU Vehicle Info</source>
+      <translation>欧盟飞行器信息</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="609"/>
+      <source>Provide Information</source>
+      <translation>填写信息</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="539"/>
+      <source>NMEA External GPS Device</source>
+      <translation>NMEA 外接 GPS 设备</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="570"/>
+      <source>NMEA GPS Baudrate</source>
+      <translation>NMEA GPS 波特率</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="590"/>
+      <source>NMEA stream UDP port</source>
+      <translation>NMEA 数据流 UDP 端口</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="343"/>
+      <source>Operator ID</source>
+      <translation>运营人标识</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="347"/>
+      <source>Broadcast%1</source>
+      <translation>广播%1</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="372"/>
+      <source> (%1)</source>
+      <translation>（%1）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="388"/>
+      <source>Invalid Operator ID</source>
+      <translation>运营人标识无效</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="415"/>
+      <source>Self ID</source>
+      <translation>自报信息</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="282"/>
+      <source>Vehicle Not Connected</source>
+      <translation>飞行器未连接</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="347"/>
+      <source> (EU Required)</source>
+      <translation>（欧盟必填）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="555"/>
+      <source>Disabled</source>
+      <translation>禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="556"/>
+      <source>UDP Port</source>
+      <translation>UDP 端口</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/RemoteIDSettings.qml" line="564"/>
+      <source>Serial &lt;none available&gt;</source>
+      <translation>无可用串口</translation>
+    </message>
+  </context>
+  <context>
+    <name>RoverChecklist</name>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="25"/>
+      <source>Rover Initial Checks</source>
+      <translation>Rover（智能小车）初始检查</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="28"/>
+      <source>Hardware</source>
+      <translation>硬件</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="29"/>
+      <source>Battery mounted and secured?</source>
+      <translation>电池安装和安全?</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="50"/>
+      <source>Please arm the vehicle here</source>
+      <translation>请在这儿解锁飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="53"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="54"/>
+      <source>Please confirm mission is valid (waypoints valid, no terrain collision).</source>
+      <translation>请确认飞行任务是否可用（航点有效，没有地形障碍）。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="62"/>
+      <source>Last preparations before launch</source>
+      <translation>起飞前的最后准备工作</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="66"/>
+      <source>Payload</source>
+      <translation>有效荷载</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="67"/>
+      <source>Configured and started? Payload lid closed?</source>
+      <translation>已配置并已启动？载荷舱盖是否已关闭？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="71"/>
+      <source>Wind &amp; weather</source>
+      <translation>风力和天气信息</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="72"/>
+      <source>OK for your platform?</source>
+      <translation>确定您的平台？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="76"/>
+      <source>Mission area</source>
+      <translation>任务范围</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/RoverChecklist.qml" line="77"/>
+      <source>Mission area and path free of obstacles/people?</source>
+      <translation>起飞场地和飞行路径上有没有人或障碍物？</translation>
+    </message>
+  </context>
+  <context>
+    <name>SHP</name>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="41"/>
+      <source>File is not a .shp file: %1</source>
+      <translation>此文件并非 .shp 文件：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="48"/>
+      <source>File not found: %1</source>
+      <translation>找不到文件：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="53"/>
+      <source>PRJ file open failed: %1</source>
+      <translation>无法打开 PRJ 文件：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="75"/>
+      <source>UTM projection is not in supported format. Must be PROJCS[&quot;WGS_1984_UTM_Zone_##N/S</source>
+      <translation>UTM 投影格式不受支持。必须以 PROJCS["WGS_1984_UTM_Zone_##N/S 指定投影。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="78"/>
+      <source>Only WGS84 or UTM projections are supported.</source>
+      <translation>仅支持 WGS84 或 UTM 投影。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="101"/>
+      <source>SHPOpen failed.</source>
+      <translation>SHPOpen 打开文件失败。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="125"/>
+      <source>More than one entity found.</source>
+      <translation>文件包含多个要素。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="131"/>
+      <source>No supported types found.</source>
+      <translation>未找到支持的类型。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="161"/>
+      <source>File does not contain a polygon.</source>
+      <translation>文件不含多边形。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="167"/>
+      <source>Failed to read polygon object.</source>
+      <translation>无法读取多边形对象。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="172"/>
+      <source>Only single part polygons are supported.</source>
+      <translation>仅支持单部件多边形。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="235"/>
+      <source>File does not contain a polyline.</source>
+      <translation>文件不含折线。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="241"/>
+      <source>Failed to read polyline object.</source>
+      <translation>无法读取折线对象。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="246"/>
+      <source>Only single part polylines are supported.</source>
+      <translation>仅支持单部件折线。</translation>
+    </message>
+  </context>
+  <context>
+    <name>SHPFileHelper</name>
+    <message>
+      <location filename="../src/Utilities/Shape/SHPFileHelper.cc" line="32"/>
+      <source>SHP file load failed. %1</source>
+      <translation>SHP 文件加载失败。 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>SafetyComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="65"/>
+      <source>Low Battery Failsafe Trigger</source>
+      <translation>低电量故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="93"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="275"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="327"/>
+      <source>Failsafe Action:</source>
+      <translation>故障保护动作：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="105"/>
+      <source>Battery Warn Level:</source>
+      <translation>电量警告水平：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="114"/>
+      <source>Battery Failsafe Level:</source>
+      <translation>电量故障保护水平：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="123"/>
+      <source>Battery Emergency Level:</source>
+      <translation>电量紧急水平：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="135"/>
+      <source>Object Detection</source>
+      <translation>物体探测</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="163"/>
+      <source>Collision Prevention:</source>
+      <translation>防撞功能</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="168"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="187"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="608"/>
+      <source>Disabled</source>
+      <translation>已禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="168"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="187"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="608"/>
+      <source>Enabled</source>
+      <translation>已启用</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="183"/>
+      <source>Obstacle Avoidance:</source>
+      <translation>自主避障</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="200"/>
+      <source>Minimum Distance: (</source>
+      <translation>最小距离</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="236"/>
+      <source>Show obstacle distance overlay</source>
+      <translation>叠加显示障碍物距离</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="247"/>
+      <source>RC Loss Failsafe Trigger</source>
+      <translation>遥控器信号丢失故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="287"/>
+      <source>RC Loss Timeout:</source>
+      <translation>遥控器信号丢失超时：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="299"/>
+      <source>Data Link Loss Failsafe Trigger</source>
+      <translation>数据连接丢失故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="339"/>
+      <source>Data Link Loss Timeout:</source>
+      <translation>数据连接丢失超时：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="351"/>
+      <source>Geofence Failsafe Trigger</source>
+      <translation>地理围栏故障保护触发器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="380"/>
+      <source>Action on breach:</source>
+      <translation>冲出围栏时动作：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="393"/>
+      <source>Max Radius:</source>
+      <translation>最大半径：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="406"/>
+      <source>Max Altitude:</source>
+      <translation>最大高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="421"/>
+      <source>Return To Launch Settings</source>
+      <translation>返回启动设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="460"/>
+      <source>Return to launch, then:</source>
+      <translation>返回启动，然后：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="603"/>
+      <source>Telemetry logging to vehicle storage:</source>
+      <translation>储存数传日志到飞机里</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="449"/>
+      <source>Climb to altitude of:</source>
+      <translation>爬升至高度：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="469"/>
+      <source>Land immediately</source>
+      <translation>立即着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="479"/>
+      <source>Loiter and do not land</source>
+      <translation>留待但不着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="489"/>
+      <source>Loiter and land after specified time</source>
+      <translation>留待并在指定时间后着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="495"/>
+      <source>Loiter Time</source>
+      <translation>留待时间</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="505"/>
+      <source>Loiter Altitude</source>
+      <translation>留待高度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="518"/>
+      <source>Land Mode Settings</source>
+      <translation>着陆模式设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="547"/>
+      <source>Landing Descent Rate:</source>
+      <translation>着陆下降速率：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="561"/>
+      <source>Disarm After:</source>
+      <translation>几秒后锁定：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="576"/>
+      <source>Vehicle Telemetry Logging</source>
+      <translation>无线数传日志</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="626"/>
+      <source>Hardware in the Loop Simulation</source>
+      <translation>硬件在环仿真</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.qml" line="655"/>
+      <source>HITL Enabled:</source>
+      <translation>已启用HITL：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponent.cc" line="18"/>
+      <source>Safety</source>
+      <translation>安全</translation>
+    </message>
+  </context>
+  <context>
+    <name>SafetyComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="28"/>
+      <source>Low Battery Failsafe</source>
+      <translation>低电量故障保护</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="33"/>
+      <source>RC Loss Failsafe</source>
+      <translation>遥控信号丢失故障保护</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="38"/>
+      <source>RC Loss Timeout</source>
+      <translation>遥控信号丢失超时</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="43"/>
+      <source>Data Link Loss Failsafe</source>
+      <translation>数据连接丢失故障保护</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="48"/>
+      <source>RTL Climb To</source>
+      <translation>返航爬升至</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="53"/>
+      <source>RTL, Then</source>
+      <translation>返航，然后</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="55"/>
+      <source>Land immediately</source>
+      <translation>立即着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="57"/>
+      <source>Loiter and do not land</source>
+      <translation>留待但不着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="58"/>
+      <source>Loiter and land after specified time</source>
+      <translation>留待并在指定时间后着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="63"/>
+      <source>Loiter Alt</source>
+      <translation>留待高度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SafetyComponentSummary.qml" line="69"/>
+      <source>Land Delay</source>
+      <translation>着陆延时</translation>
+    </message>
+  </context>
+  <context>
+    <name>SensorsComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponent.cc" line="16"/>
+      <source>Sensors</source>
+      <translation>传感器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponent.cc" line="37"/>
+      <source>Sensors Setup is used to calibrate the sensors within your vehicle.</source>
+      <translation>传感器设置，用于校准你的飞机内的传感器。</translation>
+    </message>
+  </context>
+  <context>
+    <name>SensorsComponentController</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="167"/>
+      <source>Calibration complete</source>
+      <translation>校准完毕</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="184"/>
+      <source>Calibration failed. Calibration log will be displayed.</source>
+      <translation>校准失败。将会显示校准日志。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="274"/>
+      <source>Unsupported calibration firmware version, using log</source>
+      <translation>固件版本不支持校准，正在记录日志</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="306"/>
+      <source>Place your vehicle into one of the Incomplete orientations shown below and hold it still</source>
+      <translation>把你的飞机置于下面显示的一个未完成的方向，然后保持静止</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="391"/>
+      <source>Rotate the vehicle continuously as shown in the diagram until marked as Completed</source>
+      <translation>如下图示连续旋转飞机，直到标记为已完成。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="393"/>
+      <source>Hold still in the current orientation</source>
+      <translation>在当前的方向上保持静止</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="431"/>
+      <source>Place you vehicle into one of the orientations shown below and hold it still</source>
+      <translation>把你的飞机摆放至如下面所示的一个方向，并保持静止</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="440"/>
+      <source>Orientation already completed, place you vehicle into one of the incomplete orientations shown below and hold it still</source>
+      <translation>方向设置已经完成，把你的飞机放置到下面显示的一个未完成的方向并保持静止</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="500"/>
+      <source>Reset successful</source>
+      <translation>重置成功</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentController.cc" line="507"/>
+      <source>Reset failed</source>
+      <translation>重置失败</translation>
+    </message>
+  </context>
+  <context>
+    <name>SensorsComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="28"/>
+      <source>Compass 0</source>
+      <translation>磁罗盘0</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="29"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="46"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="51"/>
+      <source>Setup required</source>
+      <translation>需要设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="29"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="35"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="41"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="46"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="51"/>
+      <source>Ready</source>
+      <translation>就绪</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="33"/>
+      <source>Compass 1</source>
+      <translation>磁罗盘1</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="39"/>
+      <source>Compass 2</source>
+      <translation>磁罗盘2</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="45"/>
+      <source>Gyro</source>
+      <translation>陀螺仪</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummary.qml" line="50"/>
+      <source>Accelerometer</source>
+      <translation>加速度计</translation>
+    </message>
+  </context>
+  <context>
+    <name>SensorsComponentSummaryFixedWing</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="26"/>
+      <source>Compass:</source>
+      <translation>磁罗盘：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="27"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="32"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="37"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="43"/>
+      <source>Setup required</source>
+      <translation>需要设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="27"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="32"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="37"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="43"/>
+      <source>Ready</source>
+      <translation>就绪</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="31"/>
+      <source>Gyro:</source>
+      <translation>陀螺仪：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="36"/>
+      <source>Accelerometer:</source>
+      <translation>加速计：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsComponentSummaryFixedWing.qml" line="41"/>
+      <source>Airspeed:</source>
+      <translation>空速：</translation>
+    </message>
+  </context>
+  <context>
+    <name>SensorsSetup</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="41"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="42"/>
+      <source>If the orientation is in the direction of flight, select ROTATION_NONE.</source>
+      <translation>如果方向正是飞行方向，请选择 ROTATION_NONE。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="48"/>
+      <source>For Airspeed calibration you will need to keep your airspeed sensor out of any wind and then blow across the sensor. Do not touch the sensor or obstruct any holes during the calibration.</source>
+      <translation>在校准空速计时，您需要保持没有任何风吹过传感器。在校准过程中，请勿触摸传感器或堵塞任何孔。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="50"/>
+      <source>Start the individual calibration steps by clicking one of the buttons to the left.</source>
+      <translation>要开始某个校准步骤，请点击左侧的一个按钮。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="210"/>
+      <source>Compass Calibration Complete</source>
+      <translation>磁罗盘校准完成</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="231"/>
+      <source>Calibration Cancel</source>
+      <translation>校准取消</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="223"/>
+      <source>Sensor Calibration</source>
+      <translation>传感器校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="223"/>
+      <source>Performing sensor calibration over a WiFi connection is known to be unreliable. You should disconnect and perform calibration using a direct USB connection instead.</source>
+      <translation>用WiFi连接的方式校准传感器已被证实是不可靠的。你应该断开连接并使用USB直接连接。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="232"/>
+      <source>Waiting for Vehicle to response to Cancel. This may take a few seconds.</source>
+      <translation>等待飞机响应以取消。这可能需要几秒钟。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="285"/>
+      <source>Set autopilot orientation before calibrating.</source>
+      <translation>在校准之前请设置自动驾驶仪方向。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="332"/>
+      <source>Reboot Vehicle</source>
+      <translation>重启飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="44"/>
+      <source>For Compass calibration you will need to rotate your vehicle through a number of positions.</source>
+      <translation>校准罗盘时，需要将飞行器转到多个方位。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="45"/>
+      <source>For Gyroscope calibration you will need to place your vehicle on a surface and leave it still.</source>
+      <translation>校准陀螺仪时，将飞行器放在稳定的表面上，并保持静止。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="46"/>
+      <source>For Accelerometer calibration you will need to place your vehicle on all six sides on a perfectly level surface and hold it still in each orientation for a few seconds.</source>
+      <translation>校准加速度计时，请依次将飞行器的六个面放在完全水平的表面上，每个方位保持静止几秒。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="47"/>
+      <source>To level the horizon you need to place the vehicle in its level flight position and leave still.</source>
+      <translation>校准水平仪时，请将飞行器置于水平飞行姿态，并保持静止。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="290"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="346"/>
+      <source>Autopilot Orientation</source>
+      <translation>飞控安装方向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="300"/>
+      <source>ROTATION_NONE indicates component points in direction of flight.</source>
+      <translation>ROTATION_NONE 表示组件朝向飞行方向。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="306"/>
+      <source>Click Ok to start calibration.</source>
+      <translation>点击“确定”开始校准。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="327"/>
+      <source>Reboot the vehicle prior to flight.</source>
+      <translation>飞行前请重启飞行器。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="338"/>
+      <source>Adjust orientations as needed.
+
+ROTATION_NONE indicates component points in direction of flight.</source>
+      <translation>按需调整安装方向。
+
+ROTATION_NONE 表示组件朝向飞行方向。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="367"/>
+      <source>Mag %1 Orientation</source>
+      <translation>罗盘 %1 的安装方向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="395"/>
+      <source>Compass</source>
+      <translation>罗盘</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="402"/>
+      <source>Calibrate Compass</source>
+      <translation>校准罗盘</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="409"/>
+      <source>Gyroscope</source>
+      <translation>陀螺仪</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="416"/>
+      <source>Calibrate Gyro</source>
+      <translation>校准陀螺仪</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="423"/>
+      <source>Accelerometer</source>
+      <translation>加速度计</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="430"/>
+      <source>Calibrate Accelerometer</source>
+      <translation>校准加速度计</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="437"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="445"/>
+      <source>Level Horizon</source>
+      <translation>校平地平线</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="452"/>
+      <source>Airspeed</source>
+      <translation>空速：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="461"/>
+      <source>Calibrate Airspeed</source>
+      <translation>校准空速计</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="468"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="477"/>
+      <source>Next</source>
+      <translation>下一步</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="485"/>
+      <source>Orientations</source>
+      <translation>安装方向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="490"/>
+      <source>Set Orientations</source>
+      <translation>设置方向</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="561"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="570"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="579"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="588"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="597"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="606"/>
+      <source>Rotate</source>
+      <translation>旋转</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="561"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="570"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="579"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="588"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="597"/>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="606"/>
+      <source>Hold Still</source>
+      <translation>保持静止</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/SensorsSetup.qml" line="613"/>
+      <source>Factory reset</source>
+      <translation>恢复出厂设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>SerialConfiguration</name>
+    <message>
+      <location filename="../src/Comms/SerialLink.h" line="53"/>
+      <source>Serial Link Settings</source>
+      <translation>串口连接设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>SerialLink</name>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="408"/>
+      <source>Serial Link Error</source>
+      <translation>串口链路错误</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="408"/>
+      <source>Link %1: (Port: %2) %3</source>
+      <translation>链路 %1（串口：%2）：%3</translation>
+    </message>
+  </context>
+  <context>
+    <name>SerialSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="92"/>
+      <source>Baud rate name not in combo box</source>
+      <translation>波特率名称不在下拉选择框中</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="114"/>
+      <source>Enable Flow Control</source>
+      <translation>启用流控</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="31"/>
+      <source>Serial Port</source>
+      <translation>串口</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="65"/>
+      <source>None Available</source>
+      <translation>无可用串口</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="73"/>
+      <source>Baud Rate</source>
+      <translation>波特率</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="102"/>
+      <source>Advanced Settings</source>
+      <translation>高级设置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="119"/>
+      <source>Parity</source>
+      <translation>奇偶校验</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="122"/>
+      <source>None</source>
+      <translation>无</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="122"/>
+      <source>Even</source>
+      <translation>偶数</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="122"/>
+      <source>Odd</source>
+      <translation>奇数</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="157"/>
+      <source>Data Bits</source>
+      <translation>数据位</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SerialSettings.qml" line="165"/>
+      <source>Stop Bits</source>
+      <translation>停止位</translation>
+    </message>
+  </context>
+  <context>
+    <name>SerialWorker</name>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="189"/>
+      <source>Not connecting to a bootloader</source>
+      <translation>未连接到引导加载程序</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="202"/>
+      <source>Could not open port: %1</source>
+      <translation>无法打开串口：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="228"/>
+      <source>Data to Send is Empty</source>
+      <translation>没有要发送的数据</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="233"/>
+      <source>Port is not Connected</source>
+      <translation>串口未连接</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="238"/>
+      <source>Port is not Writable</source>
+      <translation>串口不可写</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="246"/>
+      <source>Could Not Send Data - Write Failed: %1</source>
+      <translation>无法发送数据，写入失败：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/SerialLink.cc" line="249"/>
+      <source>Could Not Send Data - Write Returned 0 Bytes</source>
+      <translation>无法发送数据，写入返回 0 字节</translation>
+    </message>
+  </context>
+  <context>
+    <name>SettingsPagesModel</name>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="17"/>
+      <source>General</source>
+      <translation>常规</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="24"/>
+      <source>Fly View</source>
+      <translation>飞行视图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="31"/>
+      <source>Plan View</source>
+      <translation>规划视图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="38"/>
+      <source>Video</source>
+      <translation>视频</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="45"/>
+      <source>Telemetry</source>
+      <translation>遥测</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="52"/>
+      <source>ADSB Server</source>
+      <translation>ADS-B 服务器</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="59"/>
+      <source>Comm Links</source>
+      <translation>通信链路</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="66"/>
+      <source>Maps</source>
+      <translation>地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="73"/>
+      <source>PX4 Log Transfer</source>
+      <translation>PX4 日志传输</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="85"/>
+      <source>Remote ID</source>
+      <translation>远程识别</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="92"/>
+      <source>Console</source>
+      <translation>控制台</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="99"/>
+      <source>Help</source>
+      <translation>帮助</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="106"/>
+      <source>Mock Link</source>
+      <translation>模拟链路</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="113"/>
+      <source>Debug</source>
+      <translation>调试</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/SettingsPagesModel.qml" line="120"/>
+      <source>Palette Test</source>
+      <translation>调色板测试</translation>
+    </message>
+  </context>
+  <context>
+    <name>SetupPage</name>
+    <message>
+      <location filename="../src/QmlControls/SetupPage.qml" line="42"/>
+      <source>armed</source>
+      <translation>已解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SetupPage.qml" line="42"/>
+      <source>flying</source>
+      <translation>飞行中</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SetupPage.qml" line="44"/>
+      <source>%1 Config</source>
+      <translation>%1 设置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SetupPage.qml" line="67"/>
+      <source>Advanced</source>
+      <translation>高级</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SetupPage.qml" line="78"/>
+      <source> (Disabled while the vehicle is %1)</source>
+      <translation> （当载具为 %1 时禁用）</translation>
+    </message>
+  </context>
+  <context>
+    <name>SetupView</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="33"/>
+      <source>This operation cannot be performed while the vehicle is armed.</source>
+      <translation>飞机解锁期间，不能执行此操作。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="36"/>
+      <source>missing message panel text</source>
+      <translation>缺少消息面板文本</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="74"/>
+      <source>%1 setup must be completed prior to %2 setup.</source>
+      <translation>%1 设置必须在 %2 设置之前完成。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="132"/>
+      <source>%1 does not currently support setup of your vehicle type. </source>
+      <translation>%1 当前不支持您的飞机类型的设定。 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="150"/>
+      <source>Vehicle settings and info will display after connecting your vehicle.</source>
+      <translation>飞机设置和信息将在连接飞机后显示。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="171"/>
+      <source>You are currently connected to a vehicle but it did not return the full parameter list. </source>
+      <translation>您当前已连接到飞机，但未返回完整参数列表。 </translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="172"/>
+      <source>As a result, the full set of vehicle setup options are not available.</source>
+      <translation>因此，整套飞行器设置选项不可用。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="215"/>
+      <source>Summary</source>
+      <translation>概况</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="273"/>
+      <source>Firmware</source>
+      <translation>固件</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="223"/>
+      <source>Optical Flow</source>
+      <translation>光流</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="233"/>
+      <source>Joystick</source>
+      <translation>游戏手柄</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="233"/>
+      <source>Buttons</source>
+      <translation>按钮</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="263"/>
+      <source>Parameters</source>
+      <translation>参数</translation>
+    </message>
+  </context>
+  <context>
+    <name>ShapeFileHelper</name>
+    <message>
+      <location filename="../src/Utilities/Shape/ShapeFileHelper.h" line="49"/>
+      <source>Shape file load failed. %1</source>
+      <translation>形状文件加载失败。 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/ShapeFileHelper.cc" line="33"/>
+      <source>Unsupported file type. Only .%1 and .%2 are supported.</source>
+      <translation>文件类型不受支持。仅支持 .%1 和 .%2。</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/ShapeFileHelper.cc" line="88"/>
+      <source>KML Files (*.%1)</source>
+      <translation>KML 文件 (*.%1)</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Shape/ShapeFileHelper.cc" line="94"/>
+      <source>KML/SHP Files (*.%1 *.%2)</source>
+      <translation>KML/SHP 文件 (*.%1 *.%2)</translation>
+    </message>
+  </context>
+  <context>
+    <name>SimpleItemEditor</name>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="75"/>
+      <source>Move &apos;%1&apos; %2 to the %3 location. %4</source>
+      <translation>将%2标记“%1”移到%3位置。%4</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="156"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="37"/>
+      <source>Internal Error</source>
+      <translation>内部错误</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="64"/>
+      <source>Provides advanced access to all commands/parameters. Be very careful!</source>
+      <translation>提供对所有命令/参数的高级访问。请非常小心！</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="76"/>
+      <source>T</source>
+      <translation>T</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="77"/>
+      <source>Transition Direction</source>
+      <translation>转换方向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="77"/>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="78"/>
+      <source>desired</source>
+      <translation>所需</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="78"/>
+      <source>climbout</source>
+      <translation>离场爬升</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="79"/>
+      <source>Ensure distance from launch to transition direction is far enough to complete transition.</source>
+      <translation>确保从起飞点到转换方向标记的距离足以完成模式转换。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="86"/>
+      <source>Ensure clear of obstacles and into the wind.</source>
+      <translation>确保扫除障碍再起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="93"/>
+      <source>Done</source>
+      <translation>完成</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="104"/>
+      <source>Click in map to set planned Takeoff location.</source>
+      <translation>点击地图来设置计划的起飞位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="105"/>
+      <source>Click in map to set planned Launch location.</source>
+      <translation>点击地图来设置计划的启动位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="128"/>
+      <source>Altitude below specifies the approximate altitude of the ground. Normally 0 for landing back at original launch location.</source>
+      <translation>下面的高度指定了地面的大概高度。通常为0表示降落在原始发射位置。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="182"/>
+      <source>Actual AMSL alt sent: %1 %2</source>
+      <translation>实际发送的 AMSL 高度：%1 %2</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SimpleItemEditor.qml" line="242"/>
+      <source>Flight Speed</source>
+      <translation>飞行速度</translation>
+    </message>
+  </context>
+  <context>
+    <name>SimpleMissionItem</name>
+    <message>
+      <location filename="../src/MissionManager/SimpleMissionItem.cc" line="375"/>
+      <source>Unknown: %1</source>
+      <translation>未知：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SimpleMissionItem.cc" line="382"/>
+      <source>L</source>
+      <translation>L</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SimpleMissionItem.cc" line="386"/>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SimpleMissionItem.cc" line="388"/>
+      <source>Land</source>
+      <translation>着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SimpleMissionItem.cc" line="390"/>
+      <source>Transition Direction</source>
+      <translation>转换方向</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SimpleMissionItem.cc" line="392"/>
+      <source>VTOL Land</source>
+      <translation>VTOL着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SimpleMissionItem.cc" line="395"/>
+      <source>ROI</source>
+      <translation>兴趣区域</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SimpleMissionItem.cc" line="400"/>
+      <source>Loiter</source>
+      <translation>盘旋</translation>
+    </message>
+  </context>
+  <context>
+    <name>SimulatedCameraControl</name>
+    <message>
+      <location filename="../src/Camera/SimulatedCameraControl.cc" line="142"/>
+      <source>Time lapse capture not supported by this camera</source>
+      <translation>此相机不支持定时连拍。</translation>
+    </message>
+  </context>
+  <context>
+    <name>StatusTextHandler</name>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="194"/>
+      <source>EMERGENCY</source>
+      <translation>紧急</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="198"/>
+      <source>ALERT</source>
+      <translation>警报</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="202"/>
+      <source>Critical</source>
+      <translation>严重</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="206"/>
+      <source>Error</source>
+      <translation>错误</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="210"/>
+      <source>Warning</source>
+      <translation>警告</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="214"/>
+      <source>Notice</source>
+      <translation>通知</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="218"/>
+      <source>Info</source>
+      <translation>信息</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="222"/>
+      <source>Debug</source>
+      <translation>调试</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/StatusTextHandler.cc" line="332"/>
+      <source> ... </source>
+      <comment>Indicates missing chunk from chunked STATUS_TEXT</comment>
+      <translation> … </translation>
+    </message>
+  </context>
+  <context>
+    <name>StructureScanComplexItem</name>
+    <message>
+      <location filename="../src/MissionManager/StructureScanComplexItem.cc" line="223"/>
+      <source>%1 does not support loading this complex mission item type: %2:%3</source>
+      <translation>%1 不支持加载此复杂任务项目类型：%2:%3</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/StructureScanComplexItem.cc" line="229"/>
+      <source>%1 version %2 not supported</source>
+      <translation>%1 版本 %2 不支持</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/StructureScanComplexItem.cc" line="25"/>
+      <location filename="../src/MissionManager/StructureScanComplexItem.h" line="79"/>
+      <location filename="../src/MissionManager/StructureScanComplexItem.h" line="80"/>
+      <source>Structure Scan</source>
+      <translation>建筑扫描</translation>
+    </message>
+  </context>
+  <context>
+    <name>StructureScanEditor</name>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="62"/>
+      <source>Use the Polygon Tools to create the polygon which outlines the structure.</source>
+      <translation>使用多边形工具创建轮廓结构的多边形。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="77"/>
+      <source>Grid</source>
+      <translation>网格</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="78"/>
+      <source>Camera</source>
+      <translation>相机</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="88"/>
+      <source>Note: Polygon respresents structure surface not vehicle flight path.</source>
+      <translation>注意：多边形用于构造航测面，而不是飞机的飞行路径。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="95"/>
+      <source>WARNING: Photo interval is below minimum interval (%1 secs) supported by camera.</source>
+      <translation>警告：拍照间隔低于相机支持的最小间隔（%1秒）。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="105"/>
+      <source>Scan Distance</source>
+      <translation>扫描距离</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="106"/>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="193"/>
+      <source>Layer Height</source>
+      <translation>图层高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="107"/>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="208"/>
+      <source>Trigger Distance</source>
+      <translation>触发距离</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="113"/>
+      <source>Scan</source>
+      <translation>扫描</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="130"/>
+      <source>Start Scan From Bottom</source>
+      <translation>从底部开始扫描</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="130"/>
+      <source>Start Scan From Top</source>
+      <translation>从顶部开始扫描</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="136"/>
+      <source>Structure Height</source>
+      <translation>建筑物高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="143"/>
+      <source>Scan Bottom Alt</source>
+      <translation>高程扫描</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="150"/>
+      <source>Entrance/Exit Alt</source>
+      <translation>进入\退出Alt</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="158"/>
+      <source>Gimbal Pitch</source>
+      <translation>云台俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="174"/>
+      <source>Rotate entry point</source>
+      <translation>旋转入口点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="182"/>
+      <source>Statistics</source>
+      <translation>统计</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="190"/>
+      <source>Layers</source>
+      <translation>层</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="196"/>
+      <source>Top Layer Alt</source>
+      <translation>顶部图层高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="199"/>
+      <source>Bottom Layer Alt</source>
+      <translation>底图层高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="202"/>
+      <source>Photo Count</source>
+      <translation>照片张数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="205"/>
+      <source>Photo Interval</source>
+      <translation>拍摄间隔</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanEditor.qml" line="206"/>
+      <source>secs</source>
+      <translation>秒</translation>
+    </message>
+  </context>
+  <context>
+    <name>SubChecklist</name>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="25"/>
+      <source>Submarine Initial checks</source>
+      <translation>潜水初步检查</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="28"/>
+      <source>Hardware</source>
+      <translation>硬件</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="29"/>
+      <source>All seals in place?</source>
+      <translation>所有密封都到位了吗?</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="50"/>
+      <source>Please arm the vehicle here</source>
+      <translation>请在这儿解锁飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="53"/>
+      <source>Actuators</source>
+      <translation>执行器</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="54"/>
+      <source>Move all control surfaces. Did they work properly?</source>
+      <translation>请尝试移动所有舵面。它们都能正常工作吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="58"/>
+      <source>Motors</source>
+      <translation>电机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="59"/>
+      <source>Propellers free? Then throttle up gently. Working properly?</source>
+      <translation>螺旋桨周围是否有足够的空间？轻推油门，观察是否一切正常？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="63"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="64"/>
+      <source>Please confirm mission is valid (waypoints valid, no terrain collision).</source>
+      <translation>请确认飞行任务是否可用（航点有效，没有地形障碍）。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="72"/>
+      <source>Last preparations before launch</source>
+      <translation>起飞前的最后准备工作</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="76"/>
+      <source>Payload</source>
+      <translation>有效荷载</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/SubChecklist.qml" line="77"/>
+      <source>Configured and started? Payload lid closed?</source>
+      <translation>已配置并已启动？载荷舱盖是否已关闭？</translation>
+    </message>
+  </context>
+  <context>
+    <name>SurveyComplexItem</name>
+    <message>
+      <location filename="../src/MissionManager/SurveyComplexItem.cc" line="126"/>
+      <source>Survey items do not support version %1</source>
+      <translation>航测项目不支持版本%1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SurveyComplexItem.cc" line="183"/>
+      <location filename="../src/MissionManager/SurveyComplexItem.cc" line="239"/>
+      <source>%1 does not support loading this complex mission item type: %2:%3</source>
+      <translation>%1 不支持加载此复杂任务项目类型：%2:%3</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SurveyComplexItem.cc" line="287"/>
+      <source>%1 but %2 object is missing</source>
+      <translation>%1 但 %2 对象丢失</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SurveyComplexItem.cc" line="29"/>
+      <location filename="../src/MissionManager/SurveyComplexItem.h" line="59"/>
+      <location filename="../src/MissionManager/SurveyComplexItem.h" line="60"/>
+      <source>Survey</source>
+      <translation>勘测</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/SurveyComplexItem.h" line="61"/>
+      <source>S</source>
+      <translation>S</translation>
+    </message>
+  </context>
+  <context>
+    <name>SurveyItemEditor</name>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="17"/>
+      <source>Use the Polygon Tools to create the polygon which outlines your survey area.</source>
+      <translation>使用多边形工具创建勘测区域范围的多边形。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="18"/>
+      <source>Transects</source>
+      <translation>样带</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="38"/>
+      <source>Angle</source>
+      <translation>航向角</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="60"/>
+      <source>Turnaround dist</source>
+      <translation>转角距离</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="76"/>
+      <source>Hover and capture image</source>
+      <translation>悬停拍照</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="82"/>
+      <source>Refly at 90 deg offset</source>
+      <translation>以90度偏移重飞</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="88"/>
+      <source>Images in turnarounds</source>
+      <translation>转弯时拍照</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="94"/>
+      <source>Fly alternate transects</source>
+      <translation>以相间的样带交替飞行</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/SurveyItemEditor.qml" line="106"/>
+      <source>Select Polygon File</source>
+      <translation>选择多边形文件</translation>
+    </message>
+  </context>
+  <context>
+    <name>SysStatusSensorInfo</name>
+    <message>
+      <location filename="../src/MAVLink/SysStatusSensorInfo.cc" line="98"/>
+      <source>Error</source>
+      <translation>错误</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/SysStatusSensorInfo.cc" line="104"/>
+      <source>Normal</source>
+      <translation>正常</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/SysStatusSensorInfo.cc" line="110"/>
+      <source>Disabled</source>
+      <translation>禁用</translation>
+    </message>
+  </context>
+  <context>
+    <name>SyslinkComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/SyslinkComponent.qml" line="43"/>
+      <source>Radio Settings</source>
+      <translation>遥控器设置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/SyslinkComponent.qml" line="61"/>
+      <source>Channel</source>
+      <translation>通道</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/SyslinkComponent.qml" line="86"/>
+      <source>Address</source>
+      <translation>地址</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/SyslinkComponent.qml" line="106"/>
+      <source>Address in hex. Default is E7E7E7E7E7.</source>
+      <translation>地址采用十六进制，默认值为 E7E7E7E7E7。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/SyslinkComponent.qml" line="112"/>
+      <source>Data Rate</source>
+      <translation>数据速率</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/SyslinkComponent.qml" line="126"/>
+      <source>Restore Defaults</source>
+      <translation>恢复默认值</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/SyslinkComponent.cc" line="14"/>
+      <source>Syslink</source>
+      <translation>Syslink</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/Common/SyslinkComponent.h" line="23"/>
+      <source>The Syslink Component is used to setup the radio connection on Crazyflies.</source>
+      <translation>Syslink 组件用于在 Crazyfly 上设置遥控连接。</translation>
+    </message>
+  </context>
+  <context>
+    <name>TCPConfiguration</name>
+    <message>
+      <location filename="../src/Comms/TCPLink.h" line="45"/>
+      <source>TCP Link Settings</source>
+      <translation>TCP连接设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>TCPLink</name>
+    <message>
+      <location filename="../src/Comms/TCPLink.cc" line="296"/>
+      <source>TCP Link Error</source>
+      <translation>TCP 链路错误</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/TCPLink.cc" line="296"/>
+      <source>Link %1: (Host: %2 Port: %3) %4</source>
+      <translation>链路 %1（主机：%2，端口：%3）：%4</translation>
+    </message>
+  </context>
+  <context>
+    <name>TCPWorker</name>
+    <message>
+      <location filename="../src/Comms/TCPLink.cc" line="142"/>
+      <source>Connection Failed: %1</source>
+      <translation>连接失败：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/TCPLink.cc" line="167"/>
+      <source>Data to Send is Empty</source>
+      <translation>没有要发送的数据</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/TCPLink.cc" line="172"/>
+      <source>Socket is not connected</source>
+      <translation>套接字未连接</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/TCPLink.cc" line="180"/>
+      <source>Could Not Send Data - Write Failed: %1</source>
+      <translation>无法发送数据，写入失败：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/TCPLink.cc" line="183"/>
+      <source>Could Not Send Data - Write Returned 0 Bytes</source>
+      <translation>无法发送数据，写入返回 0 字节</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaisyncSettings</name>
+    <message>
+      <location filename="../src/Taisync/TaisyncSettings.qml" line="200"/>
+      <source/>
+      <translation type="unfinished"/>
+    </message>
+  </context>
+  <context>
+    <name>TakeoffItemMapVisual</name>
+    <message>
+      <location filename="../src/QmlControls/TakeoffItemMapVisual.qml" line="132"/>
+      <source>Launch</source>
+      <translation>发射，起飞</translation>
+    </message>
+  </context>
+  <context>
+    <name>TcpSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/TcpSettings.qml" line="29"/>
+      <source>Server Address</source>
+      <translation>服务器地址</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TcpSettings.qml" line="36"/>
+      <source>Port</source>
+      <translation>端口</translation>
+    </message>
+  </context>
+  <context>
+    <name>TelemetryRSSIIndicator</name>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="55"/>
+      <source>Telemetry RSSI Status</source>
+      <translation>数传接收信号强度（RSSI）状态</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="58"/>
+      <source>Local RSSI:</source>
+      <translation>本地 RSSI：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="59"/>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="64"/>
+      <source>dBm</source>
+      <translation>dBm</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="63"/>
+      <source>Remote RSSI:</source>
+      <translation>远程 RSSI：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="68"/>
+      <source>RX Errors:</source>
+      <translation>接收错误：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="73"/>
+      <source>Errors Fixed:</source>
+      <translation>错误已修正：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="78"/>
+      <source>TX Buffer:</source>
+      <translation>发射缓冲区：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="83"/>
+      <source>Local Noise:</source>
+      <translation>本地噪音：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/toolbar/TelemetryRSSIIndicator.qml" line="88"/>
+      <source>Remote Noise:</source>
+      <translation>远程噪音：</translation>
+    </message>
+  </context>
+  <context>
+    <name>TelemetrySettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="30"/>
+      <source>Not Connected</source>
+      <translation>未连接</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="37"/>
+      <source>Ground Station</source>
+      <translation>地面站</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="47"/>
+      <source>Emit heartbeat</source>
+      <translation>发送心跳消息</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="41"/>
+      <source>MAVLink System ID</source>
+      <translation>MAVLink 系统 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="55"/>
+      <source>MAVLink 2 Signing</source>
+      <translation>MAVLink 2 签名</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="56"/>
+      <source>Signing keys should only be sent to the vehicle over secure links.</source>
+      <translation>仅通过安全链路向飞行器发送签名密钥。</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="72"/>
+      <source>Key</source>
+      <translation>密钥</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="77"/>
+      <source>Send to Vehicle</source>
+      <translation>发送到飞行器</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="90"/>
+      <source>Signing key has changed. Don&apos;t forget to send to Vehicle(s) if needed.</source>
+      <translation>签名密钥已更改。请按需将新密钥发送到飞行器。</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="97"/>
+      <source>MAVLink Forwarding</source>
+      <translation>MAVLink 转发</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="101"/>
+      <source>Enable</source>
+      <translation>启用</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="109"/>
+      <source>Host name</source>
+      <translation>主机名</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="118"/>
+      <source>Logging</source>
+      <translation>日志记录</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="123"/>
+      <source>Save log after each flight</source>
+      <translation>每次飞行后保存日志</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="131"/>
+      <source>Save logs even if vehicle was not armed</source>
+      <translation>即使飞行器从未解锁，也保存日志</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="140"/>
+      <source>Save CSV log of telemetry data</source>
+      <translation>将遥测数据保存为 CSV 日志</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="149"/>
+      <source>Stream Rates (ArduPilot Only)</source>
+      <translation>数据流频率（仅限 ArduPilot）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="155"/>
+      <source>Controlled By vehicle</source>
+      <translation>由飞行器控制</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="162"/>
+      <source>Raw Sensors</source>
+      <translation>原始传感器数据</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="170"/>
+      <source>Extended Status</source>
+      <translation>扩展状态</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="178"/>
+      <source>RC Channels</source>
+      <translation>遥控通道</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="186"/>
+      <source>Position</source>
+      <translation>位置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="194"/>
+      <source>Extra 1</source>
+      <translation>附加数据 1</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="202"/>
+      <source>Extra 2</source>
+      <translation>附加数据 2</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="210"/>
+      <source>Extra 3</source>
+      <translation>附加数据 3</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="219"/>
+      <source>Link Status (Current Vehicle))</source>
+      <translation>链路状态（当前飞行器）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="223"/>
+      <source>Total messages sent (computed)</source>
+      <translation>发送消息总数（计算值）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="229"/>
+      <source>Total messages received</source>
+      <translation>收到的消息总数</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="235"/>
+      <source>Total message loss</source>
+      <translation>丢失的消息总数</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="241"/>
+      <source>Loss rate:</source>
+      <translation>丢包率：</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/TelemetrySettings.qml" line="247"/>
+      <source>Signing:</source>
+      <translation>签名：</translation>
+    </message>
+  </context>
+  <context>
+    <name>TerrainProgress</name>
+    <message>
+      <location filename="../src/FlightDisplay/TerrainProgress.qml" line="69"/>
+      <source>Terrain Load Progress</source>
+      <translation>地形负载进度</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/TerrainProgress.qml" line="87"/>
+      <source>Done</source>
+      <translation>完成</translation>
+    </message>
+  </context>
+  <context>
+    <name>TerrainStatus</name>
+    <message>
+      <location filename="../src/QmlControls/TerrainStatus.qml" line="45"/>
+      <source>Height AMSL (%1)</source>
+      <translation>AMSL 高度(%1)</translation>
+    </message>
+  </context>
+  <context>
+    <name>ToolIndicatorPage</name>
+    <message>
+      <location filename="../src/QmlControls/ToolIndicatorPage.qml" line="39"/>
+      <source>Waiting for parameters...</source>
+      <translation>正在等待参数…</translation>
+    </message>
+  </context>
+  <context>
+    <name>TransectStyleComplexItem</name>
+    <message>
+      <location filename="../src/MissionManager/TransectStyleComplexItem.cc" line="215"/>
+      <source>TransectStyleComplexItem version %2 not supported</source>
+      <translation>不支持的 TransectStyleComplexItem 版本 %2</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/TransectStyleComplexItem.h" line="101"/>
+      <location filename="../src/MissionManager/TransectStyleComplexItem.h" line="102"/>
+      <source>Transect</source>
+      <translation>断面</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/TransectStyleComplexItem.h" line="103"/>
+      <source>T</source>
+      <translation>T</translation>
+    </message>
+  </context>
+  <context>
+    <name>TransectStyleComplexItemEditor</name>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="35"/>
+      <source>Done</source>
+      <translation>完成</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="91"/>
+      <source>WARNING: Photo interval is below minimum interval (%1 secs) supported by camera.</source>
+      <translation>警告：拍照间隔小于相机支持的最短间隔（%1 秒）。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="101"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="102"/>
+      <source>Trigger Dist</source>
+      <translation>触发间距</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="103"/>
+      <source>Spacing</source>
+      <translation>航线间距</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="122"/>
+      <source>Rotate Entry Point</source>
+      <translation>轮换入口点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="130"/>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="231"/>
+      <source>Statistics</source>
+      <translation>统计</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="162"/>
+      <source>Presets</source>
+      <translation>预设</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="177"/>
+      <source>Apply Preset</source>
+      <translation>应用预设</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="184"/>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="192"/>
+      <source>Delete Preset</source>
+      <translation>删除预设</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="193"/>
+      <source>Are you sure you want to delete &apos;%1&apos; preset?</source>
+      <translation>确定删除预设“%1”？</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="209"/>
+      <source>Save Settings As New Preset</source>
+      <translation>将设置另存为新预设</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="246"/>
+      <source>Save Preset</source>
+      <translation>保存预设</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="263"/>
+      <source>Save the current settings as a named preset.</source>
+      <translation>为当前设置命名并保存为预设。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="268"/>
+      <source>Preset Name</source>
+      <translation>预设名称</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="274"/>
+      <source>Enter preset name</source>
+      <translation>输入预设名称</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="281"/>
+      <source>Preset name cannot be blank.</source>
+      <translation>预设名称不能为空。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemEditor.qml" line="284"/>
+      <source>Preset name cannot include the &quot;/&quot; character.</source>
+      <translation>预设名称不能包含“/”字符。</translation>
+    </message>
+  </context>
+  <context>
+    <name>TransectStyleComplexItemStats</name>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemStats.qml" line="16"/>
+      <source>Survey Area</source>
+      <translation>航测区域</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemStats.qml" line="19"/>
+      <source>Photo Count</source>
+      <translation>拍摄张数</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemStats.qml" line="22"/>
+      <source>Photo Interval</source>
+      <translation>拍摄间隔</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemStats.qml" line="23"/>
+      <source>secs</source>
+      <translation>秒</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemStats.qml" line="25"/>
+      <source>Trigger Distance</source>
+      <translation>触发距离</translation>
+    </message>
+  </context>
+  <context>
+    <name>TransectStyleComplexItemTerrainFollow</name>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemTerrainFollow.qml" line="56"/>
+      <source>Tolerance</source>
+      <translation>容差</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemTerrainFollow.qml" line="62"/>
+      <source>Max Climb Rate</source>
+      <translation>最大爬升速率</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/TransectStyleComplexItemTerrainFollow.qml" line="68"/>
+      <source>Max Descent Rate</source>
+      <translation>最大下降速率</translation>
+    </message>
+  </context>
+  <context>
+    <name>UDPConfiguration</name>
+    <message>
+      <location filename="../src/Comms/UDPLink.h" line="90"/>
+      <source>UDP Link Settings</source>
+      <translation>UDP连接设置</translation>
+    </message>
+  </context>
+  <context>
+    <name>UDPLink</name>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="625"/>
+      <source>UDP Link Error</source>
+      <translation>UDP连接错误</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="625"/>
+      <source>Link %1: %2</source>
+      <translation>链路 %1：%2</translation>
+    </message>
+  </context>
+  <context>
+    <name>UDPWorker</name>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="340"/>
+      <source>Failed to bind UDP socket to port</source>
+      <translation>无法将 UDP 套接字绑定到端口</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="380"/>
+      <source>Could Not Send Data - Link is Disconnected!</source>
+      <translation>链路已断开，无法发送数据！</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="426"/>
+      <source>Could Not Read Data - Link is Disconnected!</source>
+      <translation>链路已断开，无法读取数据！</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="432"/>
+      <source>Could Not Read Data - No Data Available!</source>
+      <translation>没有可用的数据供读取！</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="500"/>
+      <source>Zeroconf Register Error: %1</source>
+      <translation>Zeroconf 注册错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="530"/>
+      <source>Error Registering Zeroconf: %1</source>
+      <translation>注册 Zeroconf 服务失败：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="536"/>
+      <source>Invalid sockfd</source>
+      <translation>套接字描述符无效</translation>
+    </message>
+    <message>
+      <location filename="../src/Comms/UDPLink.cc" line="544"/>
+      <source>DNSServiceProcessResult Error: %1</source>
+      <translation>DNSServiceProcessResult 错误：%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>UTMSPAdapterEditor</name>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="91"/>
+      <source>UTM Service Editor</source>
+      <translation>UTM 服务编辑器</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="130"/>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="421"/>
+      <source>Enabled</source>
+      <translation>启用</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="130"/>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="421"/>
+      <source>Disabled</source>
+      <translation>禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="163"/>
+      <source>Logout</source>
+      <translation>退出登录</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="234"/>
+      <source>User ID</source>
+      <translation>用户 ID</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="250"/>
+      <source>Password:</source>
+      <translation>密码：</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="275"/>
+      <source>Login</source>
+      <translation>登录</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="336"/>
+      <source>Forgot Your Password?</source>
+      <translation>忘记密码？</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="356"/>
+      <source>New User? Register Now</source>
+      <translation>新用户？立即注册</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="397"/>
+      <source>Insert Geofence</source>
+      <translation>插入围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="468"/>
+      <source>Min Altitude</source>
+      <translation>最低高度</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="532"/>
+      <source>Max Altitude</source>
+      <translation>最高高度</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="597"/>
+      <source>Date &amp; Time</source>
+      <translation>日期与时间</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="622"/>
+      <source>Date</source>
+      <translation>日期</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="637"/>
+      <source>Time</source>
+      <translation>时间</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="1230"/>
+      <source>Start Time</source>
+      <translation>开始时间</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="1238"/>
+      <source>End Time</source>
+      <translation>结束时间</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="1255"/>
+      <source>Mission Altitude</source>
+      <translation>任务高度</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="1283"/>
+      <source>Register Flight Plan</source>
+      <translation>登记飞行计划</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPAdapterEditor.qml" line="1353"/>
+      <source>Remove Flight Plan</source>
+      <translation>移除飞行计划</translation>
+    </message>
+  </context>
+  <context>
+    <name>UTMSPMapPolygonVisuals</name>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="40"/>
+      <source>Option</source>
+      <translation>选项</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="41"/>
+      <source>Click on the map to add vertices. Click &apos;Done Fencing&apos; when finished.</source>
+      <translation>在地图上点击以添加顶点。完成后点击“完成围栏”。</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="373"/>
+      <source>Remove vertex</source>
+      <translation>移除顶点</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="386"/>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="391"/>
+      <source>Edit position...</source>
+      <translation>编辑位置…</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="576"/>
+      <source>Edit Center Position</source>
+      <translation>编辑中心点</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="592"/>
+      <source>Edit Vertex Position</source>
+      <translation>编辑顶点</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="645"/>
+      <source>Automatic</source>
+      <translation>自动</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="653"/>
+      <source>Done fencing</source>
+      <translation>完成围栏</translation>
+    </message>
+    <message>
+      <location filename="../src/UTMSP/UTMSPMapPolygonVisuals.qml" line="653"/>
+      <source>Mannual</source>
+      <translation>手动</translation>
+    </message>
+  </context>
+  <context>
+    <name>UdpSettings</name>
+    <message>
+      <location filename="../src/UI/AppSettings/UdpSettings.qml" line="31"/>
+      <source>Note: For best perfomance, please disable AutoConnect to UDP devices on the General page.</source>
+      <translation>为获得最佳性能，请关闭自动连接设置中的 UDP。</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/UdpSettings.qml" line="37"/>
+      <source>Port</source>
+      <translation>端口</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/UdpSettings.qml" line="48"/>
+      <source>Server Addresses (optional)</source>
+      <translation>服务器地址（可选）</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/UdpSettings.qml" line="62"/>
+      <source>Remove</source>
+      <translation>移除</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/UdpSettings.qml" line="74"/>
+      <source>Example: 127.0.0.1:14550</source>
+      <translation>例如 127.0.0.1:14550</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/UdpSettings.qml" line="77"/>
+      <source>Add Server</source>
+      <translation>添加服务器</translation>
+    </message>
+  </context>
+  <context>
+    <name>UnitsFirstRunPrompt</name>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="21"/>
+      <source>Measurement Units</source>
+      <translation>测量单位</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="27"/>
+      <source>Horizontal Distance</source>
+      <translation>水平距离</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="27"/>
+      <source>Vertical Distance</source>
+      <translation>垂直距离</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="27"/>
+      <source>Area</source>
+      <translation>区域</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="27"/>
+      <source>Speed</source>
+      <translation>速度</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="27"/>
+      <source>Temperature</source>
+      <translation>温度</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="68"/>
+      <source>Choose the measurement units you want to use. You can also change it later in General Settings.</source>
+      <translation>选择您想要使用的测量单位。您也可以稍后在常规设置中更改它。</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="88"/>
+      <source>System of units</source>
+      <translation>单位制</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="101"/>
+      <source>Metric System</source>
+      <translation>公制</translation>
+    </message>
+    <message>
+      <location filename="../src/FirstRunPromptDialogs/UnitsFirstRunPrompt.qml" line="101"/>
+      <source>Imperial System</source>
+      <translation>英制</translation>
+    </message>
+  </context>
+  <context>
+    <name>UnitsSettings</name>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="25"/>
+      <location filename="../src/Settings/UnitsSettings.cc" line="56"/>
+      <source>Feet</source>
+      <translation>英尺</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="25"/>
+      <location filename="../src/Settings/UnitsSettings.cc" line="56"/>
+      <source>Meters</source>
+      <translation>米</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="30"/>
+      <source>Horizontal Distance</source>
+      <translation>水平距离</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="61"/>
+      <source>Vertical Distance</source>
+      <translation>垂直距离</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
+      <source>SquareFeet</source>
+      <translation>平方英尺</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
+      <source>SquareMeters</source>
+      <translation>平方米</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
+      <source>SquareKilometers</source>
+      <translation>平方千米</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
+      <source>Hectares</source>
+      <translation>公顷</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
+      <source>Acres</source>
+      <translation>英亩</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
+      <source>SquareMiles</source>
+      <translation>平方英里</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="96"/>
+      <source>Area</source>
+      <translation>面积</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="122"/>
+      <source>Feet/second</source>
+      <translation>英尺/秒</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="123"/>
+      <source>Meters/second</source>
+      <translation>米/秒</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="124"/>
+      <source>Miles/hour</source>
+      <translation>英里/小时</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="125"/>
+      <source>Kilometers/hour</source>
+      <translation>千米/小时</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="126"/>
+      <source>Knots</source>
+      <translation>节</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="135"/>
+      <source>Speed</source>
+      <translation>速度</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="157"/>
+      <source>Celsius</source>
+      <translation>摄氏度</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="157"/>
+      <source>Fahrenheit</source>
+      <translation>华氏度</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="161"/>
+      <source>Temperature</source>
+      <translation>温度</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="187"/>
+      <source>Grams</source>
+      <translation>克</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="187"/>
+      <source>Kilograms</source>
+      <translation>千克</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="187"/>
+      <source>Ounces</source>
+      <translation>盎司</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="187"/>
+      <source>Pounds</source>
+      <translation>磅</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="195"/>
+      <source>Weight</source>
+      <translation>重量</translation>
+    </message>
+  </context>
+  <context>
+    <name>VTOLChecklist</name>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="25"/>
+      <source>VTOL Initial Checks</source>
+      <translation>VTAL 初始检查</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="28"/>
+      <source>Hardware</source>
+      <translation>硬件</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="29"/>
+      <source>Props mounted? Wings secured? Tail secured?</source>
+      <translation>螺旋桨是否安装正确？机翼是否安全？尾部是否安全？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="50"/>
+      <source>Please arm the vehicle here</source>
+      <translation>请在这儿解锁飞机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="53"/>
+      <source>Actuators</source>
+      <translation>执行器</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="54"/>
+      <source>Move all control surfaces. Did they work properly?</source>
+      <translation>请尝试移动所有舵面。它们都能正常工作吗？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="58"/>
+      <source>Motors</source>
+      <translation>电机</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="59"/>
+      <source>Propellers free? Then throttle up gently. Working properly?</source>
+      <translation>螺旋桨周围是否有足够的空间？轻推油门，观察是否一切正常？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="63"/>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="64"/>
+      <source>Please confirm mission is valid (waypoints valid, no terrain collision).</source>
+      <translation>请确认飞行任务是否可用（航点有效，没有地形障碍）。</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="72"/>
+      <source>Last preparations before launch</source>
+      <translation>起飞前的最后准备工作</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="76"/>
+      <source>Payload</source>
+      <translation>有效荷载</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="77"/>
+      <source>Configured and started? Payload lid closed?</source>
+      <translation>已配置并已启动？载荷舱盖是否已关闭？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="82"/>
+      <source>OK for your platform? Lauching into the wind?</source>
+      <translation>你的平台准备好了吗？起飞？</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="86"/>
+      <source>Flight area</source>
+      <translation>飞行区域</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VTOLChecklist.qml" line="87"/>
+      <source>Launch area and path free of obstacles/people?</source>
+      <translation>起飞场地和飞行路径上有没有人或障碍物？</translation>
+    </message>
+  </context>
+  <context>
+    <name>VTOLLandingComplexItem</name>
+    <message>
+      <location filename="../src/MissionManager/VTOLLandingComplexItem.cc" line="25"/>
+      <source>VTOL Landing</source>
+      <translation>垂直起降着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/VTOLLandingComplexItem.cc" line="92"/>
+      <source>%1 complex item version %2 not supported</source>
+      <translation>版本 %2 不支持 %1 复杂项目</translation>
+    </message>
+  </context>
+  <context>
+    <name>VTOLLandingPatternEditor</name>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="40"/>
+      <source>Set to vehicle heading</source>
+      <translation>设置为飞机的航向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="41"/>
+      <source>Set to vehicle location</source>
+      <translation>设置为飞机位置</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="58"/>
+      <source>Final approach</source>
+      <translation>最后进近</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="70"/>
+      <source>Use loiter to altitude</source>
+      <translation>使用盘旋到指定高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="79"/>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="141"/>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="88"/>
+      <source>Radius</source>
+      <translation>半径</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="102"/>
+      <source>Loiter clockwise</source>
+      <translation>顺时针盘旋</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="118"/>
+      <source>Landing point</source>
+      <translation>着陆点</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="134"/>
+      <source>Heading</source>
+      <translation>航向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="149"/>
+      <source>Landing Dist</source>
+      <translation>着陆距离</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="169"/>
+      <source>Altitudes relative to launch</source>
+      <translation>相对发射高度</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="179"/>
+      <source>Camera</source>
+      <translation>相机</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="217"/>
+      <source>* Actual flight path will vary.</source>
+      <translation>* 实际飞行路径将有所不同。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="226"/>
+      <source>* Avoid tailwind on approach to land.</source>
+      <translation>* 避免顺风进近。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="235"/>
+      <source>* Ensure landing distance is enough to complete transition.</source>
+      <translation>* 请确保着陆距离足以完成模式转换。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="261"/>
+      <source>Click in map to set landing point.</source>
+      <translation>点击地图以设置着陆点。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="268"/>
+      <source>- or -</source>
+      <translation>-或者-</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="300"/>
+      <source>Drag the loiter point to adjust landing direction for wind and obstacles as well as distance to land point.</source>
+      <translation>拖动悬停点来根据风向和障碍物以及到着陆点的距离调整着陆方向。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternEditor.qml" line="304"/>
+      <source>Done</source>
+      <translation>完成</translation>
+    </message>
+  </context>
+  <context>
+    <name>VTOLLandingPatternMapVisual</name>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternMapVisual.qml" line="237"/>
+      <source>Loiter</source>
+      <translation>悬停模式</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternMapVisual.qml" line="237"/>
+      <source>Approach</source>
+      <translation>进近</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VTOLLandingPatternMapVisual.qml" line="258"/>
+      <source>Land</source>
+      <translation>降落</translation>
+    </message>
+  </context>
+  <context>
+    <name>Vehicle</name>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1775"/>
+      <source>Mission transfer failed. Error: %1</source>
+      <translation>任务传输失败。错误： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1781"/>
+      <source>GeoFence transfer failed. Error: %1</source>
+      <translation>GeoFence（地理栅栏） 传输失败。错误： %1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1787"/>
+      <source>Rally Point transfer failed. Error: %1</source>
+      <translation>集结点转移失败。错误：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1056"/>
+      <source>battery %1 level low</source>
+      <translation>电池%1电量低</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1062"/>
+      <source>battery %1 level is critical</source>
+      <translation>电池%1电量严重不足</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1068"/>
+      <source>battery %1 level emergency</source>
+      <translation>电池%1电量告急</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1074"/>
+      <source>battery %1 failed</source>
+      <translation>电池%1故障</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1080"/>
+      <source>battery %1 unhealthy</source>
+      <translation>电池%1状态异常</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1092"/>
+      <source>warning</source>
+      <translation>警告</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="3711"/>
+      <source>Set Home failed, terrain data not available for selected coordinate</source>
+      <translation>设置返航点失败，所选坐标没有可用的地形数据。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="3800"/>
+      <source>minimum altitude</source>
+      <translation>低于最低高度，</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="3803"/>
+      <source>maximum altitude</source>
+      <translation>高于最高高度，</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="3806"/>
+      <source>boundary</source>
+      <translation>超出边界，</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="3812"/>
+      <source>fence breached</source>
+      <translation>围栏越界</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="4060"/>
+      <source>Waiting for previous operator control request</source>
+      <translation>正在等待上一个控制权请求完成</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="4063"/>
+      <source>No response to operator control request</source>
+      <translation>控制权请求没有响应</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2008"/>
+      <source>Vehicle %1 </source>
+      <translation>%1号载具，</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="3083"/>
+      <source>Vehicle reboot failed.</source>
+      <translation>飞行器重启失败。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2016"/>
+      <source>%1 %2 flight mode</source>
+      <translation>%1 %2飞行模式</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2022"/>
+      <source>armed</source>
+      <translation>已解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2022"/>
+      <source>disarmed</source>
+      <translation>已上锁</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2311"/>
+      <source>Change Heading not supported by Vehicle.</source>
+      <translation>飞行器不支持更改航向。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2662"/>
+      <source>Unable to send command: %1.</source>
+      <translation>无法发送指令：%1。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2662"/>
+      <source>Internal error - MAV_COMP_ID_ALL not supported</source>
+      <translation>内部错误：不支持 MAV_COMP_ID_ALL</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2662"/>
+      <source>Waiting on previous response to same command.</source>
+      <translation>正在等待同一指令的上一次应答。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2719"/>
+      <source>Vehicle did not respond to command: %1</source>
+      <translation>飞机未响应命令：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2853"/>
+      <source>Bootloader flash succeeded</source>
+      <translation>Bootloader 刷写成功</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2807"/>
+      <source>%1 command temporarily rejected</source>
+      <translation>%1 命令暂时拒绝</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2810"/>
+      <source>%1 command denied</source>
+      <translation>%1 命令被拒绝</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2813"/>
+      <source>%1 command not supported</source>
+      <translation>%1 命令不支持</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2816"/>
+      <source>%1 command failed</source>
+      <translation>%1 命令执行失败</translation>
+    </message>
+  </context>
+  <context>
+    <name>Vehicle Class</name>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="203"/>
+      <source>Airship</source>
+      <translation type="unfinished">Airship</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="205"/>
+      <source>Fixed Wing</source>
+      <translation type="unfinished">Fixed Wing</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="207"/>
+      <source>Rover-Boat</source>
+      <translation type="unfinished">Rover-Boat</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="209"/>
+      <source>Sub</source>
+      <translation type="unfinished">Sub</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="211"/>
+      <source>Multi-Rotor</source>
+      <translation type="unfinished">Multi-Rotor</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="213"/>
+      <source>VTOL</source>
+      <translation type="unfinished">VTOL</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="215"/>
+      <source>Generic</source>
+      <translation type="unfinished">Generic</translation>
+    </message>
+    <message>
+      <location filename="../src/MAVLink/QGCMAVLink.cc" line="217"/>
+      <source>Unknown</source>
+      <translation type="unfinished">Unknown</translation>
+    </message>
+  </context>
+  <context>
+    <name>VehicleLinkManager</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="75"/>
+      <source>%1Communication regained on %2 link</source>
+      <translation>%1%2链路通信已恢复</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="75"/>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="131"/>
+      <source>primary</source>
+      <translation>主</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="75"/>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="131"/>
+      <source>secondary</source>
+      <translation>备用</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="77"/>
+      <source>%1Communication regained</source>
+      <translation>%1通信已恢复</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="83"/>
+      <source>%1Switching communication to new primary link</source>
+      <translation>%1正在将通信切换到新的主链路</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="131"/>
+      <source>%1Communication lost on %2 link.</source>
+      <translation>%1%2链路通信已中断。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="142"/>
+      <source>%1Switching communication to secondary link.</source>
+      <translation>%1正在将通信切换到备用链路。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="166"/>
+      <source>%1Communication lost</source>
+      <translation>%1通信已中断</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleLinkManager.cc" line="418"/>
+      <source>Comm Lost</source>
+      <translation>通信中断</translation>
+    </message>
+  </context>
+  <context>
+    <name>VehicleMapItem</name>
+    <message>
+      <location filename="../src/FlightMap/MapItems/VehicleMapItem.qml" line="147"/>
+      <source>Vehicle %1</source>
+      <translation>载具%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>VehicleMessageList</name>
+    <message>
+      <location filename="../src/QmlControls/VehicleMessageList.qml" line="28"/>
+      <source>No Messages</source>
+      <translation>暂无消息</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VehicleMessageList.qml" line="76"/>
+      <source>Edit Parameter</source>
+      <translation>编辑参数</translation>
+    </message>
+  </context>
+  <context>
+    <name>VehicleRotationCal</name>
+    <message>
+      <location filename="../src/QmlControls/VehicleRotationCal.qml" line="25"/>
+      <source>Hold Still</source>
+      <translation>保持静止</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VehicleRotationCal.qml" line="57"/>
+      <source>Completed</source>
+      <translation>已完成</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/VehicleRotationCal.qml" line="57"/>
+      <source>Incomplete</source>
+      <translation>未完成</translation>
+    </message>
+  </context>
+  <context>
+    <name>VehicleSummary</name>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/VehicleSummary.qml" line="88"/>
+      <source>Below you will find a summary of the settings for your vehicle. To the left are the setup menus for each component.</source>
+      <translation>您将会从以下信息框中看到飞机设置的概况。左边是每个组件的设置菜单。</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/VehicleSetup/VehicleSummary.qml" line="89"/>
+      <source>WARNING: Your vehicle requires setup prior to flight. Please resolve the items marked in red using the menu on the left.</source>
+      <translation>警告：你的飞机在起飞前应该被正确配置。请检查左侧菜单红色标记的项目。</translation>
+    </message>
+  </context>
+  <context>
+    <name>VehicleWarnings</name>
+    <message>
+      <location filename="../src/FlightDisplay/VehicleWarnings.qml" line="37"/>
+      <source>No GPS Lock for Vehicle</source>
+      <translation>飞机未获得GPS定位</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/VehicleWarnings.qml" line="56"/>
+      <source>The vehicle has failed a pre-arm check. In order to arm the vehicle, resolve the failure.</source>
+      <translation>车辆未能进行武装前检查。为了装备车辆，解决故障。</translation>
+    </message>
+  </context>
+  <context>
+    <name>VibrationPage</name>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="26"/>
+      <source>Analyze vibration associated with your vehicle.</source>
+      <translation>分析飞行器的振动数据。</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="98"/>
+      <source>X (%1)</source>
+      <translation>X 轴（%1）</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="143"/>
+      <source>Y (%1)</source>
+      <translation>Y 轴（%1）</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="188"/>
+      <source>Z (%1)</source>
+      <translation>Z 轴（%1）</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="202"/>
+      <source>Accel 1: %1</source>
+      <translation>加速度计 1：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="206"/>
+      <source>Accel 2: %1</source>
+      <translation>加速度计 2：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="210"/>
+      <source>Accel 3: %1</source>
+      <translation>加速度计 3：%1</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="198"/>
+      <source>Clip count</source>
+      <translation>削波次数</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="224"/>
+      <source>Not Available</source>
+      <translation>不可用</translation>
+    </message>
+  </context>
+  <context>
+    <name>VideoManager</name>
+    <message>
+      <location filename="../src/VideoManager/VideoManager.cc" line="170"/>
+      <source>Invalid video format defined.</source>
+      <translation>无效的视频格式定义。</translation>
+    </message>
+    <message>
+      <location filename="../src/VideoManager/VideoManager.cc" line="178"/>
+      <source>Unabled to record video. Video save path must be specified in Settings.</source>
+      <translation>无法录制视频。必须在设置中指定视频保存路径。</translation>
+    </message>
+  </context>
+  <context>
+    <name>VideoSettings</name>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="55"/>
+      <source>No Video Available</source>
+      <translation>无可用视频</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="56"/>
+      <source>Video Stream Disabled</source>
+      <translation>视频流已停用</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="57"/>
+      <source>RTSP Video Stream</source>
+      <translation>RTSP 视频流</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="58"/>
+      <source>UDP h.264 Video Stream</source>
+      <translation>UDP H.264 视频流</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="59"/>
+      <source>UDP h.265 Video Stream</source>
+      <translation>UDP H.265 视频流</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="60"/>
+      <source>TCP-MPEG2 Video Stream</source>
+      <translation>TCP-MPEG2 视频流</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="61"/>
+      <source>MPEG-TS Video Stream</source>
+      <translation>MPEG-TS 视频流</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="62"/>
+      <source>3DR Solo (requires restart)</source>
+      <translation>3DR Solo（需重启）</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="63"/>
+      <source>Parrot Discovery</source>
+      <translation>Parrot Discovery</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="64"/>
+      <source>Yuneec Mantis G</source>
+      <translation>Yuneec Mantis G</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="65"/>
+      <source>Herelink AirUnit</source>
+      <translation>Herelink 天空端</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/VideoSettings.h" line="66"/>
+      <source>Herelink Hotspot</source>
+      <translation>Herelink 热点</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="40"/>
+      <source>Video Source</source>
+      <translation>视频源</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="41"/>
+      <source>Mavlink camera stream is automatically configured</source>
+      <translation>MAVLink 相机视频流由系统自动配置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="46"/>
+      <source>Source</source>
+      <translation>来源</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="55"/>
+      <source>Connection</source>
+      <translation>连接</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="61"/>
+      <source>RTSP URL</source>
+      <translation>RTSP URL</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="68"/>
+      <source>TCP URL</source>
+      <translation>TCP URL</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="77"/>
+      <source>UDP URL</source>
+      <translation>UDP URL</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="85"/>
+      <source>Settings</source>
+      <translation>设置</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="90"/>
+      <source>Aspect Ratio</source>
+      <translation>宽高比</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="97"/>
+      <source>Stop recording when disarmed</source>
+      <translation>上锁时停止接收视频</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="104"/>
+      <source>Low Latency Mode</source>
+      <translation>低延迟模式</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="111"/>
+      <source>Video decode priority</source>
+      <translation>视频解码优先级</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="120"/>
+      <source>Local Video Storage</source>
+      <translation>本地视频存储</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="124"/>
+      <source>Record File Format</source>
+      <translation>录像文件格式</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="131"/>
+      <source>Auto-Delete Saved Recordings</source>
+      <translation>自动删除已保存的旧录像</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/VideoSettings.qml" line="138"/>
+      <source>Max Storage Usage</source>
+      <translation>最大存储用量</translation>
+    </message>
+  </context>
+  <context>
+    <name>Viewer3DModel</name>
+    <message>
+      <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DModel.qml" line="117"/>
+      <source>Downloading Imageries: </source>
+      <translation>正在下载地图影像：</translation>
+    </message>
+  </context>
+  <context>
+    <name>Viewer3DProgressBar</name>
+    <message>
+      <location filename="../src/Viewer3D/Viewer3DQml/Viewer3DProgressBar.qml" line="19"/>
+      <source>Progress</source>
+      <translation>进度：</translation>
+    </message>
+  </context>
+  <context>
+    <name>Viewer3DVehicleItems</name>
+    <message>
+      <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DVehicleItems.qml" line="53"/>
+      <source>L</source>
+      <translation>L</translation>
+    </message>
+    <message>
+      <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DVehicleItems.qml" line="57"/>
+      <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DVehicleItems.qml" line="65"/>
+      <source>T</source>
+      <translation>T</translation>
+    </message>
+    <message>
+      <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DVehicleItems.qml" line="63"/>
+      <source>W</source>
+      <translation>W</translation>
+    </message>
+    <message>
+      <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DVehicleItems.qml" line="67"/>
+      <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DVehicleItems.qml" line="69"/>
+      <source>R</source>
+      <translation>R</translation>
+    </message>
+    <message>
+      <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DVehicleItems.qml" line="72"/>
+      <source>null</source>
+      <translation>null</translation>
+    </message>
+  </context>
+</TS>

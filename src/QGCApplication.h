@@ -105,6 +105,7 @@ public slots:
 
     /// Get current language
     QLocale getCurrentLanguage() const { return _locale; }
+    bool isEnhancedSimplifiedChinese() const { return _enhancedSimplifiedChinese; }
 
     /// Show non-modal vehicle message to the user
     void showCriticalVehicleMessage(const QString &message);
@@ -153,6 +154,7 @@ private:
     QTranslator _qgcTranslatorSourceCode;           ///< translations for source code C++/Qml
     QTranslator _qgcTranslatorQtLibs;               ///< tranlsations for Qt libraries
     QLocale _locale;
+    bool _enhancedSimplifiedChinese = false;
     bool _error = false;
     bool _showErrorsInToolbar = false;
     QElapsedTimer _msecsElapsedTime;

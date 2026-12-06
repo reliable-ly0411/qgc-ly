@@ -12,6 +12,8 @@
 
 #pragma once
 
+#include <QLocale>
+
 #include "SettingsGroup.h"
 
 /// Application Settings
@@ -21,6 +23,10 @@ class AppSettings : public SettingsGroup
 
 public:
     AppSettings(QObject* parent = nullptr);
+
+    // Stored as a qLocaleLanguage preference, outside the Qt language enum.
+    static constexpr int EnhancedSimplifiedChinese = 10000;
+    static_assert(EnhancedSimplifiedChinese > QLocale::LastLanguage);
 
     DEFINE_SETTING_NAME_GROUP()
 
@@ -122,7 +128,7 @@ private slots:
     void _qLocaleLanguageChanged();
 
 private:
-    static QLocale::Language _qLocaleLanguageEarlyAccess(void);
+    static int _qLocaleLanguageEarlyAccess(void);
 
     static QList<QLocale::Language> _rgReleaseLanguages;
     static QList<QLocale::Language> _rgPartialLanguages;
