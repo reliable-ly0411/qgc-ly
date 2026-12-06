@@ -1,0 +1,267 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "sample_rate": 24000,
+  "channels": 1,
+  "bits_per_sample": 16,
+  "normalization": "trim then Unicode NFC; SHA256 of UTF-8",
+  "generator": "edge-tts 7.4.2; Microsoft Edge online speech service",
+  "items": [
+    {
+      "text": "已解锁",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "e4cf2de9b47ffd6e8dac15c5192dc61eb0cd628a4d36ab3e24a733d497ccb202.wav",
+      "wav_sha256": "34f88fdc927731393f71dfdadb56d621b2c818917bfb8851b96cd7ba12a11127",
+      "bytes": 89912,
+      "duration_seconds": 1.872
+    },
+    {
+      "text": "已上锁",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "1aaf7331476517ebbefb9a56d663fb377adc69eccedf29bcbc511fdbedeb15b5.wav",
+      "wav_sha256": "ce29bbb2107c0dc92d0925db3f5ffe1920acbb5190c48c66c62bcdfbd9042fa1",
+      "bytes": 89912,
+      "duration_seconds": 1.872
+    },
+    {
+      "text": "警告",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "a8b7a4480407ac8afc27e1bb8a2a1384003aaf3b3b16407d5fade778ec2c8d39.wav",
+      "wav_sha256": "e051a11a937c8a55a9bfe2cfdb501294975622e5ddbe7fa51ed8c53b33c47d87",
+      "bytes": 89912,
+      "duration_seconds": 1.872
+    },
+    {
+      "text": "电池电量低",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "6f306a79a775923f5223202c017460d72754080b8b74f264ff00f58adf369c6c.wav",
+      "wav_sha256": "0fef38948edebb59dee7b141e5bf83ab84cbd7667af7d6c5656651c29a09d640",
+      "bytes": 89912,
+      "duration_seconds": 1.872
+    },
+    {
+      "text": "电池电量严重不足",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "5ee991de0a8beaf4ca20590330d7ad5106d98831523b3c8e91353cf2244556cd.wav",
+      "wav_sha256": "ff14bd4bdc3cb0a90d00952e469cdda87daa308ee792395a030f4dd0ed2f6189",
+      "bytes": 114104,
+      "duration_seconds": 2.376
+    },
+    {
+      "text": "电池电量告急",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "b2955ce71628bf2823bd8f6c1f668beddfc5a3a374caf5fa88bb5edc58785a42.wav",
+      "wav_sha256": "3b9c7a761ec45ed02f128b8d9dce5bdf543e24f73a6f3b8ac91c57ee3a4c6423",
+      "bytes": 97976,
+      "duration_seconds": 2.04
+    },
+    {
+      "text": "电池故障",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "f8654a37c9b5dec2358dc25f5cd88a4147dd7294ffa93dde12dc7023c628e508.wav",
+      "wav_sha256": "fa09296ac205850e68ac3f6d506224cb3658ed9d525f21ce1822da44235dd718",
+      "bytes": 89912,
+      "duration_seconds": 1.872
+    },
+    {
+      "text": "电池状态异常",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "7f88aec41dfd02716f5d718b0cd2e5a0d79bec75e50f84ca0fc5f3d6d846e53e.wav",
+      "wav_sha256": "f12d3a85574da0a9afcef0b643893a878aa6bc8b585f82b4b2566ec77e554571",
+      "bytes": 97976,
+      "duration_seconds": 2.04
+    },
+    {
+      "text": "低于最低高度， 围栏越界",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "a5f48141995c89d1b797563f7112eb37c373fdfdd9b01c5001214c35132b6eca.wav",
+      "wav_sha256": "b2d17773c9d13562176e9ae3d4168ad42b79e8fe9fc835ed9663f925ff06ae9e",
+      "bytes": 146360,
+      "duration_seconds": 3.048
+    },
+    {
+      "text": "高于最高高度， 围栏越界",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "8e8b57c4ce9e20d6457253f08f562a12fe663bd9c066ca43e9cdfebd1582eacc.wav",
+      "wav_sha256": "e5a40cff18fb06b48817134a47a26c15937c40d661a2114069a2e3fbab83dd38",
+      "bytes": 146360,
+      "duration_seconds": 3.048
+    },
+    {
+      "text": "超出边界， 围栏越界",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "038ab6c70146995b16844571072fc9a72bf6a06c1209ea30c0eb16251d307416.wav",
+      "wav_sha256": "ced9968d41108dc0249fc832adc58854e6abd33c54f68ad64c05fd22dc615cac",
+      "bytes": 131384,
+      "duration_seconds": 2.736
+    },
+    {
+      "text": "围栏越界",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "60af64ddd97b1f04c1e8e0a61a5e810050f8d63220162267dbfd1647a3a94224.wav",
+      "wav_sha256": "ce391013f462dad5a777a8c1b5d4f13c37667f6dfeb17c5d45a00b2475e49e7f",
+      "bytes": 89912,
+      "duration_seconds": 1.872
+    },
+    {
+      "text": "通信已恢复",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "b09ffbdca926e2955553ae13f21caed466ea59f63b2bf40e4c516575f5fe8650.wav",
+      "wav_sha256": "87edb529b7d2d9c647e77c6d49fc812ff6c1cc22bdfdcfc936fb4be4221606de",
+      "bytes": 89912,
+      "duration_seconds": 1.872
+    },
+    {
+      "text": "通信已中断",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "88298a3aa496fabd74c16ebd29c16f0484c106d32cd7e5cf5b48feef72afd274.wav",
+      "wav_sha256": "3e10901ef9e2bdfbd80aa0259c78059ab89b2e96beaee9750bc6ca5263d665c3",
+      "bytes": 89912,
+      "duration_seconds": 1.872
+    },
+    {
+      "text": "主链路通信已恢复",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "dfaf5720b57b685f16d201fa8f16ed20250d16db1b374c468fdc71c55000b601.wav",
+      "wav_sha256": "65c83498e49553e45ae0269d4fad3adafa931c68ab91d442945dc8105aa4af1e",
+      "bytes": 112952,
+      "duration_seconds": 2.352
+    },
+    {
+      "text": "备用链路通信已恢复",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "bde5e7e65b144ca625b9715967087d38e832e6a56385dd1318c08f7803c50f1b.wav",
+      "wav_sha256": "3c6b2d7a1623664751fc235a69282d9aeb34ac8874908bdbb0a049ca505a754b",
+      "bytes": 118712,
+      "duration_seconds": 2.472
+    },
+    {
+      "text": "主链路通信已中断。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "137c1b76e628db910db3c8c7db5e93d7a0dc69d123e5f0967b44e7dabacc1723.wav",
+      "wav_sha256": "262fde4cfbcd0f1a566d0813a6ef9f7db7e40b7297c75187a80d5d4945c9db5a",
+      "bytes": 109496,
+      "duration_seconds": 2.28
+    },
+    {
+      "text": "备用链路通信已中断。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "9a4c0ce9312cd2bb0633f869bd9736104b8f0f0fdfbacd52dd569b65d9a95264.wav",
+      "wav_sha256": "7dcef50f21941a2aaee285109c8a6604ec52a9e915051e0e36aec94c3f39bf01",
+      "bytes": 116408,
+      "duration_seconds": 2.424
+    },
+    {
+      "text": "正在将通信切换到备用链路。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "753d8df9d0701c6e29ac02d6fbe6da0084901ccc616339f144829a0f72191897.wav",
+      "wav_sha256": "a8b7cc7d44a38a9aa700c488580c3696936c9b43ab42e33a774ca37c7032a46f",
+      "bytes": 149816,
+      "duration_seconds": 3.12
+    },
+    {
+      "text": "正在将通信切换到新的主链路",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "6118cc8b4001c0b2ab8138152d8c17e7a5a90c85c8b01114a027766781674725.wav",
+      "wav_sha256": "36efcef5a77157a7d9b5d1b8a5a54a6b854ccf3506587325867dfa4f9fc7b354",
+      "bytes": 159032,
+      "duration_seconds": 3.312
+    },
+    {
+      "text": "解锁前检查：安全开关未解除",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "b4a8eb29bde46de826f8f4816955ff88a2b9cf64d1b2e71e529c030c33d00922.wav",
+      "wav_sha256": "6120d0f631cd35878c432f725faf44e57004a5bfc6fb1a2f3a1583a54c997d1b",
+      "bytes": 172856,
+      "duration_seconds": 3.6
+    },
+    {
+      "text": "解锁检查：安全开关未解除",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "b183bb497b9325dfe1f6f4d8e6035c28aff3d048c078ed0c9ef56c34a134cf83.wav",
+      "wav_sha256": "c92f4c701a9e98f97a333f57ece99cd68ce83dae235e49e912f0fdd227ce77f9",
+      "bytes": 164792,
+      "duration_seconds": 3.432
+    },
+    {
+      "text": "解锁前检查：GPS 位置相差 12点三 米",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "db24f35124e98e6ff85bae0313ad34928b3fb6c2453d4156039ba7b77bdd8183.wav",
+      "wav_sha256": "56c29d4eb7f5d16651a2d7990c4447b653f8ae02a45e8f7d026e4078ced8d2cb",
+      "bytes": 237368,
+      "duration_seconds": 4.944
+    },
+    {
+      "text": "解锁检查：GPS 位置相差 12点三 米",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "374b5e5ca13d57e8dc7a58bc3b5e3771e31b1829b7be5c5330a0ed0ac89e810e.wav",
+      "wav_sha256": "7d67eb5dca979d7df5f63d38fe59c0d1cfe9a53cc9951042118591b5aaaaa013",
+      "bytes": 227000,
+      "duration_seconds": 4.728
+    },
+    {
+      "text": "电池0电量低",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "167f3673e7a796a5ee498549f6038295d484f3772c695d82d54d2ef56e79375a.wav",
+      "wav_sha256": "f3f28bf0051c96d8c1ec2caa2775a48e6b405acfff92589e585feeb108e7f725",
+      "bytes": 93368,
+      "duration_seconds": 1.944
+    },
+    {
+      "text": "电池1电量低",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "16db6664f174df00c1814df826f76abab47cd8276e68f87adf8e36b8ea5a52bc.wav",
+      "wav_sha256": "d3ad98efbd0600313e2d77cabddf6a2f80f758511b4d48fd18784bde7fd10961",
+      "bytes": 91064,
+      "duration_seconds": 1.896
+    },
+    {
+      "text": "电池0电量严重不足",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "ae66f1e07da7857da16a4385d109d641c243ef3a4a7f6d32c362e567c96e4f85.wav",
+      "wav_sha256": "48751ff613e1150d51b552f6bda3e7deca95bb1002b122ef235b54eb9e6f02ca",
+      "bytes": 131384,
+      "duration_seconds": 2.736
+    },
+    {
+      "text": "电池1电量严重不足",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "87edd2ddc303d4309e9aad572ed829cef28265a78f990e94464f70e35d8d8f2a.wav",
+      "wav_sha256": "deed4e71beb3dde5846fbc7139ea5933769d10394f12fe48fec21ad8b5088d1d",
+      "bytes": 126776,
+      "duration_seconds": 2.64
+    },
+    {
+      "text": "42号载具， 已解锁",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "d951584e03286dea93bf567a49114f1f2a886141fb1a20812bc4186a63da353c.wav",
+      "wav_sha256": "5c6fde7c5437b0ffa42a38d8c7ebbe6bf5062b46e759b96b8b3dff4386fb7a38",
+      "bytes": 134840,
+      "duration_seconds": 2.808
+    },
+    {
+      "text": "42号载具， 已上锁",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "b6a45a05b34aac93b0c4cce7c025802d2e86cc0770a51456abf16f08e906da1a.wav",
+      "wav_sha256": "72cd3f3ee9654753724a81d51da0a3b915dc6e6ab551f0b097f589166c403140",
+      "bytes": 133688,
+      "duration_seconds": 2.784
+    },
+    {
+      "text": "42号载具，通信已恢复",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "85e0df2f185ad1ad54a624d1da7c1e47df0bec194ac73fbb8cb3af56244d907a.wav",
+      "wav_sha256": "ba6f51817ef956fe7821ab32988ebb16a2098dcd171775c4e1715e8f70bf9529",
+      "bytes": 152120,
+      "duration_seconds": 3.168
+    },
+    {
+      "text": "42号载具，通信已中断",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "47be1c207eaf4018511600b879735abadc32f7b86e8e6013eb120cecac882be2.wav",
+      "wav_sha256": "ceb2ce1cebd42d8b1d0782d44e1ba7a6f6ea365b318bcaf40db2e516229a67c3",
+      "bytes": 148664,
+      "duration_seconds": 3.096
+    }
+  ],
+  "failures": []
+}
