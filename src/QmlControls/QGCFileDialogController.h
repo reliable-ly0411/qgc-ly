@@ -40,6 +40,7 @@ public:
     /// Deletes the file specified by the fully qualified file name
     Q_INVOKABLE static void deleteFile(const QString &filename);
 
+    Q_INVOKABLE static QUrl localFileToUrl(const QString &filePath);
     Q_INVOKABLE static QString urlToLocalFile(QUrl url);
 
     /// Important: Should only be used in mobile builds where default save location cannot be changed.
