@@ -17610,11 +17610,31 @@ ROTATION_NONE indicates component points in direction of flight.</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="122"/>
+      <source>Feet/second</source>
+      <translation>英尺/秒</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="123"/>
+      <source>Meters/second</source>
+      <translation>米/秒</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="124"/>
+      <source>Miles/hour</source>
+      <translation>英里/小时</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="125"/>
+      <source>Kilometers/hour</source>
+      <translation>千米/小时</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/UnitsSettings.cc" line="126"/>
       <source>Knots</source>
       <translation>节</translation>
     </message>
     <message>
-      <location filename="../src/Settings/UnitsSettings.cc" line="131"/>
+      <location filename="../src/Settings/UnitsSettings.cc" line="135"/>
       <source>Speed</source>
       <translation>速度</translation>
     </message>
