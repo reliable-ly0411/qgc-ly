@@ -12,7 +12,11 @@
 #include <QObject>
 #include <QTimer>
 #include <QList>
+#include <QLocale>
 #include <QTextToSpeech>
+#include <QVoice>
+
+#include <optional>
 
 #include "QGCToolbox.h"
 
@@ -43,6 +47,11 @@ private:
         QString englishText;
     };
 
+    struct NativeVoice {
+        QLocale locale;
+        QVoice voice;
+    };
+
     void _queueSpeech(const QString& text, const QString& englishText);
     void _speak(const Utterance& utterance);
     bool _useSimplifiedChinese() const;
@@ -57,5 +66,6 @@ private:
     QTimer _speechStartTimer;
     XiaoxiaoAudio *_xiaoxiao = nullptr;
     QString _speechFallback;
+    std::optional<NativeVoice> _originalNativeVoice;
 };
 
