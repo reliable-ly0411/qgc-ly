@@ -229,7 +229,8 @@ public class QGCActivity extends QtActivity
         if (android.os.Build.VERSION.SDK_INT >= 23) {
             intentFlags = PendingIntent.FLAG_IMMUTABLE;
         }
-        _usbPermissionIntent = PendingIntent.getBroadcast(_instance, 0, new Intent(ACTION_USB_PERMISSION), intentFlags);
+        Intent usbPermissionRequest = new Intent(ACTION_USB_PERMISSION).setPackage(getPackageName());
+        _usbPermissionIntent = PendingIntent.getBroadcast(_instance, 0, usbPermissionRequest, intentFlags);
 
 	// Workaround for QTBUG-73138
 	if (_wifiMulticastLock == null)
@@ -749,7 +750,6 @@ public class QGCActivity extends QtActivity
 
     private void probeAccessories()
     {
-        final PendingIntent pendingIntent = PendingIntent.getBroadcast(this, 0, new Intent(ACTION_USB_PERMISSION), 0);
         new Thread(new Runnable() {
             public void run() {
                 synchronized(openAccessoryLock) {
