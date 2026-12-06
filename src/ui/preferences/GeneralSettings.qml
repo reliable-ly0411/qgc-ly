@@ -1207,6 +1207,11 @@ Rectangle {
                         text:               QGroundControl.qgcVersion
                         Layout.alignment:   Qt.AlignHCenter
                     }
+                    QGCLabel {
+                        text:               QGroundControl.qgcDerivativeVersionLabel
+                        visible:            text.length > 0
+                        Layout.alignment:   Qt.AlignHCenter
+                    }
                 } // settingsColumn
             }
     }

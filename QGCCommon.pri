@@ -209,6 +209,7 @@ exists($$PWD/.git)|!isEmpty(QGC_UPSTREAM_VERSION) {
     }
 }
 DEFINES += APP_VERSION_STR=\"\\\"$$APP_VERSION_STR\\\"\"
+!isEmpty(QGC_DERIVATIVE_VERSION): DEFINES += QGC_DERIVATIVE_VERSION=\"\\\"$$QGC_DERIVATIVE_VERSION\\\"\"
 
 AndroidBuild {
     QGC_ANDROID_PACKAGE = io.github.reliablely0411.qgc44
