@@ -11,8 +11,9 @@
 
 #include <QObject>
 #include <QTimer>
-#include <QThread>
-#include <QStringList>
+#include <QLocale>
+#include <QList>
+#include <QVoice>
 #include <QTextToSpeech>
 
 #include "QGCToolbox.h"
@@ -26,6 +27,9 @@ class AudioOutput : public QGCTool
 public:
     AudioOutput(QGCApplication* app, QGCToolbox* toolbox);
 
+    void sayLocalized(const QString& text, const QString& englishText);
+    void sayArduPilotStatusText(const QString& text);
+
     static bool     getMillisecondString    (const QString& string, QString& match, int& number);
     static QString  fixTextMessageForAudio  (const QString& string);
 
@@ -36,8 +40,24 @@ public slots:
 private slots:
     void            _stateChanged           (QTextToSpeech::State state);
 
-protected:
+private:
+    struct Utterance {
+        QString text;
+        QString englishText;
+    };
+
+    void _queueSpeech(const QString& text, const QString& englishText);
+    void _speak(const Utterance& utterance);
+    bool _useSimplifiedChinese() const;
+    bool _setChineseSpeechLocale();
+    bool _setSpeechLocale(QLocale::Language language, QLocale::Script script = QLocale::AnyScript);
+    static QString _fixTextMessageForAudio(const QString& string, bool translateUnits);
+
     QTextToSpeech*  _tts;
-    QStringList     _texts;
+    QList<Utterance> _texts;
+    QTimer _speechStartTimer;
+    bool _savedSpeechLocale = false;
+    QLocale _originalSpeechLocale;
+    QVoice _originalSpeechVoice;
 };
 
