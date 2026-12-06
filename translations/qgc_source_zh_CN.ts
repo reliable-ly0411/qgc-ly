@@ -14595,6 +14595,10 @@ sudo apt-get 移除调制解调器管理器</translation>
   <context>
     <name>QGroundControlQmlGlobal</name>
     <message>
+      <source>Simplified Chinese edition %1</source>
+      <translation>简中增强 %1</translation>
+    </message>
+    <message>
       <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="254"/>
       <source>32 bit</source>
       <translation>32 位</translation>
