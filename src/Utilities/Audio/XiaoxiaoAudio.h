@@ -56,13 +56,39 @@ public:
         return QUrl::fromLocalFile(clip.filePath());
     }
 
+    static QStringList integerParts(int value)
+    {
+        if (value < 0 || value > 99999999) {
+            return {};
+        }
+
+        const uint highGroup = value / 10000;
+        const uint lowGroup = value % 10000;
+        QString number;
+        if (highGroup != 0) {
+            number = _integerGroup(highGroup, true) + QStringLiteral("万");
+            if (lowGroup != 0 && lowGroup < 1000) {
+                number += QChar(u'零');
+            }
+        }
+        number += _integerGroup(lowGroup, highGroup == 0);
+        if (value == 0) {
+            number = QStringLiteral("零");
+        }
+
+        QStringList parts;
+        for (QChar ch : number) {
+            parts.append(QString(ch));
+        }
+        return parts;
+    }
+
     static QStringList gpsDistanceParts(const QString &integer, int tenths, bool preArm)
     {
         if (integer.isEmpty() || integer.size() > 8 || tenths < 0 || tenths > 9) {
             return {};
         }
-        const QString digits = QStringLiteral("零一二三四五六七八九");
-        uint distance = 0;
+        int distance = 0;
         for (QChar ch : integer) {
             if (ch < QLatin1Char('0') || ch > QLatin1Char('9')) {
                 return {};
@@ -70,26 +96,9 @@ public:
             distance = distance * 10 + (ch.unicode() - '0');
         }
 
-        const uint highGroup = distance / 10000;
-        const uint lowGroup = distance % 10000;
-        QString number;
-        if (highGroup != 0) {
-            number = _integerGroup(highGroup, true) + QStringLiteral("万");
-            if (lowGroup != 0 && lowGroup < 1000) {
-                number += digits.at(0);
-            }
-        }
-        number += _integerGroup(lowGroup, highGroup == 0);
-        if (distance == 0) {
-            number = digits.at(0);
-        }
-        number += QStringLiteral("点") + digits.at(tenths);
-
+        const QString digits = QStringLiteral("零一二三四五六七八九");
         QStringList parts{preArm ? QStringLiteral("解锁前检查，GPS 位置相差") : QStringLiteral("解锁检查，GPS 位置相差")};
-        for (QChar ch : number) {
-            parts.append(QString(ch));
-        }
-        parts.append(QStringLiteral("米"));
+        parts << integerParts(distance) << QStringLiteral("点") << QString(digits.at(tenths)) << QStringLiteral("米");
         return parts;
     }
 

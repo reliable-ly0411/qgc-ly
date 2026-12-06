@@ -68,7 +68,8 @@ public:
     ///     @param text The text to be read.
     ///     @param textMods The text modifications to apply.
     void say(const QString &text, TextMods textMods = TextMod::None);
-    void sayLocalized(const QString &text, const QString &englishText);
+    void sayLocalized(const QString &text, const QString &englishText, const QStringList &clipParts = {});
+    static QStringList integerSpeechParts(int value);
     void sayArduPilotStatusText(const QString &text);
 
 private:
