@@ -1,0 +1,263 @@
+name: QGC Stable V4.4 packages
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Select exactly one platform; none does not build
+        type: choice
+        required: true
+        default: 'none'
+        options:
+          - 'none'
+          - 'windows'
+          - 'linux'
+          - 'macos'
+          - 'android-arm64'
+          - 'android-armv7'
+permissions:
+  contents: read
+env:
+  QGC_SHA: c2efcf19850f415c1c17235693a92eec6cde7915
+  ARTIFACT_PREFIX: QGroundControl-stable-4.4-c2efcf19
+jobs:
+  windows:
+    if: inputs.platform == 'windows'
+    runs-on: windows-2022
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: mavlink/qgroundcontrol
+          ref: ${{ env.QGC_SHA }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+          path: source
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06
+        with:
+          version: 5.15.2
+          arch: win64_msvc2019_64
+          modules: qtcharts
+          cache: false
+      - name: Check packaging tools and install upstream GStreamer dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C source rev-parse HEAD) -ne $env:QGC_SHA) { throw 'Wrong source commit' }
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'No Visual Studio C++ toolchain' }
+          if (!(Get-ChildItem "$vs\VC\Tools\MSVC" -Directory -Filter '14.29.*')) {
+            $p = Start-Process -FilePath "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe" -ArgumentList @('modify','--installPath',"`"$vs`"",'--add','Microsoft.VisualStudio.Component.VC.14.29.16.11.x86.x64','--quiet','--norestart') -Wait -PassThru
+            if ($p.ExitCode -notin @(0,3010)) { throw "MSVC v142 installation failed: $($p.ExitCode)" }
+          }
+          if (!(Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { throw 'NSIS not present at the upstream packaging path' }
+          Add-Content -Path $env:GITHUB_ENV -Value "QGC_VS=$vs"
+          & curl.exe --fail --show-error --location --retry 3 -o "$env:RUNNER_TEMP\jom.zip" https://download.qt.io/official_releases/jom/jom_1_1_4.zip
+          if ($LASTEXITCODE) { throw 'JOM download failed' }
+          Expand-Archive "$env:RUNNER_TEMP\jom.zip" "$env:RUNNER_TEMP\jom"
+          foreach ($component in @('gstreamer-1.0','gstreamer-1.0-devel')) {
+            $file = "$component-msvc-x86_64-1.18.1.msi"
+            $local = Join-Path $env:RUNNER_TEMP $file
+            & curl.exe --fail --show-error --location --retry 3 -o $local "https://s3-us-west-2.amazonaws.com/qgroundcontrol/dependencies/$file"
+            if ($LASTEXITCODE) { throw "Download failed: $file" }
+            $p = Start-Process msiexec.exe -ArgumentList @('/i',"`"$local`"",'/qn','/norestart','ADDLOCAL=ALL') -Wait -PassThru
+            if ($p.ExitCode -notin @(0,3010)) { throw "MSI failed: $file ($($p.ExitCode))" }
+          }
+          if (!(Test-Path 'C:\gstreamer\1.0\msvc_x86_64\include\gstreamer-1.0\gst\gst.h') -and !(Test-Path 'D:\gstreamer\1.0\msvc_x86_64\include\gstreamer-1.0\gst\gst.h')) { throw 'Upstream GStreamer development headers absent' }
+      - name: Build and stage Windows installer
+        shell: cmd
+        run: |
+          call "%QGC_VS%\VC\Auxiliary\Build\vcvarsall.bat" x64 -vcvars_ver=14.29 || exit /b 1
+          mkdir "%RUNNER_TEMP%\qgc44-build" || exit /b 1
+          cd /d "%RUNNER_TEMP%\qgc44-build" || exit /b 1
+          qmake -r "%GITHUB_WORKSPACE%\source\qgroundcontrol.pro" CONFIG+=installer CONFIG+=StableBuild || exit /b 1
+          "%RUNNER_TEMP%\jom\jom.exe" -j2 || exit /b 1
+          dumpbin /headers staging\QGroundControl.exe | findstr /c:"machine (x64)" || exit /b 1
+          mkdir "%GITHUB_WORKSPACE%\out" || exit /b 1
+          copy /b staging\QGroundControl-installer.exe "%GITHUB_WORKSPACE%\out\%ARTIFACT_PREFIX%-windows-x64-unsigned.exe" || exit /b 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qgc44-windows-x64
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
+  linux:
+    if: inputs.platform == 'linux'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: mavlink/qgroundcontrol
+          ref: ${{ env.QGC_SHA }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+          path: source
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06
+        with:
+          version: 5.15.2
+          arch: gcc_64
+          modules: qtcharts
+          cache: false
+      - name: Install system dependencies and build
+        shell: bash
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "$QGC_SHA"
+          sudo apt-get update
+          sudo apt-get install -y build-essential libsdl2-dev libgstreamer-plugins-base1.0-dev libgstreamer1.0-dev libunwind-dev libudev-dev libspeechd-dev patchelf libfuse2 pkg-config
+          mkdir -p "$RUNNER_TEMP/qgc44-build"
+          cd "$RUNNER_TEMP/qgc44-build"
+          qmake -r "$GITHUB_WORKSPACE/source/qgroundcontrol.pro" CONFIG+=installer CONFIG+=StableBuild
+          make -j2
+      - name: Package staged binaries as AppImage
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/qgc44-build"
+          file staging/QGroundControl | grep -q 'ELF 64-bit.*x86-64'
+          mkdir -p QGroundControl.AppDir "$GITHUB_WORKSPACE/out"
+          cp -a staging/. QGroundControl.AppDir/
+          install -m 755 "$GITHUB_WORKSPACE/source/deploy/qgroundcontrol-start.sh" QGroundControl.AppDir/AppRun
+          install -m 644 "$GITHUB_WORKSPACE/source/resources/icons/qgroundcontrol.png" QGroundControl.AppDir/qgroundcontrol.png
+          printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=QGroundControl' 'Exec=QGroundControl' 'Icon=qgroundcontrol' 'Categories=Utility;' > QGroundControl.AppDir/QGroundControl.desktop
+          curl -fLsS --retry 3 -o appimagetool https://github.com/AppImage/AppImageKit/releases/download/12/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          ./appimagetool --appimage-extract > appimagetool-extract.log
+          ARCH=x86_64 ./squashfs-root/AppRun QGroundControl.AppDir "$GITHUB_WORKSPACE/out/$ARTIFACT_PREFIX-linux-x64.AppImage"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qgc44-linux-x64
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
+  macos:
+    if: inputs.platform == 'macos'
+    runs-on: macos-15-intel
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: mavlink/qgroundcontrol
+          ref: ${{ env.QGC_SHA }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+          path: source
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06
+        with:
+          version: 5.15.2
+          modules: qtcharts
+          cache: false
+      - name: Build Intel DMG without Developer ID notarization
+        shell: bash
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "$QGC_SHA"
+          test "$(uname -m)" = x86_64
+          mkdir -p "$RUNNER_TEMP/qgc44-build" out
+          cd "$RUNNER_TEMP/qgc44-build"
+          for part in gstreamer-1.0 gstreamer-1.0-devel; do
+            pkg="$part-1.18.6-x86_64.pkg"
+            curl -fLsS --retry 3 -o "$pkg" "https://gstreamer.freedesktop.org/data/pkg/osx/1.18.6/$pkg"
+            sudo installer -pkg "$pkg" -target /
+          done
+          export SDKROOT="$(xcrun --show-sdk-path)" MACOSX_DEPLOYMENT_TARGET=10.14 QMAKE_MAC_SDK=macosx QMAKE_APPLE_DEVICE_ARCHS=x86_64
+          export CPATH="$SDKROOT/usr/include" LIBRARY_PATH="$SDKROOT/usr/lib"
+          export QMAKE_DEFAULT_LIBDIRS="$SDKROOT/usr/lib" QMAKE_DEFAULT_INCDIRS="$SDKROOT/usr/include"
+          qmake -r "$GITHUB_WORKSPACE/source/qgroundcontrol.pro" CONFIG+=installer CONFIG+=StableBuild -spec macx-clang QMAKE_APPLE_DEVICE_ARCHS=x86_64
+          make -j2
+          lipo -archs staging/QGroundControl.app/Contents/MacOS/QGroundControl | grep -qx x86_64
+          hdiutil verify package/QGroundControl.dmg
+          cp package/QGroundControl.dmg "$GITHUB_WORKSPACE/out/$ARTIFACT_PREFIX-macos-intel-unnotarized.dmg"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qgc44-macos-intel
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
+  android:
+    if: inputs.platform == 'android-arm64' || inputs.platform == 'android-armv7'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.platform == 'android-armv7' && '[{"abi":"armeabi-v7a","bitness":32}]' || '[{"abi":"arm64-v8a","bitness":64}]') }}
+    steps:
+      - name: Reserve hosted runner space for ARMv7
+        if: matrix.abi == 'armeabi-v7a'
+        shell: bash
+        run: |
+          df -h "$RUNNER_TEMP"
+          # Unused on this hosted Android runner. Keep Qt, JDKs and Android SDK.
+          sudo rm -rf -- /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/julia
+          sudo apt-get clean
+          df -h "$RUNNER_TEMP"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: mavlink/qgroundcontrol
+          ref: ${{ env.QGC_SHA }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+          path: source
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06
+        with:
+          version: 5.15.2
+          target: android
+          modules: qtcharts
+          cache: false
+      - name: Select JDK 17 for Android SDK tools
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify SDK Java
+        shell: bash
+        run: java -version
+      - name: Install Android command-line tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+        with:
+          cmdline-tools-version: '12266719'
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: true
+      - name: Build APK with upstream test signing path
+        shell: bash
+        env:
+          ABI: ${{ matrix.abi }}
+          BITNESS: ${{ matrix.bitness }}
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "$QGC_SHA"
+          test -z "${ANDROID_KEYSTORE_PASSWORD:-}"
+          sdk="$RUNNER_TEMP/qgc44-sdk"
+          mkdir -p "$sdk"
+          runner_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android runner SDK is required}}"
+          cp -a "$runner_sdk/licenses" "$sdk/licenses"
+          sdkmanager_bin="$(command -v sdkmanager || true)"
+          if [[ -z "$sdkmanager_bin" ]]; then
+            sdkmanager_bin="$(find "$runner_sdk/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          fi
+          test -x "$sdkmanager_bin"
+          JAVA_HOME="${JAVA_HOME_17_X64:?Temurin 17 is required for sdkmanager}" "$sdkmanager_bin" --sdk_root="$sdk" --install 'ndk;21.4.7075529' 'platforms;android-33' 'build-tools;33.0.2' 'platform-tools'
+          export JAVA_HOME="${JAVA_HOME_11_X64:?Temurin 11 is required for Qt 5 Gradle}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export ANDROID_SDK_ROOT="$sdk" ANDROID_HOME="$sdk"
+          export ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/21.4.7075529"
+          export ANDROID_NDK_HOME="$ANDROID_NDK_ROOT" ANDROID_NDK_LATEST_HOME="$ANDROID_NDK_ROOT" ANDROID_NDK="$ANDROID_NDK_ROOT"
+          kit=gstreamer-1.0-android-universal-1.18.6
+          mkdir -p "source/$kit" "$RUNNER_TEMP/qgc44-build" out
+          curl -fLsS --retry 3 "https://gstreamer.freedesktop.org/data/pkg/android/1.18.6/$kit.tar.xz" | tar -xJ -C "source/$kit"
+          cd "$RUNNER_TEMP/qgc44-build"
+          qmake -r "$GITHUB_WORKSPACE/source/qgroundcontrol.pro" -spec android-clang CONFIG+=StableBuild CONFIG+=installer ANDROID_ABIS="$ABI" ANDROID_TARGET_SDK_VERSION=33
+          df -h "$RUNNER_TEMP"
+          make -j2
+          apk="package/QGroundControl${BITNESS}.apk"
+          "$ANDROID_SDK_ROOT/build-tools/33.0.2/apksigner" verify --print-certs "$apk"
+          unzip -Z1 "$apk" > apk-files.txt
+          grep -q "^lib/$ABI/.*\.so$" apk-files.txt
+          cp "$apk" "$GITHUB_WORKSPACE/out/$ARTIFACT_PREFIX-android-$ABI-test-signed.apk"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qgc44-android-${{ matrix.abi }}
+          path: out/
+          if-no-files-found: error
+          compression-level: 0

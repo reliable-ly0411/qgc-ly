@@ -1,0 +1,304 @@
+name: QGC Stable V5.1 packages (artifact only)
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Select exactly one platform; none does not build
+        type: choice
+        required: true
+        default: 'none'
+        options:
+          - 'none'
+          - 'windows-amd64'
+          - 'windows-arm64'
+          - 'linux-x86_64'
+          - 'linux-aarch64'
+          - 'macos-universal'
+          - 'android-dual-abi'
+permissions:
+  contents: read
+env:
+  SOURCE_SHA: 8229b895661dbaedc5673ea0569e757db94d3db2
+  QT_VERSION: 6.11.1
+  QT_MODULES: qtgraphs qtlocation qtpositioning qtspeech qtmultimedia qtserialport qtimageformats qtshadertools qtconnectivity qtquick3d qtsensors qtscxml qtwebsockets qthttpserver
+  QT_ANDROID_ABIS: arm64-v8a;armeabi-v7a
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+jobs:
+  package:
+    name: V5.1 ${{ matrix.id }}
+    if: inputs.platform != 'none'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.platform == 'windows-amd64' && '[{"id":"windows-amd64","runner":"windows-2022","host":"windows","arch":"win64_msvc2022_64","msvc":"x64","upstream_name":"QGroundControl-installer-AMD64.exe","suffix":"windows-amd64.exe"}]' || inputs.platform == 'windows-arm64' && '[{"id":"windows-arm64","runner":"windows-11-arm","host":"windows_arm64","arch":"win64_msvc2022_arm64","msvc":"arm64","upstream_name":"QGroundControl-installer-ARM64.exe","suffix":"windows-arm64.exe"}]' || inputs.platform == 'linux-x86_64' && '[{"id":"linux-x86_64","runner":"ubuntu-24.04","host":"linux","arch":"linux_gcc_64","upstream_name":"QGroundControl-x86_64.AppImage","suffix":"linux-x86_64.AppImage"}]' || inputs.platform == 'linux-aarch64' && '[{"id":"linux-aarch64","runner":"ubuntu-24.04-arm","host":"linux_arm64","arch":"linux_gcc_arm64","upstream_name":"QGroundControl-aarch64.AppImage","suffix":"linux-aarch64.AppImage"}]' || inputs.platform == 'macos-universal' && '[{"id":"macos-universal","runner":"macos-15","host":"mac","arch":"clang_64","upstream_name":"QGroundControl.dmg","suffix":"macos-universal-not-notarized.dmg"}]' || inputs.platform == 'android-dual-abi' && '[{"id":"android-dual-abi","runner":"ubuntu-24.04","host":"linux","arch":"linux_gcc_64","suffix":"android-arm64-armv7-test-signed.apk"}]' || '[{"id":"windows-amd64","runner":"windows-2022","host":"windows","arch":"win64_msvc2022_64","msvc":"x64","upstream_name":"QGroundControl-installer-AMD64.exe","suffix":"windows-amd64.exe"}]') }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Free hosted runner space for dual-ABI Android
+        if: matrix.id == 'android-dual-abi'
+        run: |
+          df -h "$RUNNER_TEMP"
+          # These preinstalled toolchains are not needed for this Android build.
+          sudo rm -rf -- /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/share/swift /usr/local/julia
+          sudo apt-get clean
+          df -h "$RUNNER_TEMP"
+          available="$(df -PB1 "$RUNNER_TEMP" | awk 'NR==2{print $4}')"
+          test "$available" -ge 16106127360
+      - name: Free hosted runner space for x86_64 AppImage
+        if: matrix.id == 'linux-x86_64'
+        run: |
+          df -h "$RUNNER_TEMP"
+          # Unused hosted runner toolchains; leave all QGC build dependencies intact.
+          sudo rm -rf -- /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/julia
+          sudo apt-get clean
+          df -h "$RUNNER_TEMP"
+      - name: Check out exact upstream source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: mavlink/qgroundcontrol
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source commit
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git switch -c Stable_V5.1 "$SOURCE_SHA"
+      - name: Set up Python
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          enable-cache: false
+          python-version: '3.12'
+      - name: Set up CMake and Ninja
+        uses: lukka/get-cmake@7bfc9baacbbdcb5e37957ad05c3546b3e222be3c # v4.3.2
+        with:
+          useCloudCache: false
+          useLocalCache: false
+      - name: Install pinned source-tree Python requirements
+        run: |
+          uv run --no-project python tools/setup/install_python.py scripts
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            printf '%s\n' "$GITHUB_WORKSPACE/.venv/Scripts" >> "$GITHUB_PATH"
+          else
+            printf '%s\n' "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Select Xcode
+        if: runner.os == 'macOS'
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1
+        with:
+          xcode-version: '16.x'
+      - name: Set up native MSVC
+        if: runner.os == 'Windows'
+        uses: TheMrMilchmann/setup-msvc-dev@b01428496a7be6ea8716337c299ffccc9fadc0c8 # v4
+        with:
+          arch: ${{ matrix.msvc }}
+      - name: Verify native Windows ARM64 linker
+        if: matrix.id == 'windows-arm64'
+        shell: pwsh
+        run: |
+          $compiler = (Get-Command cl.exe).Source
+          $linker = Join-Path (Split-Path $compiler) 'link.exe'
+          if (!(Test-Path -LiteralPath $linker)) { throw 'MSVC linker not found next to cl.exe' }
+          "CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER=$linker" >> $env:GITHUB_ENV
+      - name: Install platform build dependencies without CI caches
+        env:
+          LANE: ${{ matrix.id }}
+        run: |
+          case "$RUNNER_OS" in
+            Linux)
+              python3 .github/scripts/install_dependencies_helper.py enable-universe
+              python3 tools/setup/install_dependencies --platform debian
+              python3 .github/scripts/install_dependencies_helper.py fix-apt-alternatives
+              python3 .github/scripts/install_dependencies_helper.py install-optional
+              ;;
+            macOS) python3 tools/setup/install_dependencies --platform macos ;;
+            Windows) python3 tools/setup/install_dependencies --platform windows --skip-gstreamer --nsis ;;
+          esac
+      - name: Set up Android Java
+        if: matrix.id == 'android-dual-abi'
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK and NDK
+        if: matrix.id == 'android-dual-abi'
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          cmdline-tools-version: '14742923'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.2.12479018'
+          log-accepted-android-sdk-licenses: false
+      - name: Resolve Android SDK paths
+        if: matrix.id == 'android-dual-abi'
+        run: python3 .github/scripts/android_sdk_helper.py --ndk-version 27.2.12479018 --workspace "$GITHUB_WORKSPACE"
+      - name: Reserve Android disk for both ABI compilation trees
+        if: matrix.id == 'android-dual-abi'
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK location missing}}"
+          test -x "$sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang"
+          du -h -d1 "$sdk" | sort -h
+          sudo rm -rf -- "$sdk/emulator" "$sdk/system-images" /opt/hostedtoolcache/CodeQL
+          sudo find "$sdk/ndk" -mindepth 1 -maxdepth 1 -type d ! -name '27.2.12479018' -exec rm -rf -- {} +
+          df -h "$RUNNER_TEMP"
+          printf '%s\n' 'CCACHE_DISABLE=1' >> "$GITHUB_ENV"
+      - name: Install desktop or Android host Qt without cache
+        id: host_qt
+        env:
+          QT_HOST_LABEL: ${{ matrix.host }}
+          QT_ARCH_LABEL: ${{ matrix.arch }}
+        run: |
+          aqt=''
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            aqt='git+https://github.com/miurahr/aqtinstall.git@8d961e61720b3c06583517fbc68d57ec0a4e9f95'
+          fi
+          python3 tools/setup/install_qt.py install --version "$QT_VERSION" --host "$QT_HOST_LABEL" --target desktop --arch "$QT_ARCH_LABEL" --outdir "$RUNNER_TEMP/Qt" --modules "$QT_MODULES" --aqt-source "$aqt"
+      - name: Export Qt paths
+        env:
+          HOST_QT: ${{ steps.host_qt.outputs.qt_root_dir }}
+        run: |
+          test -n "$HOST_QT"
+          printf 'QT_ROOT_DIR=%s\n' "$HOST_QT" >> "$GITHUB_ENV"
+          printf '%s/bin\n' "$HOST_QT" >> "$GITHUB_PATH"
+      - name: Install ARM64 Android Qt
+        id: android_arm64
+        if: matrix.id == 'android-dual-abi'
+        run: |
+          python3 tools/setup/install_qt.py install --version "$QT_VERSION" --host linux --target android --arch android_arm64_v8a --outdir "$RUNNER_TEMP/Qt" --modules "$QT_MODULES"
+      - name: Install ARMv7 Android Qt
+        if: matrix.id == 'android-dual-abi'
+        run: |
+          python3 tools/setup/install_qt.py install --version "$QT_VERSION" --host linux --target android --arch android_armv7 --outdir "$RUNNER_TEMP/Qt" --modules "$QT_MODULES"
+      - name: Generate temporary test key for Android verification only
+        if: matrix.id == 'android-dual-abi'
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/qgc-test.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 30 -dname "CN=QGC CI test only"
+          {
+            printf 'QT_ANDROID_KEYSTORE_PATH=%s/qgc-test.keystore\n' "$RUNNER_TEMP"
+            printf 'QT_ANDROID_KEYSTORE_ALIAS=androiddebugkey\n'
+            printf 'QT_ANDROID_KEYSTORE_STORE_PASS=android\n'
+            printf 'QT_ANDROID_KEYSTORE_KEY_PASS=android\n'
+          } >> "$GITHUB_ENV"
+      - name: Configure desktop
+        if: matrix.id != 'android-dual-abi'
+        uses: ./.github/actions/cmake-configure
+        with:
+          build-dir: ${{ runner.temp }}/build
+          build-type: Release
+          stable: 'true'
+          extra-args: ${{ runner.os == 'macOS' && '-DQGC_MACOS_SIGN_WITH_IDENTITY=OFF' || runner.os == 'Windows' && '-DQGC_ENABLE_GST_VIDEOSTREAMING=ON' || '' }}
+      - name: Check Android package build space
+        if: matrix.id == 'android-dual-abi'
+        run: |
+          df -h "$RUNNER_TEMP"
+          available="$(df -PB1 "$RUNNER_TEMP" | awk 'NR==2{print $4}')"
+          test "$available" -ge 8589934592
+      - name: Configure Android
+        if: matrix.id == 'android-dual-abi'
+        uses: ./.github/actions/cmake-configure
+        with:
+          build-dir: ${{ runner.temp }}/build
+          build-type: Release
+          stable: 'true'
+          use-qt-cmake: 'false'
+          extra-args: >-
+            -DCMAKE_WARN_DEPRECATED=FALSE
+            -DCMAKE_TOOLCHAIN_FILE=${{ steps.android_arm64.outputs.qt_root_dir }}/lib/cmake/Qt6/qt.toolchain.cmake
+            -DCMAKE_PREFIX_PATH=${{ steps.android_arm64.outputs.qt_root_dir }}
+            -DQT_ANDROID_ABIS=arm64-v8a;armeabi-v7a
+            -DQT_HOST_PATH=${{ steps.host_qt.outputs.qt_root_dir }}
+            -DQT_ANDROID_SIGN_APK=ON
+            -DQGC_USE_CACHE=OFF
+            -DQGC_USE_MOCCACHE=OFF
+            -DQT_ANDROID_MULTI_ABI_FORWARD_VARS=QGC_USE_CACHE;QGC_USE_MOCCACHE
+      - name: Build native executable or APK
+        uses: ./.github/actions/cmake-build
+        with:
+          build-dir: ${{ runner.temp }}/build
+          build-type: Release
+          reviewdog: 'false'
+      - name: Report packaging space for x86_64 AppImage
+        if: matrix.id == 'linux-x86_64'
+        run: |
+          df -h "$RUNNER_TEMP"
+          df -i "$RUNNER_TEMP"
+      - name: Package desktop
+        if: matrix.id != 'android-dual-abi'
+        uses: ./.github/actions/cmake-install
+        with:
+          build-dir: ${{ runner.temp }}/build
+          build-type: Release
+      - name: Verify Linux AppImage
+        if: startsWith(matrix.id, 'linux-')
+        uses: ./.github/actions/verify-executable
+        with:
+          binary-path: ${{ runner.temp }}/build/${{ matrix.upstream_name }}
+          type: appimage
+      - name: Verify Windows installation and architecture
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          UPSTREAM_NAME: ${{ matrix.upstream_name }}
+          EXPECTED_MACHINE: ${{ matrix.msvc == 'arm64' && 'AA64' || '8664' }}
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP "build/$env:UPSTREAM_NAME"
+          if (!(Test-Path -LiteralPath $installer)) { throw "Missing installer $installer" }
+          $installDir = Join-Path $env:RUNNER_TEMP "qgc-install-test"
+          $p = Start-Process -FilePath $installer -ArgumentList '/S', "/D=$installDir" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer returned $($p.ExitCode)" }
+          $exe = Join-Path $installDir 'bin/QGroundControl.exe'
+          $bytes = [IO.File]::ReadAllBytes($exe)
+          $machine = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3C) + 4)
+          if ($machine -ne [Convert]::ToUInt16($env:EXPECTED_MACHINE, 16)) { throw 'Unexpected PE architecture' }
+          if (!(Get-ChildItem -Path "$installDir/lib/gstreamer-1.0" -Filter '*.dll')) { throw 'GStreamer plugins missing' }
+      - name: Verify installed Windows executable boots
+        if: runner.os == 'Windows'
+        uses: ./.github/actions/verify-executable
+        with:
+          binary-path: ${{ runner.temp }}/qgc-install-test/bin/QGroundControl.exe
+          type: exe
+      - name: Verify macOS DMG binaries and ad-hoc signature
+        if: runner.os == 'macOS'
+        run: |
+          mountdir="$(mktemp -d "$RUNNER_TEMP/qgc-mount.XXXXXXXX")"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mountdir" "$RUNNER_TEMP/build/QGroundControl.dmg"
+          trap 'hdiutil detach "$mountdir"' EXIT
+          app="$mountdir/QGroundControl.app"
+          archs="$(lipo -archs "$app/Contents/MacOS/QGroundControl")"
+          [[ " $archs " == *' arm64 '* && " $archs " == *' x86_64h '* ]]
+          codesign --verify --deep "$app"
+          python3 .github/scripts/verify_executable.py --binary-path "$app/Contents/MacOS/QGroundControl" --expect-archs 'x86_64h arm64'
+      - name: Stage and verify named package
+        env:
+          LANE: ${{ matrix.id }}
+          UPSTREAM_NAME: ${{ matrix.upstream_name }}
+          SUFFIX: ${{ matrix.suffix }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/export"
+          filename="QGroundControl-Stable-V5.1-${SOURCE_SHA:0:8}-$SUFFIX"
+          if [[ "$LANE" == android-dual-abi ]]; then
+            shopt -s nullglob
+            apks=("$RUNNER_TEMP"/build/android-build/*.apk)
+            [[ ${#apks[@]} -eq 1 ]]
+            "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/36.0.0/apksigner" verify --print-certs "${apks[0]}"
+            python3 -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); assert {"arm64-v8a","armeabi-v7a"} <= {n.split("/")[1] for n in z.namelist() if n.startswith("lib/")}' "${apks[0]}"
+            source="${apks[0]}"
+          else
+            source="$RUNNER_TEMP/build/$UPSTREAM_NAME"
+          fi
+          test -s "$source"
+          cp "$source" "$RUNNER_TEMP/export/$filename"
+          printf 'source_repository=mavlink/qgroundcontrol\nsource_branch=Stable_V5.1\nsource_commit=%s\nplatform=%s\n' "$SOURCE_SHA" "$LANE" > "$RUNNER_TEMP/export/build-info.txt"
+          cd "$RUNNER_TEMP/export"
+          python3 -c 'import hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); print(hashlib.file_digest(p.open("rb"), "sha256").hexdigest(), " "+p.name)' "$filename" > SHA256SUMS
+      - name: Upload private CI artifact only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: qgc-stable51-${{ matrix.id }}
+          path: ${{ runner.temp }}/export/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

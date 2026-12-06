@@ -1,0 +1,347 @@
+name: QGC Stable 5.0 package candidates
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Select exactly one platform; none does not build
+        type: choice
+        required: true
+        default: 'none'
+        options:
+          - 'none'
+          - 'windows-x64'
+          - 'linux-x86_64'
+          - 'macos-universal-adhoc'
+          - 'android-arm-test-signed'
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: b21fa4faea832f19fa5cd1a72a0d0ed66d002ae8
+  QT_VERSION: '6.8.3'
+  LIBEVENTS_SHA: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
+  QT_MODULES: qtcharts qtlocation qtpositioning qtspeech qt5compat qtmultimedia qtserialport qtimageformats qtshadertools qtconnectivity qtquick3d qtsensors
+
+jobs:
+  package:
+    if: inputs.platform != 'none'
+    name: Stable 5.0 / ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 135
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.platform == 'windows-x64' && '[{"platform":"windows-x64","runner":"windows-2022","host":"windows","qtarch":"win64_msvc2022_64"}]' || inputs.platform == 'linux-x86_64' && '[{"platform":"linux-x86_64","runner":"ubuntu-22.04","host":"linux","qtarch":"linux_gcc_64"}]' || inputs.platform == 'macos-universal-adhoc' && '[{"platform":"macos-universal-adhoc","runner":"macos-15","host":"mac","qtarch":"clang_64"}]' || inputs.platform == 'android-arm-test-signed' && '[{"platform":"android-arm-test-signed","runner":"ubuntu-24.04","host":"linux","qtarch":"linux_gcc_64"}]' || '[{"platform":"windows-x64","runner":"windows-2022","host":"windows","qtarch":"win64_msvc2022_64"}]') }}
+    steps:
+      - name: Reserve runner space for Android
+        if: matrix.platform == 'android-arm-test-signed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "$RUNNER_TEMP"
+          sudo rm -rf -- /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/share/swift /usr/local/julia
+          sudo apt-get clean
+          df -h "$RUNNER_TEMP"
+          test "$(df -PB1 "$RUNNER_TEMP" | awk 'NR==2{print $4}')" -ge 16106127360
+      - name: Checkout exact public source and recursive submodules
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: mavlink/qgroundcontrol
+          ref: b21fa4faea832f19fa5cd1a72a0d0ed66d002ae8
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+          path: qgc
+      - name: Check out compatible LibEvents snapshot
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: mavlink/libevents
+          ref: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
+          fetch-depth: 1
+          submodules: recursive
+          persist-credentials: false
+          path: libevents-pin
+      - name: Establish source identity and empty package area
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C libevents-pin rev-parse HEAD)" = "$LIBEVENTS_SHA"
+          cd qgc
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git switch --create Stable_V5.0 "$SOURCE_SHA"
+          test "$(git rev-parse 'v5.0.8^{commit}')" = e0816c957602789200ae5ba0af45217f0f2f1db4
+          git merge-base --is-ancestor v5.0.8 "$SOURCE_SHA"
+          if git submodule status --recursive | grep -E '^[+-U]'; then exit 1; fi
+          mkdir -p "$RUNNER_TEMP/qgc-build" "$RUNNER_TEMP/qgc-out"
+          {
+            echo "source=https://github.com/mavlink/qgroundcontrol/commit/$SOURCE_SHA"
+            echo "source_branch=Stable_V5.0"
+            echo "source_describe=$(git describe --always --tags)"
+            echo "qt=$QT_VERSION"
+            echo "libevents_pin=$LIBEVENTS_SHA"
+            echo "runner=$RUNNER_OS/$RUNNER_ARCH"
+            echo "workflow_run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            git submodule status --recursive
+          } > "$RUNNER_TEMP/qgc-out/build-info.txt"
+      - name: Set up Visual Studio x64
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+        with:
+          arch: x64
+      - name: Install Windows GStreamer
+        if: runner.os == 'Windows'
+        uses: blinemedical/setup-gstreamer@8409da62de68441bf51593ad654231778de544e6 # v1
+        with:
+          version: 1.22.12
+      - name: Set up Windows Vulkan and NSIS
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = Join-Path $env:RUNNER_TEMP 'VulkanSDK'
+          $exe = Join-Path $env:RUNNER_TEMP 'vulkan-sdk.exe'
+          Invoke-WebRequest 'https://sdk.lunarg.com/sdk/download/1.4.321.1/windows/vulkan-sdk.exe' -OutFile $exe
+          $sig = Get-AuthenticodeSignature -FilePath $exe
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'LunarG') { throw 'Invalid Vulkan SDK signer' }
+          & $exe --root $sdk --accept-licenses --default-answer --confirm-command install com.lunarg.vulkan.glm com.lunarg.vulkan.volk com.lunarg.vulkan.vma com.lunarg.vulkan.debug
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "VULKAN_SDK=$sdk" >> $env:GITHUB_ENV
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Install Ubuntu desktop build dependencies
+        if: matrix.platform == 'linux-x86_64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo bash qgc/tools/setup/install-dependencies-debian.sh
+          sudo apt-get install -y libvulkan-dev vulkan-tools glslang-tools xvfb
+      - name: Select Xcode 16 for Qt 6.8
+        if: runner.os == 'macOS'
+        uses: maxim-lobanov/setup-xcode@60606e260d2fc5762a71e64e74b2174e8ea3c8bd # v1.6.0
+        with:
+          xcode-version: '16.4'
+      - name: Install macOS dependencies
+        if: runner.os == 'macOS'
+        shell: bash
+        working-directory: qgc/tools/setup
+        run: |
+          command -v brew >/dev/null
+          bash -e install-dependencies-osx.sh
+      - name: Install desktop Qt or Android host Qt
+        uses: jurplel/install-qt-action@d325aaf2a8baeeda41ad0b5d39f84a6af9bcf005 # v4.3.0
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: ${{ matrix.host }}
+          target: desktop
+          arch: ${{ matrix.qtarch }}
+          dir: ${{ runner.temp }}
+          modules: ${{ env.QT_MODULES }}
+          cache: false
+      - name: Build and package Windows candidate
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $build = Join-Path $env:RUNNER_TEMP 'qgc-build'
+          $out = Join-Path $env:RUNNER_TEMP 'qgc-out'
+          $qtCmake = Join-Path $env:QT_ROOT_DIR 'bin\qt-cmake.bat'
+          cmake --version
+          $libeventsPin = (Join-Path $env:GITHUB_WORKSPACE 'libevents-pin').Replace('\', '/')
+          & $qtCmake -S "$env:GITHUB_WORKSPACE\qgc" -B $build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQGC_STABLE_BUILD=ON "-DCPM_libevents_SOURCE=$libeventsPin"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build $build --config Release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$build\Release\QGroundControl.exe" --simple-boot-test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --install $build --config Release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item "$build\QGroundControl-installer.exe" "$out\QGroundControl-Stable_V5.0-b21fa4fa-Windows-x64.exe"
+          "smoke=executable simple boot passed; Authenticode not supplied" >> "$out\build-info.txt"
+      - name: Build, package, and smoke-test Linux AppImage
+        if: matrix.platform == 'linux-x86_64'
+        shell: bash
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/qgc-build"
+          "$QT_ROOT_DIR/bin/qt-cmake" -S "$GITHUB_WORKSPACE/qgc" -B . -G Ninja -DCMAKE_BUILD_TYPE=Release -DQGC_STABLE_BUILD=ON "-DCPM_libevents_SOURCE=$GITHUB_WORKSPACE/libevents-pin"
+          cmake --build . --config Release
+          cmake --install . --config Release
+          xvfb-run -a ./QGroundControl-x86_64.AppImage --simple-boot-test
+          out="$RUNNER_TEMP/qgc-out"
+          cp QGroundControl-x86_64.AppImage "$out/QGroundControl-Stable_V5.0-b21fa4fa-Linux-x86_64.AppImage"
+          echo 'smoke=AppImage simple boot passed' >> "$out/build-info.txt"
+      - name: Build, package, and inspect macOS universal candidate
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/qgc-build"
+          "$QT_ROOT_DIR/bin/qt-cmake" -S "$GITHUB_WORKSPACE/qgc" -B . -G Ninja -DCMAKE_BUILD_TYPE=Release '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64' -DQGC_STABLE_BUILD=ON "-DCPM_libevents_SOURCE=$GITHUB_WORKSPACE/libevents-pin" -DQGC_MACOS_SIGN_WITH_IDENTITY=OFF
+          cmake --build . --config Release
+          cmake --install . --config Release
+          hdiutil verify QGroundControl.dmg
+          mount="$(mktemp -d)"
+          trap 'hdiutil detach "$mount" >/dev/null 2>&1 || true; rmdir "$mount" || true' EXIT
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" QGroundControl.dmg
+          app="$mount/QGroundControl.app"
+          archs="$(lipo -archs "$app/Contents/MacOS/QGroundControl")"
+          [[ " $archs " == *' arm64 '* ]]
+          [[ " $archs " == *' x86_64 '* || " $archs " == *' x86_64h '* ]]
+          codesign --verify --deep --strict "$app"
+          "$app/Contents/MacOS/QGroundControl" --simple-boot-test
+          out="$RUNNER_TEMP/qgc-out"
+          cp QGroundControl.dmg "$out/QGroundControl-Stable_V5.0-b21fa4fa-macOS-universal-adhoc.dmg"
+          echo 'smoke=DMG verified and mounted; x86_64/arm64 present; ad-hoc signature and simple boot passed; not notarized' >> "$out/build-info.txt"
+      - name: Set up Android JDK
+        if: matrix.platform == 'android-arm-test-signed'
+        uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK
+        if: matrix.platform == 'android-arm-test-signed'
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          cmdline-tools-version: '12266719'
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          log-accepted-android-sdk-licenses: false
+      - name: Install Android NDK
+        if: matrix.platform == 'android-arm-test-signed'
+        uses: nttld/setup-ndk@afb4c9964b521afb97c864b7d40b11e6911bd410 # v1.5.0
+        id: ndk
+        with:
+          ndk-version: r26b
+          add-to-path: false
+      - name: Check out fixed zlib candidate for Android
+        if: matrix.platform == 'android-arm-test-signed'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: madler/zlib
+          ref: a28e8d5acad59823917e4e556a87584a803ac15e
+          fetch-depth: 1
+          persist-credentials: false
+          path: zlib-pin
+      - name: Check the failing zlib ARMv7 object before the full build
+        if: matrix.platform == 'android-arm-test-signed'
+        shell: bash
+        env:
+          ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          set -euo pipefail
+          pin="$GITHUB_WORKSPACE/zlib-pin"
+          sha="$(git -C "$pin" rev-parse HEAD)"
+          test "$sha" = a28e8d5acad59823917e4e556a87584a803ac15e
+          obj=CMakeFiles/zlibstatic.dir/crc32.c.o
+          conf() {
+            cmake -S "$pin" -B "$1" -G Ninja \
+              -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake" \
+              -DANDROID_ABI=armeabi-v7a -DANDROID_PLATFORM=android-28 \
+              -DCMAKE_BUILD_TYPE=Release -DZLIB_BUILD_SHARED=OFF \
+              -DZLIB_BUILD_STATIC=ON -DZLIB_BUILD_TESTING=OFF
+          }
+          plain="$RUNNER_TEMP/zlib-baseline"
+          patched="$RUNNER_TEMP/zlib-guarded"
+          conf "$plain"
+          if cmake --build "$plain" --target "$obj" > "$RUNNER_TEMP/zlib-baseline.log" 2>&1; then
+            baseline=not-reproduced-in-isolated-object
+          else
+            grep -F 'Cannot select: intrinsic %llvm.arm.crc32b' "$RUNNER_TEMP/zlib-baseline.log" || { tail -60 "$RUNNER_TEMP/zlib-baseline.log"; exit 1; }
+            baseline=llvm-arm-crc32b-reproduced
+          fi
+          cat >> "$pin/CMakeLists.txt" <<'CMAKE'
+
+          # Compile the ARMv7 CRC using portable code for NDK r26b.
+          if(ANDROID AND ANDROID_ABI STREQUAL "armeabi-v7a")
+              set_property(SOURCE crc32.c APPEND PROPERTY COMPILE_DEFINITIONS Z_NO_ARMCRC32_RT)
+          endif()
+          CMAKE
+          conf "$patched"
+          grep -F Z_NO_ARMCRC32_RT "$patched/build.ninja"
+          cmake --build "$patched" --target "$obj"
+          {
+            echo "zlib_pin=$sha"
+            echo "zlib_armv7_unmodified_object=$baseline"
+            echo 'zlib_armv7_guarded_object=pass; software CRC; ARM64 unchanged'
+          } >> "$RUNNER_TEMP/qgc-out/build-info.txt"
+      - name: Install Android Qt ARMv7
+        if: matrix.platform == 'android-arm-test-signed'
+        uses: jurplel/install-qt-action@d325aaf2a8baeeda41ad0b5d39f84a6af9bcf005 # v4.3.0
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: all_os
+          target: android
+          arch: android_armv7
+          dir: ${{ runner.temp }}
+          modules: ${{ env.QT_MODULES }}
+          cache: false
+      - name: Install Android Qt ARM64
+        if: matrix.platform == 'android-arm-test-signed'
+        uses: jurplel/install-qt-action@d325aaf2a8baeeda41ad0b5d39f84a6af9bcf005 # v4.3.0
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: all_os
+          target: android
+          arch: android_arm64_v8a
+          dir: ${{ runner.temp }}
+          modules: ${{ env.QT_MODULES }}
+          cache: false
+      - name: Build and verify test-signed dual-ABI APK
+        if: matrix.platform == 'android-arm-test-signed'
+        shell: bash
+        env:
+          ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+          ANDROID_NDK: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/qgc-build"
+          df -h "$RUNNER_TEMP"
+          test "$(df -PB1 "$RUNNER_TEMP" | awk 'NR==2{print $4}')" -ge 8589934592
+          "$QT_ROOT_DIR/bin/qt-cmake" -S "$GITHUB_WORKSPACE/qgc" -B . -G Ninja -DCMAKE_BUILD_TYPE=Release -DQGC_STABLE_BUILD=ON "-DCPM_libevents_SOURCE=$GITHUB_WORKSPACE/libevents-pin" "-DCPM_zlib_SOURCE=$GITHUB_WORKSPACE/zlib-pin" '-DQT_ANDROID_MULTI_ABI_FORWARD_VARS=CPM_libevents_SOURCE;CPM_zlib_SOURCE' '-DQT_ANDROID_ABIS=armeabi-v7a;arm64-v8a' -DQT_ANDROID_BUILD_ALL_ABIS=OFF -DQT_HOST_PATH="$QT_ROOT_DIR/../gcc_64" -DQT_ANDROID_SIGN_APK=OFF
+          cmake --build . --config Release
+          grep -F Z_NO_ARMCRC32_RT android_abi_builds/armeabi-v7a/build.ninja
+          shopt -s nullglob
+          apks=(android-build/*.apk)
+          test "${#apks[@]}" = 1
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools/35.0.0"
+          key="$RUNNER_TEMP/qgc50-candidate.p12"
+          keytool -genkeypair -keyalg RSA -keysize 2048 -validity 365 -storetype PKCS12 -keystore "$key" -storepass android -keypass android -alias qgc50-ci-test -dname 'CN=QGC 5.0 Candidate Test Only'
+          trap 'rm -f -- "$key"' EXIT
+          "$sdk/zipalign" -f 4 "${apks[0]}" "$RUNNER_TEMP/qgc50-aligned.apk"
+          out="$RUNNER_TEMP/qgc-out"
+          pkg="$out/QGroundControl-Stable_V5.0-b21fa4fa-Android-arm-test-signed.apk"
+          "$sdk/apksigner" sign --ks "$key" --ks-key-alias qgc50-ci-test --ks-pass pass:android --v4-signing-enabled false --out "$pkg" "$RUNNER_TEMP/qgc50-aligned.apk"
+          "$sdk/zipalign" -c 4 "$pkg"
+          "$sdk/apksigner" verify --verbose --print-certs "$pkg"
+          "$sdk/aapt" dump badging "$pkg" | grep -E "^native-code:.*'arm64-v8a'.*'armeabi-v7a'|^native-code:.*'armeabi-v7a'.*'arm64-v8a'"
+          echo 'smoke=APK signatures, alignment, and both ARM ABIs checked; test key only; installation/launch not exercised' >> "$out/build-info.txt"
+      - name: Generate checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/qgc-out"
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          packages = list(Path(".").glob("QGroundControl-Stable_V5.0-b21fa4fa-*"))
+          if len(packages) != 1 or packages[0].stat().st_size == 0:
+              raise SystemExit("expected exactly one non-empty candidate")
+          with packages[0].open("rb") as f:
+              digest = hashlib.sha256()
+              for block in iter(lambda: f.read(1024 * 1024), b""):
+                  digest.update(block)
+          Path("SHA256SUMS").write_text(f"{digest.hexdigest()}  {packages[0].name}\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qgc-stable50-b21fa4fa-${{ matrix.platform }}
+          path: ${{ runner.temp }}/qgc-out/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
