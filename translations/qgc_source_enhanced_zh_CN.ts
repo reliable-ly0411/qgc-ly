@@ -11125,7 +11125,7 @@ Is this really what you want?</source>
       <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="772"/>
       <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="1034"/>
       <source>Add New Set</source>
-      <translation>增加新设置</translation>
+      <translation>添加瓦片集</translation>
     </message>
     <message>
       <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="800"/>
