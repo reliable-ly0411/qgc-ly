@@ -1,0 +1,14 @@
+diff --git a/src/labs/folderlistmodel/qquickfolderlistmodel.cpp b/src/labs/folderlistmodel/qquickfolderlistmodel.cpp
+index b70592a..97fe99b 100644
+--- a/src/labs/folderlistmodel/qquickfolderlistmodel.cpp
++++ b/src/labs/folderlistmodel/qquickfolderlistmodel.cpp
+@@ -203,6 +203,9 @@ void QQuickFolderListModelPrivate::_q_statusChanged(QQuickFolderListModel::Statu
+ QString QQuickFolderListModelPrivate::resolvePath(const QUrl &path)
+ {
+     QString localPath = QQmlFile::urlToLocalFileOrQrc(path);
++    if (path.isLocalFile())
++        return QDir::cleanPath(localPath);
++
+     QUrl localUrl = QUrl(localPath);
+     QString fullPath = localUrl.path();
+     if (localUrl.scheme().size())
