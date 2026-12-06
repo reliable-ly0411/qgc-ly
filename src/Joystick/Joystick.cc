@@ -9,6 +9,7 @@
 
 
 #include "Joystick.h"
+#include "PX4JoystickMode.h"
 #include "MavlinkAction.h"
 #include "MavlinkActionManager.h"
 #include "MavlinkActionsSettings.h"
@@ -23,6 +24,8 @@
 
 #include <QtCore/QSettings>
 #include <QtCore/QThread>
+
+#include <algorithm>
 
 QGC_LOGGING_CATEGORY(JoystickLog, "qgc.joystick.joystick")
 QGC_LOGGING_CATEGORY(JoystickValuesLog, "qgc.joystick.joystickvalues")
@@ -869,6 +872,23 @@ void Joystick::setButtonAction(int button, const QString& action)
     emit buttonActionsChanged();
 }
 
+int Joystick::getButtonActionIndex(int button)
+{
+    const int index = _findAssignableButtonAction(getButtonAction(button));
+    return qMax(index, 0);
+}
+
+void Joystick::setButtonActionAt(int button, int index)
+{
+    if (index >= 0 && index < _availableActionTitles.size()) {
+        const QString& title = _availableActionTitles.at(index);
+        const QString canonical = _availablePX4ModeNames.value(index);
+        // A custom action can already own the English name in another language.
+        const int existing = _availableActionTitles.indexOf(canonical);
+        setButtonAction(button, canonical.isEmpty() || (existing >= 0 && existing != index) ? title : canonical);
+    }
+}
+
 QString Joystick::getButtonAction(int button) const
 {
     if (_validButton(button)) {
@@ -1119,14 +1139,29 @@ void Joystick::_executeButtonAction(const QString &action, bool buttonDown)
         }
     } else {
         if (buttonDown && _activeVehicle) {
-            emit unknownAction(action);
             for (int i = 0; i<_mavlinkActionManager->actions()->count(); i++) {
                 MavlinkAction *const mavlinkAction = _mavlinkActionManager->actions()->value<MavlinkAction*>(i);
                 if (action == mavlinkAction->label()) {
+                    emit unknownAction(action);
                     mavlinkAction->sendTo(_activeVehicle);
                     return;
                 }
             }
+
+            // Only try an old localized PX4 title after existing actions have had a chance to match.
+            if (_activeVehicle->px4Firmware()) {
+                const QString title = PX4JoystickMode::titleForAction(action, _activeVehicle->flightModes());
+                if (!title.isEmpty()) {
+                    const auto customActions = QGCCorePlugin::instance()->joystickActions();
+                    const bool coreAction = std::any_of(customActions.cbegin(), customActions.cend(),
+                                                       [&action](const auto& item) { return item.name == action; });
+                    if (!coreAction) {
+                        emit setFlightMode(title);
+                        return;
+                    }
+                }
+            }
+            emit unknownAction(action);
         }
     }
 }
@@ -1153,14 +1188,13 @@ bool Joystick::_validButton(int button) const
 
 int Joystick::_findAssignableButtonAction(const QString &action)
 {
-    for (int i = 0; i < _assignableButtonActions->count(); i++) {
-        const AssignableButtonAction *const buttonAction = qobject_cast<const AssignableButtonAction*>(_assignableButtonActions->get(i));
-        if (buttonAction->action() == action) {
-            return i;
-        }
+    const int index = _availableActionTitles.indexOf(action);
+    if (index >= 0 || _availablePX4ModeNames.isEmpty()) {
+        return index;
     }
 
-    return -1;
+    // These keys exist only for modes offered by the selected PX4 vehicle.
+    return _availablePX4ModeNames.key(PX4JoystickMode::canonicalTitle(action), -1);
 }
 
 void Joystick::_buildActionList(Vehicle *activeVehicle)
@@ -1169,14 +1203,21 @@ void Joystick::_buildActionList(Vehicle *activeVehicle)
         _assignableButtonActions->clearAndDeleteContents();
     }
     _availableActionTitles.clear();
+    _availablePX4ModeNames.clear();
 
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionNone));
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionArm));
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionDisarm));
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionToggleArm));
     if (activeVehicle) {
-        const QStringList list = activeVehicle->flightModes();
-        for (const QString &mode : list) {
+        const QStringList modes = activeVehicle->flightModes();
+        for (const QString& mode : modes) {
+            if (activeVehicle->px4Firmware()) {
+                const QString canonical = PX4JoystickMode::canonicalTitle(mode);
+                if (!canonical.isEmpty() && PX4JoystickMode::titleForAction(canonical, modes) == mode) {
+                    _availablePX4ModeNames.insert(_assignableButtonActions->count(), canonical);
+                }
+            }
             _assignableButtonActions->append(new AssignableButtonAction(mode));
         }
     }

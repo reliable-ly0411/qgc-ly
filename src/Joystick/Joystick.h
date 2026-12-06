@@ -11,6 +11,7 @@
 
 #include "MAVLinkLib.h"
 
+#include <QtCore/QHash>
 #include <QtCore/QLoggingCategory>
 #include <QtCore/QObject>
 #include <QtCore/QThread>
@@ -121,6 +122,8 @@ public:
     Q_INVOKABLE bool getButtonRepeat(int button);
     Q_INVOKABLE void setButtonAction(int button, const QString &action);
     Q_INVOKABLE QString getButtonAction(int button) const;
+    Q_INVOKABLE int getButtonActionIndex(int button);
+    Q_INVOKABLE void setButtonActionAt(int button, int index);
 
     QString name() const { return _name; }
     int totalButtonCount() const { return _totalButtonCount; }
@@ -292,6 +295,7 @@ private:
     QElapsedTimer _axisTime;
     QList<AssignedButtonAction*> _buttonActionArray;
     QStringList _availableActionTitles;
+    QHash<int, QString> _availablePX4ModeNames;
     std::atomic<bool> _exitThread = false;    ///< true: signal thread to exit
     ThrottleMode_t _throttleMode = ThrottleModeDownZero;
     Vehicle *_activeVehicle = nullptr;
