@@ -12,6 +12,7 @@
 
 #pragma once
 
+#include <QHash>
 #include <QObject>
 #include <QThread>
 #include <atomic>
@@ -118,6 +119,8 @@ public:
     Q_INVOKABLE bool    getButtonRepeat     (int button);
     Q_INVOKABLE void    setButtonAction     (int button, const QString& action);
     Q_INVOKABLE QString getButtonAction     (int button);
+    Q_INVOKABLE int getButtonActionIndex(int button);
+    Q_INVOKABLE void setButtonActionAt(int button, int index);
 
     // Property accessors
 
@@ -296,6 +299,7 @@ protected:
     QmlObjectListModel              _assignableButtonActions;
     QList<AssignedButtonAction*>    _buttonActionArray;
     QStringList                     _availableActionTitles;
+    QHash<int, QString> _availablePX4ModeNames;
     MultiVehicleManager*            _multiVehicleManager = nullptr;
 
     QList<JoystickMavCommand> _customMavCommands;

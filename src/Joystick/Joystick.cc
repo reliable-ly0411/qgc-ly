@@ -9,6 +9,7 @@
 
 
 #include "Joystick.h"
+#include "PX4JoystickMode.h"
 #include "QGC.h"
 #include "AutoPilotPlugin.h"
 #include "UAS.h"
@@ -883,6 +884,23 @@ void Joystick::setButtonAction(int button, const QString& action)
     emit buttonActionsChanged();
 }
 
+int Joystick::getButtonActionIndex(int button)
+{
+    const int index = _findAssignableButtonAction(getButtonAction(button));
+    return qMax(index, 0);
+}
+
+void Joystick::setButtonActionAt(int button, int index)
+{
+    if (index >= 0 && index < _availableActionTitles.size()) {
+        const QString& title = _availableActionTitles.at(index);
+        const QString canonical = _availablePX4ModeNames.value(index);
+        // A custom action can already own the English name in another language.
+        const int existing = _availableActionTitles.indexOf(canonical);
+        setButtonAction(button, canonical.isEmpty() || (existing >= 0 && existing != index) ? title : canonical);
+    }
+}
+
 QString Joystick::getButtonAction(int button)
 {
     if (_validButton(button)) {
@@ -1089,6 +1107,15 @@ void Joystick::_executeButtonAction(const QString& action, bool buttonDown)
                     return;
                 }
             }
+
+            // Only try an old localized PX4 title after existing actions have had a chance to match.
+            if (_activeVehicle->px4Firmware()) {
+                const QString title = PX4JoystickMode::titleForAction(action, _activeVehicle->flightModes());
+                if (!title.isEmpty()) {
+                    emit setFlightMode(title);
+                    return;
+                }
+            }
         }
     }
 }
@@ -1112,12 +1139,13 @@ bool Joystick::_validButton(int button) const
 
 int Joystick::_findAssignableButtonAction(const QString& action)
 {
-    for(int i = 0; i < _assignableButtonActions.count(); i++) {
-        AssignableButtonAction* p = qobject_cast<AssignableButtonAction*>(_assignableButtonActions[i]);
-        if(p->action() == action)
-            return i;
+    const int index = _availableActionTitles.indexOf(action);
+    if (index >= 0 || _availablePX4ModeNames.isEmpty()) {
+        return index;
     }
-    return -1;
+
+    // These keys exist only for modes offered by the selected PX4 vehicle.
+    return _availablePX4ModeNames.key(PX4JoystickMode::canonicalTitle(action), -1);
 }
 
 void Joystick::_buildActionList(Vehicle* activeVehicle)
@@ -1125,14 +1153,21 @@ void Joystick::_buildActionList(Vehicle* activeVehicle)
     if(_assignableButtonActions.count())
         _assignableButtonActions.clearAndDeleteContents();
     _availableActionTitles.clear();
+    _availablePX4ModeNames.clear();
     //-- Available Actions
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionNone));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionArm));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionDisarm));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionToggleArm));
     if (activeVehicle) {
-        QStringList list = activeVehicle->flightModes();
-        foreach(auto mode, list) {
+        const QStringList modes = activeVehicle->flightModes();
+        for (const QString& mode : modes) {
+            if (activeVehicle->px4Firmware()) {
+                const QString canonical = PX4JoystickMode::canonicalTitle(mode);
+                if (!canonical.isEmpty() && PX4JoystickMode::titleForAction(canonical, modes) == mode) {
+                    _availablePX4ModeNames.insert(_assignableButtonActions.count(), canonical);
+                }
+            }
             _assignableButtonActions.append(new AssignableButtonAction(this, mode));
         }
     }
