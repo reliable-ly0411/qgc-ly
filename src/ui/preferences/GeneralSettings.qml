@@ -545,6 +545,15 @@ Rectangle {
                                     indexModel:             false
                                     visible:                QGroundControl.settingsManager.appSettings.qLocaleLanguage.visible
                                 }
+                                QGCLabel {
+                                    text:                   qsTr("After changing the language, restart the app to update all labels.")
+                                    font.pointSize:         ScreenTools.smallFontPointSize
+                                    wrapMode:               Text.WordWrap
+                                    Layout.columnSpan:      2
+                                    Layout.fillWidth:       true
+                                    Layout.preferredWidth:  _comboFieldWidth
+                                    visible:                QGroundControl.settingsManager.appSettings.qLocaleLanguage.visible
+                                }
 
                                 QGCLabel {
                                     text:           qsTr("Color Scheme")

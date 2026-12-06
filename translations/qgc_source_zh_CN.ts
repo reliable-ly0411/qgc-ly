@@ -7186,6 +7186,11 @@ Click Ok to start the auto-tuning process.
       <translation>语言</translation>
     </message>
     <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="549"/>
+      <source>After changing the language, restart the app to update all labels.</source>
+      <translation>更改语言后，重新启动应用可更新所有界面标签。</translation>
+    </message>
+    <message>
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="479"/>
       <source>Color Scheme</source>
       <translation>配色方案</translation>
