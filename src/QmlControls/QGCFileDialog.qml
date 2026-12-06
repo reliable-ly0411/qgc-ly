@@ -14,7 +14,7 @@ Item {
     id:         _root
     visible:    false
 
-    property string folder              // Due to Qt bug with file url parsing this must be an absolute path
+    property string folder              // Local directory path
     property var    nameFilters:    []  // Important: Only name filters with simple wildcarding like *.foo are supported.
     property string title
     property bool   selectExisting: true
@@ -89,7 +89,7 @@ Item {
 
     FileDialog {
         id:             fullFileDialog
-        folder:         "file:///" + _root.folder
+        folder:         controller.localFileToUrl(_root.folder)
         nameFilters:    _root.nameFilters ? _root.nameFilters : []
         title:          _root.title
         selectExisting: _root.selectExisting
