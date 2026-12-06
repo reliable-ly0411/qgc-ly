@@ -77,6 +77,44 @@ Item {
             LabelledComboBox {
                 label: qsTr("Type")
                 model: _mapEngineManager.mapTypeList(_mapProviderFact.rawValue)
+                displayLabels: {
+                    if (!model || _mapProviderFact.rawValue === "CustomURL") {
+                        return []
+                    }
+                    var names = {
+                        "Anaglyph": qsTranslate("MapLayerNames", "Anaglyph"),
+                        "Basemap": qsTranslate("MapLayerNames", "Basemap"),
+                        "Bright": qsTranslate("MapLayerNames", "Bright"),
+                        "Contour": qsTranslate("MapLayerNames", "Contour"),
+                        "Dark": qsTranslate("MapLayerNames", "Dark"),
+                        "Hybrid": qsTranslate("MapLayerNames", "Hybrid"),
+                        "Labels": qsTranslate("MapLayerNames", "Labels"),
+                        "Light": qsTranslate("MapLayerNames", "Light"),
+                        "Map": qsTranslate("MapLayerNames", "Map"),
+                        "Outdoors": qsTranslate("MapLayerNames", "Outdoors"),
+                        "Relief": qsTranslate("MapLayerNames", "Relief"),
+                        "Road": qsTranslate("MapLayerNames", "Road"),
+                        "Sat": qsTranslate("MapLayerNames", "Sat"),
+                        "Satellite": qsTranslate("MapLayerNames", "Satellite"),
+                        "Satellite Map": qsTranslate("MapLayerNames", "Satellite Map"),
+                        "Seamless": qsTranslate("MapLayerNames", "Seamless"),
+                        "Slope": qsTranslate("MapLayerNames", "Slope"),
+                        "Street Map": qsTranslate("MapLayerNames", "Street Map"),
+                        "Streets": qsTranslate("MapLayerNames", "Streets"),
+                        "StreetsBasic": qsTranslate("MapLayerNames", "StreetsBasic"),
+                        "Terrain": qsTranslate("MapLayerNames", "Terrain"),
+                        "Topo": qsTranslate("MapLayerNames", "Topo"),
+                        "World Satellite": qsTranslate("MapLayerNames", "World Satellite"),
+                        "World Street": qsTranslate("MapLayerNames", "World Street")
+                    }
+                    var labels = []
+                    for (var i = 0; i < model.length; i++) {
+                        var layer = model[i]
+                        var label = names[layer]
+                        labels.push(typeof label === "string" ? label : layer)
+                    }
+                    return labels
+                }
 
                 onActivated: (index) => { _mapTypeFact.rawValue = comboBox.textAt(index) }
 

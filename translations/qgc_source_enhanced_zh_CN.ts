@@ -10015,6 +10015,129 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>MapLayerNames</name>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="85"/>
+      <source>Anaglyph</source>
+      <translation>立体图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="86"/>
+      <source>Basemap</source>
+      <translation>底图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="87"/>
+      <source>Bright</source>
+      <translation>明亮地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="88"/>
+      <source>Contour</source>
+      <translation>等高线图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="89"/>
+      <source>Dark</source>
+      <translation>深色地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="90"/>
+      <source>Hybrid</source>
+      <translation>混合地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="91"/>
+      <source>Labels</source>
+      <translation>地图标注</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="92"/>
+      <source>Light</source>
+      <translation>浅色地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="93"/>
+      <source>Map</source>
+      <translation>街道地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="94"/>
+      <source>Outdoors</source>
+      <translation>户外地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="95"/>
+      <source>Relief</source>
+      <translation>地形晕渲图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="96"/>
+      <source>Road</source>
+      <translation>道路地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="97"/>
+      <source>Sat</source>
+      <translation>卫星地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="98"/>
+      <source>Satellite</source>
+      <translation>卫星地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="99"/>
+      <source>Satellite Map</source>
+      <translation>卫星地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="100"/>
+      <source>Seamless</source>
+      <translation>无缝影像</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="101"/>
+      <source>Slope</source>
+      <translation>坡度图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="102"/>
+      <source>Street Map</source>
+      <translation>街道地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="103"/>
+      <source>Streets</source>
+      <translation>街道地图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="104"/>
+      <source>StreetsBasic</source>
+      <translation>基础街道图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="105"/>
+      <source>Terrain</source>
+      <translation>地形图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="106"/>
+      <source>Topo</source>
+      <translation>地形图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="107"/>
+      <source>World Satellite</source>
+      <translation>全球卫星图</translation>
+    </message>
+    <message>
+      <location filename="../src/UI/AppSettings/MapSettings.qml" line="108"/>
+      <source>World Street</source>
+      <translation>全球街道图</translation>
+    </message>
+  </context>
+  <context>
     <name>MapScale</name>
     <message>
       <location filename="../src/FlightMap/MapScale.qml" line="46"/>
