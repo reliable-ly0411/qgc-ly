@@ -36,7 +36,8 @@ android {
 
     compileSdkVersion androidCompileSdkVersion.toInteger()
 
-    buildToolsVersion androidBuildToolsVersion
+    // AGP 3.6 still validates the legacy DX tools.
+    buildToolsVersion '28.0.3'
 
     sourceSets {
         main {
