@@ -89,7 +89,7 @@ public:
     Q_PROPERTY(QString  telemetryFileExtension  READ telemetryFileExtension CONSTANT)
 
     Q_PROPERTY(QString qgcVersion       READ qgcVersion         CONSTANT)
-    Q_PROPERTY(QString qgcDerivativeVersionLabel READ qgcDerivativeVersionLabel CONSTANT)
+    Q_PROPERTY(QString qgcDerivativeVersionLabel READ qgcDerivativeVersionLabel NOTIFY qgcDerivativeVersionLabelChanged)
     Q_PROPERTY(bool    skipSetupPage    READ skipSetupPage      WRITE setSkipSetupPage NOTIFY skipSetupPageChanged)
 
     Q_PROPERTY(qreal zOrderTopMost              READ zOrderTopMost              CONSTANT) ///< z order for top most items, toolbar, main window sub view
@@ -236,6 +236,7 @@ public:
     virtual void setToolbox(QGCToolbox* toolbox);
 
 signals:
+    void qgcDerivativeVersionLabelChanged();
     void isMultiplexingEnabledChanged   (bool enabled);
     void isVersionCheckEnabledChanged   (bool enabled);
     void mavlinkSystemIDChanged         (int id);
