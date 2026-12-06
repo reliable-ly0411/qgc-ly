@@ -197,8 +197,13 @@ DECLARE_SETTINGSFACT_NO_FUNC(AppSettings, qLocaleLanguage)
         // All builds contains released and partial languages
         for (int i=0; i<rgOriginalStrings.count(); i++) {
             if (_rgReleaseLanguages.contains(rgOriginalValues[i].toInt())) {
-                rgUpdatedStrings.append(rgOriginalStrings[i]);
+                const bool simplifiedChinese = rgOriginalValues[i].toInt() == QLocale::Chinese;
+                rgUpdatedStrings.append(simplifiedChinese ? QStringLiteral("简体中文") : rgOriginalStrings[i]);
                 rgUpdatedValues.append(rgOriginalValues[i]);
+                if (simplifiedChinese) {
+                    rgUpdatedStrings.append(QStringLiteral("简体中文（增强）"));
+                    rgUpdatedValues.append(EnhancedSimplifiedChinese);
+                }
             }
         }
         for (int i=0; i<rgOriginalStrings.count(); i++) {
@@ -211,7 +216,8 @@ DECLARE_SETTINGSFACT_NO_FUNC(AppSettings, qLocaleLanguage)
         // Only daily builds include full set
         for (int i=0; i<rgOriginalStrings.count(); i++) {
             int languageId = rgOriginalValues[i].toInt();
-            if (!_rgReleaseLanguages.contains(languageId)  || !_rgPartialLanguages.contains(languageId)) {
+            if (languageId != QLocale::Chinese &&
+                (!_rgReleaseLanguages.contains(languageId) || !_rgPartialLanguages.contains(languageId))) {
                 rgUpdatedStrings.append(rgOriginalStrings[i] + AppSettings::tr(" (Test only)"));
                 rgUpdatedValues.append(rgOriginalValues[i].toInt());
             }
@@ -362,7 +368,7 @@ void AppSettings::firstRunPromptIdsMarkIdAsShown(int id)
 
 /// Hack to provide language settings as early in the boot process as possible. Must be known
 /// prior to loading any json files.
-QLocale::Language AppSettings::_qLocaleLanguageID(void)
+int AppSettings::_qLocaleLanguageID(void)
 {
     QSettings settings;
 
@@ -380,7 +386,7 @@ QLocale::Language AppSettings::_qLocaleLanguageID(void)
         settings.remove("language");
     }
 
-    QLocale::Language id = settings.value(qLocaleLanguageName, QLocale::AnyLanguage).value<QLocale::Language>();
+    int id = settings.value(qLocaleLanguageName, QLocale::AnyLanguage).toInt();
     if (id == QLocale::AnyLanguage) {
 #ifndef DAILY_BUILD
         // Stable builds only support released and partial languages
