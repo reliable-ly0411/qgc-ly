@@ -15402,6 +15402,21 @@ Click the Next button to upload calibration to board. Click Cancel if you don&ap
       <source>Delete</source>
       <translation>删除</translation>
     </message>
+    <message>
+      <location filename="../src/PlanView/RallyPointItemEditor.qml" line="30"/>
+      <source>Longitude</source>
+      <translation>经度</translation>
+    </message>
+    <message>
+      <location filename="../src/PlanView/RallyPointItemEditor.qml" line="31"/>
+      <source>Latitude</source>
+      <translation>纬度</translation>
+    </message>
+    <message>
+      <location filename="../src/PlanView/RallyPointItemEditor.qml" line="32"/>
+      <source>RelativeAltitude</source>
+      <translation>相对高度</translation>
+    </message>
   </context>
   <context>
     <name>RallyPointMapVisuals</name>
