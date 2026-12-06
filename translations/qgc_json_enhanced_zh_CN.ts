@@ -734,6 +734,48 @@
       <source>Controlled By Vehicle,0 hz,1 hz,2 hz,3 hz,4 hz,5 hz,6 hz,7 hz,8 hz,9 hz,10 hz,50 hz,100 hz</source>
       <translation>由飞行器控制,0 Hz,1 Hz,2 Hz,3 Hz,4 Hz,5 Hz,6 Hz,7 Hz,8 Hz,9 Hz,10 Hz,50 Hz,100 Hz</translation>
     </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[streamRateRawSensors].shortDesc, </extracomment>
+      <location filename="../src/Settings/APMMavlinkStreamRate.SettingsGroup.json"/>
+      <source>Stream rate for MAVLink Raw Sensors telemetry stream.</source>
+      <translation>MAVLink 原始传感器（Raw Sensors）遥测数据流的发送频率。</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[streamRateExtendedStatus].shortDesc, </extracomment>
+      <location filename="../src/Settings/APMMavlinkStreamRate.SettingsGroup.json"/>
+      <source>Stream rate for MAVLink Extended Status telemetry stream.</source>
+      <translation>MAVLink 扩展状态（Extended Status）遥测数据流的发送频率。</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[streamRateRCChannels].shortDesc, </extracomment>
+      <location filename="../src/Settings/APMMavlinkStreamRate.SettingsGroup.json"/>
+      <source>Stream rate for MAVLink RC Channels telemetry stream.</source>
+      <translation>MAVLink 遥控通道（RC Channels）遥测数据流的发送频率。</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[streamRatePosition].shortDesc, </extracomment>
+      <location filename="../src/Settings/APMMavlinkStreamRate.SettingsGroup.json"/>
+      <source>Stream rate for MAVLink Position telemetry stream.</source>
+      <translation>MAVLink 位置（Position）遥测数据流的发送频率。</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[streamRateExtra1].shortDesc, </extracomment>
+      <location filename="../src/Settings/APMMavlinkStreamRate.SettingsGroup.json"/>
+      <source>Stream rate for MAVLink Extra1 telemetry stream.</source>
+      <translation>MAVLink Extra1 遥测数据流的发送频率。</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[streamRateExtra2].shortDesc, </extracomment>
+      <location filename="../src/Settings/APMMavlinkStreamRate.SettingsGroup.json"/>
+      <source>Stream rate for MAVLink Extra2 telemetry stream.</source>
+      <translation>MAVLink Extra2 遥测数据流的发送频率。</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[streamRateExtra3].shortDesc, </extracomment>
+      <location filename="../src/Settings/APMMavlinkStreamRate.SettingsGroup.json"/>
+      <source>Stream rate for MAVLink Extra3 telemetry stream.</source>
+      <translation>MAVLink Extra3 遥测数据流的发送频率。</translation>
+    </message>
   </context>
   <context>
     <name>FlightMap.SettingsGroup.json</name>

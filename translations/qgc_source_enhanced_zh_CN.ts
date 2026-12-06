@@ -16823,12 +16823,12 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="143"/>
       <source>Scan Bottom Alt</source>
-      <translation>高程扫描</translation>
+      <translation>扫描底部高度</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="150"/>
       <source>Entrance/Exit Alt</source>
-      <translation>进入\退出Alt</translation>
+      <translation>进出高度</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="158"/>
