@@ -32,7 +32,8 @@ public:
     AudioOutput(QGCApplication* app, QGCToolbox* toolbox);
     void setToolbox(QGCToolbox* toolbox) override;
 
-    void sayLocalized(const QString& text, const QString& englishText);
+    void sayLocalized(const QString& text, const QString& englishText, const QStringList &clipParts = {});
+    static QStringList integerSpeechParts(int value);
     void sayArduPilotStatusText(const QString& text);
 
     static bool     getMillisecondString    (const QString& string, QString& match, int& number);
