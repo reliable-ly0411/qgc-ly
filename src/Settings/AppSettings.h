@@ -11,6 +11,8 @@
 /// @brief Application Settings
 
 #pragma once
+
+#include <QLocale>
 #include <QTranslator>
 
 #include "SettingsGroup.h"
@@ -23,6 +25,10 @@ class AppSettings : public SettingsGroup
 
 public:
     AppSettings(QObject* parent = nullptr);
+
+    // Stored as a qLocaleLanguage preference, outside the Qt language enum.
+    static constexpr int EnhancedSimplifiedChinese = 10000;
+    static_assert(EnhancedSimplifiedChinese > QLocale::LastLanguage);
 
     DEFINE_SETTING_NAME_GROUP()
 
@@ -132,7 +138,7 @@ public:
     // by QGCApplication::setLanguage to query the language setting as early in the boot process as possible.
     // Specfically prior to any JSON files being loaded such that JSON file can be translated. Also since this
     // is a one-off mechanism custom build overrides for language are not currently supported.
-    static QLocale::Language _qLocaleLanguageID(void);
+    static int _qLocaleLanguageID(void);
 
 signals:
     void savePathsChanged();
