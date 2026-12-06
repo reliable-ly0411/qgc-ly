@@ -102,7 +102,9 @@ void AudioOutput::sayArduPilotStatusText(const QString& text)
                 } else {
                     const QString digits = QStringLiteral("零一二三四五六七八九");
                     const QString distance = match.captured(3) + QStringLiteral("点") + digits.at(match.captured(4).toInt());
-                    sayLocalized(detail.arg(check, distance), text);
+                    _queueSpeech(detail.arg(check, distance), text,
+                                 XiaoxiaoAudio::gpsDistanceParts(match.captured(3), match.captured(4).toInt(),
+                                                                 match.captured(1) == QStringLiteral("PreArm")));
                 }
                 return;
             }
@@ -111,7 +113,7 @@ void AudioOutput::sayArduPilotStatusText(const QString& text)
     say(text);
 }
 
-void AudioOutput::_queueSpeech(const QString& text, const QString& englishText)
+void AudioOutput::_queueSpeech(const QString& text, const QString& englishText, QStringList clipParts)
 {
     if (!_tts) {
         qDebug() << "say" << text;
@@ -128,7 +130,8 @@ void AudioOutput::_queueSpeech(const QString& text, const QString& englishText)
     const QString& fallback = enhanced && !englishText.isNull() ? englishText : text;
     const Utterance utterance {
         hasChineseText ? text : _fixTextMessageForAudio(fallback, !enhanced),
-        hasChineseText ? _fixTextMessageForAudio(englishText, false) : QString()
+        hasChineseText ? _fixTextMessageForAudio(englishText, false) : QString(),
+        hasChineseText ? std::move(clipParts) : QStringList{}
     };
     if (utterance.text.trimmed().isEmpty()) {
         return;
@@ -152,7 +155,14 @@ void AudioOutput::_queueSpeech(const QString& text, const QString& englishText)
 void AudioOutput::_speak(const Utterance&utterance)
 {
     if (qgcApp()->isEnhancedSimplifiedChinese() && !utterance.englishText.isNull()) {
-        const QUrl clip = XiaoxiaoAudio::clipFor(utterance.text.trimmed());
+        QUrl clip = XiaoxiaoAudio::clipFor(utterance.text.trimmed());
+        std::unique_ptr<QTemporaryFile> composedClip;
+        if (clip.isEmpty() && !utterance.clipParts.isEmpty()) {
+            composedClip = XiaoxiaoAudio::compose(utterance.clipParts);
+            if (composedClip) {
+                clip = QUrl::fromLocalFile(composedClip->fileName());
+            }
+        }
         if (!clip.isEmpty()) {
             if (!_xiaoxiao) {
                 _xiaoxiao = new XiaoxiaoAudio([this](bool played) {
@@ -165,7 +175,7 @@ void AudioOutput::_speak(const Utterance&utterance)
                 }, this);
             }
             _speechFallback = utterance.englishText;
-            _xiaoxiao->play(clip);
+            _xiaoxiao->play(clip, std::move(composedClip));
             return;
         }
     }
@@ -226,6 +236,7 @@ void AudioOutput::_languageChanged()
     for (Utterance &utterance : _texts) {
         if (!utterance.englishText.isNull()) {
             utterance.text = std::exchange(utterance.englishText, QString());
+            utterance.clipParts.clear();
         }
     }
     // A clip already speaking may finish. A clip still loading uses its native fallback.

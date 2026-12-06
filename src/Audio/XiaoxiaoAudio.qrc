@@ -53,4 +53,24 @@
         <file alias="af3728e5329869b01ad8225bdc2d2b81713b32e9be8a147382dce088b35a832f.wav">xiaoxiao/af3728e5329869b01ad8225bdc2d2b81713b32e9be8a147382dce088b35a832f.wav</file>
         <file alias="c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.wav">xiaoxiao/c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.wav</file>
     </qresource>
+    <qresource prefix="/Speech/zh-CN-XiaoxiaoNeural/parts">
+        <file alias="fd2b3043a55655fd2e074f4f503496de22408644a3c8512caa1869ef05c04f6f.pcm">xiaoxiao/parts/fd2b3043a55655fd2e074f4f503496de22408644a3c8512caa1869ef05c04f6f.pcm</file>
+        <file alias="fea43438ad2f5874a1a22b39c02f8856cad770bfa66835b4b83ba7c281555b75.pcm">xiaoxiao/parts/fea43438ad2f5874a1a22b39c02f8856cad770bfa66835b4b83ba7c281555b75.pcm</file>
+        <file alias="9489a4a6f3fbf136816df3dd09583e15303363fc58288d12697ebb5475901f6e.pcm">xiaoxiao/parts/9489a4a6f3fbf136816df3dd09583e15303363fc58288d12697ebb5475901f6e.pcm</file>
+        <file alias="51a75f4634dfa8598a0a1436da0b7764830edd1f3a97661222387da2fe2b38d1.pcm">xiaoxiao/parts/51a75f4634dfa8598a0a1436da0b7764830edd1f3a97661222387da2fe2b38d1.pcm</file>
+        <file alias="084b42f6e95e4e6545e236975ade8e205383fefe1021c9d793f758c21f9377dc.pcm">xiaoxiao/parts/084b42f6e95e4e6545e236975ade8e205383fefe1021c9d793f758c21f9377dc.pcm</file>
+        <file alias="a4c3313deb180960469d0e79a770b9deee47fdeed74fe0f74d0bf51006fcc4f0.pcm">xiaoxiao/parts/a4c3313deb180960469d0e79a770b9deee47fdeed74fe0f74d0bf51006fcc4f0.pcm</file>
+        <file alias="754a9d5828d502f19ae91df8f089811d9affe9e0a487b20528975700f7c90f75.pcm">xiaoxiao/parts/754a9d5828d502f19ae91df8f089811d9affe9e0a487b20528975700f7c90f75.pcm</file>
+        <file alias="c9b87f516a38ea36a0ca35f5137d4676a0705b6af36302cac4b68927a1e42c60.pcm">xiaoxiao/parts/c9b87f516a38ea36a0ca35f5137d4676a0705b6af36302cac4b68927a1e42c60.pcm</file>
+        <file alias="de07b5383874b2a32bd141d2655a9e8b01ea1b8fc2bed8195e27fc6848864163.pcm">xiaoxiao/parts/de07b5383874b2a32bd141d2655a9e8b01ea1b8fc2bed8195e27fc6848864163.pcm</file>
+        <file alias="1b0542878c67f6cdf30e23c175cdcfc8c341b835e66bbf1596a823812397b2a3.pcm">xiaoxiao/parts/1b0542878c67f6cdf30e23c175cdcfc8c341b835e66bbf1596a823812397b2a3.pcm</file>
+        <file alias="2c467d3673926b209f49dc3b46f97a30126a1d3470e5844052fade66fb2ce332.pcm">xiaoxiao/parts/2c467d3673926b209f49dc3b46f97a30126a1d3470e5844052fade66fb2ce332.pcm</file>
+        <file alias="df897da6e02ecd3093c3c539ad905323f4b8413473f4e6abec237cec612542c0.pcm">xiaoxiao/parts/df897da6e02ecd3093c3c539ad905323f4b8413473f4e6abec237cec612542c0.pcm</file>
+        <file alias="fc7edd399a5c4b93723eb0c091bf64e56e24c30195c1519067c68513a4d2c8fb.pcm">xiaoxiao/parts/fc7edd399a5c4b93723eb0c091bf64e56e24c30195c1519067c68513a4d2c8fb.pcm</file>
+        <file alias="089d8c4c00705fce4864bca94e6026372241ad3cdfa7c5ac3a0d003197847fde.pcm">xiaoxiao/parts/089d8c4c00705fce4864bca94e6026372241ad3cdfa7c5ac3a0d003197847fde.pcm</file>
+        <file alias="23d862decf4f14ab0b446e201c8860716ad1e2a722775473a735a0fb3e43b5b5.pcm">xiaoxiao/parts/23d862decf4f14ab0b446e201c8860716ad1e2a722775473a735a0fb3e43b5b5.pcm</file>
+        <file alias="fc227df4fc9497283ce0ce34060dc9ce6277984124ebb855d4b9fd540817c0d4.pcm">xiaoxiao/parts/fc227df4fc9497283ce0ce34060dc9ce6277984124ebb855d4b9fd540817c0d4.pcm</file>
+        <file alias="08dddeac1319d6e86030da25fdd0bdb54b81e3a0edf3b5a02a4f0af7e514057c.pcm">xiaoxiao/parts/08dddeac1319d6e86030da25fdd0bdb54b81e3a0edf3b5a02a4f0af7e514057c.pcm</file>
+        <file alias="1aac8b956f808df562f05234659cc92336ebf4c3805ddd7d27f11edde067b4d2.pcm">xiaoxiao/parts/1aac8b956f808df562f05234659cc92336ebf4c3805ddd7d27f11edde067b4d2.pcm</file>
+    </qresource>
 </RCC>

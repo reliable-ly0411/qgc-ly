@@ -8,12 +8,18 @@
 #pragma once
 
 #include <QCryptographicHash>
+#include <QDataStream>
+#include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QSoundEffect>
 #include <QStandardPaths>
+#include <QStringList>
+#include <QTemporaryFile>
 #include <QUrl>
 
 #include <functional>
+#include <memory>
 #include <utility>
 
 /// Plays pre-rendered Microsoft Xiaoxiao clips using the same filename format as TitanPlanner.
@@ -34,9 +40,7 @@ public:
 
     static QUrl clipFor(const QString &text)
     {
-        const QByteArray hash = QCryptographicHash::hash(text.normalized(QString::NormalizationForm_C).toUtf8(),
-                                                         QCryptographicHash::Sha256).toHex();
-        const QString name = QStringLiteral("/Speech/zh-CN-XiaoxiaoNeural/") + QString::fromLatin1(hash) + QStringLiteral(".wav");
+        const QString name = QStringLiteral("/Speech/zh-CN-XiaoxiaoNeural/") + _textHash(text) + QStringLiteral(".wav");
         const QString resource = QStringLiteral(":") + name;
         if (QFileInfo::exists(resource)) {
             return QUrl(QStringLiteral("qrc") + resource);
@@ -52,8 +56,87 @@ public:
         return QUrl::fromLocalFile(clip.filePath());
     }
 
-    void play(const QUrl &source)
+    static QStringList gpsDistanceParts(const QString &integer, int tenths, bool preArm)
     {
+        if (integer.isEmpty() || integer.size() > 8 || tenths < 0 || tenths > 9) {
+            return {};
+        }
+        const QString digits = QStringLiteral("零一二三四五六七八九");
+        uint distance = 0;
+        for (QChar ch : integer) {
+            if (ch < QLatin1Char('0') || ch > QLatin1Char('9')) {
+                return {};
+            }
+            distance = distance * 10 + (ch.unicode() - '0');
+        }
+
+        const uint highGroup = distance / 10000;
+        const uint lowGroup = distance % 10000;
+        QString number;
+        if (highGroup != 0) {
+            number = _integerGroup(highGroup, true) + QStringLiteral("万");
+            if (lowGroup != 0 && lowGroup < 1000) {
+                number += digits.at(0);
+            }
+        }
+        number += _integerGroup(lowGroup, highGroup == 0);
+        if (distance == 0) {
+            number = digits.at(0);
+        }
+        number += QStringLiteral("点") + digits.at(tenths);
+
+        QStringList parts{preArm ? QStringLiteral("解锁前检查，GPS 位置相差") : QStringLiteral("解锁检查，GPS 位置相差")};
+        for (QChar ch : number) {
+            parts.append(QString(ch));
+        }
+        parts.append(QStringLiteral("米"));
+        return parts;
+    }
+
+    static std::unique_ptr<QTemporaryFile> compose(const QStringList &parts)
+    {
+        if (parts.isEmpty()) {
+            return {};
+        }
+        QByteArray pcm;
+        for (const QString &part : parts) {
+            QFile resource(QStringLiteral(":/Speech/zh-CN-XiaoxiaoNeural/parts/") + _textHash(part) + QStringLiteral(".pcm"));
+            if (!resource.open(QIODevice::ReadOnly)) {
+                return {};
+            }
+            const QByteArray samples = resource.readAll();
+            if (resource.error() != QFileDevice::NoError || samples.isEmpty() || samples.size() % 2 != 0) {
+                return {};
+            }
+            pcm.append(samples);
+        }
+
+        auto file = std::make_unique<QTemporaryFile>(QDir::temp().filePath(QStringLiteral("qgc-xiaoxiao-XXXXXX.wav")));
+        if (!file->open()) {
+            return {};
+        }
+        // The bundled fragments contain only little-endian 24 kHz, 16-bit mono samples.
+        const auto size = static_cast<quint32>(pcm.size());
+        QDataStream wav(file.get());
+        wav.setByteOrder(QDataStream::LittleEndian);
+        wav.writeRawData("RIFF", 4);
+        wav << quint32(36 + size);
+        wav.writeRawData("WAVEfmt ", 8);
+        wav << quint32(16) << quint16(1) << quint16(1) << quint32(24000) << quint32(48000) << quint16(2) << quint16(16);
+        wav.writeRawData("data", 4);
+        wav << size;
+        if (wav.writeRawData(pcm.constData(), static_cast<int>(size)) != static_cast<int>(size)
+            || wav.status() != QDataStream::Ok || !file->flush()) {
+            return {};
+        }
+        file->close();
+        return file;
+    }
+
+    void play(const QUrl &source, std::unique_ptr<QTemporaryFile> composedClip)
+    {
+        _discardComposedClip();
+        _composedClip = std::move(composedClip);
         _state = State::Loading;
         _effect.setSource(source);
         // A repeated file can already be loaded, so a status change is not guaranteed.
@@ -75,10 +158,52 @@ public:
     {
         _state = State::Idle;
         _effect.stop();
+        _discardComposedClip();
     }
 
 private:
     enum class State { Idle, Loading, Playing };
+
+    static QString _textHash(const QString &text)
+    {
+        return QString::fromLatin1(QCryptographicHash::hash(text.normalized(QString::NormalizationForm_C).toUtf8(),
+                                                            QCryptographicHash::Sha256).toHex());
+    }
+
+    static QString _integerGroup(uint group, bool omitLeadingOne)
+    {
+        const QString digits = QStringLiteral("零一二三四五六七八九");
+        const QString units = QStringLiteral("千百十");
+        constexpr uint divisors[] = {1000, 100, 10, 1};
+        QString number;
+        bool pendingZero = false;
+        for (int i = 0; i < 4; ++i) {
+            const uint digit = group / divisors[i] % 10;
+            if (digit == 0) {
+                pendingZero = !number.isEmpty();
+                continue;
+            }
+            if (pendingZero) {
+                number += digits.at(0);
+                pendingZero = false;
+            }
+            if (!(omitLeadingOne && number.isEmpty() && divisors[i] == 10 && digit == 1)) {
+                number += digits.at(static_cast<int>(digit));
+            }
+            if (divisors[i] != 1) {
+                number += units.at(i);
+            }
+        }
+        return number;
+    }
+
+    void _discardComposedClip()
+    {
+        if (_composedClip) {
+            _effect.setSource(QUrl());
+            _composedClip.reset();
+        }
+    }
 
     void _startWhenReady()
     {
@@ -99,9 +224,12 @@ private:
     void _complete(bool played)
     {
         _state = State::Idle;
+        _discardComposedClip();
         _finished(played);
     }
 
+    // Destroy the effect before removing a file it may still be reading.
+    std::unique_ptr<QTemporaryFile> _composedClip;
     QSoundEffect _effect;
     std::function<void(bool)> _finished;
     State _state = State::Idle;
