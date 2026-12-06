@@ -42,7 +42,7 @@ AppSettings::LanguageInfo_t AppSettings::_rgLanguageInfo[] = {
     { QLocale::AnyLanguage,     "System" },                     // Must be first
     { QLocale::Azerbaijani,     "Azerbaijani (Azerbaijani)" },
     { QLocale::Bulgarian,       "български (Bulgarian)" },
-    { QLocale::Chinese,         "中文 (Chinese)" },
+    { QLocale::Chinese,         "简体中文" },
     { QLocale::Dutch,           "Nederlands (Dutch)" },
     { QLocale::English,         "English" },
     { QLocale::Finnish,         "Suomi (Finnish)" },
@@ -197,6 +197,10 @@ DECLARE_SETTINGSFACT_NO_FUNC(AppSettings, qLocaleLanguage)
             if (_rgReleaseLanguages.contains(languageInfo.languageId)) {
                 rgEnumStrings.append(languageInfo.languageName);
                 rgEnumValues.append(languageInfo.languageId);
+                if (languageInfo.languageId == QLocale::Chinese) {
+                    rgEnumStrings.append(QStringLiteral("简体中文（增强）"));
+                    rgEnumValues.append(EnhancedSimplifiedChinese);
+                }
             }
         }
         for (const auto& languageInfo: _rgLanguageInfo) {
@@ -366,12 +370,15 @@ void AppSettings::firstRunPromptIdsMarkIdAsShown(int id)
 /// the language setting as early in the boot process as possible. Specfically prior to any JSON files being 
 /// loaded such that JSON file can be translated. Also since this is a one-off mechanism custom build overrides 
 /// for language are not currently supported.
-QLocale::Language AppSettings::_qLocaleLanguageEarlyAccess(void)
+int AppSettings::_qLocaleLanguageEarlyAccess(void)
 {
     QSettings settings;
 
     // Note that the AppSettings group has no group name
-    QLocale::Language localeLanguage = static_cast<QLocale::Language>(settings.value(qLocaleLanguageName).toInt());
+    int localeLanguage = settings.value(qLocaleLanguageName).toInt();
+    if (localeLanguage == EnhancedSimplifiedChinese) {
+        return localeLanguage;
+    }
     for (auto& languageInfo: _rgLanguageInfo) {
         if (languageInfo.languageId == localeLanguage) {
             return localeLanguage;

@@ -218,9 +218,12 @@ void QGCApplication::setLanguage()
     _locale = QLocale::system();
     qCDebug(QGCApplicationLog) << "System reported locale:" << _locale << "; Name" << _locale.name() << "; Preffered (used in maps): " << (QLocale::system().uiLanguages().length() > 0 ? QLocale::system().uiLanguages()[0] : "None");
 
-    QLocale::Language possibleLocale = AppSettings::_qLocaleLanguageEarlyAccess();
-    if (possibleLocale != QLocale::AnyLanguage) {
-        _locale = QLocale(possibleLocale);
+    const int language = AppSettings::_qLocaleLanguageEarlyAccess();
+    _enhancedSimplifiedChinese = language == AppSettings::EnhancedSimplifiedChinese;
+    if (_enhancedSimplifiedChinese) {
+        _locale = QLocale(QStringLiteral("zh_CN"));
+    } else if (language != QLocale::AnyLanguage) {
+        _locale = QLocale(static_cast<QLocale::Language>(language));
     }
     //-- We have specific fonts for Korean
     if (_locale == QLocale::Korean) {
@@ -236,23 +239,28 @@ void QGCApplication::setLanguage()
     removeTranslator(JsonHelper::translator());
     removeTranslator(&_qgcTranslatorSourceCode);
     removeTranslator(&_qgcTranslatorQtLibs);
+    QLocale::setDefault(_locale);
     if (_locale.name() != "en_US") {
-        QLocale::setDefault(_locale);
+        const QLatin1String sourceCatalog = _enhancedSimplifiedChinese ? QLatin1String("qgc_source_enhanced_") : QLatin1String("qgc_source_");
+        const QLatin1String jsonCatalog = _enhancedSimplifiedChinese ? QLatin1String("qgc_json_enhanced_") : QLatin1String("qgc_json_");
         if (_qgcTranslatorQtLibs.load("qt_" + _locale.name(), QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
             installTranslator(&_qgcTranslatorQtLibs);
         } else {
             qCWarning(QGCApplicationLog) << "Qt lib localization for" << _locale.name() << "is not present";
         }
-        if (_qgcTranslatorSourceCode.load(_locale, QLatin1String("qgc_source_"), "", ":/i18n")) {
+        if (_qgcTranslatorSourceCode.load(_locale, sourceCatalog, "", ":/i18n")) {
             installTranslator(&_qgcTranslatorSourceCode);
         } else {
             qCWarning(QGCApplicationLog) << "Error loading source localization for" << _locale.name();
         }
-        if (JsonHelper::translator()->load(_locale, QLatin1String("qgc_json_"), "", ":/i18n")) {
+        if (JsonHelper::translator()->load(_locale, jsonCatalog, "", ":/i18n")) {
             installTranslator(JsonHelper::translator());
         } else {
             qCWarning(QGCApplicationLog) << "Error loading json localization for" << _locale.name();
         }
+    } else {
+        // JSON translation is looked up directly, even after the translator is uninstalled.
+        (void) JsonHelper::translator()->load(nullptr, 0);
     }
 
     if (_qmlAppEngine) {
