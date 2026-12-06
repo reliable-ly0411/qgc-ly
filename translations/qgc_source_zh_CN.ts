@@ -498,6 +498,81 @@
     </message>
   </context>
   <context>
+    <name>APMFlightModeDisplay</name>
+    <message>
+      <location filename="../src/ui/toolbar/FlightModeMenuIndicator.qml" line="26"/>
+      <source>%1 (%2)</source>
+      <translation>%1（%2）</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2294"/>
+      <source>Stabilize</source>
+      <translation>增稳</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2295"/>
+      <source>Altitude Hold</source>
+      <translation>定高</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2296"/>
+      <source>Auto</source>
+      <translation>自动</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2297"/>
+      <source>Guided</source>
+      <translation>引导</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2298"/>
+      <source>Loiter</source>
+      <comment>ArduCopter</comment>
+      <translation>悬停</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2299"/>
+      <source>Loiter</source>
+      <comment>ArduPlane</comment>
+      <translation>盘旋</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2300"/>
+      <source>RTL</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2301"/>
+      <source>Land</source>
+      <translation>着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2302"/>
+      <source>Position Hold</source>
+      <translation>保持位置</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2303"/>
+      <source>Brake</source>
+      <translation>制动</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2304"/>
+      <source>Smart RTL</source>
+      <translation>智能返航</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2305"/>
+      <source>Manual</source>
+      <translation>手动</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2306"/>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+  </context>
+  <context>
     <name>APMFlightModesComponent</name>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMFlightModesComponent.qml" line="58"/>
