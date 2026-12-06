@@ -4206,6 +4206,26 @@ Please place your vehicle in water, click the button, and wait. Note that the th
       <source>%1</source>
       <translation type="unfinished">%1</translation>
     </message>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="160"/>
+      <source>Pre-arm check</source>
+      <translation>解锁前检查</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="160"/>
+      <source>Arming check</source>
+      <translation>解锁检查</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="163"/>
+      <source>%1: Safety switch engaged</source>
+      <translation>%1：安全开关未解除</translation>
+    </message>
+    <message>
+      <location filename="../src/Utilities/Audio/AudioOutput.cc" line="164"/>
+      <source>%1: GPS positions differ by %2 meters</source>
+      <translation>%1：GPS 位置相差 %2 米</translation>
+    </message>
   </context>
   <context>
     <name>AutoPilotPlugin</name>
