@@ -128,6 +128,7 @@ public slots:
 
     /// Get current language
     const QLocale getCurrentLanguage() { return _locale; }
+    bool isEnhancedSimplifiedChinese() const { return _enhancedSimplifiedChinese; }
 
     /// Show non-modal vehicle message to the user
     void showCriticalVehicleMessage(const QString& message);
@@ -213,6 +214,7 @@ private:
     QTranslator         _qgcTranslatorJSON;                 ///< translations for json files
     QTranslator         _qgcTranslatorQtLibs;               ///< tranlsations for Qt libraries
     QLocale             _locale;
+    bool _enhancedSimplifiedChinese = false;
     bool                _error                  = false;
     QElapsedTimer       _msecsElapsedTime;
 
