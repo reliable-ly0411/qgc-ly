@@ -183,14 +183,25 @@ void AudioOutput::_speakEnglish(const QString &text)
         QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
         return;
     }
-    if (_useSimplifiedChinese() && _tts->locale().language() != QLocale::English) {
+    const bool chinese = _useSimplifiedChinese();
+    if (!chinese && _originalNativeVoice) {
+        _tts->setLocale(_originalNativeVoice->locale);
+        _tts->setVoice(_originalNativeVoice->voice);
+        _originalNativeVoice.reset();
+    }
+    if (chinese && _tts->locale().language() != QLocale::English) {
         const auto locales = _tts->availableLocales();
         const QLocale preferred(QStringLiteral("en_US"));
         const auto english = std::find_if(locales.cbegin(), locales.cend(), [](const QLocale &locale) {
             return locale.language() == QLocale::English;
         });
         if (english != locales.cend()) {
+            const NativeVoice nativeVoice {_tts->locale(), _tts->voice()};
             _tts->setLocale(locales.contains(preferred) ? preferred : *english);
+            if (chinese && !_originalNativeVoice && !nativeVoice.voice.name().isEmpty()
+                && _tts->locale().language() == QLocale::English) {
+                _originalNativeVoice = nativeVoice;
+            }
         }
     }
     _speechStartTimer.start();
