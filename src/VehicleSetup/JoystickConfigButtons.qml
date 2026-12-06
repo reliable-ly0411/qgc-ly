@@ -84,15 +84,13 @@ ColumnLayout {
 
                         function _findCurrentButtonAction() {
                             if(_activeJoystick) {
-                                var i = find(_activeJoystick.buttonActions[modelData])
-                                if(i < 0) i = 0
-                                currentIndex = i
+                                currentIndex = _activeJoystick.getButtonActionIndex(modelData)
                             }
                         }
 
                         Component.onCompleted:  _findCurrentButtonAction()
                         onModelChanged:         _findCurrentButtonAction()
-                        onActivated:            _activeJoystick.setButtonAction(modelData, textAt(index))
+                        onActivated:            _activeJoystick.setButtonActionAt(modelData, index)
                     }
                     QGCCheckBox {
                         id:                         repeatCheck
