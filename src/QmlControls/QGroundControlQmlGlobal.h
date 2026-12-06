@@ -102,6 +102,7 @@ public:
     Q_PROPERTY(QString  telemetryFileExtension  READ telemetryFileExtension CONSTANT)
 
     Q_PROPERTY(QString qgcVersion       READ qgcVersion         CONSTANT)
+    Q_PROPERTY(QString qgcDerivativeVersionLabel READ qgcDerivativeVersionLabel NOTIFY qgcDerivativeVersionLabelChanged)
 
     Q_PROPERTY(qreal zOrderTopMost              READ zOrderTopMost              CONSTANT) ///< z order for top most items, toolbar, main window sub view
     Q_PROPERTY(qreal zOrderWidgets              READ zOrderWidgets              CONSTANT) ///< z order value to widgets, for example: zoom controls, hud widgetss
@@ -220,6 +221,7 @@ public:
     QString telemetryFileExtension  (void) const;
 
     static QString qgcVersion();
+    QString qgcDerivativeVersionLabel() const;
 
 #ifdef QGC_UTM_ADAPTER
     UTMSPManager* utmspManager() {return _utmspManager;}
@@ -229,6 +231,7 @@ public:
 #endif
 
 signals:
+    void qgcDerivativeVersionLabelChanged();
     void isMultiplexingEnabledChanged   (bool enabled);
     void mavlinkSystemIDChanged         (int id);
     void flightMapPositionChanged       (QGeoCoordinate flightMapPosition);

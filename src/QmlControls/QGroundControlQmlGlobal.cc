@@ -131,6 +131,7 @@ QGroundControlQmlGlobal::QGroundControlQmlGlobal(QObject *parent)
 {
     // We clear the parent on this object since we run into shutdown problems caused by hybrid qml app. Instead we let it leak on shutdown.
     // setParent(nullptr);
+    (void) connect(qgcApp(), &QGCApplication::languageChanged, this, &QGroundControlQmlGlobal::qgcDerivativeVersionLabelChanged);
 
     // Load last coordinates and zoom from config file
     QSettings settings;
@@ -325,6 +326,15 @@ QString QGroundControlQmlGlobal::qgcVersion(void)
         versionStr += QStringLiteral(" %1").arg(tr("64 bit"));
     }
     return versionStr;
+}
+
+QString QGroundControlQmlGlobal::qgcDerivativeVersionLabel() const
+{
+#ifdef QGC_DERIVATIVE_VERSION
+    return tr("Simplified Chinese edition %1").arg(QStringLiteral(QGC_DERIVATIVE_VERSION));
+#else
+    return QString();
+#endif
 }
 
 QString QGroundControlQmlGlobal::altitudeModeExtraUnits(AltMode altMode)
