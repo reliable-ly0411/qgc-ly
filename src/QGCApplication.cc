@@ -278,6 +278,10 @@ QGCApplication::QGCApplication(int &argc, char* argv[], bool unitTesting)
     setOrganizationDomain(QGC_ORG_DOMAIN);
 
     this->setApplicationVersion(QString(APP_VERSION_STR));
+#ifdef QGC_DERIVATIVE_VERSION
+    qInfo().noquote() << "QGroundControl upstream" << applicationVersion()
+                      << "Simplified Chinese edition" << QStringLiteral(QGC_DERIVATIVE_VERSION);
+#endif
 
     // Set settings format
     QSettings::setDefaultFormat(QSettings::IniFormat);

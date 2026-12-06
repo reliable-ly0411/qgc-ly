@@ -270,6 +270,15 @@ QString QGroundControlQmlGlobal::qgcVersion(void) const
     return versionStr;
 }
 
+QString QGroundControlQmlGlobal::qgcDerivativeVersionLabel() const
+{
+#ifdef QGC_DERIVATIVE_VERSION
+    return tr("Simplified Chinese edition %1").arg(QStringLiteral(QGC_DERIVATIVE_VERSION));
+#else
+    return QString();
+#endif
+}
+
 QString QGroundControlQmlGlobal::altitudeModeExtraUnits(AltMode altMode)
 {
     switch (altMode) {
