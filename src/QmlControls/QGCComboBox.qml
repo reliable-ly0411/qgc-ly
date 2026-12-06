@@ -33,6 +33,7 @@ T.ComboBox {
     property bool   centeredLabel:  false
     property bool   sizeToContents: false
     property string alternateText:  ""
+    property var    displayLabels:  [] // Optional labels in model order. textAt() still reads the model.
 
     property real   _popupWidth:    width
     property bool   _onCompleted:   false
@@ -53,11 +54,15 @@ T.ComboBox {
         font.pointSize: control.font.pointSize
     }
 
+    function _itemLabel(index, text) {
+        return index >= 0 && index < displayLabels.length ? displayLabels[index] : text
+    }
+
     function _calcPopupWidth() {
         if (_onCompleted && sizeToContents && model) {
             var largestTextWidth = 0
             for (var i = 0; i < model.length; i++){
-                textMetrics.text = control.textRole ? model[i][control.textRole] : model[i]
+                textMetrics.text = _itemLabel(i, control.textRole ? model[i][control.textRole] : model[i])
                 largestTextWidth = Math.max(textMetrics.width, largestTextWidth)
             }
             _popupWidth = largestTextWidth + itemDelegateMetrics.leftPadding + itemDelegateMetrics.rightPadding
@@ -65,6 +70,7 @@ T.ComboBox {
     }
 
     onModelChanged: _calcPopupWidth()
+    onDisplayLabelsChanged: _calcPopupWidth()
 
     Component.onCompleted: {
         _onCompleted = true
@@ -76,9 +82,9 @@ T.ComboBox {
         width:  _popupWidth
         height: Math.round(popupItemMetrics.height * 1.75)
 
-        property string _text: control.textRole ? 
-                                    (model.hasOwnProperty(control.textRole) ? model[control.textRole] : modelData[control.textRole]) :
-                                    modelData
+        property string _text: control._itemLabel(index, control.textRole
+                                                  ? (model.hasOwnProperty(control.textRole) ? model[control.textRole] : modelData[control.textRole])
+                                                  : modelData)
 
         TextMetrics {
             id:             popupItemMetrics
@@ -115,7 +121,7 @@ T.ComboBox {
         id:                         text
         anchors.verticalCenter:     parent.verticalCenter
         anchors.horizontalCenter:   centeredLabel ? parent.horizontalCenter : undefined
-        text:                       control.alternateText === "" ? control.currentText : control.alternateText
+        text:                       control.alternateText === "" ? control._itemLabel(control.currentIndex, control.currentText) : control.alternateText
         font:                       control.font
         color:                      qgcPal.buttonText
     }
