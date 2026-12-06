@@ -4241,6 +4241,26 @@ Please place your vehicle in water, click the button, and wait. Note that the th
       <source> meters</source>
       <translation> 米</translation>
     </message>
+    <message>
+      <location filename="../src/Audio/AudioOutput.cc" line="63"/>
+      <source>Pre-arm check</source>
+      <translation>解锁前检查</translation>
+    </message>
+    <message>
+      <location filename="../src/Audio/AudioOutput.cc" line="63"/>
+      <source>Arming check</source>
+      <translation>解锁检查</translation>
+    </message>
+    <message>
+      <location filename="../src/Audio/AudioOutput.cc" line="66"/>
+      <source>%1: Safety switch engaged</source>
+      <translation>%1：安全开关未解除</translation>
+    </message>
+    <message>
+      <location filename="../src/Audio/AudioOutput.cc" line="67"/>
+      <source>%1: GPS positions differ by %2 meters</source>
+      <translation>%1：GPS 位置相差 %2 米</translation>
+    </message>
   </context>
   <context>
     <name>AutoPilotPlugin</name>
