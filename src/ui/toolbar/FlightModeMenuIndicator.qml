@@ -23,6 +23,15 @@ Item {
     property real fontPointSize: ScreenTools.largeFontPointSize
     property var activeVehicle: QGroundControl.multiVehicleManager.activeVehicle
 
+    readonly property string _flightModeLabelFormat: qsTranslate("APMFlightModeDisplay", "%1 (%2)")
+
+    function _flightModeLabel(vehicle, modeName) {
+        // Depend on the translated format even while showing an untranslated mode name.
+        const format = _flightModeLabelFormat
+        const name = vehicle.localizedAPMFlightModeName(modeName)
+        return name === modeName ? modeName : format.arg(name).arg(modeName)
+    }
+
     Component {
         id: flightModeMenu
 
@@ -54,10 +63,10 @@ Item {
                         model: activeVehicle ? activeVehicle.flightModes : []
 
                         QGCButton {
-                            text: modelData
+                            text: _flightModeLabel(activeVehicle, modelData)
                             Layout.fillWidth: true
                             onClicked: {
-                                activeVehicle.flightMode = text
+                                activeVehicle.flightMode = modelData
                                 mainWindow.hideIndicatorPopup()
                             }
                         }
@@ -89,7 +98,7 @@ Item {
         }
 
         QGCLabel {
-            text:               activeVehicle ? activeVehicle.flightMode : qsTr("N/A", "No data to display")
+            text:               activeVehicle ? _flightModeLabel(activeVehicle, activeVehicle.flightMode) : qsTr("N/A", "No data to display")
             font.pointSize:     fontPointSize
             Layout.alignment:   Qt.AlignVCenter
         }
