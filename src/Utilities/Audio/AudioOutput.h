@@ -13,6 +13,7 @@
 #include <QtCore/QLocale>
 #include <QtCore/QLoggingCategory>
 #include <QtCore/QObject>
+#include <QtCore/QStringList>
 #include <QtCore/QTimer>
 #include <QtTextToSpeech/QVoice>
 
@@ -74,6 +75,7 @@ private:
     struct Utterance {
         QString text;
         QString englishText;
+        QStringList clipParts;
     };
 
     struct NativeVoice {
@@ -81,7 +83,7 @@ private:
         QVoice voice;
     };
 
-    void _queueSpeech(const QString &text, const QString &englishText, TextMods textMods);
+    void _queueSpeech(const QString &text, const QString &englishText, TextMods textMods, QStringList clipParts = {});
     void _speak(const Utterance &utterance);
     void _languageChanged();
     void _restoreOriginalVoice();
