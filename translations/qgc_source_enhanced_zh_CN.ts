@@ -9856,6 +9856,114 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>MapLayerNames</name>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="601"/>
+      <source>Anaglyph</source>
+      <translation>立体图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="602"/>
+      <source>Basemap</source>
+      <translation>底图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="603"/>
+      <source>Bright</source>
+      <translation>明亮地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="604"/>
+      <source>Contour</source>
+      <translation>等高线图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="605"/>
+      <source>Dark</source>
+      <translation>深色地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="606"/>
+      <source>Elevation</source>
+      <translation>高程</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="607"/>
+      <source>Hybrid</source>
+      <translation>混合地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="608"/>
+      <source>Labels</source>
+      <translation>地图标注</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="609"/>
+      <source>Light</source>
+      <translation>浅色地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="610"/>
+      <source>Outdoors</source>
+      <translation>户外地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="611"/>
+      <source>Relief</source>
+      <translation>地形晕渲图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="612"/>
+      <source>Road</source>
+      <translation>道路地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="613"/>
+      <source>Satellite</source>
+      <translation>卫星地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="614"/>
+      <source>Satellite Map</source>
+      <translation>卫星地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="615"/>
+      <source>Seamless</source>
+      <translation>无缝影像</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="616"/>
+      <source>Slope</source>
+      <translation>坡度图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="617"/>
+      <source>Street Map</source>
+      <translation>街道地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="618"/>
+      <source>Streets</source>
+      <translation>街道地图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="619"/>
+      <source>StreetsBasic</source>
+      <translation>基础街道图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="620"/>
+      <source>Terrain</source>
+      <translation>地形图</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="621"/>
+      <source>Topo</source>
+      <translation>地形图</translation>
+    </message>
+  </context>
+  <context>
     <name>MapScale</name>
     <message>
       <location filename="../src/FlightMap/MapScale.qml" line="46"/>

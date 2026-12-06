@@ -34,6 +34,7 @@ T.ComboBox {
     property bool   centeredLabel:  false
     property bool   sizeToContents: false
     property string alternateText:  ""
+    property var    displayLabels:  [] // Optional labels in model order. textAt() still reads the model.
 
     property var    _qgcPal:            QGCPalette { colorGroupEnabled: enabled }
     property real   _largestTextWidth:  0
@@ -53,17 +54,22 @@ T.ComboBox {
         font.pointSize: control.font.pointSize
     }
 
+    function _itemLabel(index, text) {
+        return index >= 0 && index < displayLabels.length ? displayLabels[index] : text
+    }
+
     function _adjustSizeToContents() {
         if (_onCompleted && sizeToContents && model) {
             _largestTextWidth = 0
             for (var i = 0; i < model.length; i++){
-                textMetrics.text = model[i]
+                textMetrics.text = _itemLabel(i, model[i])
                 _largestTextWidth = Math.max(textMetrics.width, _largestTextWidth)
             }
         }
     }
 
     onModelChanged: _adjustSizeToContents()
+    onDisplayLabelsChanged: _adjustSizeToContents()
 
     Component.onCompleted: {
         _onCompleted = true
@@ -75,7 +81,9 @@ T.ComboBox {
         width:  _popupWidth
         height: Math.round(popupItemMetrics.height * 1.75)
 
-        property string _text: control.textRole ? (Array.isArray(control.model) ? modelData[control.textRole] : model[control.textRole]) : modelData
+        property string _text: control._itemLabel(index, control.textRole
+                                                  ? (Array.isArray(control.model) ? modelData[control.textRole] : model[control.textRole])
+                                                  : modelData)
 
         TextMetrics {
             id:             popupItemMetrics
@@ -116,7 +124,7 @@ T.ComboBox {
             id:                         text
             anchors.verticalCenter:     parent.verticalCenter
             anchors.horizontalCenter:   centeredLabel ? parent.horizontalCenter : undefined
-            text:                       control.alternateText === "" ? control.currentText : control.alternateText
+            text:                       control.alternateText === "" ? control._itemLabel(control.currentIndex, control.currentText) : control.alternateText
             font:                       control.font
             color:                      _qgcPal.text
         }

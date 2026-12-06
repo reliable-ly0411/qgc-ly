@@ -593,6 +593,41 @@ Rectangle {
                                 QGCComboBox {
                                     id:             mapTypeCombo
                                     model:          QGroundControl.mapEngineManager.mapTypeList(_mapProvider)
+                                    displayLabels: {
+                                        if (!model || _mapProvider === "CustomURL") {
+                                            return []
+                                        }
+                                        var names = {
+                                            "Anaglyph": qsTranslate("MapLayerNames", "Anaglyph"),
+                                            "Basemap": qsTranslate("MapLayerNames", "Basemap"),
+                                            "Bright": qsTranslate("MapLayerNames", "Bright"),
+                                            "Contour": qsTranslate("MapLayerNames", "Contour"),
+                                            "Dark": qsTranslate("MapLayerNames", "Dark"),
+                                            "Elevation": qsTranslate("MapLayerNames", "Elevation"),
+                                            "Hybrid": qsTranslate("MapLayerNames", "Hybrid"),
+                                            "Labels": qsTranslate("MapLayerNames", "Labels"),
+                                            "Light": qsTranslate("MapLayerNames", "Light"),
+                                            "Outdoors": qsTranslate("MapLayerNames", "Outdoors"),
+                                            "Relief": qsTranslate("MapLayerNames", "Relief"),
+                                            "Road": qsTranslate("MapLayerNames", "Road"),
+                                            "Satellite": qsTranslate("MapLayerNames", "Satellite"),
+                                            "Satellite Map": qsTranslate("MapLayerNames", "Satellite Map"),
+                                            "Seamless": qsTranslate("MapLayerNames", "Seamless"),
+                                            "Slope": qsTranslate("MapLayerNames", "Slope"),
+                                            "Street Map": qsTranslate("MapLayerNames", "Street Map"),
+                                            "Streets": qsTranslate("MapLayerNames", "Streets"),
+                                            "StreetsBasic": qsTranslate("MapLayerNames", "StreetsBasic"),
+                                            "Terrain": qsTranslate("MapLayerNames", "Terrain"),
+                                            "Topo": qsTranslate("MapLayerNames", "Topo")
+                                        }
+                                        var labels = []
+                                        for (var i = 0; i < model.length; i++) {
+                                            var layer = model[i]
+                                            var label = names[layer]
+                                            labels.push(typeof label === "string" ? label : layer)
+                                        }
+                                        return labels
+                                    }
                                     Layout.preferredWidth:  _comboFieldWidth
                                     onActivated: {
                                         _mapType = textAt(index)
