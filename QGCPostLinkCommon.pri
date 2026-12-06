@@ -102,6 +102,8 @@ LinuxBuild {
 
     # Not all Qt libs are built in all systems. CI doesn't build Wayland, for example.
     QT_LIB_OPTIONALS = \
+        libQt5MultimediaGstTools.so.5 \
+        libQt5MultimediaWidgets.so.5 \
         libQt5WaylandClient.so.5 \
         libQt5WaylandCompositor.so.5
     for(QT_LIB, QT_LIB_OPTIONALS) {
@@ -143,8 +145,19 @@ LinuxBuild {
         QT_PLUGIN_LIST += xcbglintegrations
     }
 
+    # Keep the available Linux audio and camera backend plugins beside the bundled Qt.
+    QT_MULTIMEDIA_PLUGIN_LIST = audio mediaservice playlistformats
+    for(QT_PLUGIN, QT_MULTIMEDIA_PLUGIN_LIST) {
+        exists("$$[QT_INSTALL_PLUGINS]/$$QT_PLUGIN") {
+            QT_PLUGIN_LIST += $$QT_PLUGIN
+        }
+    }
     for(QT_PLUGIN, QT_PLUGIN_LIST) {
         QMAKE_POST_LINK += && $$QMAKE_COPY -n --dereference --recursive $$[QT_INSTALL_PLUGINS]/$$QT_PLUGIN $$DESTDIR/Qt/plugins/
+    }
+
+    exists("$$[QT_INSTALL_TRANSLATIONS]") {
+        QMAKE_POST_LINK += && $$QMAKE_COPY -n --dereference --recursive $$[QT_INSTALL_TRANSLATIONS] $$DESTDIR/Qt/
     }
 
     # QT_INSTALL_QML
