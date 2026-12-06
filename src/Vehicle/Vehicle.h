@@ -982,8 +982,11 @@ private:
     void _missionManagerError           (int errorCode, const QString& errorMsg);
     void _geoFenceManagerError          (int errorCode, const QString& errorMsg);
     void _rallyPointManagerError        (int errorCode, const QString& errorMsg);
-    void _say                           (const QString& text, const QString& englishText = QString());
+    void _say                           (const QString& text, const QString& englishText = QString(),
+                                         const QStringList& clipParts = {});
+    bool _shouldSpeakVehicleId          () const;
     QString _vehicleIdSpeech            (bool localized = true);
+    QStringList _vehicleIdSpeechParts   (const QString& suffix = {}) const;
     void _handleMavlinkLoggingData      (mavlink_message_t& message);
     void _handleMavlinkLoggingDataAcked (mavlink_message_t& message);
     void _ackMavlinkLogData             (uint16_t sequence);

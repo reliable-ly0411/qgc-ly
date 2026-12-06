@@ -1084,16 +1084,28 @@ void Vehicle::_handleBatteryStatus(mavlink_message_t& message)
     }
 
     if (batteryMessage) {
-        QString batteryIdStr("%1");
-        if (_batteryFactGroupListModel.count() > 1) {
-            batteryIdStr = batteryIdStr.arg(batteryStatus.id);
-        } else {
-            batteryIdStr = batteryIdStr.arg("");
-        }
+        const bool speakBatteryId = _batteryFactGroupListModel.count() > 1;
+        const QString batteryIdStr = speakBatteryId ? QString::number(batteryStatus.id) : QString();
         _say(tr("warning"), QStringLiteral("warning"));
+
+        const bool low = batteryStatus.charge_state == MAV_BATTERY_CHARGE_STATE_LOW;
+        const bool critical = batteryStatus.charge_state == MAV_BATTERY_CHARGE_STATE_CRITICAL;
+        const QString vehiclePrefix = _vehicleIdSpeech();
+        QStringList clipParts;
+        if (qgcApp()->isEnhancedSimplifiedChinese() && (low || critical) && (speakBatteryId || !vehiclePrefix.isEmpty())) {
+            clipParts = _vehicleIdSpeechParts();
+            if (vehiclePrefix.isEmpty() || !clipParts.isEmpty()) {
+                clipParts << QStringLiteral("电池");
+                if (speakBatteryId) {
+                    clipParts << AudioOutput::integerSpeechParts(batteryStatus.id);
+                }
+                clipParts << (low ? QStringLiteral("电量低") : QStringLiteral("电量严重不足"));
+            }
+        }
         const QString announcement = QStringLiteral("%1 %2 ");
-        _say(announcement.arg(_vehicleIdSpeech(), tr(batteryMessage).arg(batteryIdStr)),
-             announcement.arg(_vehicleIdSpeech(false), QString::fromLatin1(batteryMessage).arg(batteryIdStr)));
+        _say(announcement.arg(vehiclePrefix, tr(batteryMessage).arg(batteryIdStr)),
+             announcement.arg(_vehicleIdSpeech(false), QString::fromLatin1(batteryMessage).arg(batteryIdStr)),
+             clipParts);
     }
 }
 
@@ -1981,12 +1993,12 @@ void Vehicle::virtualTabletJoystickValue(double roll, double pitch, double yaw, 
     }
 }
 
-void Vehicle::_say(const QString& text, const QString& englishText)
+void Vehicle::_say(const QString& text, const QString& englishText, const QStringList& clipParts)
 {
     if (englishText.isNull()) {
         AudioOutput::instance()->say(text.toLower());
     } else {
-        AudioOutput::instance()->sayLocalized(text.toLower(), englishText.toLower());
+        AudioOutput::instance()->sayLocalized(text.toLower(), englishText.toLower(), clipParts);
     }
 }
 
@@ -2060,14 +2072,33 @@ QString Vehicle::vehicleClassInternalName() const
     return QGCMAVLink::vehicleClassToInternalString(vehicleClass());
 }
 
+bool Vehicle::_shouldSpeakVehicleId() const
+{
+    return MultiVehicleManager::instance()->vehicles()->count() > 1;
+}
+
 /// Returns the string to speak to identify the vehicle
 QString Vehicle::_vehicleIdSpeech(bool localized)
 {
-    if (MultiVehicleManager::instance()->vehicles()->count() > 1) {
+    if (_shouldSpeakVehicleId()) {
         return (localized ? tr("Vehicle %1 ") : QStringLiteral("Vehicle %1 ")).arg(id());
     } else {
         return QString();
     }
+}
+
+QStringList Vehicle::_vehicleIdSpeechParts(const QString& suffix) const
+{
+    if (!qgcApp()->isEnhancedSimplifiedChinese() || !_shouldSpeakVehicleId() || id() < 1 || id() > 255) {
+        return {};
+    }
+
+    QStringList parts = AudioOutput::integerSpeechParts(id());
+    parts << QStringLiteral("号载具");
+    if (!suffix.isEmpty()) {
+        parts << suffix;
+    }
+    return parts;
 }
 
 namespace {
@@ -2185,7 +2216,8 @@ void Vehicle::_announceArmedChanged(bool armed)
     const char* state = armed ? QT_TR_NOOP("armed") : QT_TR_NOOP("disarmed");
     const QString announcement = QStringLiteral("%1 %2");
     _say(announcement.arg(_vehicleIdSpeech(), tr(state)),
-         announcement.arg(_vehicleIdSpeech(false), QString::fromLatin1(state)));
+         announcement.arg(_vehicleIdSpeech(false), QString::fromLatin1(state)),
+         _vehicleIdSpeechParts(armed ? QStringLiteral("已解锁") : QStringLiteral("已上锁")));
     if(armed) {
         //-- Keep track of armed coordinates
         _armedPosition = _coordinate;

@@ -152,9 +152,14 @@ void AudioOutput::say(const QString &text, TextMods textMods)
     _queueSpeech(text, QString(), textMods);
 }
 
-void AudioOutput::sayLocalized(const QString &text, const QString &englishText)
+void AudioOutput::sayLocalized(const QString &text, const QString &englishText, const QStringList &clipParts)
 {
-    _queueSpeech(text, englishText, TextMod::None);
+    _queueSpeech(text, englishText, TextMod::None, clipParts);
+}
+
+QStringList AudioOutput::integerSpeechParts(int value)
+{
+    return XiaoxiaoAudio::integerParts(value);
 }
 
 void AudioOutput::sayArduPilotStatusText(const QString & text)
