@@ -10,7 +10,6 @@
 #include <QCoreApplication>
 #include <QTime>
 #include <QDateTime>
-#include <QLocale>
 #include <QQuaternion>
 
 #include <Eigen/Eigen>
@@ -2841,11 +2840,9 @@ ModeAnnouncement flightModeAnnouncement(const Vehicle& vehicle, uint32_t customM
 
 void Vehicle::_handleFlightModeChanged(const QString& flightMode)
 {
-    const QLocale locale = qgcApp()->getCurrentLanguage();
-    const bool simplifiedChinese = locale.language() == QLocale::Chinese && locale.script() == QLocale::SimplifiedHanScript;
     const bool singleVehicle = _toolbox->multiVehicleManager()->vehicles()->count() == 1;
     ModeAnnouncement announcement;
-    if (simplifiedChinese && singleVehicle && (_base_mode & MAV_MODE_FLAG_CUSTOM_MODE_ENABLED)) {
+    if (qgcApp()->isEnhancedSimplifiedChinese() && singleVehicle && (_base_mode & MAV_MODE_FLAG_CUSTOM_MODE_ENABLED)) {
         announcement = flightModeAnnouncement(*this, _custom_mode, flightMode);
     }
     if (announcement.localized.isEmpty()) {
