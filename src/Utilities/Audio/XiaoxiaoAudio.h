@@ -62,6 +62,15 @@ public:
 
     bool isActive() const { return _state != State::Idle; }
 
+    bool cancelIfLoading()
+    {
+        if (_state != State::Loading) {
+            return false;
+        }
+        stop();
+        return true;
+    }
+
     void stop()
     {
         _state = State::Idle;

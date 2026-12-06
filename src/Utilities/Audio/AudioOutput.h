@@ -83,7 +83,8 @@ private:
 
     void _queueSpeech(const QString &text, const QString &englishText, TextMods textMods);
     void _speak(const Utterance &utterance);
-    bool _useSimplifiedChinese() const;
+    void _languageChanged();
+    void _restoreOriginalVoice();
     bool _speechBusy() const;
     void _resumeSpeech();
     void _speakEnglish(const QString &text);

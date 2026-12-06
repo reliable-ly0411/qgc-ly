@@ -18,6 +18,7 @@
 #include <QtTextToSpeech/QTextToSpeech>
 
 #include <algorithm>
+#include <utility>
 
 QGC_LOGGING_CATEGORY(AudioOutputLog, "qgc.audio.audiooutput");
 // qt.speech.tts.flite
@@ -114,6 +115,7 @@ void AudioOutput::init(Fact *mutedFact)
         });
     }
 
+    connect(qgcApp(), &QGCApplication::languageChanged, this, &AudioOutput::_languageChanged);
     setMuted(mutedFact->rawValue().toBool());
     _initialized = true;
 
@@ -134,6 +136,7 @@ void AudioOutput::setMuted(bool muted)
             _texts.clear();
             if (_xiaoxiao) {
                 _xiaoxiao->stop();
+                _speechFallback.clear();
             }
             if (_speechStartTimer.isActive() || _engine->state() == QTextToSpeech::Speaking) {
                 _speechStartTimer.stop();
@@ -156,7 +159,7 @@ void AudioOutput::sayLocalized(const QString &text, const QString &englishText)
 
 void AudioOutput::sayArduPilotStatusText(const QString & text)
 {
-    if (_useSimplifiedChinese()) {
+    if (qgcApp()->isEnhancedSimplifiedChinese()) {
         static const QRegularExpression pattern(QStringLiteral(
             "^(PreArm|Arm): (Safety Switch|GPS positions differ by +([0-9]+)\\.([0-9])m)\\z"));
         const auto match = pattern.match(text);
@@ -183,12 +186,6 @@ void AudioOutput::sayArduPilotStatusText(const QString & text)
     say(text.toLower());
 }
 
-bool AudioOutput::_useSimplifiedChinese() const
-{
-    const QLocale locale = qgcApp()->getCurrentLanguage();
-    return locale.language() == QLocale::Chinese && locale.script() == QLocale::SimplifiedHanScript;
-}
-
 void AudioOutput::_queueSpeech(const QString &text, const QString &englishText, TextMods textMods)
 {
     if (!_initialized) {
@@ -202,11 +199,11 @@ void AudioOutput::_queueSpeech(const QString &text, const QString &englishText, 
         return;
     }
 
-    const bool chinese = _useSimplifiedChinese();
-    const bool hasChineseText = chinese && !englishText.isNull() && std::any_of(text.cbegin(), text.cend(), [](QChar ch) {
+    const bool enhanced = qgcApp()->isEnhancedSimplifiedChinese();
+    const bool hasChineseText = enhanced && !englishText.isNull() && std::any_of(text.cbegin(), text.cend(), [](QChar ch) {
         return ch.script() == QChar::Script_Han;
     });
-    const QString &fallback = chinese && !englishText.isNull() ? englishText : text;
+    const QString &fallback = enhanced && !englishText.isNull() ? englishText : text;
     Utterance utterance {
         hasChineseText ? text : _fixTextMessageForAudio(fallback),
         hasChineseText ? _fixTextMessageForAudio(englishText) : QString()
@@ -223,6 +220,7 @@ void AudioOutput::_queueSpeech(const QString &text, const QString &englishText, 
         _speechStartTimer.stop();
         if (_xiaoxiao) {
             _xiaoxiao->stop();
+            _speechFallback.clear();
         }
         _engine->stop();
         qCWarning(AudioOutputLog) << "Text queue exceeded maximum size. Stopped current speech.";
@@ -236,15 +234,16 @@ void AudioOutput::_queueSpeech(const QString &text, const QString &englishText, 
 
 void AudioOutput::_speak(const Utterance &utterance)
 {
-    if (_useSimplifiedChinese() && !utterance.englishText.isNull()) {
+    if (qgcApp()->isEnhancedSimplifiedChinese() && !utterance.englishText.isNull()) {
         const QUrl clip = XiaoxiaoAudio::clipFor(utterance.text.trimmed());
         if (!clip.isEmpty()) {
             if (!_xiaoxiao) {
                 _xiaoxiao = new XiaoxiaoAudio([this](bool played) {
+                    const QString fallback = std::exchange(_speechFallback, QString());
                     if (played) {
                         _resumeSpeech();
                     } else {
-                        _speakEnglish(_speechFallback);
+                        _speakEnglish(fallback);
                     }
                 }, this);
             }
@@ -265,13 +264,11 @@ void AudioOutput::_speakEnglish(const QString &text)
         QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
         return;
     }
-    const bool chinese = _useSimplifiedChinese();
-    if (!chinese && _originalNativeVoice) {
-        _engine->setLocale(_originalNativeVoice->locale);
-        _engine->setVoice(_originalNativeVoice->voice);
-        _originalNativeVoice.reset();
+    const bool enhanced = qgcApp()->isEnhancedSimplifiedChinese();
+    if (!enhanced) {
+        _restoreOriginalVoice();
     }
-    const bool needsEnglishVoice = chinese
+    const bool needsEnglishVoice = enhanced
         || (_engine->voice().name().isEmpty() && qgcApp()->getCurrentLanguage().language() == QLocale::English);
     if (needsEnglishVoice && _engine->locale().language() != QLocale::English) {
         const auto locales = _engine->availableLocales();
@@ -282,7 +279,7 @@ void AudioOutput::_speakEnglish(const QString &text)
         if (english != locales.cend()) {
             const NativeVoice nativeVoice {_engine->locale(), _engine->voice()};
             _engine->setLocale(locales.contains(preferred) ? preferred : *english);
-            if (chinese && !_originalNativeVoice && !nativeVoice.voice.name().isEmpty()
+            if (enhanced && !_originalNativeVoice && !nativeVoice.voice.name().isEmpty()
                 && _engine->locale().language() == QLocale::English) {
                 _originalNativeVoice = nativeVoice;
             }
@@ -299,9 +296,43 @@ bool AudioOutput::_speechBusy() const
         || state == QTextToSpeech::Speaking || state == QTextToSpeech::Paused || state == QTextToSpeech::Synthesizing;
 }
 
+void AudioOutput::_languageChanged()
+{
+    if (qgcApp()->isEnhancedSimplifiedChinese()) {
+        return;
+    }
+
+    // Keep each pending alert in order, with only the original text available for speech.
+    for (Utterance &utterance : _texts) {
+        if (!utterance.englishText.isNull()) {
+            utterance.text = std::exchange(utterance.englishText, QString());
+        }
+    }
+    // A clip already speaking may finish. A clip still loading uses its native fallback.
+    if (_xiaoxiao && _xiaoxiao->cancelIfLoading()) {
+        _speakEnglish(std::exchange(_speechFallback, QString()));
+    } else {
+        _resumeSpeech();
+    }
+}
+
+void AudioOutput::_restoreOriginalVoice()
+{
+    if (const auto original = std::exchange(_originalNativeVoice, std::nullopt)) {
+        _engine->setLocale(original->locale);
+        _engine->setVoice(original->voice);
+    }
+}
+
 void AudioOutput::_resumeSpeech()
 {
-    if (!_muted && !_speechBusy() && !_texts.isEmpty()) {
+    if (_speechBusy()) {
+        return;
+    }
+    if (!qgcApp()->isEnhancedSimplifiedChinese()) {
+        _restoreOriginalVoice();
+    }
+    if (!_muted && !_texts.isEmpty()) {
         _speak(_texts.takeFirst());
     }
 }
