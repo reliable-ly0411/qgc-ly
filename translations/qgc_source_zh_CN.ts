@@ -43,6 +43,11 @@
       <translation> To change this configuration, select the desired frame class below.</translation>
     </message>
     <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="75"/>
+      <source> To change this configuration, select the desired frame class below and then reboot the vehicle.</source>
+      <translation>如需更改配置，请在下方选择机架类型，然后重启飞行器。</translation>
+    </message>
+    <message>
       <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="166"/>
       <location filename="../src/AutoPilotPlugins/APM/APMAirframeComponent.qml" line="166"/>
       <source>Frame Type</source>
@@ -3150,10 +3155,20 @@ Click Ok to start calibration.</source>
       <translation>Would you like to load the default parameters for the frame ?</translation>
     </message>
     <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="211"/>
+      <source>Would you like to load the default parameters for the frame?</source>
+      <translation>是否加载此机架的默认参数？</translation>
+    </message>
+    <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="204"/>
       <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="204"/>
       <source>Would you like to set the desired frame ?</source>
       <translation>Would you like to set the desired frame ?</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="212"/>
+      <source>Would you like to set the desired frame?</source>
+      <translation>是否设置为所选机架？</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponent.qml" line="219"/>
@@ -4373,6 +4388,31 @@ Before starting the auto-tuning process, make sure that:
 3. You are ready to abort the auto-tuning sequence by moving the RC sticks, if anything unexpected happens. 
 
 Click Ok to start the auto-tuning process.
+</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/AutotuneUI.qml" line="52"/>
+      <source>WARNING!&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+
+The auto-tuning procedure should be executed with caution and requires the vehicle to fly stable enough before attempting the procedure!&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+
+Before starting the auto-tuning process, make sure that:&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+1. You have read the auto-tuning guide and have followed the preliminary steps&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+2. The current control gains are good enough to stabilize the drone in presence of medium disturbances&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+3. You are ready to abort the auto-tuning sequence by moving the RC sticks, if anything unexpected happens.&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+
+Click Ok to start the auto-tuning process.
+</source>
+      <translation>警告！
+
+自动调参需要谨慎操作。开始前，飞行器必须能稳定飞行。
+
+启动自动调参前，请确认：
+1. 已阅读自动调参指南，并完成准备步骤。
+2. 当前控制增益能让飞行器在中等扰动下保持稳定。
+3. 如出现异常，您已准备好移动遥控摇杆以中止调参。
+
+点击“确定”开始自动调参。
 </translation>
     </message>
   </context>
@@ -7376,6 +7416,11 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="296"/>
       <source>File Format</source>
       <translation>File Format</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="367"/>
+      <source>Record File Format</source>
+      <translation>录像文件格式</translation>
     </message>
     <message>
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="318"/>
@@ -11508,6 +11553,11 @@ Is this really what you want?</source>
       <translation>响应速度</translation>
     </message>
     <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="80"/>
+      <source>Warning: a high responsiveness requires a vehicle with large thrust-to-weight ratio. The vehicle might lose altitude otherwise.</source>
+      <translation>警告：高响应速度要求飞行器具有较大的推重比，否则可能掉高。</translation>
+    </message>
+    <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="69"/>
       <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="69"/>
       <source>A higher value makes the vehicle react faster. Be aware that this affects braking as well, and a combination of slow responsiveness with high maximum velocity will lead to long braking distances.</source>
@@ -11542,6 +11592,11 @@ Is this really what you want?</source>
       <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="143"/>
       <source>Vertial velocity (m/s)</source>
       <translation>Vertial velocity (m/s)</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="143"/>
+      <source>Vertical velocity (m/s)</source>
+      <translation>垂直速度（米/秒）</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4FlightBehaviorCopter.qml" line="144"/>
@@ -18084,14 +18139,29 @@ Confirm change?</source>
       <translation>Accel 1: </translation>
     </message>
     <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="202"/>
+      <source>Accel 1: %1</source>
+      <translation>加速度计 1：%1</translation>
+    </message>
+    <message>
       <location filename="../src/AnalyzeView/VibrationPage.qml" line="147"/>
       <source>Accel 2: </source>
       <translation>Accel 2: </translation>
     </message>
     <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="206"/>
+      <source>Accel 2: %1</source>
+      <translation>加速度计 2：%1</translation>
+    </message>
+    <message>
       <location filename="../src/AnalyzeView/VibrationPage.qml" line="151"/>
       <source>Accel 3: </source>
       <translation>Accel 3: </translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/VibrationPage.qml" line="210"/>
+      <source>Accel 3: %1</source>
+      <translation>加速度计 3：%1</translation>
     </message>
     <message>
       <location filename="../src/AnalyzeView/VibrationPage.qml" line="165"/>
