@@ -15,6 +15,9 @@
 
 #include <QtQml/QQmlEngine>
 
+constexpr int manualCameraBrandIndex = 0;
+constexpr int customCameraBrandIndex = 1;
+
 CameraCalc::CameraCalc(PlanMasterController* masterController, const QString& settingsGroup, QObject* parent)
     : CameraSpec                    (settingsGroup, parent)
     , _distanceMode                 (masterController->missionController()->globalAltitudeModeDefault())
@@ -317,31 +320,29 @@ void CameraCalc::_setDirty(void)
 
 void CameraCalc::setCameraBrand(const QString& cameraBrand)
 {
-    // Note that cameraBrand can also be manual or custom camera
+    // The first two labels are the localized entries shown by the brand model.
+    if (cameraBrand == _cameraBrand) {
+        return;
+    }
 
-    if (cameraBrand != _cameraBrand) {
-        QString newCameraName = cameraBrand;
-
-        _cameraBrand = cameraBrand;
-        _cameraModel.clear();
-
-        if (_cameraBrand != xlatManualCameraName() && _cameraBrand != xlatCustomCameraName()) {
-            CameraMetaData* firstCameraMetaData = nullptr;
-            for (int cameraIndex=0; cameraIndex<_knownCameraList.count(); cameraIndex++) {
-                firstCameraMetaData = _knownCameraList[cameraIndex].value<CameraMetaData*>();
-                if (firstCameraMetaData->brand == _cameraBrand) {
-                    break;
-                }
+    QString cameraName;
+    if (cameraBrand == _cameraBrandList.at(manualCameraBrandIndex) || cameraBrand == canonicalManualCameraName()) {
+        cameraName = canonicalManualCameraName();
+    } else if (cameraBrand == _cameraBrandList.at(customCameraBrandIndex) || cameraBrand == canonicalCustomCameraName()) {
+        cameraName = canonicalCustomCameraName();
+    } else {
+        for (const QVariant& camera : _knownCameraList) {
+            const auto* metadata = camera.value<CameraMetaData*>();
+            if (metadata->brand == cameraBrand) {
+                cameraName = metadata->canonicalName;
+                break;
             }
-            newCameraName = firstCameraMetaData->canonicalName;
-            _cameraModel = firstCameraMetaData->model;
         }
-        emit cameraBrandChanged();
-        emit cameraModelChanged();
+    }
 
-        _rebuildCameraModelList();
-
-        _cameraNameFact.setRawValue(newCameraName);
+    if (!cameraName.isEmpty()) {
+        _setBrandModelFromCanonicalName(cameraName);
+        _cameraNameFact.setRawValue(cameraName);
     }
 }
 
@@ -368,7 +369,11 @@ void CameraCalc::_setBrandModelFromCanonicalName(const QString& cameraName)
     _cameraModel.clear();
     _cameraModelList.clear();
 
-    if (cameraName != canonicalManualCameraName() && cameraName != canonicalCustomCameraName()) {
+    if (cameraName == canonicalManualCameraName()) {
+        _cameraBrand = _cameraBrandList.at(manualCameraBrandIndex);
+    } else if (cameraName == canonicalCustomCameraName()) {
+        _cameraBrand = _cameraBrandList.at(customCameraBrandIndex);
+    } else {
         for (int cameraIndex=0; cameraIndex<_knownCameraList.count(); cameraIndex++) {
             CameraMetaData* cameraMetaData = _knownCameraList[cameraIndex].value<CameraMetaData*>();
             if (cameraMetaData->canonicalName == cameraName) {
@@ -403,7 +408,7 @@ void CameraCalc::_setCameraNameFromV3TransectLoad(const QString& cameraName)
     // We don't recalc here since the rest of the camera values are already loaded from the json
     _disableRecalc = true;
     QString canonicalCameraName = _validCanonicalCameraName(cameraName);
-    _cameraNameFact.setRawValue(cameraName);
+    _cameraNameFact.setRawValue(canonicalCameraName);
     _disableRecalc = true;
 
     _setBrandModelFromCanonicalName(canonicalCameraName);
