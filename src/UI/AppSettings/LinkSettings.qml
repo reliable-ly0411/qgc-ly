@@ -57,37 +57,37 @@ SettingsPage {
             id: nmeaPortCombo
             label: qsTr("Device")
 
-            model: ListModel {}
-
             onActivated: (index) => {
                 if (index !== -1) {
-                    QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.value = comboBox.textAt(index);
+                    _autoConnectSettings.autoConnectNmeaPort.value = model[index].port;
                 }
             }
 
             Component.onCompleted: {
-                var model = []
+                const serialPorts = QGroundControl.linkManager.serialPorts
+                const portChoices = [
+                    { label: qsTr("Disabled"), port: "Disabled" },
+                    { label: qsTr("UDP Port"), port: "UDP Port" }
+                ]
 
-                model.push(qsTr("Disabled"))
-                model.push(qsTr("UDP Port"))
-
-                if (QGroundControl.linkManager.serialPorts.length === 0) {
-                    model.push(qsTr("Serial <none available>"))
+                if (serialPorts.length === 0) {
+                    portChoices.push({ label: qsTr("Serial <none available>"), port: "Serial <none available>" })
                 } else {
-                    for (var i in QGroundControl.linkManager.serialPorts) {
-                        model.push(QGroundControl.linkManager.serialPorts[i])
+                    for (const port of serialPorts) {
+                        portChoices.push({ label: port, port: port })
                     }
                 }
-                nmeaPortCombo.model = model
 
-                const index = nmeaPortCombo.comboBox.find(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString);
-                nmeaPortCombo.currentIndex = index;
+                comboBox.textRole = "label"
+                comboBox.valueRole = "port"
+                model = portChoices
+                currentIndex = comboBox.indexOfValue(_autoConnectSettings.autoConnectNmeaPort.valueString)
             }
         }
 
         LabelledComboBox {
             id: nmeaBaudCombo
-            visible: (nmeaPortCombo.currentText !== "UDP Port") && (nmeaPortCombo.currentText !== "Disabled")
+            visible: (nmeaPortCombo.comboBox.currentValue !== "UDP Port") && (nmeaPortCombo.comboBox.currentValue !== "Disabled")
             label: qsTr("Baudrate")
             model: QGroundControl.linkManager.serialBaudRates
 
@@ -104,7 +104,7 @@ SettingsPage {
         }
 
         LabelledFactTextField {
-            visible: nmeaPortCombo.currentText === "UDP Port"
+            visible: nmeaPortCombo.comboBox.currentValue === "UDP Port"
             label: qsTr("NMEA stream UDP port")
             fact: QGroundControl.settingsManager.autoConnectSettings.nmeaUdpPort
         }
