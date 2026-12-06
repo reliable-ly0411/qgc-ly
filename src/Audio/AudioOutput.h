@@ -11,14 +11,13 @@
 
 #include <QObject>
 #include <QTimer>
-#include <QLocale>
 #include <QList>
-#include <QVoice>
 #include <QTextToSpeech>
 
 #include "QGCToolbox.h"
 
 class QGCApplication;
+class XiaoxiaoAudio;
 
 /// Text to Speech Interface
 class AudioOutput : public QGCTool
@@ -26,6 +25,7 @@ class AudioOutput : public QGCTool
     Q_OBJECT
 public:
     AudioOutput(QGCApplication* app, QGCToolbox* toolbox);
+    void setToolbox(QGCToolbox* toolbox) override;
 
     void sayLocalized(const QString& text, const QString& englishText);
     void sayArduPilotStatusText(const QString& text);
@@ -37,9 +37,6 @@ public slots:
     /// Convert string to speech output and say it
     void            say                     (const QString& text);
 
-private slots:
-    void            _stateChanged           (QTextToSpeech::State state);
-
 private:
     struct Utterance {
         QString text;
@@ -49,15 +46,16 @@ private:
     void _queueSpeech(const QString& text, const QString& englishText);
     void _speak(const Utterance& utterance);
     bool _useSimplifiedChinese() const;
-    bool _setChineseSpeechLocale();
-    bool _setSpeechLocale(QLocale::Language language, QLocale::Script script = QLocale::AnyScript);
+    bool _isMuted() const;
+    bool _speechBusy() const;
+    void _resumeSpeech();
+    void _speakEnglish(const QString &text);
     static QString _fixTextMessageForAudio(const QString& string, bool translateUnits);
 
     QTextToSpeech*  _tts;
     QList<Utterance> _texts;
     QTimer _speechStartTimer;
-    bool _savedSpeechLocale = false;
-    QLocale _originalSpeechLocale;
-    QVoice _originalSpeechVoice;
+    XiaoxiaoAudio *_xiaoxiao = nullptr;
+    QString _speechFallback;
 };
 
