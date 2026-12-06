@@ -33,6 +33,15 @@ RowLayout {
     property bool allowEditMode:    true
     property bool editMode:         false
 
+    readonly property string _flightModeLabelFormat: qsTranslate("APMFlightModeDisplay", "%1 (%2)")
+
+    function _flightModeLabel(vehicle, modeName) {
+        // Depend on the translated format even while showing an untranslated mode name.
+        const format = _flightModeLabelFormat
+        const name = vehicle.localizedAPMFlightModeName(modeName)
+        return name === modeName ? modeName : format.arg(name).arg(modeName)
+    }
+
     RowLayout {
         Layout.fillWidth: true
 
@@ -47,7 +56,7 @@ RowLayout {
         }
 
         QGCLabel {
-            text:               activeVehicle ? activeVehicle.flightMode : qsTr("N/A", "No data to display")
+            text:               activeVehicle ? _flightModeLabel(activeVehicle, activeVehicle.flightMode) : qsTr("N/A", "No data to display")
             font.pointSize:     fontPointSize
             Layout.alignment:   Qt.AlignCenter
 
@@ -118,10 +127,8 @@ RowLayout {
                 onEditModeChanged: {
                     if (editMode) {
                         for (var i=0; i<modeRepeater.count; i++) {
-                            var button      = modeRepeater.itemAt(i).children[0]
-                            var checkBox    = modeRepeater.itemAt(i).children[1]
-
-                            checkBox.checked = !hiddenFlightModesList.find(item => { return item === button.text } )
+                            var checkBox = modeRepeater.itemAt(i).children[1]
+                            checkBox.checked = !hiddenFlightModesList.includes(modeRepeater.model[i])
                         }
                     }
                 }
@@ -137,7 +144,7 @@ RowLayout {
 
                     QGCButton {
                         id:                 modeButton
-                        text:               modelData
+                        text:               control._flightModeLabel(activeVehicle, modelData)
                         Layout.fillWidth:   true
 
                         onClicked: {

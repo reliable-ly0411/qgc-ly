@@ -1652,6 +1652,58 @@ QString Vehicle::flightMode() const
     return _firmwarePlugin->flightMode(_base_mode, _custom_mode);
 }
 
+QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
+{
+    if (!apmFirmware()) {
+        return modeName;
+    }
+
+    const bool copter = multiRotor();
+    if (!copter && !fixedWing() && !vtol()) {
+        return modeName;
+    }
+
+    constexpr uint32_t unavailable = UINT32_MAX;
+    struct ModeLabel {
+        uint32_t copterMode;
+        uint32_t planeMode;
+        struct {
+            const char* name;
+            const char* disambiguation = nullptr;
+        } label;
+    };
+    static const ModeLabel labels[] = {
+        { APMCopterMode::STABILIZE, APMPlaneMode::STABILIZE, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Stabilize") } },
+        { APMCopterMode::ALT_HOLD,  unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Altitude Hold") } },
+        { APMCopterMode::AUTO,      APMPlaneMode::AUTO,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Auto") } },
+        { APMCopterMode::GUIDED,    APMPlaneMode::GUIDED,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Guided") } },
+        { APMCopterMode::LOITER,    unavailable,              QT_TRANSLATE_NOOP3("APMFlightModeDisplay", "Loiter", "ArduCopter") },
+        { unavailable,             APMPlaneMode::LOITER,      QT_TRANSLATE_NOOP3("APMFlightModeDisplay", "Loiter", "ArduPlane") },
+        { APMCopterMode::RTL,       APMPlaneMode::RTL,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "RTL") } },
+        { APMCopterMode::LAND,      unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Land") } },
+        { APMCopterMode::POS_HOLD,  unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Position Hold") } },
+        { APMCopterMode::BRAKE,     unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Brake") } },
+        { APMCopterMode::SMART_RTL, unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Smart RTL") } },
+        { unavailable,             APMPlaneMode::MANUAL,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Manual") } },
+        { unavailable,             APMPlaneMode::TAKEOFF,   { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Takeoff") } },
+    };
+
+    for (const auto& entry : labels) {
+        const uint32_t mode = copter ? entry.copterMode : entry.planeMode;
+        if (mode == unavailable || modeName != QLatin1String(entry.label.name)) {
+            continue;
+        }
+
+        // Check the live ID-to-name mapping so custom modes that reuse a label keep their original text.
+        const QString liveName = _firmwarePlugin->flightMode(MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, mode);
+        if (liveName == modeName) {
+            return QCoreApplication::translate("APMFlightModeDisplay", entry.label.name, entry.label.disambiguation);
+        }
+    }
+
+    return modeName;
+}
+
 bool Vehicle::setFlightModeCustom(const QString& flightMode, uint8_t* base_mode, uint32_t* custom_mode)
 {
     return _firmwarePlugin->setFlightMode(flightMode, base_mode, custom_mode);
