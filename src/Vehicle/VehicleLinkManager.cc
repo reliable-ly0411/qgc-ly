@@ -48,7 +48,6 @@ void VehicleLinkManager::_commRegainedOnLink(LinkInterface* link)
 {
     QString commRegainedMessage;
     QString englishRegainedMessage;
-    QString primarySwitchMessage;
 
     int linkIndex = _containsLinkIndex(link);
     if (linkIndex == -1) {
@@ -69,16 +68,14 @@ void VehicleLinkManager::_commRegainedOnLink(LinkInterface* link)
     }
 
     // Try to switch to another link
-    if (_updatePrimaryLink()) {
-        QString primarySwitchMessage = tr("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech());
-    }
+    const bool primaryLinkChanged = _updatePrimaryLink();
 
     if (!commRegainedMessage.isEmpty()) {
         _vehicle->_say(commRegainedMessage, englishRegainedMessage);
     }
-    if (!primarySwitchMessage.isEmpty()) {
-        _vehicle->_say(primarySwitchMessage);
-        qgcApp()->showAppMessage(primarySwitchMessage);
+    if (primaryLinkChanged && qgcApp()->isEnhancedSimplifiedChinese()) {
+        _vehicle->_say(tr("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech()),
+                       QStringLiteral("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech(false)));
     }
 
     emit linkStatusesChanged();
