@@ -1,6 +1,7 @@
 {
     "version":              1,
     "fileType":             "FactMetaData",
+    "translateKeys":        "shortDesc,longDesc,enumStrings",
     "QGC.MetaData.Facts":
 [
 {
