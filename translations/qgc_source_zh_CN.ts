@@ -10186,7 +10186,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/QmlControls/MissionItemEditor.qml" line="258"/>
       <source>Item #%1</source>
-      <translation>项目 1</translation>
+      <translation>任务项 %1</translation>
     </message>
   </context>
   <context>
@@ -10924,7 +10924,7 @@ Is this really what you want?</translation>
     <message>
       <location filename="../src/QmlControls/PIDTuning.qml" line="294"/>
       <source>Switches to &apos;%1&apos; when you click Stop.</source>
-      <translation>点击“停止”后，切换到 &apos;稳定&apos;。</translation>
+      <translation>点击“停止”后，切换到“%1”模式。</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/PIDTuning.qml" line="310"/>
@@ -12558,7 +12558,7 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
     <message>
       <location filename="../src/MissionManager/PlanManager.cc" line="708"/>
       <source>Frame: %1</source>
-      <translation>框架1</translation>
+      <translation>坐标系：%1</translation>
     </message>
     <message>
       <location filename="../src/MissionManager/PlanManager.cc" line="714"/>
