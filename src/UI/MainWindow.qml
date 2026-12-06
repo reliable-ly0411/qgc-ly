@@ -455,6 +455,15 @@ ApplicationWindow {
                                     }
                                 }
                             }
+
+                            QGCLabel {
+                                text:                   QGroundControl.qgcDerivativeVersionLabel
+                                visible:                text.length > 0
+                                font.pointSize:         ScreenTools.smallFontPointSize
+                                wrapMode:               QGCLabel.WrapAnywhere
+                                Layout.maximumWidth:    parent.width
+                                Layout.alignment:       Qt.AlignHCenter
+                            }
                         }
                     }
                 }

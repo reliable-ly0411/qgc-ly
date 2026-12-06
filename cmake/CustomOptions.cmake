@@ -16,6 +16,8 @@ set(QGC_ORG_NAME "QGroundControl" CACHE STRING "Org Name")
 set(QGC_ORG_DOMAIN "qgroundcontrol.com" CACHE STRING "Domain")
 set(QGC_PACKAGE_NAME "org.mavlink.qgroundcontrol" CACHE STRING "Package Name")
 set(QGC_SETTINGS_VERSION "9" CACHE STRING "Settings Version") # If you need to make an incompatible changes to stored settings, bump this version number up by 1. This will caused store settings to be cleared on next boot.
+set(QGC_UPSTREAM_VERSION "" CACHE STRING "Pinned upstream version for a shallow release checkout")
+set(QGC_DERIVATIVE_VERSION "" CACHE STRING "Optional version of the Simplified Chinese edition")
 
 # Build
 option(BUILD_SHARED_LIBS "Build using shared libraries" OFF)
@@ -56,6 +58,7 @@ option(QGC_DISABLE_PX4_PLUGIN_FACTORY "Disable PX4 Plugin Factory" OFF)
 # Android
 set(QGC_QT_ANDROID_TARGET_SDK_VERSION "35" CACHE STRING "Android Target SDK Version")
 set(QGC_ANDROID_PACKAGE_NAME "io.github.reliablely0411.qgc50" CACHE STRING "Android Package Name")
+set(QGC_ANDROID_VERSION_CODE "" CACHE STRING "Optional increasing Android version code")
 set(QGC_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_SOURCE_DIR}/android" CACHE PATH "Android Package Path")
 set(QT_ANDROID_DEPLOYMENT_TYPE "" CACHE STRING "Forces Signing if Set to Release")
 option(QT_ANDROID_SIGN_APK "Enable Signing APK" OFF)

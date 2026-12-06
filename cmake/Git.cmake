@@ -61,6 +61,14 @@ execute_process(
 )
 # cmake_print_variables(QGC_APP_DATE)
 
+if(NOT "${QGC_UPSTREAM_VERSION}" STREQUAL "")
+    if(NOT QGC_UPSTREAM_VERSION MATCHES "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$")
+        message(FATAL_ERROR "Invalid QGC_UPSTREAM_VERSION: ${QGC_UPSTREAM_VERSION}")
+    endif()
+    set(QGC_APP_VERSION "v${QGC_UPSTREAM_VERSION}")
+    set(QGC_APP_VERSION_STR "${QGC_APP_VERSION}")
+endif()
+
 string(FIND ${QGC_APP_VERSION} "v" QGC_APP_VERSION_VALID)
 if(QGC_APP_VERSION_VALID GREATER -1)
     string(REPLACE "v" "" QGC_APP_VERSION ${QGC_APP_VERSION})
