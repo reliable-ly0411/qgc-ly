@@ -26,6 +26,12 @@ Rectangle {
     readonly property real  _radius:            ScreenTools.defaultFontPixelWidth / 2
     readonly property real  _titleHeight:       ScreenTools.defaultFontPixelHeight * 2
 
+    readonly property var _fieldLabels: ({
+        Longitude: qsTr("Longitude"),
+        Latitude: qsTr("Latitude"),
+        RelativeAltitude: qsTr("RelativeAltitude")
+    })
+
     QGCPalette { id: qgcPal; colorGroupEnabled: true }
 
     Item {
@@ -104,7 +110,7 @@ Rectangle {
             Repeater {
                 model: rallyPoint ? rallyPoint.textFieldFacts : 0
                 QGCLabel {
-                    text: modelData.name + ":"
+                    text: (_fieldLabels[modelData.name] || modelData.name) + ":"
                 }
             }
 
