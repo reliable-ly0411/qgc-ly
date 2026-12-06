@@ -9492,19 +9492,19 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/ui/MainRootWindow.qml" line="156"/>
       <location filename="../src/ui/MainRootWindow.qml" line="385"/>
       <source>Analyze Tools</source>
-      <translation>Analyze Tools</translation>
+      <translation>分析工具</translation>
     </message>
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="160"/>
       <location filename="../src/ui/MainRootWindow.qml" line="370"/>
       <source>Vehicle Setup</source>
-      <translation>Vehicle Setup</translation>
+      <translation>飞行器配置</translation>
     </message>
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="164"/>
       <location filename="../src/ui/MainRootWindow.qml" line="401"/>
       <source>Application Settings</source>
-      <translation>Application Settings</translation>
+      <translation>应用设置</translation>
     </message>
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="288"/>
@@ -9515,12 +9515,12 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="351"/>
       <source>Select Tool</source>
-      <translation>Select Tool</translation>
+      <translation>选择工具</translation>
     </message>
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="419"/>
       <source>%1 Version</source>
-      <translation>%1 Version</translation>
+      <translation>%1 版本</translation>
     </message>
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="452"/>
@@ -9530,7 +9530,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="520"/>
       <source>Back</source>
-      <translation>Back</translation>
+      <translation>返回</translation>
     </message>
   </context>
   <context>
@@ -10254,12 +10254,12 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/PlanView/MissionSettingsEditor.qml" line="68"/>
       <source>All Altitudes</source>
-      <translation>All Altitudes</translation>
+      <translation>所有高度</translation>
     </message>
     <message>
       <location filename="../src/PlanView/MissionSettingsEditor.qml" line="103"/>
       <source>Initial Waypoint Alt</source>
-      <translation>Initial Waypoint Alt</translation>
+      <translation>首个航点高度</translation>
     </message>
     <message>
       <location filename="../src/PlanView/MissionSettingsEditor.qml" line="208"/>
@@ -10297,7 +10297,13 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/MissionManager/MissionSettingsItem.cc" line="292"/>
       <source>Launch</source>
-      <translation>发射，起飞</translation>
+      <translation>起飞点</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MissionSettingsItem.h" line="74"/>
+      <location filename="../src/MissionManager/MissionSettingsItem.h" line="75"/>
+      <source>Mission Start</source>
+      <translation>任务起点</translation>
     </message>
   </context>
   <context>
@@ -13153,6 +13159,11 @@ Click &apos;Ok&apos; to upload the Plan anyway.</translation>
       <source>Download</source>
       <translation>下载</translation>
     </message>
+    <message>
+      <location filename="../src/PlanView/PlanView.qml" line="862"/>
+      <source>Plan overwrite</source>
+      <translation>覆盖计划</translation>
+    </message>
   </context>
   <context>
     <name>PolygonEditor</name>
@@ -13774,12 +13785,12 @@ sudo apt-get 移除调制解调器管理器</translation>
     <message>
       <location filename="../src/QGCApplication.cc" line="855"/>
       <source>There is a newer version of %1 available. You can download it from %2.</source>
-      <translation>There is a newer version of %1 available. You can download it from %2.</translation>
+      <translation>%1 有新版本，可从 %2 下载。</translation>
     </message>
     <message>
       <location filename="../src/QGCApplication.cc" line="855"/>
       <source>New Version Available</source>
-      <translation>New Version Available</translation>
+      <translation>有新版本</translation>
     </message>
     <message>
       <location filename="../src/QGCApplication.cc" line="673"/>
@@ -14147,6 +14158,34 @@ sudo apt-get 移除调制解调器管理器</translation>
     </message>
   </context>
   <context>
+    <name>QGCPopupDialog</name>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="159"/>
+      <source>Ok</source>
+      <translation>确定</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="177"/>
+      <source>Yes</source>
+      <translation>是</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="198"/>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="201"/>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/QGCPopupDialog.qml" line="204"/>
+      <source>No</source>
+      <translation>否</translation>
+    </message>
+  </context>
+  <context>
     <name>QGCPopupDialogContainer</name>
     <message>
       <location filename="../src/QmlControls/QGCPopupDialogContainer.qml" line="97"/>
@@ -14357,7 +14396,7 @@ sudo apt-get 移除调制解调器管理器</translation>
     <message>
       <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="298"/>
       <source>Mixed Modes</source>
-      <translation>Mixed Modes</translation>
+      <translation>混合高度模式</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="274"/>
@@ -14367,7 +14406,7 @@ sudo apt-get 移除调制解调器管理器</translation>
     <message>
       <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="290"/>
       <source>Relative To Launch</source>
-      <translation>Relative To Launch</translation>
+      <translation>相对起飞点</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/QGroundControlQmlGlobal.cc" line="296"/>
