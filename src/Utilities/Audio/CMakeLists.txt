@@ -3,6 +3,7 @@ target_sources(${CMAKE_PROJECT_NAME}
         AudioOutput.cc
         AudioOutput.h
         XiaoxiaoAudio.h
+        XiaoxiaoAudio.qrc
 )
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

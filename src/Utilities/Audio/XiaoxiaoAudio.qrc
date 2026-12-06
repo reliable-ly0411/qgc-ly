@@ -1,0 +1,36 @@
+<RCC>
+    <qresource prefix="/Speech/zh-CN-XiaoxiaoNeural">
+        <file alias="b6a45a05b34aac93b0c4cce7c025802d2e86cc0770a51456abf16f08e906da1a.wav">xiaoxiao/b6a45a05b34aac93b0c4cce7c025802d2e86cc0770a51456abf16f08e906da1a.wav</file>
+        <file alias="d951584e03286dea93bf567a49114f1f2a886141fb1a20812bc4186a63da353c.wav">xiaoxiao/d951584e03286dea93bf567a49114f1f2a886141fb1a20812bc4186a63da353c.wav</file>
+        <file alias="47be1c207eaf4018511600b879735abadc32f7b86e8e6013eb120cecac882be2.wav">xiaoxiao/47be1c207eaf4018511600b879735abadc32f7b86e8e6013eb120cecac882be2.wav</file>
+        <file alias="85e0df2f185ad1ad54a624d1da7c1e47df0bec194ac73fbb8cb3af56244d907a.wav">xiaoxiao/85e0df2f185ad1ad54a624d1da7c1e47df0bec194ac73fbb8cb3af56244d907a.wav</file>
+        <file alias="137c1b76e628db910db3c8c7db5e93d7a0dc69d123e5f0967b44e7dabacc1723.wav">xiaoxiao/137c1b76e628db910db3c8c7db5e93d7a0dc69d123e5f0967b44e7dabacc1723.wav</file>
+        <file alias="dfaf5720b57b685f16d201fa8f16ed20250d16db1b374c468fdc71c55000b601.wav">xiaoxiao/dfaf5720b57b685f16d201fa8f16ed20250d16db1b374c468fdc71c55000b601.wav</file>
+        <file alias="a5f48141995c89d1b797563f7112eb37c373fdfdd9b01c5001214c35132b6eca.wav">xiaoxiao/a5f48141995c89d1b797563f7112eb37c373fdfdd9b01c5001214c35132b6eca.wav</file>
+        <file alias="60af64ddd97b1f04c1e8e0a61a5e810050f8d63220162267dbfd1647a3a94224.wav">xiaoxiao/60af64ddd97b1f04c1e8e0a61a5e810050f8d63220162267dbfd1647a3a94224.wav</file>
+        <file alias="9a4c0ce9312cd2bb0633f869bd9736104b8f0f0fdfbacd52dd569b65d9a95264.wav">xiaoxiao/9a4c0ce9312cd2bb0633f869bd9736104b8f0f0fdfbacd52dd569b65d9a95264.wav</file>
+        <file alias="bde5e7e65b144ca625b9715967087d38e832e6a56385dd1318c08f7803c50f1b.wav">xiaoxiao/bde5e7e65b144ca625b9715967087d38e832e6a56385dd1318c08f7803c50f1b.wav</file>
+        <file alias="1aaf7331476517ebbefb9a56d663fb377adc69eccedf29bcbc511fdbedeb15b5.wav">xiaoxiao/1aaf7331476517ebbefb9a56d663fb377adc69eccedf29bcbc511fdbedeb15b5.wav</file>
+        <file alias="e4cf2de9b47ffd6e8dac15c5192dc61eb0cd628a4d36ab3e24a733d497ccb202.wav">xiaoxiao/e4cf2de9b47ffd6e8dac15c5192dc61eb0cd628a4d36ab3e24a733d497ccb202.wav</file>
+        <file alias="753d8df9d0701c6e29ac02d6fbe6da0084901ccc616339f144829a0f72191897.wav">xiaoxiao/753d8df9d0701c6e29ac02d6fbe6da0084901ccc616339f144829a0f72191897.wav</file>
+        <file alias="6118cc8b4001c0b2ab8138152d8c17e7a5a90c85c8b01114a027766781674725.wav">xiaoxiao/6118cc8b4001c0b2ab8138152d8c17e7a5a90c85c8b01114a027766781674725.wav</file>
+        <file alias="ae66f1e07da7857da16a4385d109d641c243ef3a4a7f6d32c362e567c96e4f85.wav">xiaoxiao/ae66f1e07da7857da16a4385d109d641c243ef3a4a7f6d32c362e567c96e4f85.wav</file>
+        <file alias="167f3673e7a796a5ee498549f6038295d484f3772c695d82d54d2ef56e79375a.wav">xiaoxiao/167f3673e7a796a5ee498549f6038295d484f3772c695d82d54d2ef56e79375a.wav</file>
+        <file alias="87edd2ddc303d4309e9aad572ed829cef28265a78f990e94464f70e35d8d8f2a.wav">xiaoxiao/87edd2ddc303d4309e9aad572ed829cef28265a78f990e94464f70e35d8d8f2a.wav</file>
+        <file alias="16db6664f174df00c1814df826f76abab47cd8276e68f87adf8e36b8ea5a52bc.wav">xiaoxiao/16db6664f174df00c1814df826f76abab47cd8276e68f87adf8e36b8ea5a52bc.wav</file>
+        <file alias="f8654a37c9b5dec2358dc25f5cd88a4147dd7294ffa93dde12dc7023c628e508.wav">xiaoxiao/f8654a37c9b5dec2358dc25f5cd88a4147dd7294ffa93dde12dc7023c628e508.wav</file>
+        <file alias="7f88aec41dfd02716f5d718b0cd2e5a0d79bec75e50f84ca0fc5f3d6d846e53e.wav">xiaoxiao/7f88aec41dfd02716f5d718b0cd2e5a0d79bec75e50f84ca0fc5f3d6d846e53e.wav</file>
+        <file alias="5ee991de0a8beaf4ca20590330d7ad5106d98831523b3c8e91353cf2244556cd.wav">xiaoxiao/5ee991de0a8beaf4ca20590330d7ad5106d98831523b3c8e91353cf2244556cd.wav</file>
+        <file alias="6f306a79a775923f5223202c017460d72754080b8b74f264ff00f58adf369c6c.wav">xiaoxiao/6f306a79a775923f5223202c017460d72754080b8b74f264ff00f58adf369c6c.wav</file>
+        <file alias="b2955ce71628bf2823bd8f6c1f668beddfc5a3a374caf5fa88bb5edc58785a42.wav">xiaoxiao/b2955ce71628bf2823bd8f6c1f668beddfc5a3a374caf5fa88bb5edc58785a42.wav</file>
+        <file alias="db24f35124e98e6ff85bae0313ad34928b3fb6c2453d4156039ba7b77bdd8183.wav">xiaoxiao/db24f35124e98e6ff85bae0313ad34928b3fb6c2453d4156039ba7b77bdd8183.wav</file>
+        <file alias="b4a8eb29bde46de826f8f4816955ff88a2b9cf64d1b2e71e529c030c33d00922.wav">xiaoxiao/b4a8eb29bde46de826f8f4816955ff88a2b9cf64d1b2e71e529c030c33d00922.wav</file>
+        <file alias="374b5e5ca13d57e8dc7a58bc3b5e3771e31b1829b7be5c5330a0ed0ac89e810e.wav">xiaoxiao/374b5e5ca13d57e8dc7a58bc3b5e3771e31b1829b7be5c5330a0ed0ac89e810e.wav</file>
+        <file alias="b183bb497b9325dfe1f6f4d8e6035c28aff3d048c078ed0c9ef56c34a134cf83.wav">xiaoxiao/b183bb497b9325dfe1f6f4d8e6035c28aff3d048c078ed0c9ef56c34a134cf83.wav</file>
+        <file alias="a8b7a4480407ac8afc27e1bb8a2a1384003aaf3b3b16407d5fade778ec2c8d39.wav">xiaoxiao/a8b7a4480407ac8afc27e1bb8a2a1384003aaf3b3b16407d5fade778ec2c8d39.wav</file>
+        <file alias="038ab6c70146995b16844571072fc9a72bf6a06c1209ea30c0eb16251d307416.wav">xiaoxiao/038ab6c70146995b16844571072fc9a72bf6a06c1209ea30c0eb16251d307416.wav</file>
+        <file alias="88298a3aa496fabd74c16ebd29c16f0484c106d32cd7e5cf5b48feef72afd274.wav">xiaoxiao/88298a3aa496fabd74c16ebd29c16f0484c106d32cd7e5cf5b48feef72afd274.wav</file>
+        <file alias="b09ffbdca926e2955553ae13f21caed466ea59f63b2bf40e4c516575f5fe8650.wav">xiaoxiao/b09ffbdca926e2955553ae13f21caed466ea59f63b2bf40e4c516575f5fe8650.wav</file>
+        <file alias="8e8b57c4ce9e20d6457253f08f562a12fe663bd9c066ca43e9cdfebd1582eacc.wav">xiaoxiao/8e8b57c4ce9e20d6457253f08f562a12fe663bd9c066ca43e9cdfebd1582eacc.wav</file>
+    </qresource>
+</RCC>
