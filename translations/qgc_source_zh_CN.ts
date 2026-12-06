@@ -9191,12 +9191,12 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/comm/LogReplayLink.cc" line="593"/>
       <source>%2m:%3s</source>
-      <translation>%2米：%3s</translation>
+      <translation>%2分%3秒</translation>
     </message>
     <message>
       <location filename="../src/comm/LogReplayLink.cc" line="595"/>
       <source>%1h:%2m:%3s</source>
-      <translation>%1h:%2m:%3s</translation>
+      <translation>%1小时%2分%3秒</translation>
     </message>
   </context>
   <context>
@@ -9618,6 +9618,11 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/ui/MainRootWindow.qml" line="306"/>
       <source>%1 close</source>
       <translation>%1 关闭</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/MainRootWindow.qml" line="211"/>
+      <source>Close %1</source>
+      <translation>关闭 %1</translation>
     </message>
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="307"/>
