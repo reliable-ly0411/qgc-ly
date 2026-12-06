@@ -261,6 +261,166 @@
       "wav_sha256": "ceb2ce1cebd42d8b1d0782d44e1ba7a6f6ea365b318bcaf40db2e516229a67c3",
       "bytes": 148664,
       "duration_seconds": 3.096
+    },
+    {
+      "text": "手动飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "76f790eb19548a750e9730480748a0a5d61666fb5616b8866d190831a1445cb1.wav",
+      "wav_sha256": "a35cf821cb4f45ef641cb813d7623bd0f4c6c20ab3b6ee0df2d77cc5adb3446f",
+      "bytes": 101432,
+      "duration_seconds": 2.112
+    },
+    {
+      "text": "自稳飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "0f083529a0056c47e269ba9581884532910a280a140fd93ddc768f6a5388c5ed.wav",
+      "wav_sha256": "7a934965b363ac2020445242f14f988b876ab2ef07e887da1b50a0bf00852442",
+      "bytes": 96824,
+      "duration_seconds": 2.016
+    },
+    {
+      "text": "高度飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "c8f0f4b3cdaa5b266d7ff7d234d6c86ca2ac8ce9fb7daa663de7568895a3ec2b.wav",
+      "wav_sha256": "a5613d463097394ad4fc3d29cdab7151fc33173c30f1e8bece644bfcfdfb112b",
+      "bytes": 96824,
+      "duration_seconds": 2.016
+    },
+    {
+      "text": "定点飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "70bd9738e118efce89b3ed27c1b1d290b838eadcc97082a54c43debae8620043.wav",
+      "wav_sha256": "1beab7bf2495a2af473917c685c338e02201cc41807abc7651815036c24801fa",
+      "bytes": 96824,
+      "duration_seconds": 2.016
+    },
+    {
+      "text": "等待飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "799710073d461e01c212d60839c819a8de73547f7f44d7e2c8db5efed8b7bcaf.wav",
+      "wav_sha256": "d1dfe6323bea1dafa224325b2fdad95e9e713a8e3af45379e7d55b6394dd7626",
+      "bytes": 99128,
+      "duration_seconds": 2.064
+    },
+    {
+      "text": "任务飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "fd3ee2d05841c1e7114e628945c91af0528bf758391152b70c11e21ec1a8c9ab.wav",
+      "wav_sha256": "e97379cc8e7202cc1dbc6e95022b6f28e89868677986459b1798553b441b9e67",
+      "bytes": 95672,
+      "duration_seconds": 1.992
+    },
+    {
+      "text": "返航飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "c078e78195a2d57689931e6cccd0a61474b1fc46ed8a38e1abad08125f10331c.wav",
+      "wav_sha256": "b212f9234058aa74a7fef12824134f55f7a400b502a9fcdadd10885c7910f524",
+      "bytes": 100280,
+      "duration_seconds": 2.088
+    },
+    {
+      "text": "降落飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "887ff16f91d81a0edc18bf41ccf97e51636fbebaab45848eb8031c9c48f27a25.wav",
+      "wav_sha256": "c45bba072c0afdd6f608c63fded6020b1890193b4ee40c2e1d8861999df76905",
+      "bytes": 97976,
+      "duration_seconds": 2.04
+    },
+    {
+      "text": "起飞飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "6364d3263fd5cd42a7c561f71ff86a087674d0ac3ccd9dd1c5f87f32c9452e0b.wav",
+      "wav_sha256": "837ca6b6367522d25a2f6b8096d60027cbda97534e18afafcbb6c261aa780f4c",
+      "bytes": 97976,
+      "duration_seconds": 2.04
+    },
+    {
+      "text": "外部控制飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "48a198af2fe9e9fd3cb9a3efea2452722c08248af3405b0c897102990e75fce9.wav",
+      "wav_sha256": "4d63d68edc1e64cd77ccec9a1ff9b39f67bfc9c74264f095ce59e502e6203d30",
+      "bytes": 111800,
+      "duration_seconds": 2.328
+    },
+    {
+      "text": "增稳飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "52e15bb51317c71752aaa794b7bbc3790a12c44f70b89b8d696c2e61eaefdc3c.wav",
+      "wav_sha256": "76357b28cfd8c79be8db4bb8c6ff58fb84b955833bdafa5a7ecccb13cf42c0d4",
+      "bytes": 96824,
+      "duration_seconds": 2.016
+    },
+    {
+      "text": "定高飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "c076d458697952e83b0678f317bcef147322912804883b98458cbd4bd7c19c37.wav",
+      "wav_sha256": "d298c397af181cccec77cb93fe54136100af51b0c6e4e8c60524e9f0b5862923",
+      "bytes": 97976,
+      "duration_seconds": 2.04
+    },
+    {
+      "text": "自动飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "633189e88070e6d1191d677767e9987f67764a062565bc5595292b4fe206ab9c.wav",
+      "wav_sha256": "f8682a70b5b49e0efcce978a4a4ebf693c25eedf5d3b483544a67a00c54216e1",
+      "bytes": 96824,
+      "duration_seconds": 2.016
+    },
+    {
+      "text": "引导飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "80e9a3616ec7f9b9ce86051e6f92e94e8cd92f4de2643cf5934d07e601328269.wav",
+      "wav_sha256": "fdbcca47bb11e71f59435f69df152291f908fa3fd90eeba657614ecfcb0a815b",
+      "bytes": 97976,
+      "duration_seconds": 2.04
+    },
+    {
+      "text": "悬停飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "c16b552546060985330708561e88e9f5e9bec6fd8f6db7599f54ff94be1ca41d.wav",
+      "wav_sha256": "ee7293d7468f7e7e881507051a5a8755506713eec34a893a5a62463f950d0c96",
+      "bytes": 101432,
+      "duration_seconds": 2.112
+    },
+    {
+      "text": "着陆飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "bfe1f97bc45ac1d932c1a47eafbe5d6d6abc23333203217f213f493e6b4931a0.wav",
+      "wav_sha256": "320acbe6e30aaf88413b35d8234fbdaf7447a4e99ceb4168ee73089c7ece8f2c",
+      "bytes": 96824,
+      "duration_seconds": 2.016
+    },
+    {
+      "text": "保持位置飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "38f6479d3e76a62700476a0189e5267891b8c7cea377b7dca1ecced742dff0cd.wav",
+      "wav_sha256": "6a8f13cc5fc946ab994d4cafbb7434edf96c385c989e769c5d6239f2244e8519",
+      "bytes": 115256,
+      "duration_seconds": 2.4
+    },
+    {
+      "text": "制动飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "7fc98bce134ebf4f54128cea2dc35e511e19fc58e6a3f8bd82b20af8bb3e8156.wav",
+      "wav_sha256": "df081a5bc21211177cd1d62137ef4061c393f46811ffdea6afec085343a1e45a",
+      "bytes": 96824,
+      "duration_seconds": 2.016
+    },
+    {
+      "text": "智能返航飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "af3728e5329869b01ad8225bdc2d2b81713b32e9be8a147382dce088b35a832f.wav",
+      "wav_sha256": "bad6c618e18e1e28583c3f8b49d45714110d22e5b03f9f4003d7221a77eead7d",
+      "bytes": 115256,
+      "duration_seconds": 2.4
+    },
+    {
+      "text": "盘旋飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.wav",
+      "wav_sha256": "36743d6bb54592f2a671310139f75b0c0de74813793eed920fdec746f723d79a",
+      "bytes": 100280,
+      "duration_seconds": 2.088
     }
   ],
   "failures": []
