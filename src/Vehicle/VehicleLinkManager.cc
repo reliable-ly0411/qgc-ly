@@ -78,7 +78,8 @@ void VehicleLinkManager::_commRegainedOnLink(LinkInterface* link)
     }
     if (primaryLinkChanged && qgcApp()->isEnhancedSimplifiedChinese()) {
         _vehicle->_say(tr("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech()),
-                       QStringLiteral("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech(false)));
+                       QStringLiteral("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech(false)),
+                       _vehicle->_vehicleIdSpeechParts(QStringLiteral("正在将通信切换到新的主链路")));
     }
 
     emit linkStatusesChanged();
@@ -133,7 +134,7 @@ void VehicleLinkManager::_commLostCheck(void)
     if (_updatePrimaryLink()) {
         QString msg = tr("%1Switching communication to secondary link.").arg(_vehicle->_vehicleIdSpeech());
         const QString english = QStringLiteral("%1Switching communication to secondary link.").arg(_vehicle->_vehicleIdSpeech(false));
-        _vehicle->_say(msg, english);
+        _vehicle->_say(msg, english, _vehicle->_vehicleIdSpeechParts(QStringLiteral("正在将通信切换到备用链路。")));
         qgcApp()->showAppMessage(msg);
     }
 
