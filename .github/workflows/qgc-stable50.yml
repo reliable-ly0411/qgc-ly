@@ -98,6 +98,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # The pinned upstream excludes bin/ but retains two Commands links
+          # referring to it. Exclude the links before install/deploy/sign/DMG.
+          python3 - "$GITHUB_WORKSPACE/qgc/src/VideoManager/VideoReceiver/GStreamer/CMakeLists.txt" <<'PYGST'
+          from pathlib import Path
+          import sys
+
+          path = Path(sys.argv[1])
+          source = path.read_text()
+          marker = '                PATTERN "*/bin" EXCLUDE\n'
+          if source.count(marker) != 1 or 'PATTERN "Commands" EXCLUDE' in source:
+              raise SystemExit("Pinned GStreamer install rule changed; refusing an ambiguous patch")
+          path.write_text(source.replace(marker, marker + '                PATTERN "Commands" EXCLUDE\n'))
+          PYGST
+          git -C "$GITHUB_WORKSPACE/qgc" diff --check
+          git -C "$GITHUB_WORKSPACE/qgc" diff -- src/VideoManager/VideoReceiver/GStreamer/CMakeLists.txt
+          echo 'packaging_patch=exclude GStreamer Commands symlinks whose bin directory is not shipped' >> "$RUNNER_TEMP/qgc-out/build-info.txt"
           cd "$RUNNER_TEMP/qgc-build"
           "$QT_ROOT_DIR/bin/qt-cmake" -S "$GITHUB_WORKSPACE/qgc" -B . -G Ninja -DCMAKE_BUILD_TYPE=Release '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64' -DQGC_STABLE_BUILD=ON "-DCPM_libevents_SOURCE=$GITHUB_WORKSPACE/libevents-pin" -DQGC_MACOS_SIGN_WITH_IDENTITY=OFF
           cmake --build . --config Release
