@@ -10407,9 +10407,22 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>MissionCommandDialog</name>
     <message>
+      <location filename="../src/QmlControls/MissionCommandDialog.qml" line="23"/>
+      <source>Select Mission Command</source>
+      <translation>选择任务指令</translation>
+    </message>
+    <message>
       <location filename="../src/QmlControls/MissionCommandDialog.qml" line="32"/>
       <source>Category:</source>
       <translation>类别：</translation>
+    </message>
+  </context>
+  <context>
+    <name>MissionCommandUIInfo</name>
+    <message>
+      <location filename="../src/MissionManager/MissionCommandUIInfo.cc" line="323"/>
+      <source>Advanced</source>
+      <translation>高级</translation>
     </message>
   </context>
   <context>
