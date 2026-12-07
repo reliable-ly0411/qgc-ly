@@ -98,7 +98,8 @@ void VehicleLinkManager::_commRegainedOnLink(LinkInterface *link)
     if (!primarySwitchMessage.isEmpty()) {
         AudioOutput::instance()->sayLocalized(
             primarySwitchMessage.toLower(),
-            QStringLiteral("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech(false)).toLower());
+            QStringLiteral("%1Switching communication to new primary link").arg(_vehicle->_vehicleIdSpeech(false)).toLower(),
+            _vehicle->_vehicleIdSpeechParts(QStringLiteral("正在将通信切换到新的主链路")));
         qgcApp()->showAppMessage(primarySwitchMessage);
     }
 
@@ -156,7 +157,8 @@ void VehicleLinkManager::_commLostCheck()
     if (_updatePrimaryLink()) {
         QString msg = tr("%1Switching communication to secondary link.").arg(_vehicle->_vehicleIdSpeech());
         const QString english = QStringLiteral("%1Switching communication to secondary link.").arg(_vehicle->_vehicleIdSpeech(false));
-        AudioOutput::instance()->sayLocalized(msg.toLower(), english.toLower());
+        AudioOutput::instance()->sayLocalized(msg.toLower(), english.toLower(),
+                                              _vehicle->_vehicleIdSpeechParts(QStringLiteral("正在将通信切换到备用链路。")));
         qgcApp()->showAppMessage(msg);
     }
 

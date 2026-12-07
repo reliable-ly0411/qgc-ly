@@ -1046,6 +1046,7 @@ void Vehicle::_handleBatteryStatus(mavlink_message_t& message)
     }
 
     const char* batteryMessage = nullptr;
+    QString batteryClipSuffix;
 
     switch (batteryStatus.charge_state) {
     case MAV_BATTERY_CHARGE_STATE_OK:
@@ -1055,30 +1056,35 @@ void Vehicle::_handleBatteryStatus(mavlink_message_t& message)
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
             batteryMessage = QT_TR_NOOP("battery %1 level low");
+            batteryClipSuffix = QStringLiteral("电量低");
         }
         break;
     case MAV_BATTERY_CHARGE_STATE_CRITICAL:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
             batteryMessage = QT_TR_NOOP("battery %1 level is critical");
+            batteryClipSuffix = QStringLiteral("电量严重不足");
         }
         break;
     case MAV_BATTERY_CHARGE_STATE_EMERGENCY:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
             batteryMessage = QT_TR_NOOP("battery %1 level emergency");
+            batteryClipSuffix = QStringLiteral("电量告急");
         }
         break;
     case MAV_BATTERY_CHARGE_STATE_FAILED:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
             batteryMessage = QT_TR_NOOP("battery %1 failed");
+            batteryClipSuffix = QStringLiteral("故障");
         }
         break;
     case MAV_BATTERY_CHARGE_STATE_UNHEALTHY:
         if (batteryStatus.charge_state > _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id]) {
             _lowestBatteryChargeStateAnnouncedMap[batteryStatus.id] = batteryStatus.charge_state;
             batteryMessage = QT_TR_NOOP("battery %1 unhealthy");
+            batteryClipSuffix = QStringLiteral("状态异常");
         }
         break;
     }
@@ -1088,18 +1094,16 @@ void Vehicle::_handleBatteryStatus(mavlink_message_t& message)
         const QString batteryIdStr = speakBatteryId ? QString::number(batteryStatus.id) : QString();
         _say(tr("warning"), QStringLiteral("warning"));
 
-        const bool low = batteryStatus.charge_state == MAV_BATTERY_CHARGE_STATE_LOW;
-        const bool critical = batteryStatus.charge_state == MAV_BATTERY_CHARGE_STATE_CRITICAL;
         const QString vehiclePrefix = _vehicleIdSpeech();
         QStringList clipParts;
-        if (qgcApp()->isEnhancedSimplifiedChinese() && (low || critical) && (speakBatteryId || !vehiclePrefix.isEmpty())) {
+        if (qgcApp()->isEnhancedSimplifiedChinese() && (speakBatteryId || !vehiclePrefix.isEmpty())) {
             clipParts = _vehicleIdSpeechParts();
             if (vehiclePrefix.isEmpty() || !clipParts.isEmpty()) {
                 clipParts << QStringLiteral("电池");
                 if (speakBatteryId) {
                     clipParts << AudioOutput::integerSpeechParts(batteryStatus.id);
                 }
-                clipParts << (low ? QStringLiteral("电量低") : QStringLiteral("电量严重不足"));
+                clipParts << batteryClipSuffix;
             }
         }
         const QString announcement = QStringLiteral("%1 %2 ");
