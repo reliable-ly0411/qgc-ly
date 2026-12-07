@@ -1,0 +1,213 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "format": "24000 Hz mono S16LE raw PCM",
+  "source": "PCM tails for numbered mode announcements, extracted from the existing complete Xiaoxiao mode WAVs",
+  "trimming": {
+    "activity_absolute_pcm_threshold": 80,
+    "before_samples": 600,
+    "after_samples": 720
+  },
+  "items": [
+    {
+      "text": "手动飞行模式",
+      "file": "76f790eb19548a750e9730480748a0a5d61666fb5616b8866d190831a1445cb1.pcm",
+      "bytes": 67838,
+      "pcm_sha256": "ca02b57196f59942e82ccf65da924be5a9e2b40ac91d95600aa52392e511edee",
+      "source_wav": "76f790eb19548a750e9730480748a0a5d61666fb5616b8866d190831a1445cb1.wav",
+      "source_wav_sha256": "a35cf821cb4f45ef641cb813d7623bd0f4c6c20ab3b6ee0df2d77cc5adb3446f",
+      "trimmed_head_frames": 3663,
+      "trimmed_tail_frames": 13106
+    },
+    {
+      "text": "自稳飞行模式",
+      "file": "0f083529a0056c47e269ba9581884532910a280a140fd93ddc768f6a5388c5ed.pcm",
+      "bytes": 64274,
+      "pcm_sha256": "990ba3fac57a582b35691af95ad312df36d17894c904e89336c9c70d0f1624ee",
+      "source_wav": "0f083529a0056c47e269ba9581884532910a280a140fd93ddc768f6a5388c5ed.wav",
+      "source_wav_sha256": "7a934965b363ac2020445242f14f988b876ab2ef07e887da1b50a0bf00852442",
+      "trimmed_head_frames": 3439,
+      "trimmed_tail_frames": 12808
+    },
+    {
+      "text": "高度飞行模式",
+      "file": "c8f0f4b3cdaa5b266d7ff7d234d6c86ca2ac8ce9fb7daa663de7568895a3ec2b.pcm",
+      "bytes": 63484,
+      "pcm_sha256": "37b6ae38350cb14f24d63a12df43d047018c2f42f1d0c3373c563a07dc12e9dd",
+      "source_wav": "c8f0f4b3cdaa5b266d7ff7d234d6c86ca2ac8ce9fb7daa663de7568895a3ec2b.wav",
+      "source_wav_sha256": "a5613d463097394ad4fc3d29cdab7151fc33173c30f1e8bece644bfcfdfb112b",
+      "trimmed_head_frames": 3862,
+      "trimmed_tail_frames": 12780
+    },
+    {
+      "text": "定点飞行模式",
+      "file": "70bd9738e118efce89b3ed27c1b1d290b838eadcc97082a54c43debae8620043.pcm",
+      "bytes": 64026,
+      "pcm_sha256": "1bb94fe1886d301f61ff77a7a773cbb55f97476de13f3dc5255edee411eafbb7",
+      "source_wav": "70bd9738e118efce89b3ed27c1b1d290b838eadcc97082a54c43debae8620043.wav",
+      "source_wav_sha256": "1beab7bf2495a2af473917c685c338e02201cc41807abc7651815036c24801fa",
+      "trimmed_head_frames": 3814,
+      "trimmed_tail_frames": 12557
+    },
+    {
+      "text": "等待飞行模式",
+      "file": "799710073d461e01c212d60839c819a8de73547f7f44d7e2c8db5efed8b7bcaf.pcm",
+      "bytes": 65084,
+      "pcm_sha256": "a0c99090b88718cf28458d4bb0e69617be7fa1ac7a121904748f07831b390981",
+      "source_wav": "799710073d461e01c212d60839c819a8de73547f7f44d7e2c8db5efed8b7bcaf.wav",
+      "source_wav_sha256": "d1dfe6323bea1dafa224325b2fdad95e9e713a8e3af45379e7d55b6394dd7626",
+      "trimmed_head_frames": 3884,
+      "trimmed_tail_frames": 13110
+    },
+    {
+      "text": "任务飞行模式",
+      "file": "fd3ee2d05841c1e7114e628945c91af0528bf758391152b70c11e21ec1a8c9ab.pcm",
+      "bytes": 62410,
+      "pcm_sha256": "fc9f867f76a0e3b34805bc3e67af415204dd9d483046caf7c54bd2f4dcc2d6c3",
+      "source_wav": "fd3ee2d05841c1e7114e628945c91af0528bf758391152b70c11e21ec1a8c9ab.wav",
+      "source_wav_sha256": "e97379cc8e7202cc1dbc6e95022b6f28e89868677986459b1798553b441b9e67",
+      "trimmed_head_frames": 3579,
+      "trimmed_tail_frames": 13024
+    },
+    {
+      "text": "返航飞行模式",
+      "file": "c078e78195a2d57689931e6cccd0a61474b1fc46ed8a38e1abad08125f10331c.pcm",
+      "bytes": 67458,
+      "pcm_sha256": "c446e128390cb2ed47b52f51a25d23b3a71baa87bbcb2c0426e99d6ce5c0a22f",
+      "source_wav": "c078e78195a2d57689931e6cccd0a61474b1fc46ed8a38e1abad08125f10331c.wav",
+      "source_wav_sha256": "b212f9234058aa74a7fef12824134f55f7a400b502a9fcdadd10885c7910f524",
+      "trimmed_head_frames": 3604,
+      "trimmed_tail_frames": 12779
+    },
+    {
+      "text": "降落飞行模式",
+      "file": "887ff16f91d81a0edc18bf41ccf97e51636fbebaab45848eb8031c9c48f27a25.pcm",
+      "bytes": 65304,
+      "pcm_sha256": "8261065ac09085706129b279412b172ea5fa72d9b9e3340adf123a6ffc63ef69",
+      "source_wav": "887ff16f91d81a0edc18bf41ccf97e51636fbebaab45848eb8031c9c48f27a25.wav",
+      "source_wav_sha256": "c45bba072c0afdd6f608c63fded6020b1890193b4ee40c2e1d8861999df76905",
+      "trimmed_head_frames": 3567,
+      "trimmed_tail_frames": 12741
+    },
+    {
+      "text": "起飞飞行模式",
+      "file": "6364d3263fd5cd42a7c561f71ff86a087674d0ac3ccd9dd1c5f87f32c9452e0b.pcm",
+      "bytes": 65920,
+      "pcm_sha256": "8736708a7009804a88f2769ddaa9d3be13040fa9fbc2a1ab189336670df84fd5",
+      "source_wav": "6364d3263fd5cd42a7c561f71ff86a087674d0ac3ccd9dd1c5f87f32c9452e0b.wav",
+      "source_wav_sha256": "837ca6b6367522d25a2f6b8096d60027cbda97534e18afafcbb6c261aa780f4c",
+      "trimmed_head_frames": 3256,
+      "trimmed_tail_frames": 12744
+    },
+    {
+      "text": "外部控制飞行模式",
+      "file": "48a198af2fe9e9fd3cb9a3efea2452722c08248af3405b0c897102990e75fce9.pcm",
+      "bytes": 79036,
+      "pcm_sha256": "1d8e339e341670aa4a25aa9a71d9952f8e93bd5092b8f606a15692a2e73c56b5",
+      "source_wav": "48a198af2fe9e9fd3cb9a3efea2452722c08248af3405b0c897102990e75fce9.wav",
+      "source_wav_sha256": "4d63d68edc1e64cd77ccec9a1ff9b39f67bfc9c74264f095ce59e502e6203d30",
+      "trimmed_head_frames": 3819,
+      "trimmed_tail_frames": 12535
+    },
+    {
+      "text": "增稳飞行模式",
+      "file": "52e15bb51317c71752aaa794b7bbc3790a12c44f70b89b8d696c2e61eaefdc3c.pcm",
+      "bytes": 64174,
+      "pcm_sha256": "9edf99a0822fde09090427a621846d98ffa8b05ea2fc7b7a3c16a57cd22539c0",
+      "source_wav": "52e15bb51317c71752aaa794b7bbc3790a12c44f70b89b8d696c2e61eaefdc3c.wav",
+      "source_wav_sha256": "76357b28cfd8c79be8db4bb8c6ff58fb84b955833bdafa5a7ecccb13cf42c0d4",
+      "trimmed_head_frames": 3532,
+      "trimmed_tail_frames": 12765
+    },
+    {
+      "text": "定高飞行模式",
+      "file": "c076d458697952e83b0678f317bcef147322912804883b98458cbd4bd7c19c37.pcm",
+      "bytes": 64918,
+      "pcm_sha256": "6185dd5c29f20fcb7bb088e9773fbfddeb2830ab17b5b079a328da13f9709873",
+      "source_wav": "c076d458697952e83b0678f317bcef147322912804883b98458cbd4bd7c19c37.wav",
+      "source_wav_sha256": "d298c397af181cccec77cb93fe54136100af51b0c6e4e8c60524e9f0b5862923",
+      "trimmed_head_frames": 3875,
+      "trimmed_tail_frames": 12626
+    },
+    {
+      "text": "自动飞行模式",
+      "file": "633189e88070e6d1191d677767e9987f67764a062565bc5595292b4fe206ab9c.pcm",
+      "bytes": 64430,
+      "pcm_sha256": "7d1864abb34cacd54f978d422980f96494917777920507752bb91d53da27dee6",
+      "source_wav": "633189e88070e6d1191d677767e9987f67764a062565bc5595292b4fe206ab9c.wav",
+      "source_wav_sha256": "f8682a70b5b49e0efcce978a4a4ebf693c25eedf5d3b483544a67a00c54216e1",
+      "trimmed_head_frames": 3412,
+      "trimmed_tail_frames": 12757
+    },
+    {
+      "text": "引导飞行模式",
+      "file": "80e9a3616ec7f9b9ce86051e6f92e94e8cd92f4de2643cf5934d07e601328269.pcm",
+      "bytes": 64242,
+      "pcm_sha256": "8d974f42c5de28e70a7b3f9c85c05776516caff408cc42513795ccdc35df4930",
+      "source_wav": "80e9a3616ec7f9b9ce86051e6f92e94e8cd92f4de2643cf5934d07e601328269.wav",
+      "source_wav_sha256": "fdbcca47bb11e71f59435f69df152291f908fa3fd90eeba657614ecfcb0a815b",
+      "trimmed_head_frames": 3766,
+      "trimmed_tail_frames": 13073
+    },
+    {
+      "text": "悬停飞行模式",
+      "file": "c16b552546060985330708561e88e9f5e9bec6fd8f6db7599f54ff94be1ca41d.pcm",
+      "bytes": 68702,
+      "pcm_sha256": "5e0538462c48d0040b3e57340844f8e5c11a6dd819f07e6f350b8529a3b66bab",
+      "source_wav": "c16b552546060985330708561e88e9f5e9bec6fd8f6db7599f54ff94be1ca41d.wav",
+      "source_wav_sha256": "ee7293d7468f7e7e881507051a5a8755506713eec34a893a5a62463f950d0c96",
+      "trimmed_head_frames": 3631,
+      "trimmed_tail_frames": 12706
+    },
+    {
+      "text": "着陆飞行模式",
+      "file": "bfe1f97bc45ac1d932c1a47eafbe5d6d6abc23333203217f213f493e6b4931a0.pcm",
+      "bytes": 64102,
+      "pcm_sha256": "44947de4f6a1395bd49adb97c17e731f124a5aebed5b0f7da3f840b26b99b451",
+      "source_wav": "bfe1f97bc45ac1d932c1a47eafbe5d6d6abc23333203217f213f493e6b4931a0.wav",
+      "source_wav_sha256": "320acbe6e30aaf88413b35d8234fbdaf7447a4e99ceb4168ee73089c7ece8f2c",
+      "trimmed_head_frames": 3896,
+      "trimmed_tail_frames": 12437
+    },
+    {
+      "text": "保持位置飞行模式",
+      "file": "38f6479d3e76a62700476a0189e5267891b8c7cea377b7dca1ecced742dff0cd.pcm",
+      "bytes": 81378,
+      "pcm_sha256": "ddcd5ae8194ea001e7eaa79b3c837c12f9d63dac1efb7e0030df6340b31b543d",
+      "source_wav": "38f6479d3e76a62700476a0189e5267891b8c7cea377b7dca1ecced742dff0cd.wav",
+      "source_wav_sha256": "6a8f13cc5fc946ab994d4cafbb7434edf96c385c989e769c5d6239f2244e8519",
+      "trimmed_head_frames": 3903,
+      "trimmed_tail_frames": 13008
+    },
+    {
+      "text": "制动飞行模式",
+      "file": "7fc98bce134ebf4f54128cea2dc35e511e19fc58e6a3f8bd82b20af8bb3e8156.pcm",
+      "bytes": 63392,
+      "pcm_sha256": "6f07c20f7f13bda2cb4e5647457ac59a815e1e7f633c955bfa070b2f7b3ad6b3",
+      "source_wav": "7fc98bce134ebf4f54128cea2dc35e511e19fc58e6a3f8bd82b20af8bb3e8156.wav",
+      "source_wav_sha256": "df081a5bc21211177cd1d62137ef4061c393f46811ffdea6afec085343a1e45a",
+      "trimmed_head_frames": 3886,
+      "trimmed_tail_frames": 12802
+    },
+    {
+      "text": "智能返航飞行模式",
+      "file": "af3728e5329869b01ad8225bdc2d2b81713b32e9be8a147382dce088b35a832f.pcm",
+      "bytes": 82242,
+      "pcm_sha256": "a9aa253adc8e4866da262ab9ae88b89b254da4a37e30d0fe41058c582ea5b2ab",
+      "source_wav": "af3728e5329869b01ad8225bdc2d2b81713b32e9be8a147382dce088b35a832f.wav",
+      "source_wav_sha256": "bad6c618e18e1e28583c3f8b49d45714110d22e5b03f9f4003d7221a77eead7d",
+      "trimmed_head_frames": 3904,
+      "trimmed_tail_frames": 12575
+    },
+    {
+      "text": "盘旋飞行模式",
+      "file": "c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.pcm",
+      "bytes": 66474,
+      "pcm_sha256": "1d2444a7d826889b6d59b84eee819978f49df0bf4fa76d8f24eb16ebf2204896",
+      "source_wav": "c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.wav",
+      "source_wav_sha256": "36743d6bb54592f2a671310139f75b0c0de74813793eed920fdec746f723d79a",
+      "trimmed_head_frames": 3859,
+      "trimmed_tail_frames": 13016
+    }
+  ],
+  "total_bytes": 1348888
+}
