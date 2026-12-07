@@ -2871,15 +2871,17 @@ ModeAnnouncement flightModeAnnouncement(const Vehicle& vehicle, uint32_t customM
 
 void Vehicle::_handleFlightModeChanged(const QString& flightMode)
 {
-    const bool singleVehicle = _toolbox->multiVehicleManager()->vehicles()->count() == 1;
+    const auto vehicleCount = _toolbox->multiVehicleManager()->vehicles()->count();
     ModeAnnouncement announcement;
-    if (qgcApp()->isEnhancedSimplifiedChinese() && singleVehicle && (_base_mode & MAV_MODE_FLAG_CUSTOM_MODE_ENABLED)) {
+    if (qgcApp()->isEnhancedSimplifiedChinese() && vehicleCount > 0 && (_base_mode & MAV_MODE_FLAG_CUSTOM_MODE_ENABLED)) {
         announcement = flightModeAnnouncement(*this, _custom_mode, flightMode);
     }
     if (announcement.localized.isEmpty()) {
         _say(tr("%1 %2 flight mode").arg(_vehicleIdSpeech()).arg(flightMode));
     } else {
-        _say(announcement.localized, QStringLiteral(" %1 flight mode").arg(announcement.englishModeName));
+        _say(_vehicleIdSpeech() + announcement.localized,
+             QStringLiteral("%1 %2 flight mode").arg(_vehicleIdSpeech(false), announcement.englishModeName),
+             _vehicleIdSpeechParts(announcement.localized));
     }
     emit guidedModeChanged(_firmwarePlugin->isGuidedMode(this));
 }
