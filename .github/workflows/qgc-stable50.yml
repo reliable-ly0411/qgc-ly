@@ -2,10 +2,10 @@ name: QGC Stable 5.0 package candidates
 
 on:
   push:
-    branches: [ci/qgc-stable50-macos-20261207]
+    branches: [ci/qgc-stable50-macos-diagnostics]
     paths: ['.github/workflows/qgc-stable50.yml']
 concurrency:
-  group: qgc-stable50-macos-20261207
+  group: qgc-stable50-macos-diagnostics
   cancel-in-progress: false
 permissions:
   contents: read
@@ -102,40 +102,90 @@ jobs:
           "$QT_ROOT_DIR/bin/qt-cmake" -S "$GITHUB_WORKSPACE/qgc" -B . -G Ninja -DCMAKE_BUILD_TYPE=Release '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64' -DQGC_STABLE_BUILD=ON "-DCPM_libevents_SOURCE=$GITHUB_WORKSPACE/libevents-pin" -DQGC_MACOS_SIGN_WITH_IDENTITY=OFF
           cmake --build . --config Release
           cmake --install . --config Release
-          hdiutil verify QGroundControl.dmg
-          mount="$(mktemp -d)"
-          trap 'hdiutil detach "$mount" >/dev/null 2>&1 || true; rmdir "$mount" || true' EXIT
-          hdiutil attach -readonly -nobrowse -mountpoint "$mount" QGroundControl.dmg
-          echo 'Mounted image root:'
-          ls -la "$mount"
-          app="$(python3 - "$mount" <<'PY'
-          import plistlib, sys
+          app="$PWD/staging/QGroundControl.app"
+          diag="$RUNNER_TEMP/qgc-macos-verification"
+          mkdir -p "$diag"
+          canon() {
+            python3 -c 'import sys; from pathlib import Path; print(Path(sys.argv[1]).resolve(strict=True))' "$1"
+          }
+          app="$(canon "$app")"
+          validate_signature() {
+            local phase="$1" bundle="$2"
+            echo "::group::Verify $phase app signature"
+            printf 'bundle=%s\n' "$bundle"
+            if /usr/bin/codesign --verify --all-architectures --deep --strict --verbose=4 "$bundle" 2>&1 | tee "$diag/$phase.log"; then
+              echo '::endgroup::'
+            else
+              local rc=$?
+              printf 'codesign failed with status %s\n' "$rc"
+              /usr/bin/codesign --display --verbose=4 "$bundle" 2>&1 | tee -a "$diag/$phase.log" || true
+              python3 - "$bundle" <<'PYLINKS' | tee -a "$diag/$phase.log" || true
+          import os
+          import sys
           from pathlib import Path
-          root = Path(sys.argv[1])
-          dirs = [p for p in root.iterdir() if p.is_dir() and not p.is_symlink()]
-          bundles = [p for p in dirs if p.suffix == ".app"]
-          bundles += [p for d in dirs if d.suffix != ".app" and not d.name.startswith(".")
-                      for p in d.glob("*.app") if p.is_dir() and not p.is_symlink()]
-          if len(bundles) != 1:
-              raise SystemExit(f"Expected one mounted app bundle; found {bundles}")
-          app = bundles[0]
-          with (app / "Contents/Info.plist").open("rb") as f:
-              name = plistlib.load(f).get("CFBundleExecutable")
-          if name != "QGroundControl" or not (app / "Contents/MacOS" / name).is_file():
-              raise SystemExit(f"Unexpected bundle executable: {name!r}")
-          print(app)
-          PY
-          )"
-          exe="$app/Contents/MacOS/QGroundControl"
-          cmp "$exe" "$PWD/staging/QGroundControl.app/Contents/MacOS/QGroundControl"
+          root = Path(sys.argv[1]).resolve(strict=True)
+          for directory, directories, files in os.walk(root, followlinks=False):
+              for name in directories + files:
+                  path = Path(directory) / name
+                  if path.is_symlink():
+                      try:
+                          target = path.resolve(strict=True)
+                          if not target.is_relative_to(root):
+                              print(f"External link: {path.relative_to(root)} -> {os.readlink(path)}")
+                      except (OSError, RuntimeError):
+                          print(f"Unresolved link: {path.relative_to(root)} -> {os.readlink(path)}")
+          PYLINKS
+              echo '::endgroup::'
+              return "$rc"
+            fi
+          }
+
+          # Check both locations even when the staged app fails. This makes the
+          # same run distinguish original signing from changes during packaging.
+          staged_rc=0
+          validate_signature staged "$app" || staged_rc=$?
+          hdiutil verify QGroundControl.dmg 2>&1 | tee "$diag/image.log"
+          mount="$(canon "$(mktemp -d "$RUNNER_TEMP/qgc-mount.XXXXXXXX")")"
+          trap 'hdiutil detach "$mount" >/dev/null 2>&1 || true; rmdir "$mount" || true' EXIT
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" QGroundControl.dmg 2>&1 | tee -a "$diag/image.log"
+          ls -la "$mount" | tee -a "$diag/image.log"
+          mounted="$(canon "$mount/QGroundControl.app")"
+          exe="$mounted/Contents/MacOS/QGroundControl"
+          cmp "$exe" "$app/Contents/MacOS/QGroundControl"
           archs="$(lipo -archs "$exe")"
+          printf 'Architectures: %s\n' "$archs" | tee -a "$diag/image.log"
           [[ " $archs " == *' arm64 '* ]]
           [[ " $archs " == *' x86_64 '* || " $archs " == *' x86_64h '* ]]
-          codesign --verify --deep --strict "$app"
-          "$exe" --simple-boot-test
+          mounted_rc=0
+          validate_signature mounted "$mounted" || mounted_rc=$?
+          if (( staged_rc || mounted_rc )); then
+            printf 'Strict signature validation failed: staged=%s mounted=%s\n' "$staged_rc" "$mounted_rc" | tee -a "$diag/image.log"
+            exit 1
+          fi
+
+          # Simulate the normal install from the DMG rather than launching
+          # the application on a read-only disk image.
+          installed="$RUNNER_TEMP/qgc-smoke/QGroundControl.app"
+          mkdir -p "$(dirname "$installed")"
+          /usr/bin/ditto "$mounted" "$installed"
+          installed="$(canon "$installed")"
+          validate_signature installed "$installed"
+          python3 - "$installed/Contents/MacOS/QGroundControl" <<'PYBOOT' 2>&1 | tee "$diag/startup.log"
+          import subprocess
+          import sys
+          subprocess.run([sys.argv[1], "--simple-boot-test"], check=True, timeout=90)
+          PYBOOT
           out="$RUNNER_TEMP/qgc-out"
           cp QGroundControl.dmg "$out/QGroundControl-Stable_V5.0-b21fa4fa-macOS-universal-adhoc.dmg"
-          echo 'smoke=DMG verified and mounted; x86_64/arm64 present; ad-hoc signature and simple boot passed; not notarized' >> "$out/build-info.txt"
+          echo 'smoke=DMG verified; x86_64/arm64 present; strict staged, mounted and copied app ad-hoc signature checks passed; copied app simple boot passed; not notarized' >> "$out/build-info.txt"
+      - name: Retain macOS verification logs on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qgc-stable50-macos-diagnostic-logs-only
+          path: ${{ runner.temp }}/qgc-macos-verification/
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Generate checksums
         shell: bash
         run: |
