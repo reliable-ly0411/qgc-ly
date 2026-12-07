@@ -12,6 +12,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QPointer>
 #include <QSoundEffect>
 #include <QStandardPaths>
 #include <QStringList>
@@ -30,12 +31,6 @@ public:
         : QObject(parent)
         , _finished(std::move(finished))
     {
-        connect(&_effect, &QSoundEffect::statusChanged, this, [this] { _startWhenReady(); }, Qt::QueuedConnection);
-        connect(&_effect, &QSoundEffect::playingChanged, this, [this] {
-            if (_state == State::Playing && !_effect.isPlaying()) {
-                _complete(true);
-            }
-        }, Qt::QueuedConnection);
     }
 
     static QUrl clipFor(const QString &text)
@@ -145,9 +140,30 @@ public:
     void play(const QUrl &source, std::unique_ptr<QTemporaryFile> composedClip)
     {
         _discardComposedClip();
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+        // Qt 5 PulseAudio can leave a new source corked if its asynchronous flush
+        // finishes after play(). Use a fresh effect when switching sources.
+        if (_effect && _effect->source() != source) {
+            _effect.reset();
+        }
+#endif
+        if (!_effect) {
+            _effect = std::make_unique<QSoundEffect>();
+            const QPointer<QSoundEffect> effect(_effect.get());
+            connect(_effect.get(), &QSoundEffect::statusChanged, this, [this, effect] {
+                if (effect) {
+                    _startWhenReady();
+                }
+            }, Qt::QueuedConnection);
+            connect(_effect.get(), &QSoundEffect::playingChanged, this, [this, effect] {
+                if (effect && _state == State::Playing && !effect->isPlaying()) {
+                    _complete(true);
+                }
+            }, Qt::QueuedConnection);
+        }
         _composedClip = std::move(composedClip);
         _state = State::Loading;
-        _effect.setSource(source);
+        _effect->setSource(source);
         // A repeated file can already be loaded, so a status change is not guaranteed.
         QMetaObject::invokeMethod(this, [this] { _startWhenReady(); }, Qt::QueuedConnection);
     }
@@ -166,7 +182,9 @@ public:
     void stop()
     {
         _state = State::Idle;
-        _effect.stop();
+        if (_effect) {
+            _effect->stop();
+        }
         _discardComposedClip();
     }
 
@@ -209,7 +227,7 @@ private:
     void _discardComposedClip()
     {
         if (_composedClip) {
-            _effect.setSource(QUrl());
+            _effect->setSource(QUrl());
             _composedClip.reset();
         }
     }
@@ -219,13 +237,13 @@ private:
         if (_state != State::Loading) {
             return;
         }
-        if (_effect.status() == QSoundEffect::Ready) {
+        if (_effect->status() == QSoundEffect::Ready) {
             _state = State::Playing;
-            _effect.play();
-            if (!_effect.isPlaying()) {
+            _effect->play();
+            if (!_effect->isPlaying()) {
                 _complete(false);
             }
-        } else if (_effect.status() == QSoundEffect::Error) {
+        } else if (_effect->status() == QSoundEffect::Error) {
             _complete(false);
         }
     }
@@ -239,7 +257,7 @@ private:
 
     // Destroy the effect before removing a file it may still be reading.
     std::unique_ptr<QTemporaryFile> _composedClip;
-    QSoundEffect _effect;
+    std::unique_ptr<QSoundEffect> _effect;
     std::function<void(bool)> _finished;
     State _state = State::Idle;
 };
