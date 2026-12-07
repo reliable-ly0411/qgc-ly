@@ -13153,6 +13153,10 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
     </message>
     <message>
       <location filename="../src/PlanView/PlanToolBarIndicators.qml" line="161"/>
+      <source>Dist prev WP:</source>
+      <translation>距上一航点：</translation>
+    </message>
+    <message>
       <location filename="../src/PlanView/PlanToolBarIndicators.qml" line="197"/>
       <source>Distance:</source>
       <translation>距离：</translation>
