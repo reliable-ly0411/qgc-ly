@@ -56,7 +56,7 @@ cmake --build "$build_dir" --config Release --target QGroundControl_prepare_apk_
 (
     cd "$build_dir"
     "$androiddeployqt" --input "$settings" --output "$stage" --release --aux-mode
-    cp -a -- "$package_sources/." "$stage/"
+    cp -R -- "$package_sources/." "$stage/"
     "$androiddeployqt" --input "$settings" --output "$stage" --release --no-build --aux-mode
 )
 
@@ -67,7 +67,7 @@ work_dir="$(mktemp -d "$stage/.folderlistmodel.XXXXXX")"
 trap 'rm -f -- "$work_dir/override.so" "$work_dir/stripped.so"; rmdir -- "$work_dir"' EXIT
 
 # Replace the staging file atomically without writing through a link into Qt.
-install -m 755 -- "$patched_library" "$work_dir/override.so"
+cp -- "$patched_library" "$work_dir/override.so"
 mv -T -- "$work_dir/override.so" "$staged_libs/$module"
 cmp -- "$patched_library" "$staged_libs/$module"
 
