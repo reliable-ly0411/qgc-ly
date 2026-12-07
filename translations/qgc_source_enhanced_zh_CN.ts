@@ -5867,6 +5867,14 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>FileDialog</name>
+    <message>
+      <source>Filter</source>
+      <extracomment>Label for the file type selector in the Qt Quick file dialog.</extracomment>
+      <translation>文件类型</translation>
+    </message>
+  </context>
+  <context>
     <name>FirmwareImage</name>
     <message>
       <location filename="../src/Vehicle/VehicleSetup/FirmwareImage.cc" line="130"/>
