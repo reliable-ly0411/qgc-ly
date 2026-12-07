@@ -10397,6 +10397,14 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>MissionCommandUIInfo</name>
+    <message>
+      <location filename="../src/MissionManager/MissionCommandUIInfo.cc" line="291"/>
+      <source>Advanced</source>
+      <translation>高级</translation>
+    </message>
+  </context>
+  <context>
     <name>MissionCommandTree</name>
     <message>
       <location filename="../src/MissionManager/MissionCommandTree.h" line="93"/>
