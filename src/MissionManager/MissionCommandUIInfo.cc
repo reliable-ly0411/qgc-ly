@@ -288,7 +288,7 @@ bool MissionCommandUIInfo::loadJsonInfo(const QJsonObject& jsonObject, bool requ
     if (requireFullObject) {
         // Since this is the base of the hierarchy it must contain valid defaults for all values.
         if (!_infoAvailable(_categoryJsonKey)) {
-            _setInfoValue(_categoryJsonKey, _advancedCategory);
+            _setInfoValue(_categoryJsonKey, tr("Advanced"));
         }
         if (!_infoAvailable(_friendlyNameJsonKey)) {
             _setInfoValue(_friendlyNameJsonKey, _infoValue(_rawNameJsonKey));
