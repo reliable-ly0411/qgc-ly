@@ -1,20 +1,12 @@
 name: QGC Stable 5.0 package candidates
 
 on:
-  workflow_dispatch:
-    inputs:
-      platform:
-        description: Select exactly one platform; none does not build
-        type: choice
-        required: true
-        default: 'none'
-        options:
-          - 'none'
-          - 'windows-x64'
-          - 'linux-x86_64'
-          - 'macos-universal-adhoc'
-          - 'android-arm-test-signed'
-
+  push:
+    branches: [ci/qgc-stable-missing-20261207]
+    paths: ['.github/workflows/qgc-stable50.yml']
+concurrency:
+  group: qgc-stable50-missing-20261207
+  cancel-in-progress: false
 permissions:
   contents: read
 
@@ -26,14 +18,22 @@ env:
 
 jobs:
   package:
-    if: inputs.platform != 'none'
     name: Stable 5.0 / ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 135
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
-        include: ${{ fromJSON(inputs.platform == 'windows-x64' && '[{"platform":"windows-x64","runner":"windows-2022","host":"windows","qtarch":"win64_msvc2022_64"}]' || inputs.platform == 'linux-x86_64' && '[{"platform":"linux-x86_64","runner":"ubuntu-22.04","host":"linux","qtarch":"linux_gcc_64"}]' || inputs.platform == 'macos-universal-adhoc' && '[{"platform":"macos-universal-adhoc","runner":"macos-15","host":"mac","qtarch":"clang_64"}]' || inputs.platform == 'android-arm-test-signed' && '[{"platform":"android-arm-test-signed","runner":"ubuntu-24.04","host":"linux","qtarch":"linux_gcc_64"}]' || '[{"platform":"windows-x64","runner":"windows-2022","host":"windows","qtarch":"win64_msvc2022_64"}]') }}
+        include:
+          - platform: macos-universal-adhoc
+            runner: macos-15
+            host: mac
+            qtarch: clang_64
+          - platform: android-arm-test-signed
+            runner: ubuntu-24.04
+            host: linux
+            qtarch: linux_gcc_64
     steps:
       - name: Reserve runner space for Android
         if: matrix.platform == 'android-arm-test-signed'

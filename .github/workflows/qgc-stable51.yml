@@ -1,20 +1,11 @@
 name: QGC Stable V5.1 packages (artifact only)
 on:
-  workflow_dispatch:
-    inputs:
-      platform:
-        description: Select exactly one platform; none does not build
-        type: choice
-        required: true
-        default: 'none'
-        options:
-          - 'none'
-          - 'windows-amd64'
-          - 'windows-arm64'
-          - 'linux-x86_64'
-          - 'linux-aarch64'
-          - 'macos-universal'
-          - 'android-dual-abi'
+  push:
+    branches: [ci/qgc-stable-missing-20261207]
+    paths: ['.github/workflows/qgc-stable51.yml']
+concurrency:
+  group: qgc-stable51-missing-20261207
+  cancel-in-progress: false
 permissions:
   contents: read
 env:
@@ -26,13 +17,18 @@ env:
 jobs:
   package:
     name: V5.1 ${{ matrix.id }}
-    if: inputs.platform != 'none'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
-        include: ${{ fromJSON(inputs.platform == 'windows-amd64' && '[{"id":"windows-amd64","runner":"windows-2022","host":"windows","arch":"win64_msvc2022_64","msvc":"x64","upstream_name":"QGroundControl-installer-AMD64.exe","suffix":"windows-amd64.exe"}]' || inputs.platform == 'windows-arm64' && '[{"id":"windows-arm64","runner":"windows-11-arm","host":"windows_arm64","arch":"win64_msvc2022_arm64","msvc":"arm64","upstream_name":"QGroundControl-installer-ARM64.exe","suffix":"windows-arm64.exe"}]' || inputs.platform == 'linux-x86_64' && '[{"id":"linux-x86_64","runner":"ubuntu-24.04","host":"linux","arch":"linux_gcc_64","upstream_name":"QGroundControl-x86_64.AppImage","suffix":"linux-x86_64.AppImage"}]' || inputs.platform == 'linux-aarch64' && '[{"id":"linux-aarch64","runner":"ubuntu-24.04-arm","host":"linux_arm64","arch":"linux_gcc_arm64","upstream_name":"QGroundControl-aarch64.AppImage","suffix":"linux-aarch64.AppImage"}]' || inputs.platform == 'macos-universal' && '[{"id":"macos-universal","runner":"macos-15","host":"mac","arch":"clang_64","upstream_name":"QGroundControl.dmg","suffix":"macos-universal-not-notarized.dmg"}]' || inputs.platform == 'android-dual-abi' && '[{"id":"android-dual-abi","runner":"ubuntu-24.04","host":"linux","arch":"linux_gcc_64","suffix":"android-arm64-armv7-test-signed.apk"}]' || '[{"id":"windows-amd64","runner":"windows-2022","host":"windows","arch":"win64_msvc2022_64","msvc":"x64","upstream_name":"QGroundControl-installer-AMD64.exe","suffix":"windows-amd64.exe"}]') }}
+        include:
+          - id: android-dual-abi
+            runner: ubuntu-24.04
+            host: linux
+            arch: linux_gcc_64
+            suffix: android-arm64-armv7-test-signed.apk
     defaults:
       run:
         shell: bash
