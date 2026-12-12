@@ -437,6 +437,22 @@
       "wav_sha256": "3c5afbf17febd6d26287117833cce7761d7dc851e17152a6e221692e92d31ac3",
       "bytes": 110648,
       "duration_seconds": 2.304
+    },
+    {
+      "text": "地面站通信丢失保护已触发",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "d7a918d77dffc1cc576f8b242aa48f0221353bf6c70fc25493e030f7b98af7f3.wav",
+      "wav_sha256": "377cb9c809312495f8e7f1d30981149255d7fd0986f7f7d1092bbd76ec5d524c",
+      "bytes": 154424,
+      "duration_seconds": 3.216
+    },
+    {
+      "text": "地面站通信丢失保护已解除",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "4ae308ed3e5adda89a0341042b94b3d2ab42ca059578b3ba7dee07f0fbf6d7ea.wav",
+      "wav_sha256": "caf3419bf1e5bf20400292ab28dd7b69c706a9b05f31d034fa249674c96557c4",
+      "bytes": 161336,
+      "duration_seconds": 3.36
     }
   ],
   "failures": []
