@@ -237,7 +237,7 @@ Rectangle {
                                         selectExisting: true
                                         selectFolder:   false
                                         onAcceptedForLoad: customActions.jsonFile.rawValue = file
-                                        nameFilters: ["JSON files (*.json)"]
+                                        nameFilters: [qsTr("JSON files (*.json)")]
                                     }
                                 }
                                 // The file loader on Android doesn't work, so we hard code the path to the

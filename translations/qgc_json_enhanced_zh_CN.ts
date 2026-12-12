@@ -1198,6 +1198,101 @@
   <context>
     <name>MavCmdInfoCommon.json</name>
     <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Control a gripper mechanism.</source>
+      <translation>控制机械夹爪。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Gripper Mechanism</source>
+      <translation>机械夹爪</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Primary,first gimbal,second gimbal</source>
+      <translation>主云台,第一云台,第二云台</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Gimbal</source>
+      <translation>云台</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Follow yaw, Lock yaw</source>
+      <translation>偏航跟随,偏航锁定</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Follow yaw</source>
+      <translation>偏航跟随</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Yaw rate</source>
+      <translation>偏航角速度</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Pitch rate</source>
+      <translation>俯仰角速度</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Pitch</source>
+      <translation>俯仰</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Control the gimbal during the mission</source>
+      <translation>在任务中控制云台</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Gimbal Manager PitchYaw</source>
+      <translation>云台俯仰与偏航控制</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Actuator 4</source>
+      <translation>执行器 4</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Actuator 3</source>
+      <translation>执行器 3</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Actuator 2</source>
+      <translation>执行器 2</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Actuator 1</source>
+      <translation>执行器 1</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Set actuator to specified output value (range [-1, 1]).</source>
+      <translation>将执行器设为指定输出值（范围为 [-1, 1]）。</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Set actuator</source>
+      <translation>设置执行器</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Clockwise,Shortest,Counter-Clockwise</source>
+      <translation>顺时针,最短路径,逆时针</translation>
+    </message>
+    <message>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Delay until the specified time is reached.</source>
+      <translation>延迟至指定时间。</translation>
+    </message>
+    <message>
       <extracomment>.mavCmdInfo[HomeRaw].friendlyName, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Home Position</source>
