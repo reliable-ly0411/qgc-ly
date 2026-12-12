@@ -13137,6 +13137,11 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
   <context>
     <name>PlanToolBarIndicators</name>
     <message>
+      <location filename="../src/PlanView/PlanToolBarIndicators.qml" line="61"/>
+      <source> deg</source>
+      <translation>°</translation>
+    </message>
+    <message>
       <location filename="../src/PlanView/PlanToolBarIndicators.qml" line="138"/>
       <source>Selected Waypoint</source>
       <translation>选定的航点</translation>
