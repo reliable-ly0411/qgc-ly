@@ -1707,6 +1707,19 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         { unavailable,             APMPlaneMode::QLOITER,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Loiter") } },
         { unavailable,             APMPlaneMode::QLAND,         { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Land") } },
         { unavailable,             APMPlaneMode::QRTL,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane RTL") } },
+        { unavailable,             APMPlaneMode::CIRCLE,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Circle") } },
+        { unavailable,             APMPlaneMode::TRAINING,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Training") } },
+        { unavailable,             APMPlaneMode::ACRO,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Acro") } },
+        { unavailable,             APMPlaneMode::CRUISE,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Cruise") } },
+        { unavailable,             APMPlaneMode::AUTOTUNE,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Autotune") } },
+        { unavailable,             APMPlaneMode::AVOID_ADSB,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Avoid ADSB") } },
+        { unavailable,             APMPlaneMode::INITIALIZING,  { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Initializing") } },
+        { unavailable,             APMPlaneMode::QSTABILIZE,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Stabilize") } },
+        { unavailable,             APMPlaneMode::QAUTOTUNE,     { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane AutoTune") } },
+        { unavailable,             APMPlaneMode::QACRO,         { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Acro") } },
+        { unavailable,             APMPlaneMode::THERMAL,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Thermal") } },
+        { unavailable,             APMPlaneMode::LOITER2QLAND,  { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Loiter to QLand") } },
+        { unavailable,             APMPlaneMode::AUTOLAND,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Autoland") } },
     };
 
     for (const auto& entry : labels) {
