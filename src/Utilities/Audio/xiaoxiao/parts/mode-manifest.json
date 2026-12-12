@@ -227,6 +227,46 @@
       "source_wav_sha256": "3c5afbf17febd6d26287117833cce7761d7dc851e17152a6e221692e92d31ac3",
       "trimmed_head_frames": 3907,
       "trimmed_tail_frames": 12899
+    },
+    {
+      "text": "垂直起降悬停飞行模式",
+      "file": "d06e71da2cf460b4397ddbab1a6939528037829785477703a0a95665806b851b.pcm",
+      "bytes": 103012,
+      "pcm_sha256": "5a6a3783047656fea141a69399072416026dea94926ad2154f2b3d664028ee5f",
+      "source_wav": "d06e71da2cf460b4397ddbab1a6939528037829785477703a0a95665806b851b.wav",
+      "source_wav_sha256": "88deca2b1eebc337a0943e1a5e937eb5fd590a75a5100d1c027e508304f6b093",
+      "trimmed_head_frames": 3876,
+      "trimmed_tail_frames": 13162
+    },
+    {
+      "text": "垂直起降定点飞行模式",
+      "file": "22ad18994736557e7f4ffb74828346a893b283473f3439859d645376901ba919.pcm",
+      "bytes": 103032,
+      "pcm_sha256": "b8c65477f8933f6a7cce2f2912237cfccb25c5291a5be469d1702d9d00dbb324",
+      "source_wav": "22ad18994736557e7f4ffb74828346a893b283473f3439859d645376901ba919.wav",
+      "source_wav_sha256": "d24aff6edc6753bec3f7391788a888d40339127fcd938df0c706d83316193e27",
+      "trimmed_head_frames": 3864,
+      "trimmed_tail_frames": 13164
+    },
+    {
+      "text": "垂直起降着陆飞行模式",
+      "file": "1774ab21664d9af0134461da0b8ebec8885266771241cdf8a17a69a376d6486c.pcm",
+      "bytes": 103544,
+      "pcm_sha256": "ab71154a57406187fabb28d2604788cd26f4b66f1dcb2ba365c4cb2677b0772d",
+      "source_wav": "1774ab21664d9af0134461da0b8ebec8885266771241cdf8a17a69a376d6486c.wav",
+      "source_wav_sha256": "10f24fc7116acd8f8bbf5f9d29ca195d24a037d953b33202c9bf115873825c98",
+      "trimmed_head_frames": 3908,
+      "trimmed_tail_frames": 13440
+    },
+    {
+      "text": "垂直起降返航飞行模式",
+      "file": "9744b0ee88c634ccc56ad15417b26cc997eac0d0b5137e154089b1f78cdfd22e.pcm",
+      "bytes": 104296,
+      "pcm_sha256": "121aa76c9d17e59a86b8ebbeaf1de1f730b68a20954c6dfa94728f39e357b3b3",
+      "source_wav": "9744b0ee88c634ccc56ad15417b26cc997eac0d0b5137e154089b1f78cdfd22e.wav",
+      "source_wav_sha256": "5ad5806d9d5d6e61dd4c031989fbfd333713f310a1082777e748e35c907de44a",
+      "trimmed_head_frames": 3936,
+      "trimmed_tail_frames": 13036
     }
   ],
   "total_bytes": 1348888
