@@ -421,6 +421,22 @@
       "wav_sha256": "36743d6bb54592f2a671310139f75b0c0de74813793eed920fdec746f723d79a",
       "bytes": 100280,
       "duration_seconds": 2.088
+    },
+    {
+      "text": "电传 A 飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "a79f2cb761bfff9abe1f78ffe4f9d3a6cd4df43e7c14aaf9a1d186fe67ff17a4.wav",
+      "wav_sha256": "f364ddbaa7a65d265aad061d552db66c2de3a9b64d420e6040f3dd9747c0be8a",
+      "bytes": 111800,
+      "duration_seconds": 2.328
+    },
+    {
+      "text": "电传 B 飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "13ebd601e28268983ea2a4973fe68b00810d8201c84c4ea3871032eef7385625.wav",
+      "wav_sha256": "3c5afbf17febd6d26287117833cce7761d7dc851e17152a6e221692e92d31ac3",
+      "bytes": 110648,
+      "duration_seconds": 2.304
     }
   ],
   "failures": []
