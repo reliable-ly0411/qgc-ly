@@ -191,7 +191,9 @@ Rectangle {
                     visible:                _multipleFirmware && _allowFWVehicleTypeSelection
                 }
                 QGCLabel {
-                    text:       _controllerVehicle.firmwareTypeString
+                    text:       _controllerVehicle.firmwareTypeString === "Generic"
+                                ? qsTranslate("Firmware Class", "Generic")
+                                : _controllerVehicle.firmwareTypeString
                     visible:    _multipleFirmware && !_allowFWVehicleTypeSelection
                 }
 

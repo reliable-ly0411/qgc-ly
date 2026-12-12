@@ -835,6 +835,62 @@
       <source>Autoland</source>
       <translation>自动着陆</translation>
     </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1729"/>
+      <source>Learning</source>
+      <translation>学习</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1730"/>
+      <source>Steering</source>
+      <translation>转向</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1731"/>
+      <source>Hold</source>
+      <translation>保持</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1732"/>
+      <source>Loiter</source>
+      <comment>ArduRover</comment>
+      <translation>定点</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1733"/>
+      <source>Follow</source>
+      <translation>跟随</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1734"/>
+      <source>Simple</source>
+      <translation>简易</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1735"/>
+      <source>Dock</source>
+      <translation>靠泊</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1736"/>
+      <source>Depth Hold</source>
+      <translation>定深</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1737"/>
+      <source>Surface</source>
+      <translation>上浮</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1738"/>
+      <source>Motor Detection</source>
+      <translation>电机检测</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1739"/>
+      <source>Surftrak</source>
+      <translation>海底跟踪</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>
@@ -5962,8 +6018,9 @@ Click Ok to start the auto-tuning process.
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="131"/>
+      <location filename="../src/QmlControls/MissionSettingsEditor.qml" line="195"/>
       <source>Generic</source>
-      <translation type="unfinished">Generic</translation>
+      <translation>通用</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="133"/>
@@ -17188,6 +17245,10 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
   <context>
     <name>StructureScanMapVisual</name>
     <message>
+      <source>Entry / Exit %1</source>
+      <translation>入口／出口 %1</translation>
+    </message>
+    <message>
       <location filename="../src/QmlControls/StructureScanMapVisual.qml" line="78"/>
       <source>Entry</source>
       <translation>入口</translation>
@@ -17706,6 +17767,10 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
   </context>
   <context>
     <name>TerrainStatus</name>
+    <message>
+      <source>Alternate Landing</source>
+      <translation>备降</translation>
+    </message>
     <message>
       <location filename="../src/QmlControls/TerrainStatus.qml" line="45"/>
       <source>Height AMSL (%1)</source>
