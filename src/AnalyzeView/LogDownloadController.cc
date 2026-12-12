@@ -412,12 +412,12 @@ bool LogDownloadController::_prepareLogDownload()
         do {
             numDups += 1;
             const QString filename = filename_spl[0] + '_' + QString::number(numDups) + '.' + filename_spl[1];
-            _downloadData->file.setFileName(filename);
+            _downloadData->file.setFileName(_downloadPath + filename);
         } while ( _downloadData->file.exists());
     }
 
     bool result = false;
-    if (!_downloadData->file.open(QIODevice::WriteOnly)) {
+    if (!_downloadData->file.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
         qCWarning(LogDownloadControllerLog) << "Failed to create log file:" <<  _downloadData->filename;
     } else if (!_downloadData->file.resize(entry->size())) {
         qCWarning(LogDownloadControllerLog) << "Failed to allocate space for log file:" <<  _downloadData->filename;
@@ -429,11 +429,11 @@ bool LogDownloadController::_prepareLogDownload()
     }
 
     if (!result) {
-        if (_downloadData->file.exists()) {
+        if (_downloadData->file.isOpen()) {
             (void) _downloadData->file.remove();
         }
 
-        _downloadData->entry->setStatus(QStringLiteral("Error"));
+        _downloadData->entry->setStatus(tr("Error"));
         _downloadData.reset();
     }
 
@@ -469,7 +469,7 @@ void LogDownloadController::cancel()
     _receivedAllEntries();
 
     if (_downloadData) {
-        _downloadData->entry->setStatus(QStringLiteral("Canceled"));
+        _downloadData->entry->setStatus(tr("Canceled"));
         if (_downloadData->file.exists()) {
             (void) _downloadData->file.remove();
         }

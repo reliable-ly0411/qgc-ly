@@ -17,7 +17,8 @@
 #include "MultiVehicleManager.h"
 #include "MAVLinkProtocol.h"
 
-#include <QtCore/QDir>
+#include <QtCore/QFile>
+#include <QtCore/QTemporaryDir>
 #include <QtTest/QTest>
 
 void LogDownloadTest::_downloadTest()
@@ -44,7 +45,15 @@ void LogDownloadTest::_downloadTest()
     QVERIFY(model);
     model->value<QGCLogEntry*>(0)->setSelected(true);
 
-    const QString downloadTo = QDir::currentPath();
+    QTemporaryDir destination;
+    QVERIFY(destination.isValid());
+    const QString downloadTo = destination.path();
+    const QString baseName = QStringLiteral("log_0_UnknownDate");
+    QFile original(destination.filePath(baseName + QStringLiteral(".ulg")));
+    QVERIFY(original.open(QIODevice::WriteOnly | QIODevice::NewOnly));
+    QCOMPARE(original.write("keep"), qint64(4));
+    original.close();
+
     controller->download(downloadTo);
     QVERIFY(multiSpyLogDownloadController->waitForSignal("downloadingLogsChanged", 10000));
     multiSpyLogDownloadController->clearAllSignals();
@@ -54,8 +63,9 @@ void LogDownloadTest::_downloadTest()
     }
     multiSpyLogDownloadController->clearAllSignals();
 
-    const QString downloadFile = QDir(downloadTo).filePath("log_0_UnknownDate.ulg");
+    const QString downloadFile = destination.filePath(baseName + QStringLiteral("_1.ulg"));
     QVERIFY(UnitTest::fileCompare(downloadFile, _mockLink->logDownloadFile()));
 
-    (void) QFile::remove(downloadFile);
+    QVERIFY(original.open(QIODevice::ReadOnly));
+    QCOMPARE(original.readAll(), QByteArray("keep"));
 }
