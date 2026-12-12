@@ -56,8 +56,12 @@ cmake --build "$build_dir" --config Release --target QGroundControl_prepare_apk_
 (
     cd "$build_dir"
     "$androiddeployqt" --input "$settings" --output "$stage" --release --aux-mode
+    # Only the first pass scans Qt dependencies. The --no-build pass
+    # renders the app manifest but reduces qt_libs to the C++ runtime.
+    deployed_libs=$(<"$stage/res/values/libs.xml")
     cp -R -- "$package_sources/." "$stage/"
     "$androiddeployqt" --input "$settings" --output "$stage" --release --no-build --aux-mode
+    printf '%s\n' "$deployed_libs" > "$stage/res/values/libs.xml"
 )
 
 staged_libs="$stage/libs/arm64-v8a"
