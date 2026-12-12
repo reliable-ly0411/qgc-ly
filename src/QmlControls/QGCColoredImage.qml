@@ -17,7 +17,7 @@ Item {
     property alias paintedWidth:        image.paintedWidth
     property alias progress:            image.progress
     property alias smooth:              image.smooth
-    property alias mipmap:              image.mipmap
+    property bool  mipmap:              true
     property alias source:              image.source
     property alias sourceSize:          image.sourceSize
     property alias status:              image.status
@@ -29,7 +29,7 @@ Item {
     Image {
         id:                 image
         smooth:             true
-        mipmap:             true
+        mipmap:             parent.mipmap && Qt.platform.os !== "android"
         antialiasing:       true
         visible:            false
         fillMode:           Image.PreserveAspectFit

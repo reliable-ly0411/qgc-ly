@@ -904,7 +904,7 @@ Item {
                             source:             object.imageResource
                             sourceSize.width:   width
                             fillMode:           Image.PreserveAspectFit
-                            mipmap:             true
+                            mipmap:             Qt.platform.os !== "android"
                         }
 
                         QGCLabel {

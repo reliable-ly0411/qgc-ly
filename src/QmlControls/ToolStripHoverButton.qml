@@ -72,7 +72,7 @@ Button {
                 height:                     contentLayoutItem.height * imageScale
                 width:                      contentLayoutItem.width  * imageScale
                 smooth:                     true
-                mipmap:                     true
+                mipmap:                     Qt.platform.os !== "android"
                 fillMode:                   Image.PreserveAspectFit
                 antialiasing:               true
                 sourceSize.height:          height

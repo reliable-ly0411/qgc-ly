@@ -4880,6 +4880,16 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>CameraCalcCamera</name>
     <message>
+      <location filename="../src/PlanView/CameraCalcCamera.qml" line="81"/>
+      <source>Landscape</source>
+      <translation>横向</translation>
+    </message>
+    <message>
+      <location filename="../src/PlanView/CameraCalcCamera.qml" line="88"/>
+      <source>Portrait</source>
+      <translation>纵向</translation>
+    </message>
+    <message>
       <location filename="../src/PlanView/CameraCalcCamera.qml" line="108"/>
       <source>Width</source>
       <translation>宽</translation>
@@ -4935,6 +4945,16 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>CameraComponent</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/CameraComponent.qml" line="266"/>
+      <source>Low (0V)</source>
+      <translation>低电平（0 V）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/CameraComponent.qml" line="275"/>
+      <source>High (3.3V)</source>
+      <translation>高电平（3.3 V）</translation>
+    </message>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/CameraComponent.qml" line="88"/>
       <location filename="../src/AutoPilotPlugins/PX4/CameraComponent.qml" line="88"/>
@@ -5014,6 +5034,16 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>CameraComponentSummary</name>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/CameraComponentSummary.qml" line="55"/>
+      <source>Low (0V)</source>
+      <translation>低电平（0 V）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/CameraComponentSummary.qml" line="55"/>
+      <source>High (3.3V)</source>
+      <translation>高电平（3.3 V）</translation>
+    </message>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/CameraComponentSummary.qml" line="25"/>
       <location filename="../src/AutoPilotPlugins/PX4/CameraComponentSummary.qml" line="25"/>
@@ -7481,6 +7511,26 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>GeneralSettings</name>
     <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="240"/>
+      <source>JSON files (*.json)</source>
+      <translation>JSON 文件 (*.json)</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="248"/>
+      <source>Reload</source>
+      <translation>重新加载</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="235"/>
+      <source>Choose the Custom Action Definitions file</source>
+      <translation>选择自定义动作定义文件</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="218"/>
+      <source>Custom Action Definitions</source>
+      <translation>自定义动作定义</translation>
+    </message>
+    <message>
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="407"/>
       <source>Units</source>
       <translation>单位</translation>
@@ -8969,6 +9019,11 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>JoystickConfigButtons</name>
     <message>
+      <location filename="../src/VehicleSetup/JoystickConfigButtons.qml" line="274"/>
+      <source>QGC functions do not support shift actions</source>
+      <translation>QGC 不支持组合键</translation>
+    </message>
+    <message>
       <location filename="../src/VehicleSetup/JoystickConfigButtons.qml" line="45"/>
       <source> Multiple buttons that have the same action must be pressed simultaneously to invoke the action.</source>
       <translation>如果多个按钮绑定了同一个操作，必须同时按下这些按钮才能触发该操作。</translation>
@@ -8986,12 +9041,12 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/VehicleSetup/JoystickConfigButtons.qml" line="128"/>
       <source>Function: </source>
-      <translation>函数</translation>
+      <translation>功能： </translation>
     </message>
     <message>
       <location filename="../src/VehicleSetup/JoystickConfigButtons.qml" line="132"/>
       <source>Shift Function: </source>
-      <translation>换挡功能： </translation>
+      <translation>组合键功能： </translation>
     </message>
     <message>
       <location filename="../src/VehicleSetup/JoystickConfigButtons.qml" line="185"/>
@@ -10751,6 +10806,16 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>MissionItemEditor</name>
     <message>
+      <location filename="../src/PlanView/MissionItemEditor.qml" line="268"/>
+      <source>Incomplete: Item not fully specified.</source>
+      <translation>未完成：任务项信息不完整。</translation>
+    </message>
+    <message>
+      <location filename="../src/PlanView/MissionItemEditor.qml" line="267"/>
+      <source>Incomplete: Waiting on terrain data.</source>
+      <translation>未完成：正在等待地形数据。</translation>
+    </message>
+    <message>
       <location filename="../src/PlanView/MissionItemEditor.qml" line="101"/>
       <source>?</source>
       <extracomment>Indicator in Plan view to show mission item is not ready for save/send</extracomment>
@@ -11250,6 +11315,16 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>OfflineMap</name>
+    <message>
+      <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="217"/>
+      <source>Tile Sets (*.qgctiledb)</source>
+      <translation>瓦片集 (*.qgctiledb)</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="635"/>
+      <source>Show zoom previews</source>
+      <translation>显示各缩放级别的预览</translation>
+    </message>
     <message>
       <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="241"/>
       <source>Error Message</source>
@@ -13080,6 +13155,11 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
   </context>
   <context>
     <name>PhotoVideoControl</name>
+    <message>
+      <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="318"/>
+      <source>Camera Tracking</source>
+      <translation>相机跟踪</translation>
+    </message>
     <message>
       <location filename="../src/FlightMap/Widgets/PhotoVideoControl.qml" line="239"/>
       <source>Video Grab</source>
@@ -16971,7 +17051,7 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="69"/>
       <source>Use the Polygon Tools to create the polygon which outlines the structure.</source>
-      <translation>使用多边形工具创建轮廓结构的多边形。</translation>
+      <translation>使用多边形工具勾勒建筑物轮廓。</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="100"/>
@@ -16986,7 +17066,7 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="113"/>
       <source>Note: Polygon respresents structure surface not vehicle flight path.</source>
-      <translation>注意：多边形用于构造航测面，而不是飞机的飞行路径。</translation>
+      <translation>注意：多边形表示建筑物表面，并非飞行路径。</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="121"/>
@@ -17002,7 +17082,7 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="131"/>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="222"/>
       <source>Layer Height</source>
-      <translation>图层高度</translation>
+      <translation>扫描层间距</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="132"/>
@@ -17063,12 +17143,12 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="225"/>
       <source>Top Layer Alt</source>
-      <translation>顶部图层高度</translation>
+      <translation>顶层扫描高度</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="228"/>
       <source>Bottom Layer Alt</source>
-      <translation>底图层高度</translation>
+      <translation>底层扫描高度</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="231"/>
@@ -17084,6 +17164,19 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="235"/>
       <source>secs</source>
       <translation>秒</translation>
+    </message>
+  </context>
+  <context>
+    <name>StructureScanMapVisual</name>
+    <message>
+      <location filename="../src/PlanView/StructureScanMapVisual.qml" line="77"/>
+      <source>Entry</source>
+      <translation>入口</translation>
+    </message>
+    <message>
+      <location filename="../src/PlanView/StructureScanMapVisual.qml" line="97"/>
+      <source>Exit</source>
+      <translation>出口</translation>
     </message>
   </context>
   <context>
