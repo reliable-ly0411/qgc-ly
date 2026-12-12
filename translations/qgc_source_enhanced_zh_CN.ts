@@ -581,6 +581,26 @@
       <source>FBW B</source>
       <translation>电传 B</translation>
     </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2332"/>
+      <source>QuadPlane Hover</source>
+      <translation>垂直起降悬停</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2333"/>
+      <source>QuadPlane Loiter</source>
+      <translation>垂直起降定点</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2334"/>
+      <source>QuadPlane Land</source>
+      <translation>垂直起降着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2335"/>
+      <source>QuadPlane RTL</source>
+      <translation>垂直起降返航</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>
@@ -7060,6 +7080,22 @@ Click Ok to start the auto-tuning process.
       <translation>电传 B 飞行模式</translation>
     </message>
     <message>
+      <source>QuadPlane Hover flight mode</source>
+      <translation>垂直起降悬停飞行模式</translation>
+    </message>
+    <message>
+      <source>QuadPlane Loiter flight mode</source>
+      <translation>垂直起降定点飞行模式</translation>
+    </message>
+    <message>
+      <source>QuadPlane Land flight mode</source>
+      <translation>垂直起降着陆飞行模式</translation>
+    </message>
+    <message>
+      <source>QuadPlane RTL flight mode</source>
+      <translation>垂直起降返航飞行模式</translation>
+    </message>
+    <message>
       <source>Manual flight mode</source>
       <translation>手动飞行模式</translation>
     </message>
@@ -7510,6 +7546,16 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="177"/>
       <source>Show simple camera controls (DIGICAM_CONTROL)</source>
       <translation>显示简易相机控制（DIGICAM_CONTROL）</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="185"/>
+      <source>Update home position based on device location. This will affect return to home</source>
+      <translation>根据本机位置更新返航点（将影响飞行器返航）</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="192"/>
+      <source>Enable Custom Actions</source>
+      <translation>启用自定义操作</translation>
     </message>
     <message>
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="188"/>
@@ -10225,12 +10271,12 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/ui/preferences/MavlinkSettings.qml" line="219"/>
       <source>All Streams Controlled By Vehicle Settings</source>
-      <translation>所有控制流由飞机设置控制</translation>
+      <translation>所有遥测数据流的频率均由飞行器设置决定</translation>
     </message>
     <message>
       <location filename="../src/ui/preferences/MavlinkSettings.qml" line="228"/>
       <source>Raw Sensors</source>
-      <translation>原生传感器</translation>
+      <translation>原始传感器数据</translation>
     </message>
     <message>
       <location filename="../src/ui/preferences/MavlinkSettings.qml" line="235"/>
