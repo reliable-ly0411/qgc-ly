@@ -542,9 +542,13 @@ Rectangle {
                         QGCButton {
                             Layout.fillWidth:   true
                             text:               qsTr("Reset")
-                            onClicked:          resetPrompt.open()
+                            onClicked: {
+                                resetPrompt.targetCamera = _camera
+                                resetPrompt.open()
+                            }
                             MessageDialog {
                                 id:                 resetPrompt
+                                property var targetCamera: null
                                 title:              qsTr("Reset Camera to Factory Settings")
                                 text:               qsTr("Confirm resetting all settings?")
                                 buttons:            MessageDialog.Yes | MessageDialog.No
@@ -552,7 +556,9 @@ Rectangle {
                                 onButtonClicked: function (button, role) {
                                     switch (button) {
                                     case MessageDialog.Yes:
-                                        _camera.resetSettings()
+                                        if (targetCamera && targetCamera === _camera) {
+                                            targetCamera.resetSettings()
+                                        }
                                         resetPrompt.close()
                                         break;
                                     case MessageDialog.No:
@@ -567,9 +573,13 @@ Rectangle {
                             Layout.fillWidth:   true
                             text:               qsTr("Format")
                             visible:            _cameraStorageSupported
-                            onClicked:          formatPrompt.open()
+                            onClicked: {
+                                formatPrompt.targetCamera = _camera
+                                formatPrompt.open()
+                            }
                             MessageDialog {
                                 id:                 formatPrompt
+                                property var targetCamera: null
                                 title:              qsTr("Format Camera Storage")
                                 text:               qsTr("Confirm erasing all files?")
                                 buttons:            MessageDialog.Yes | MessageDialog.No
@@ -577,7 +587,9 @@ Rectangle {
                                 onButtonClicked: function (button, role) {
                                     switch (button) {
                                     case MessageDialog.Yes:
-                                        _camera.formatCard()
+                                        if (targetCamera && targetCamera === _camera) {
+                                            targetCamera.formatCard()
+                                        }
                                         formatPrompt.close()
                                         break;
                                     case MessageDialog.No:
