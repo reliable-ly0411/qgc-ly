@@ -912,6 +912,16 @@ Rectangle {
                                     id:                     nmeaPortCombo
                                     Layout.preferredWidth:  _comboFieldWidth
 
+                                    property bool _hasSerialPlaceholder: false
+                                    displayLabels: {
+                                        var labels = [qsTranslate("NmeaPortLabels", "Disabled"),
+                                                      qsTranslate("NmeaPortLabels", "UDP Port")]
+                                        if (_hasSerialPlaceholder) {
+                                            labels.push(qsTranslate("NmeaPortLabels", "Serial <none available>"))
+                                        }
+                                        return labels
+                                    }
+
                                     model:  ListModel {
                                     }
 
@@ -927,11 +937,12 @@ Rectangle {
                                         for (var i in QGroundControl.linkManager.serialPorts) {
                                             nmeaPortCombo.model.append({text:QGroundControl.linkManager.serialPorts[i]})
                                         }
-                                        var index = nmeaPortCombo.find(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString);
-                                        nmeaPortCombo.currentIndex = index;
                                         if (QGroundControl.linkManager.serialPorts.length === 0) {
                                             nmeaPortCombo.model.append({text: "Serial <none available>"})
+                                            nmeaPortCombo._hasSerialPlaceholder = true
                                         }
+                                        var index = nmeaPortCombo.find(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString);
+                                        nmeaPortCombo.currentIndex = index;
                                     }
                                 }
 
