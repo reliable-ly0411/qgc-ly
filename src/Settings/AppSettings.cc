@@ -14,6 +14,7 @@
 
 #ifdef __android__
 #include "AndroidInterface.h"
+#include <QtAndroidExtras/QtAndroidExtras>
 #endif
 
 #include <QQmlEngine>
@@ -116,6 +117,18 @@ DECLARE_SETTINGGROUP(App, "")
         #endif
         if (rootDirPath.isEmpty()) {
             rootDirPath = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
+#ifdef __android__
+            // Keep a usable legacy location. On scoped storage the shared
+            // root can exist while our application directory cannot be created.
+            const QString legacyDir = QDir(rootDirPath).filePath(appName);
+            if (rootDirPath.isEmpty() || !QDir().mkpath(legacyDir) || !QFileInfo(legacyDir).isWritable()) {
+                const auto external = QtAndroid::androidContext().callObjectMethod(
+                    "getExternalFilesDir", "(Ljava/lang/String;)Ljava/io/File;", static_cast<jstring>(nullptr));
+                rootDirPath = external.isValid()
+                    ? external.callObjectMethod("getAbsolutePath", "()Ljava/lang/String;").toString()
+                    : QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+            }
+#endif
         }
         savePathFact->setRawValue(QDir(rootDirPath).filePath(appName));
     #endif
