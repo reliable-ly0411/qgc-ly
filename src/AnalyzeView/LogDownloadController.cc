@@ -622,11 +622,11 @@ LogDownloadController::_prepareLogDownload()
         QStringList filename_spl = _downloadData->filename.split('.');
         do {
             num_dups +=1;
-            _downloadData->file.setFileName(filename_spl[0] + '_' + QString::number(num_dups) + '.' + filename_spl[1]);
+            _downloadData->file.setFileName(_downloadPath + filename_spl[0] + '_' + QString::number(num_dups) + '.' + filename_spl[1]);
         } while( _downloadData->file.exists());
     }
     //-- Create file
-    if (!_downloadData->file.open(QIODevice::WriteOnly)) {
+    if (!_downloadData->file.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
         qWarning() << "Failed to create log file:" <<  _downloadData->filename;
     } else {
         //-- Preallocate file
@@ -640,7 +640,7 @@ LogDownloadController::_prepareLogDownload()
         }
     }
     if(!result) {
-        if (_downloadData->file.exists()) {
+        if (_downloadData->file.isOpen()) {
             _downloadData->file.remove();
         }
         _downloadData->entry->setStatus(tr("Error"));

@@ -11,7 +11,8 @@
 #include "LogDownloadController.h"
 #include "MockLink.h"
 
-#include <QDir>
+#include <QFile>
+#include <QTemporaryDir>
 
 LogDownloadTest::LogDownloadTest(void)
 {
@@ -46,7 +47,15 @@ void LogDownloadTest::downloadTest(void)
     qDebug() << model->count();
     (*model)[0]->setSelected(true);
 
-    QString downloadTo = QDir::currentPath();
+    QTemporaryDir destination;
+    QVERIFY(destination.isValid());
+    const QString downloadTo = destination.path();
+    const QString baseName = QStringLiteral("log_0_") + LogDownloadController::tr("UnknownDate");
+    QFile original(destination.filePath(baseName + QStringLiteral(".ulg")));
+    QVERIFY(original.open(QIODevice::WriteOnly | QIODevice::NewOnly));
+    QCOMPARE(original.write("keep"), qint64(4));
+    original.close();
+
     qDebug() << "download to:" << downloadTo;
     controller->downloadToDirectory(downloadTo);
     QVERIFY(_multiSpyLogDownloadController->waitForSignalByIndex(downloadingLogsChangedSignalIndex, 10000));
@@ -57,10 +66,11 @@ void LogDownloadTest::downloadTest(void)
     }
     _multiSpyLogDownloadController->clearAllSignals();
 
-    QString downloadFile = QDir(downloadTo).filePath("log_0_UnknownDate.ulg");
+    QString downloadFile = destination.filePath(baseName + QStringLiteral("_1.ulg"));
     QVERIFY(UnitTest::fileCompare(downloadFile, _mockLink->logDownloadFile()));
 
-    QFile::remove(downloadFile);
+    QVERIFY(original.open(QIODevice::ReadOnly));
+    QCOMPARE(original.readAll(), QByteArray("keep"));
 
     delete controller;
 }
