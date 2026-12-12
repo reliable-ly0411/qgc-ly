@@ -770,6 +770,71 @@
       <source>QuadPlane RTL</source>
       <translation>垂直起降返航</translation>
     </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1710"/>
+      <source>Circle</source>
+      <translation>绕圈</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1711"/>
+      <source>Training</source>
+      <translation>训练</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1712"/>
+      <source>Acro</source>
+      <translation>特技</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1713"/>
+      <source>Cruise</source>
+      <translation>巡航</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1714"/>
+      <source>Autotune</source>
+      <translation>自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1715"/>
+      <source>Avoid ADSB</source>
+      <translation>ADS-B 避让</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1716"/>
+      <source>Initializing</source>
+      <translation>初始化中</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1717"/>
+      <source>QuadPlane Stabilize</source>
+      <translation>垂直起降增稳</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1718"/>
+      <source>QuadPlane AutoTune</source>
+      <translation>垂直起降自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1719"/>
+      <source>QuadPlane Acro</source>
+      <translation>垂直起降特技</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1720"/>
+      <source>Thermal</source>
+      <translation>热气流盘升</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1721"/>
+      <source>Loiter to QLand</source>
+      <translation>盘旋转垂直着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1722"/>
+      <source>Autoland</source>
+      <translation>自动着陆</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>

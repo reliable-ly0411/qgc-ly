@@ -33,7 +33,7 @@ QGCLabel {
     }
 
     // Leave room for the vehicle ID and instruments in the compact card.
-    Layout.maximumWidth: ScreenTools.defaultFontPixelWidth * 11
+    Layout.maximumWidth: ScreenTools.defaultFontPixelWidth * 18
     horizontalAlignment: Text.AlignHCenter
     wrapMode: Text.Wrap
     minimumPointSize: ScreenTools.defaultFontPointSize
