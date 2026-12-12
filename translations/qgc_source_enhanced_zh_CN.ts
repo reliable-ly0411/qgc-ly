@@ -656,6 +656,47 @@
       <source>Thermal</source>
       <translation>热气流盘升</translation>
     </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2359"/>
+      <source>Steering</source>
+      <translation>转向</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2360"/>
+      <source>Hold</source>
+      <translation>保持</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2361"/>
+      <source>Loiter</source>
+      <comment>ArduRover</comment>
+      <translation>定点</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2362"/>
+      <source>Follow</source>
+      <translation>跟随</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2363"/>
+      <source>Simple</source>
+      <translation>简易</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2364"/>
+      <source>Depth Hold</source>
+      <translation>定深</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2365"/>
+      <source>Surface</source>
+      <translation>上浮</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2366"/>
+      <source>Motor Detection</source>
+      <translation>电机检测</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>
@@ -17168,6 +17209,10 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
   </context>
   <context>
     <name>StructureScanMapVisual</name>
+    <message>
+      <source>Entry / Exit %1</source>
+      <translation>入口／出口 %1</translation>
+    </message>
     <message>
       <location filename="../src/PlanView/StructureScanMapVisual.qml" line="77"/>
       <source>Entry</source>

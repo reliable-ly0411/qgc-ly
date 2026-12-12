@@ -21,6 +21,8 @@
 #include "FirmwarePlugin.h"
 #include "APM/ArduCopterFirmwarePlugin.h"
 #include "APM/ArduPlaneFirmwarePlugin.h"
+#include "APM/ArduRoverFirmwarePlugin.h"
+#include "APM/ArduSubFirmwarePlugin.h"
 #include "PX4/px4_custom_mode.h"
 #include "UAS.h"
 #include "JoystickManager.h"
@@ -2300,32 +2302,42 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
     }
 
     const bool copter = multiRotor();
-    if (!copter && !fixedWing() && !vtol()) {
+    const bool plane = fixedWing() || vtol();
+    const bool surfaceVehicle = rover();
+    if (!copter && !plane && !surfaceVehicle && !sub()) {
         return modeName;
     }
 
     constexpr uint32_t unavailable = UINT32_MAX;
+    struct LabelText {
+        const char* name;
+        const char* disambiguation;
+        constexpr LabelText(const char* text, const char* comment = nullptr)
+            : name(text), disambiguation(comment) {}
+    };
     struct ModeLabel {
         uint32_t copterMode;
         uint32_t planeMode;
-        struct {
-            const char* name;
-            const char* disambiguation = nullptr;
-        } label;
+        LabelText label;
+        uint32_t roverMode;
+        uint32_t subMode;
+        constexpr ModeLabel(uint32_t copterId, uint32_t planeId, LabelText text,
+                            uint32_t roverId = UINT32_MAX, uint32_t subId = UINT32_MAX)
+            : copterMode(copterId), planeMode(planeId), label(text), roverMode(roverId), subMode(subId) {}
     };
     static const ModeLabel labels[] = {
-        { APMCopterMode::STABILIZE, APMPlaneMode::STABILIZE, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Stabilize") } },
+        { APMCopterMode::STABILIZE, APMPlaneMode::STABILIZE, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Stabilize") }, unavailable, APMSubMode::STABILIZE },
         { APMCopterMode::ALT_HOLD,  unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Altitude Hold") } },
-        { APMCopterMode::AUTO,      APMPlaneMode::AUTO,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Auto") } },
-        { APMCopterMode::GUIDED,    APMPlaneMode::GUIDED,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Guided") } },
+        { APMCopterMode::AUTO,      APMPlaneMode::AUTO,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Auto") }, APMRoverMode::AUTO, APMSubMode::AUTO },
+        { APMCopterMode::GUIDED,    APMPlaneMode::GUIDED,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Guided") }, APMRoverMode::GUIDED, APMSubMode::GUIDED },
         { APMCopterMode::LOITER,    unavailable,              QT_TRANSLATE_NOOP3("APMFlightModeDisplay", "Loiter", "ArduCopter") },
         { unavailable,             APMPlaneMode::LOITER,      QT_TRANSLATE_NOOP3("APMFlightModeDisplay", "Loiter", "ArduPlane") },
-        { APMCopterMode::RTL,       APMPlaneMode::RTL,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "RTL") } },
+        { APMCopterMode::RTL,       APMPlaneMode::RTL,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "RTL") }, APMRoverMode::RTL },
         { APMCopterMode::LAND,      unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Land") } },
-        { APMCopterMode::POS_HOLD,  unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Position Hold") } },
+        { APMCopterMode::POS_HOLD,  unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Position Hold") }, unavailable, APMSubMode::POSHOLD },
         { APMCopterMode::BRAKE,     unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Brake") } },
-        { APMCopterMode::SMART_RTL, unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Smart RTL") } },
-        { unavailable,             APMPlaneMode::MANUAL,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Manual") } },
+        { APMCopterMode::SMART_RTL, unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Smart RTL") }, APMRoverMode::SMART_RTL },
+        { unavailable,             APMPlaneMode::MANUAL,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Manual") }, APMRoverMode::MANUAL, APMSubMode::MANUAL },
         { unavailable,             APMPlaneMode::TAKEOFF,   { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Takeoff") } },
         { unavailable,             APMPlaneMode::FLY_BY_WIRE_A, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "FBW A") } },
         { unavailable,             APMPlaneMode::FLY_BY_WIRE_B, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "FBW B") } },
@@ -2333,21 +2345,30 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         { unavailable,             APMPlaneMode::QLOITER,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Loiter") } },
         { unavailable,             APMPlaneMode::QLAND,         { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Land") } },
         { unavailable,             APMPlaneMode::QRTL,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane RTL") } },
-        { unavailable,             APMPlaneMode::CIRCLE,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Circle") } },
+        { unavailable,             APMPlaneMode::CIRCLE,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Circle") }, unavailable, APMSubMode::CIRCLE },
         { unavailable,             APMPlaneMode::TRAINING,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Training") } },
-        { unavailable,             APMPlaneMode::ACRO,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Acro") } },
+        { unavailable,             APMPlaneMode::ACRO,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Acro") }, APMRoverMode::ACRO, APMSubMode::ACRO },
         { unavailable,             APMPlaneMode::CRUISE,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Cruise") } },
         { unavailable,             APMPlaneMode::AUTOTUNE,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Autotune") } },
         { unavailable,             APMPlaneMode::AVOID_ADSB,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Avoid ADSB") } },
-        { unavailable,             APMPlaneMode::INITIALIZING,  { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Initializing") } },
+        { unavailable,             APMPlaneMode::INITIALIZING,  { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Initializing") }, APMRoverMode::INITIALIZING },
         { unavailable,             APMPlaneMode::QSTABILIZE,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Stabilize") } },
         { unavailable,             APMPlaneMode::QAUTOTUNE,     { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane AutoTune") } },
         { unavailable,             APMPlaneMode::QACRO,         { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Acro") } },
         { unavailable,             APMPlaneMode::THERMAL,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Thermal") } },
+        { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Steering") }, APMRoverMode::STEERING },
+        { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Hold") }, APMRoverMode::HOLD },
+        { unavailable, unavailable, QT_TRANSLATE_NOOP3("APMFlightModeDisplay", "Loiter", "ArduRover"), APMRoverMode::LOITER },
+        { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Follow") }, APMRoverMode::FOLLOW },
+        { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Simple") }, APMRoverMode::SIMPLE },
+        { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Depth Hold") }, unavailable, APMSubMode::ALT_HOLD },
+        { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Surface") }, unavailable, APMSubMode::SURFACE },
+        { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Motor Detection") }, unavailable, APMSubMode::MOTORDETECTION },
     };
 
     for (const auto& entry : labels) {
-        const uint32_t mode = copter ? entry.copterMode : entry.planeMode;
+        const uint32_t mode = copter ? entry.copterMode : plane ? entry.planeMode
+                              : surfaceVehicle ? entry.roverMode : entry.subMode;
         if (mode == unavailable || modeName != QLatin1String(entry.label.name)) {
             continue;
         }
