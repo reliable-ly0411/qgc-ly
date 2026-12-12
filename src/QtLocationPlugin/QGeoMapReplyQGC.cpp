@@ -189,7 +189,16 @@ QGeoTiledMapReplyQGC::networkReplyError(QNetworkReply::NetworkError error)
 void
 QGeoTiledMapReplyQGC::cacheError(QGCMapTask::TaskType type, QString /*errorString*/)
 {
-    if(!getQGCMapEngine()->isInternetActive()) {
+    bool canFetch = getQGCMapEngine()->isInternetActive();
+#ifdef Q_OS_ANDROID
+    // A blocked connectivity probe does not imply that Bing is unreachable.
+    // On a Bing cache miss, let the existing tile request report its own result.
+    if (!canFetch) {
+        MapProvider* const provider = getQGCMapEngine()->urlFactory()->getMapProviderFromId(tileSpec().mapId());
+        canFetch = provider && provider->_isBingProvider();
+    }
+#endif
+    if (!canFetch) {
         if( getQGCMapEngine()->urlFactory()->isElevation(tileSpec().mapId())){
             emit terrainDone(QByteArray(), QNetworkReply::NetworkSessionFailedError);
         } else {
