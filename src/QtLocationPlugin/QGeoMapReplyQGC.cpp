@@ -183,7 +183,16 @@ void QGeoTiledMapReplyQGC::_cacheError(QGCMapTask::TaskType type, QStringView er
 
     Q_ASSERT(type == QGCMapTask::taskFetchTile);
 
-    if (!QGCDeviceInfo::isInternetAvailable()) {
+    bool canFetch = QGCDeviceInfo::isInternetAvailable();
+#ifdef Q_OS_ANDROID
+    // A blocked connectivity probe does not imply that Bing is unreachable.
+    // On a Bing cache miss, let the existing tile request report its own result.
+    if (!canFetch) {
+        const SharedMapProvider provider = UrlFactory::getMapProviderFromQtMapId(tileSpec().mapId());
+        canFetch = provider && provider->isBingProvider();
+    }
+#endif
+    if (!canFetch) {
         setError(QGeoTiledMapReply::CommunicationError, tr("Network Not Available"));
         return;
     }
