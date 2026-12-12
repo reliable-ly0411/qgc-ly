@@ -22,6 +22,22 @@ Rectangle {
     opacity:    0.80
     clip:       true
 
+    // Pattern identifiers are initialized before the translator is installed.
+    function _patternLabel(name) {
+        if (QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue !== 10000) { // AppSettings::EnhancedSimplifiedChinese
+            return name
+        }
+        switch (name) {
+        case "Survey":             return qsTranslate("SurveyComplexItem", "Survey")
+        case "Corridor Scan":      return qsTranslate("CorridorScanComplexItem", "Corridor Scan")
+        case "Structure Scan":     return qsTranslate("StructureScanComplexItem", "Structure Scan")
+        case "Fixed Wing Landing": return qsTranslate("FixedWingLandingComplexItem", "Fixed Wing Landing")
+        case "VTOL Landing":       return qsTranslate("VTOLLandingComplexItem", "VTOL Landing")
+        case "Alternate Landing":  return qsTr("Alternate Landing")
+        default:                   return name
+        }
+    }
+
     property var missionController
 
     signal setCurrentSeqNum(int seqNum)
@@ -196,7 +212,7 @@ Rectangle {
                             QGCLabel {
                                 id:                         patternNameLabel
                                 anchors.horizontalCenter:   parent.horizontalCenter
-                                text:                       complexItem.visible ? object.patternName : ""
+                                text:                       complexItem.visible ? root._patternLabel(object.patternName) : ""
                             }
                         }
                     }

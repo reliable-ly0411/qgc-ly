@@ -30,6 +30,12 @@ Item {
     property var _flightPolygon:    object.flightPolygon
     property bool interactive:      parent.interactive
 
+    // Structure scans normally finish at the entry point. Keep both sequence numbers readable.
+    readonly property bool _sharedPoint: QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue === 10000 // AppSettings::EnhancedSimplifiedChinese
+                                         && _missionItem.isCurrentItem && _missionItem.coordinate.isValid
+                                         && _missionItem.coordinate.latitude === _missionItem.exitCoordinate.latitude
+                                         && _missionItem.coordinate.longitude === _missionItem.exitCoordinate.longitude
+
     signal clicked(int sequenceNumber)
 
     function _addVisualElements() {
@@ -75,7 +81,7 @@ Item {
 
             sourceItem: MissionItemIndexLabel {
                 index:      _missionItem.sequenceNumber
-                label:      qsTr("Entry")
+                label:      _root._sharedPoint ? qsTr("Entry / Exit %1").arg(_missionItem.lastSequenceNumber) : qsTr("Entry")
                 checked:    _missionItem.isCurrentItem
                 onClicked:  _root.clicked(_missionItem.sequenceNumber)
             }
@@ -91,7 +97,7 @@ Item {
             anchorPoint.y:  sourceItem.anchorPointY
             z:              QGroundControl.zOrderMapItems
             coordinate:     _missionItem.exitCoordinate
-            visible:        _missionItem.exitCoordinate.isValid && _root.interactive
+            visible:        _missionItem.exitCoordinate.isValid && _root.interactive && !_root._sharedPoint
 
             sourceItem: MissionItemIndexLabel {
                 index:      _missionItem.lastSequenceNumber
