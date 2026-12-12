@@ -90,6 +90,15 @@ QStringList AudioOutput::integerSpeechParts(int value)
 void AudioOutput::sayArduPilotStatusText(const QString& text)
 {
     if (qgcApp()->isEnhancedSimplifiedChinese()) {
+        if (text == QStringLiteral("GCS Failsafe")) {
+            sayLocalized(QStringLiteral("地面站通信丢失保护已触发"), text);
+            return;
+        }
+        if (text == QStringLiteral("GCS Failsafe Cleared")) {
+            sayLocalized(QStringLiteral("地面站通信丢失保护已解除"), text);
+            return;
+        }
+
         static const QRegularExpression pattern(QStringLiteral(
             "^(PreArm|Arm): (?:(Safety Switch|Hardware safety switch)|GPS positions differ by +([0-9]+)\\.([0-9])m)\\z"));
         const auto match = pattern.match(text);

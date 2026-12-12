@@ -54,6 +54,8 @@
         <file alias="c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.wav">xiaoxiao/c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.wav</file>
         <file alias="7927adcbc590cfb9a09dcb168880800841df8dac70baf171c85e3b6ece7baaaf.wav">xiaoxiao/a79f2cb761bfff9abe1f78ffe4f9d3a6cd4df43e7c14aaf9a1d186fe67ff17a4.wav</file>
         <file alias="7f710e24a471a71ca9ffcb8befe907cc3c075dc85464e6c31a06a0c7adf751ef.wav">xiaoxiao/13ebd601e28268983ea2a4973fe68b00810d8201c84c4ea3871032eef7385625.wav</file>
+        <file alias="d7a918d77dffc1cc576f8b242aa48f0221353bf6c70fc25493e030f7b98af7f3.wav">xiaoxiao/d7a918d77dffc1cc576f8b242aa48f0221353bf6c70fc25493e030f7b98af7f3.wav</file>
+        <file alias="4ae308ed3e5adda89a0341042b94b3d2ab42ca059578b3ba7dee07f0fbf6d7ea.wav">xiaoxiao/4ae308ed3e5adda89a0341042b94b3d2ab42ca059578b3ba7dee07f0fbf6d7ea.wav</file>
     </qresource>
     <qresource prefix="/Speech/zh-CN-XiaoxiaoNeural/parts">
         <file alias="fd2b3043a55655fd2e074f4f503496de22408644a3c8512caa1869ef05c04f6f.pcm">xiaoxiao/parts/fd2b3043a55655fd2e074f4f503496de22408644a3c8512caa1869ef05c04f6f.pcm</file>
