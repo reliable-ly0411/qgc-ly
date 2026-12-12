@@ -16,7 +16,7 @@
 #include <QVariantList>
 
 #ifndef QGC_DISABLE_UVC
-#include <QCameraInfo>
+#include "VideoManager/VideoCameraList.h"
 #endif
 
 const char* VideoSettings::videoSourceNoVideo           = QT_TRANSLATE_NOOP("VideoSettings", "No Video Available");
@@ -58,7 +58,7 @@ DECLARE_SETTINGGROUP(Video, "Video")
 #endif
 
 #ifndef QGC_DISABLE_UVC
-    QList<QCameraInfo> cameras = QCameraInfo::availableCameras();
+    QList<QCameraInfo> cameras = QGCVideo::availableCameras();
     for (const QCameraInfo &cameraInfo: cameras) {
         videoSourceList.append(cameraInfo.description());
     }

@@ -16,7 +16,7 @@
 #include <QQuickWindow>
 
 #ifndef QGC_DISABLE_UVC
-#include <QCameraInfo>
+#include "VideoManager/VideoCameraList.h"
 #endif
 
 #include "ScreenToolsController.h"
@@ -475,7 +475,7 @@ VideoManager::_updateUVC()
         _uvcVideoSourceID = "";
     } else {
         QString videoSource = _videoSettings->videoSource()->rawValue().toString();
-        QList<QCameraInfo> cameras = QCameraInfo::availableCameras();
+        QList<QCameraInfo> cameras = QGCVideo::availableCameras();
         for (const QCameraInfo &cameraInfo : cameras) {
             if (cameraInfo.description() == videoSource) {
                 _uvcVideoSourceID = cameraInfo.deviceName();
@@ -590,7 +590,7 @@ VideoManager::isUvc()
 bool
 VideoManager::uvcEnabled()
 {
-    return QCameraInfo::availableCameras().count() > 0;
+    return QGCVideo::availableCameras().count() > 0;
 }
 #endif
 
