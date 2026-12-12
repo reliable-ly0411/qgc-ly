@@ -601,6 +601,61 @@
       <source>QuadPlane RTL</source>
       <translation>垂直起降返航</translation>
     </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2336"/>
+      <source>Circle</source>
+      <translation>绕圈</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2337"/>
+      <source>Training</source>
+      <translation>训练</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2338"/>
+      <source>Acro</source>
+      <translation>特技</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2339"/>
+      <source>Cruise</source>
+      <translation>巡航</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2340"/>
+      <source>Autotune</source>
+      <translation>自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2341"/>
+      <source>Avoid ADSB</source>
+      <translation>ADS-B 避让</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2342"/>
+      <source>Initializing</source>
+      <translation>初始化中</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2343"/>
+      <source>QuadPlane Stabilize</source>
+      <translation>垂直起降增稳</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2344"/>
+      <source>QuadPlane AutoTune</source>
+      <translation>垂直起降自动调参</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2345"/>
+      <source>QuadPlane Acro</source>
+      <translation>垂直起降特技</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2346"/>
+      <source>Thermal</source>
+      <translation>热气流盘升</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>
@@ -11107,6 +11162,33 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="130"/>
       <source>Disarmed</source>
       <translation>未解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="64"/>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="163"/>
+      <source>Pause</source>
+      <translation>暂停</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="69"/>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="157"/>
+      <source>Start Mission</source>
+      <translation>开始任务</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="151"/>
+      <source>Arm</source>
+      <translation>解锁</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="169"/>
+      <source>RTL</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <location filename="../src/FlightDisplay/MultiVehicleList.qml" line="175"/>
+      <source>Take control</source>
+      <translation>接管控制</translation>
     </message>
   </context>
   <context>
