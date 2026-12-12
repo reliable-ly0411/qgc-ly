@@ -27,18 +27,18 @@ Rectangle {
     height:     mainLayout.height + (_margins * 2)
     color:      Qt.rgba(qgcPal.window.r, qgcPal.window.g, qgcPal.window.b, 0.5)
     radius:     _margins
-    visible:    _camera.capturesVideo || _camera.capturesPhotos
+    visible:    !!_camera && (_camera.capturesVideo || _camera.capturesPhotos)
 
     property real   _margins:                   ScreenTools.defaultFontPixelHeight / 2
     property real   _smallMargins:              ScreenTools.defaultFontPixelWidth / 2
     property var    _activeVehicle:             globals.activeVehicle
-    property var    _cameraManager:             _activeVehicle.cameraManager
-    property var    _camera:                    _cameraManager.currentCameraInstance
-    property bool   _cameraInPhotoMode:         _camera.cameraMode === MavlinkCameraControl.CAM_MODE_PHOTO
+    property var    _cameraManager:             _activeVehicle?.cameraManager
+    property var    _camera:                    _cameraManager?.currentCameraInstance ?? null
+    property bool   _cameraInPhotoMode:         _camera?.cameraMode === MavlinkCameraControl.CAM_MODE_PHOTO
     property bool   _cameraInVideoMode:         !_cameraInPhotoMode
-    property bool   _videoCaptureIdle:          _camera.videoCaptureStatus === MavlinkCameraControl.VIDEO_CAPTURE_STATUS_STOPPED
-    property bool   _photoCaptureSingleIdle:    _camera.photoCaptureStatus === MavlinkCameraControl.PHOTO_CAPTURE_IDLE
-    property bool   _photoCaptureIntervalIdle:  _camera.photoCaptureStatus === MavlinkCameraControl.PHOTO_CAPTURE_INTERVAL_IDLE
+    property bool   _videoCaptureIdle:          _camera?.videoCaptureStatus === MavlinkCameraControl.VIDEO_CAPTURE_STATUS_STOPPED
+    property bool   _photoCaptureSingleIdle:    _camera?.photoCaptureStatus === MavlinkCameraControl.PHOTO_CAPTURE_IDLE
+    property bool   _photoCaptureIntervalIdle:  _camera?.photoCaptureStatus === MavlinkCameraControl.PHOTO_CAPTURE_INTERVAL_IDLE
     property bool   _photoCaptureIdle:          _photoCaptureSingleIdle || _photoCaptureIntervalIdle
 
     QGCPalette { id: qgcPal; colorGroupEnabled: enabled }
@@ -55,7 +55,7 @@ Rectangle {
         ColumnLayout {
             Layout.fillHeight:  true
             spacing:            _margins
-            visible:            _camera.hasZoom
+            visible:            _camera?.hasZoom ?? false
 
             QGCLabel {
                 Layout.alignment:   Qt.AlignHCenter
@@ -69,9 +69,13 @@ Rectangle {
                 orientation:        Qt.Vertical
                 to:                 100
                 from:               0
-                value:              _camera.zoomLevel
+                value:              _camera?.zoomLevel ?? 0
                 live:               true
-                onValueChanged:     _camera.zoomLevel = value
+                onValueChanged: {
+                    if (_camera) {
+                        _camera.zoomLevel = value
+                    }
+                }
             }
         }
         
@@ -84,8 +88,8 @@ Rectangle {
                 // Camera name
                 QGCLabel {
                     Layout.alignment:   Qt.AlignHCenter
-                    text:               _camera.modelName
-                    visible:            _cameraManager.cameras.length > 1
+                    text:               _camera?.modelName ?? ""
+                    visible:            _cameraManager?.cameras.length > 1
                 }
 
                 // Photo/Video Mode Selector
@@ -95,7 +99,7 @@ Rectangle {
                     height:             width / 2
                     color:              qgcPal.windowShadeLight
                     radius:             height * 0.5
-                    visible:            _camera.hasModes
+                    visible:            _camera?.hasModes ?? false
 
                     //-- Video Mode
                     Rectangle {
@@ -177,12 +181,12 @@ Rectangle {
                         radius:             _isShootingInCurrentMode ? 0 : width * 0.5
                         color:              _isShootingInCurrentMode || _canShootInCurrentMode ? qgcPal.colorRed : qgcPal.colorGrey
 
-                        property bool _isShootingInPhotoMode:   _cameraInPhotoMode && _camera.photoCaptureStatus === MavlinkCameraControl.PHOTO_CAPTURE_IN_PROGRESS
-                        property bool _isShootingInVideoMode:   (!_cameraInPhotoMode && _camera.videoCaptureStatus === MavlinkCameraControl.VIDEO_CAPTURE_STATUS_RUNNING)
+                        property bool _isShootingInPhotoMode:   _cameraInPhotoMode && _camera?.photoCaptureStatus === MavlinkCameraControl.PHOTO_CAPTURE_IN_PROGRESS
+                        property bool _isShootingInVideoMode:   (!_cameraInPhotoMode && _camera?.videoCaptureStatus === MavlinkCameraControl.VIDEO_CAPTURE_STATUS_RUNNING)
                         property bool _isShootingInCurrentMode: _cameraInPhotoMode ? _isShootingInPhotoMode : _isShootingInVideoMode
                         property bool _isShootingInOtherMode:   _cameraInPhotoMode ? _isShootingInVideoMode : _isShootingInPhotoMode
                         property bool _canShootInCurrentMode:   _isShootingInOtherMode ? 
-                                                                    (_cameraInPhotoMode ? _camera.photosInVideoMode : _camera.videoInPhotoMode) :
+                                                                    (_cameraInPhotoMode ? _camera?.photosInVideoMode ?? false : _camera?.videoInPhotoMode ?? false) :
                                                                     true
                     }
 
@@ -218,7 +222,7 @@ Rectangle {
                         anchors.leftMargin: _smallMargins
                         anchors.left:       parent.left
                         anchors.top:        parent.top
-                        text:               _videoCaptureIdle ? "00:00:00" : _camera.recordTimeStr
+                        text:               !_camera || _videoCaptureIdle ? "00:00:00" : _camera.recordTimeStr
                         font.pointSize:     ScreenTools.largeFontPointSize
                         visible:            _cameraInVideoMode
                     }
@@ -242,16 +246,16 @@ Rectangle {
 
                     QGCLabel {
                         Layout.alignment:   Qt.AlignHCenter
-                        text:               qsTr("Free Space: ") + _camera.storageFreeStr
+                        text:               qsTr("Free Space: ") + (_camera?.storageFreeStr ?? "")
                         font.pointSize:     ScreenTools.defaultFontPointSize
-                        visible:            _camera.storageStatus === MavlinkCameraControl.STORAGE_READY
+                        visible:            _camera?.storageStatus === MavlinkCameraControl.STORAGE_READY
                     }
 
                     QGCLabel {
                         Layout.alignment:   Qt.AlignHCenter
-                        text:               qsTr("Battery: ") + _camera.batteryRemainingStr
+                        text:               qsTr("Battery: ") + (_camera?.batteryRemainingStr ?? "")
                         font.pointSize:     ScreenTools.defaultFontPointSize
-                        visible:            _camera.batteryRemaining >= 0
+                        visible:            _camera?.batteryRemaining >= 0
                     }
                 }
             }
@@ -264,7 +268,7 @@ Rectangle {
 
                 Rectangle {
                     Layout.alignment:       Qt.AlignHCenter
-                    color:                  _camera.trackingEnabled ? qgcPal.colorRed : qgcPal.windowShadeLight
+                    color:                  _camera?.trackingEnabled ? qgcPal.colorRed : qgcPal.windowShadeLight
                     Layout.preferredWidth:  ScreenTools.defaultFontPixelWidth * 6
                     Layout.preferredHeight: Layout.preferredWidth
                     border.color:           qgcPal.buttonText
