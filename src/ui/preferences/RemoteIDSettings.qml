@@ -631,12 +631,12 @@ Rectangle {
                                 for (var i in QGroundControl.linkManager.serialPorts) {
                                     nmeaPortCombo.model.append({text:QGroundControl.linkManager.serialPorts[i]})
                                 }
-                                var index = nmeaPortCombo.find(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString);
-                                nmeaPortCombo.currentIndex = index;
                                 if (QGroundControl.linkManager.serialPorts.length === 0) {
                                     nmeaPortCombo.model.append({text: "Serial <none available>"})
                                     nmeaPortCombo._hasSerialPlaceholder = true
                                 }
+                                var index = nmeaPortCombo.find(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString);
+                                nmeaPortCombo.currentIndex = index;
                             }
                         }
 
