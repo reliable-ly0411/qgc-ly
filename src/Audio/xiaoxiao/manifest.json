@@ -453,6 +453,38 @@
       "wav_sha256": "caf3419bf1e5bf20400292ab28dd7b69c706a9b05f31d034fa249674c96557c4",
       "bytes": 161336,
       "duration_seconds": 3.36
+    },
+    {
+      "text": "垂直起降悬停飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "d06e71da2cf460b4397ddbab1a6939528037829785477703a0a95665806b851b.wav",
+      "wav_sha256": "88deca2b1eebc337a0943e1a5e937eb5fd590a75a5100d1c027e508304f6b093",
+      "bytes": 137144,
+      "duration_seconds": 2.856
+    },
+    {
+      "text": "垂直起降定点飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "22ad18994736557e7f4ffb74828346a893b283473f3439859d645376901ba919.wav",
+      "wav_sha256": "d24aff6edc6753bec3f7391788a888d40339127fcd938df0c706d83316193e27",
+      "bytes": 137144,
+      "duration_seconds": 2.856
+    },
+    {
+      "text": "垂直起降着陆飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "1774ab21664d9af0134461da0b8ebec8885266771241cdf8a17a69a376d6486c.wav",
+      "wav_sha256": "10f24fc7116acd8f8bbf5f9d29ca195d24a037d953b33202c9bf115873825c98",
+      "bytes": 138296,
+      "duration_seconds": 2.88
+    },
+    {
+      "text": "垂直起降返航飞行模式",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "file": "9744b0ee88c634ccc56ad15417b26cc997eac0d0b5137e154089b1f78cdfd22e.wav",
+      "wav_sha256": "5ad5806d9d5d6e61dd4c031989fbfd333713f310a1082777e748e35c907de44a",
+      "bytes": 138296,
+      "duration_seconds": 2.88
     }
   ],
   "failures": []
