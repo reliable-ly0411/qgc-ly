@@ -14387,7 +14387,7 @@ sudo apt-get 移除调制解调器管理器</translation>
     <message>
       <location filename="../src/AnalyzeView/LogDownloadController.cc" line="95"/>
       <source>Pending</source>
-      <translation>挂起</translation>
+      <translation>待处理</translation>
     </message>
   </context>
   <context>
