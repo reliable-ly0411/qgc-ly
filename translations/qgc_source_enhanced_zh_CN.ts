@@ -750,6 +750,26 @@
       <source>FBW B</source>
       <translation>电传 B</translation>
     </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1706"/>
+      <source>QuadPlane Hover</source>
+      <translation>垂直起降悬停</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1707"/>
+      <source>QuadPlane Loiter</source>
+      <translation>垂直起降定点</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1708"/>
+      <source>QuadPlane Land</source>
+      <translation>垂直起降着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="1709"/>
+      <source>QuadPlane RTL</source>
+      <translation>垂直起降返航</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>
@@ -6573,6 +6593,22 @@ Click Ok to start the auto-tuning process.
     <message>
       <source>FBW B flight mode</source>
       <translation>电传 B 飞行模式</translation>
+    </message>
+    <message>
+      <source>QuadPlane Hover flight mode</source>
+      <translation>垂直起降悬停飞行模式</translation>
+    </message>
+    <message>
+      <source>QuadPlane Loiter flight mode</source>
+      <translation>垂直起降定点飞行模式</translation>
+    </message>
+    <message>
+      <source>QuadPlane Land flight mode</source>
+      <translation>垂直起降着陆飞行模式</translation>
+    </message>
+    <message>
+      <source>QuadPlane RTL flight mode</source>
+      <translation>垂直起降返航飞行模式</translation>
     </message>
     <message>
       <source>Manual flight mode</source>

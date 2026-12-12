@@ -1703,6 +1703,10 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         { unavailable,             APMPlaneMode::TAKEOFF,   { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Takeoff") } },
         { unavailable,             APMPlaneMode::FLY_BY_WIRE_A, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "FBW A") } },
         { unavailable,             APMPlaneMode::FLY_BY_WIRE_B, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "FBW B") } },
+        { unavailable,             APMPlaneMode::QHOVER,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Hover") } },
+        { unavailable,             APMPlaneMode::QLOITER,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Loiter") } },
+        { unavailable,             APMPlaneMode::QLAND,         { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Land") } },
+        { unavailable,             APMPlaneMode::QRTL,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane RTL") } },
     };
 
     for (const auto& entry : labels) {
@@ -2161,6 +2165,10 @@ constexpr ModeSpeech planeModeSpeech[] = {
     { APMPlaneMode::LOITER, "Loiter", QT_TRANSLATE_NOOP3("FlightModeSpeech", "Loiter flight mode", "ArduPlane") },
     { APMPlaneMode::RTL, "RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "RTL flight mode")} },
     { APMPlaneMode::TAKEOFF, "Takeoff", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Takeoff flight mode")} },
+    { APMPlaneMode::QHOVER, "QuadPlane Hover", {QT_TRANSLATE_NOOP("FlightModeSpeech", "QuadPlane Hover flight mode")} },
+    { APMPlaneMode::QLOITER, "QuadPlane Loiter", {QT_TRANSLATE_NOOP("FlightModeSpeech", "QuadPlane Loiter flight mode")} },
+    { APMPlaneMode::QLAND, "QuadPlane Land", {QT_TRANSLATE_NOOP("FlightModeSpeech", "QuadPlane Land flight mode")} },
+    { APMPlaneMode::QRTL, "QuadPlane RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "QuadPlane RTL flight mode")} },
 };
 
 template<size_t Size>
