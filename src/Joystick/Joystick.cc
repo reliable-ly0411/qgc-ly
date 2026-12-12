@@ -1153,12 +1153,14 @@ void Joystick::_buildActionList(Vehicle* activeVehicle)
     if(_assignableButtonActions.count())
         _assignableButtonActions.clearAndDeleteContents();
     _availableActionTitles.clear();
+    _builtInActionKeys.clear();
     _availablePX4ModeNames.clear();
     //-- Available Actions
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionNone));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionArm));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionDisarm));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionToggleArm));
+    const int firstMode = _assignableButtonActions.count();
     if (activeVehicle) {
         const QStringList modes = activeVehicle->flightModes();
         for (const QString& mode : modes) {
@@ -1171,6 +1173,7 @@ void Joystick::_buildActionList(Vehicle* activeVehicle)
             _assignableButtonActions.append(new AssignableButtonAction(this, mode));
         }
     }
+    const int endModes = _assignableButtonActions.count();
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionVTOLFixedWing));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionVTOLMultiRotor));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionContinuousZoomIn, true));
@@ -1197,6 +1200,7 @@ void Joystick::_buildActionList(Vehicle* activeVehicle)
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionGripperRelease));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionLandingGearDeploy));
     _assignableButtonActions.append(new AssignableButtonAction(this, _buttonActionLandingGearRetract));
+    const int firstCustom = _assignableButtonActions.count();
 
     for (auto& item : _customMavCommands) {
         _assignableButtonActions.append(new AssignableButtonAction(this, item.name()));
@@ -1205,6 +1209,9 @@ void Joystick::_buildActionList(Vehicle* activeVehicle)
     for(int i = 0; i < _assignableButtonActions.count(); i++) {
         AssignableButtonAction* p = qobject_cast<AssignableButtonAction*>(_assignableButtonActions[i]);
         _availableActionTitles << p->action();
+        // Keep an empty key for modes and custom actions, even when names match a built-in.
+        const bool builtIn = i < firstMode || (i >= endModes && i < firstCustom);
+        _builtInActionKeys << (builtIn ? _availableActionTitles.last() : QString());
     }
     emit assignableActionsChanged();
 }

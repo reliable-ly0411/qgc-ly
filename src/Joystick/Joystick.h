@@ -101,6 +101,7 @@ public:
     //-- Actions that can be assigned to buttons
     Q_PROPERTY(QmlObjectListModel* assignableActions    READ assignableActions          NOTIFY      assignableActionsChanged)
     Q_PROPERTY(QStringList assignableActionTitles       READ assignableActionTitles     NOTIFY      assignableActionsChanged)
+    Q_PROPERTY(QStringList builtInActionKeys READ builtInActionKeys NOTIFY assignableActionsChanged)
     Q_PROPERTY(QString  disabledActionName              READ disabledActionName         CONSTANT)
 
     Q_PROPERTY(int      throttleMode            READ throttleMode           WRITE setThrottleMode       NOTIFY throttleModeChanged)
@@ -131,6 +132,7 @@ public:
 
     QmlObjectListModel* assignableActions   () { return &_assignableButtonActions; }
     QStringList assignableActionTitles      () { return _availableActionTitles; }
+    QStringList builtInActionKeys() const { return _builtInActionKeys; }
     QString     disabledActionName          () { return _buttonActionNone; }
 
     /// Start the polling thread which will in turn emit joystick signals
@@ -299,6 +301,7 @@ protected:
     QmlObjectListModel              _assignableButtonActions;
     QList<AssignedButtonAction*>    _buttonActionArray;
     QStringList                     _availableActionTitles;
+    QStringList _builtInActionKeys;
     QHash<int, QString> _availablePX4ModeNames;
     MultiVehicleManager*            _multiVehicleManager = nullptr;
 
