@@ -9114,7 +9114,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/AnalyzeView/LogDownloadController.cc" line="282"/>
       <source>Downloaded</source>
-      <translation>已下载 </translation>
+      <translation>已下载</translation>
     </message>
     <message>
       <location filename="../src/AnalyzeView/LogDownloadController.cc" line="77"/>
@@ -9127,7 +9127,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="23"/>
       <source>Log Download allows you to download binary log files from your vehicle. Click Refresh to get list of available logs.</source>
-      <translation>日志下载功能，可以让你从飞机上下载二进制日志文件。点击刷新查看可用日志列表。</translation>
+      <translation>可从飞行器下载二进制日志文件。点击“刷新”获取可用日志列表。</translation>
     </message>
     <message>
       <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="63"/>
@@ -9167,7 +9167,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="121"/>
       <source>You must be connected to a vehicle in order to download logs.</source>
-      <translation>您必须先连接飞机才能下载日志。</translation>
+      <translation>请先连接飞行器，再下载日志。</translation>
     </message>
     <message>
       <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="132"/>
@@ -9187,7 +9187,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="153"/>
       <source>Select save directory</source>
-      <translation>选择存诸目录</translation>
+      <translation>选择保存目录</translation>
     </message>
     <message>
       <location filename="../src/AnalyzeView/LogDownloadPage.qml" line="171"/>
@@ -14114,6 +14114,14 @@ sudo apt-get 移除调制解调器管理器</translation>
       <location filename="../src/Utilities/FileSystem/QGCFileDownload.cc" line="183"/>
       <source>Error during download. Error: %1</source>
       <translation>下载过程中出错。错误：%1</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCLogEntry</name>
+    <message>
+      <location filename="../src/AnalyzeView/LogEntry.h" line="106"/>
+      <source>Pending</source>
+      <translation>待处理</translation>
     </message>
   </context>
   <context>

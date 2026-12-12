@@ -103,5 +103,5 @@ private:
     QDateTime _logTimeUTC;
     bool _received = false;
     bool _selected = false;
-    QString _status = QStringLiteral("Pending");
+    QString _status = tr("Pending");
 };
