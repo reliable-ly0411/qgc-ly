@@ -1203,12 +1203,14 @@ void Joystick::_buildActionList(Vehicle *activeVehicle)
         _assignableButtonActions->clearAndDeleteContents();
     }
     _availableActionTitles.clear();
+    _builtInActionKeys.clear();
     _availablePX4ModeNames.clear();
 
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionNone));
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionArm));
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionDisarm));
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionToggleArm));
+    const int firstMode = _assignableButtonActions->count();
     if (activeVehicle) {
         const QStringList modes = activeVehicle->flightModes();
         for (const QString& mode : modes) {
@@ -1222,6 +1224,7 @@ void Joystick::_buildActionList(Vehicle *activeVehicle)
         }
     }
 
+    const int endModes = _assignableButtonActions->count();
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionVTOLFixedWing));
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionVTOLMultiRotor));
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionContinuousZoomIn, true));
@@ -1253,6 +1256,7 @@ void Joystick::_buildActionList(Vehicle *activeVehicle)
     _assignableButtonActions->append(new AssignableButtonAction(_buttonActionMotorInterlockDisable));
 #endif
 
+    const int firstCustom = _assignableButtonActions->count();
     const auto customActions = QGCCorePlugin::instance()->joystickActions();
     for (const auto &action : customActions) {
         _assignableButtonActions->append(new AssignableButtonAction(action.name, action.canRepeat));
@@ -1266,6 +1270,9 @@ void Joystick::_buildActionList(Vehicle *activeVehicle)
     for (int i = 0; i < _assignableButtonActions->count(); i++) {
         const AssignableButtonAction *const buttonAction = qobject_cast<const AssignableButtonAction*>(_assignableButtonActions->get(i));
         _availableActionTitles << buttonAction->action();
+        // Keep an empty key for modes and custom actions, even when names match a built-in.
+        const bool builtIn = i < firstMode || (i >= endModes && i < firstCustom);
+        _builtInActionKeys << (builtIn ? _availableActionTitles.last() : QString());
     }
 
     emit assignableActionsChanged();

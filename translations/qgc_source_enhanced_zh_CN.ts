@@ -8559,6 +8559,137 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>JoystickActionDisplay</name>
+    <message>
+      <source>No Action</source>
+      <translation>无操作</translation>
+    </message>
+    <message>
+      <source>Arm</source>
+      <translation>解锁</translation>
+    </message>
+    <message>
+      <source>Disarm</source>
+      <translation>上锁</translation>
+    </message>
+    <message>
+      <source>Toggle Arm</source>
+      <translation>切换解锁状态</translation>
+    </message>
+    <message>
+      <source>VTOL: Fixed Wing</source>
+      <translation>VTOL：固定翼</translation>
+    </message>
+    <message>
+      <source>VTOL: Multi-Rotor</source>
+      <translation>VTOL：多旋翼</translation>
+    </message>
+    <message>
+      <source>Continuous Zoom In</source>
+      <translation>连续放大</translation>
+    </message>
+    <message>
+      <source>Continuous Zoom Out</source>
+      <translation>连续缩小</translation>
+    </message>
+    <message>
+      <source>Step Zoom In</source>
+      <translation>单步放大</translation>
+    </message>
+    <message>
+      <source>Step Zoom Out</source>
+      <translation>单步缩小</translation>
+    </message>
+    <message>
+      <source>Next Video Stream</source>
+      <translation>下一个视频流</translation>
+    </message>
+    <message>
+      <source>Previous Video Stream</source>
+      <translation>上一个视频流</translation>
+    </message>
+    <message>
+      <source>Next Camera</source>
+      <translation>下一个相机</translation>
+    </message>
+    <message>
+      <source>Previous Camera</source>
+      <translation>上一个相机</translation>
+    </message>
+    <message>
+      <source>Trigger Camera</source>
+      <translation>触发相机</translation>
+    </message>
+    <message>
+      <source>Start Recording Video</source>
+      <translation>开始录像</translation>
+    </message>
+    <message>
+      <source>Stop Recording Video</source>
+      <translation>停止录像</translation>
+    </message>
+    <message>
+      <source>Toggle Recording Video</source>
+      <translation>切换录像状态</translation>
+    </message>
+    <message>
+      <source>Gimbal Down</source>
+      <translation>云台向下</translation>
+    </message>
+    <message>
+      <source>Gimbal Up</source>
+      <translation>云台向上</translation>
+    </message>
+    <message>
+      <source>Gimbal Left</source>
+      <translation>云台向左</translation>
+    </message>
+    <message>
+      <source>Gimbal Right</source>
+      <translation>云台向右</translation>
+    </message>
+    <message>
+      <source>Gimbal Center</source>
+      <translation>云台居中</translation>
+    </message>
+    <message>
+      <source>Gimbal Yaw Lock</source>
+      <translation>云台偏航锁定</translation>
+    </message>
+    <message>
+      <source>Gimbal Yaw Follow</source>
+      <translation>云台偏航跟随</translation>
+    </message>
+    <message>
+      <source>Emergency Stop</source>
+      <translation>紧急停止</translation>
+    </message>
+    <message>
+      <source>Gripper Close</source>
+      <translation>闭合夹爪</translation>
+    </message>
+    <message>
+      <source>Gripper Open</source>
+      <translation>打开夹爪</translation>
+    </message>
+    <message>
+      <source>Landing gear deploy</source>
+      <translation>放下起落架</translation>
+    </message>
+    <message>
+      <source>Landing gear retract</source>
+      <translation>收起起落架</translation>
+    </message>
+    <message>
+      <source>Motor Interlock enable</source>
+      <translation>启用电机联锁</translation>
+    </message>
+    <message>
+      <source>Motor Interlock disable</source>
+      <translation>禁用电机联锁</translation>
+    </message>
+  </context>
+  <context>
     <name>JoystickConfig</name>
     <message>
       <location filename="../src/Vehicle/VehicleSetup/JoystickConfig.qml" line="28"/>

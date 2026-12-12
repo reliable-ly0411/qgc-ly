@@ -82,6 +82,7 @@ class Joystick : public QThread
     Q_PROPERTY(QString                  disabledActionName      READ    disabledActionName                                  CONSTANT)
     Q_PROPERTY(QString                  name                    READ    name                                                CONSTANT)
     Q_PROPERTY(QStringList              assignableActionTitles  READ    assignableActionTitles                              NOTIFY assignableActionsChanged)
+    Q_PROPERTY(QStringList builtInActionKeys READ builtInActionKeys NOTIFY assignableActionsChanged)
     Q_PROPERTY(QStringList              buttonActions           READ    buttonActions                                       NOTIFY buttonActionsChanged)
 
     enum ButtonEvent_t {
@@ -131,6 +132,7 @@ public:
     QStringList buttonActions() const;
     const QmlObjectListModel *assignableActions() const { return _assignableButtonActions; }
     QStringList assignableActionTitles() const { return _availableActionTitles; }
+    QStringList builtInActionKeys() const { return _builtInActionKeys; }
     QString disabledActionName() const { return _buttonActionNone; }
 
     void stop();
@@ -295,6 +297,7 @@ private:
     QElapsedTimer _axisTime;
     QList<AssignedButtonAction*> _buttonActionArray;
     QStringList _availableActionTitles;
+    QStringList _builtInActionKeys;
     QHash<int, QString> _availablePX4ModeNames;
     std::atomic<bool> _exitThread = false;    ///< true: signal thread to exit
     ThrottleMode_t _throttleMode = ThrottleModeDownZero;

@@ -25,6 +25,16 @@ ColumnLayout {
     height:                 (globals.activeVehicle.supportsJSButton ? buttonCol.height : flowColumn.height) + (ScreenTools.defaultFontPixelHeight * 2)
     spacing:                ScreenTools.defaultFontPixelHeight
     
+    readonly property var _actionLabels: {
+        if (!_activeJoystick) {
+            return []
+        }
+        const keys = _activeJoystick.builtInActionKeys
+        return _activeJoystick.assignableActionTitles.map(function(title, i) {
+            return keys[i] ? qsTranslate("JoystickActionDisplay", keys[i]) : title
+        })
+    }
+
     Connections {
         target: _activeJoystick
         onRawButtonPressedChanged: (index, pressed) => {
@@ -80,6 +90,7 @@ ColumnLayout {
                         id:                         buttonActionCombo
                         width:                      ScreenTools.defaultFontPixelWidth * 26
                         model:                      _activeJoystick ? _activeJoystick.assignableActionTitles : []
+                        displayLabels:              _actionLabels
                         sizeToContents:             true
 
                         function _findCurrentButtonAction() {
@@ -188,6 +199,13 @@ ColumnLayout {
                     )
 
                     model:                      [...qgcActions, ...factOptions]
+                    // The existing filter selects by raw title. Keep each occurrence's original index.
+                    displayLabels: {
+                        const titles = _activeJoystick ? _activeJoystick.assignableActionTitles : []
+                        return _actionLabels.filter(function(label, i) {
+                            return qgcActions.indexOf(titles[i]) !== -1
+                        })
+                    }
                     property var isFwAction:    currentIndex >= qgcActions.length
                     sizeToContents: true
 
