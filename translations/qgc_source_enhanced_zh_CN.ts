@@ -10962,6 +10962,27 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>NmeaPortLabels</name>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="917"/>
+      <location filename="../src/ui/preferences/RemoteIDSettings.qml" line="611"/>
+      <source>Disabled</source>
+      <translation>禁用</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="918"/>
+      <location filename="../src/ui/preferences/RemoteIDSettings.qml" line="612"/>
+      <source>UDP Port</source>
+      <translation>UDP 端口</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="920"/>
+      <location filename="../src/ui/preferences/RemoteIDSettings.qml" line="614"/>
+      <source>Serial &lt;none available&gt;</source>
+      <translation>无可用串口</translation>
+    </message>
+  </context>
+  <context>
     <name>OfflineMap</name>
     <message>
       <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="241"/>
