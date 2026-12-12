@@ -2304,6 +2304,8 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         { APMCopterMode::SMART_RTL, unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Smart RTL") } },
         { unavailable,             APMPlaneMode::MANUAL,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Manual") } },
         { unavailable,             APMPlaneMode::TAKEOFF,   { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Takeoff") } },
+        { unavailable,             APMPlaneMode::FLY_BY_WIRE_A, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "FBW A") } },
+        { unavailable,             APMPlaneMode::FLY_BY_WIRE_B, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "FBW B") } },
     };
 
     for (const auto& entry : labels) {

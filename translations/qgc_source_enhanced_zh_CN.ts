@@ -571,6 +571,16 @@
       <source>Takeoff</source>
       <translation>起飞</translation>
     </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2307"/>
+      <source>FBW A</source>
+      <translation>电传 A</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2308"/>
+      <source>FBW B</source>
+      <translation>电传 B</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>
@@ -7041,6 +7051,14 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>FlightModeSpeech</name>
+    <message>
+      <source>FBW A flight mode</source>
+      <translation>电传 A 飞行模式</translation>
+    </message>
+    <message>
+      <source>FBW B flight mode</source>
+      <translation>电传 B 飞行模式</translation>
+    </message>
     <message>
       <source>Manual flight mode</source>
       <translation>手动飞行模式</translation>
