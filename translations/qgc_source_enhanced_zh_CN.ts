@@ -4880,6 +4880,16 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>CameraCalcCamera</name>
     <message>
+      <location filename="../src/QmlControls/CameraCalcCamera.qml" line="80"/>
+      <source>Landscape</source>
+      <translation>横向</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/CameraCalcCamera.qml" line="87"/>
+      <source>Portrait</source>
+      <translation>纵向</translation>
+    </message>
+    <message>
       <location filename="../src/QmlControls/CameraCalcCamera.qml" line="107"/>
       <source>Width</source>
       <translation>宽</translation>
@@ -8912,17 +8922,17 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="133"/>
       <source>Function: </source>
-      <translation>函数</translation>
+      <translation>功能： </translation>
     </message>
     <message>
       <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="138"/>
       <source>Shift Function: </source>
-      <translation>换挡功能： </translation>
+      <translation>组合键功能： </translation>
     </message>
     <message>
       <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="258"/>
       <source>QGC functions do not support shift actions</source>
-      <translation>QGC 功能不支持组合键切换操作。</translation>
+      <translation>QGC 不支持组合键</translation>
     </message>
     <message>
       <location filename="../src/Vehicle/VehicleSetup/JoystickConfigButtons.qml" line="264"/>
@@ -10722,6 +10732,16 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>MissionItemEditor</name>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="302"/>
+      <source>Incomplete: Item not fully specified.</source>
+      <translation>未完成：任务项信息不完整。</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/MissionItemEditor.qml" line="301"/>
+      <source>Incomplete: Waiting on terrain data.</source>
+      <translation>未完成：正在等待地形数据。</translation>
+    </message>
     <message>
       <location filename="../src/QmlControls/MissionItemEditor.qml" line="102"/>
       <source>?</source>
@@ -17050,7 +17070,7 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="62"/>
       <source>Use the Polygon Tools to create the polygon which outlines the structure.</source>
-      <translation>使用多边形工具创建轮廓结构的多边形。</translation>
+      <translation>使用多边形工具勾勒建筑物轮廓。</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="77"/>
@@ -17065,7 +17085,7 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="88"/>
       <source>Note: Polygon respresents structure surface not vehicle flight path.</source>
-      <translation>注意：多边形用于构造航测面，而不是飞机的飞行路径。</translation>
+      <translation>注意：多边形表示建筑物表面，并非飞行路径。</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="95"/>
@@ -17081,7 +17101,7 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="106"/>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="193"/>
       <source>Layer Height</source>
-      <translation>图层高度</translation>
+      <translation>扫描层间距</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="107"/>
@@ -17142,12 +17162,12 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="196"/>
       <source>Top Layer Alt</source>
-      <translation>顶部图层高度</translation>
+      <translation>顶层扫描高度</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="199"/>
       <source>Bottom Layer Alt</source>
-      <translation>底图层高度</translation>
+      <translation>底层扫描高度</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="202"/>
@@ -17163,6 +17183,19 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="206"/>
       <source>secs</source>
       <translation>秒</translation>
+    </message>
+  </context>
+  <context>
+    <name>StructureScanMapVisual</name>
+    <message>
+      <location filename="../src/QmlControls/StructureScanMapVisual.qml" line="78"/>
+      <source>Entry</source>
+      <translation>入口</translation>
+    </message>
+    <message>
+      <location filename="../src/QmlControls/StructureScanMapVisual.qml" line="98"/>
+      <source>Exit</source>
+      <translation>出口</translation>
     </message>
   </context>
   <context>
