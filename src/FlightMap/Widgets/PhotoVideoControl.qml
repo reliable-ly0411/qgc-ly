@@ -580,15 +580,21 @@ Rectangle {
                         Layout.fillWidth:   true
                         text:               qsTr("Reset")
                         visible:            _mavlinkCamera
-                        onClicked:          resetPrompt.open()
+                        onClicked: {
+                            resetPrompt.targetCamera = _mavlinkCamera
+                            resetPrompt.open()
+                        }
                         MessageDialog {
                             id:                 resetPrompt
+                            property var targetCamera: null
                             title:              qsTr("Reset Camera to Factory Settings")
                             text:               qsTr("Confirm resetting all settings?")
                             standardButtons:    StandardButton.Yes | StandardButton.No
                             onNo: resetPrompt.close()
                             onYes: {
-                                _mavlinkCamera.resetSettings()
+                                if (targetCamera && targetCamera === _mavlinkCamera) {
+                                    targetCamera.resetSettings()
+                                }
                                 resetPrompt.close()
                             }
                         }
@@ -598,15 +604,21 @@ Rectangle {
                         Layout.fillWidth:   true
                         text:               qsTr("Format")
                         visible:            _mavlinkCameraStorageSupported
-                        onClicked:          formatPrompt.open()
+                        onClicked: {
+                            formatPrompt.targetCamera = _mavlinkCamera
+                            formatPrompt.open()
+                        }
                         MessageDialog {
                             id:                 formatPrompt
+                            property var targetCamera: null
                             title:              qsTr("Format Camera Storage")
                             text:               qsTr("Confirm erasing all files?")
                             standardButtons:    StandardButton.Yes | StandardButton.No
                             onNo: formatPrompt.close()
                             onYes: {
-                                _mavlinkCamera.formatCard()
+                                if (targetCamera && targetCamera === _mavlinkCamera) {
+                                    targetCamera.formatCard()
+                                }
                                 formatPrompt.close()
                             }
                         }
