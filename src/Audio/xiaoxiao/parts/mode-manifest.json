@@ -207,6 +207,26 @@
       "source_wav_sha256": "36743d6bb54592f2a671310139f75b0c0de74813793eed920fdec746f723d79a",
       "trimmed_head_frames": 3859,
       "trimmed_tail_frames": 13016
+    },
+    {
+      "text": "电传 A 飞行模式",
+      "file": "a79f2cb761bfff9abe1f78ffe4f9d3a6cd4df43e7c14aaf9a1d186fe67ff17a4.pcm",
+      "bytes": 78094,
+      "pcm_sha256": "3e1c7f0e1598e1304097d23399df69137140cc6a013f048296692aef29e5c7cf",
+      "source_wav": "a79f2cb761bfff9abe1f78ffe4f9d3a6cd4df43e7c14aaf9a1d186fe67ff17a4.wav",
+      "source_wav_sha256": "f364ddbaa7a65d265aad061d552db66c2de3a9b64d420e6040f3dd9747c0be8a",
+      "trimmed_head_frames": 3895,
+      "trimmed_tail_frames": 12930
+    },
+    {
+      "text": "电传 B 飞行模式",
+      "file": "13ebd601e28268983ea2a4973fe68b00810d8201c84c4ea3871032eef7385625.pcm",
+      "bytes": 76980,
+      "pcm_sha256": "6c00152288d9597d426ae2d347a22756ab04abb0029f9b5f101d299612113469",
+      "source_wav": "13ebd601e28268983ea2a4973fe68b00810d8201c84c4ea3871032eef7385625.wav",
+      "source_wav_sha256": "3c5afbf17febd6d26287117833cce7761d7dc851e17152a6e221692e92d31ac3",
+      "trimmed_head_frames": 3907,
+      "trimmed_tail_frames": 12899
     }
   ],
   "total_bytes": 1348888
