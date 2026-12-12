@@ -559,10 +559,10 @@ SettingsPage {
                             for (const port of serialPorts) {
                                 model.append({ label: port, port: port })
                             }
-                            currentIndex = indexOfValue(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString)
                             if (serialPorts.length === 0) {
                                 model.append({ label: qsTr("Serial <none available>"), port: "Serial <none available>" })
                             }
+                            currentIndex = indexOfValue(QGroundControl.settingsManager.autoConnectSettings.autoConnectNmeaPort.valueString)
                         }
                     }
 
