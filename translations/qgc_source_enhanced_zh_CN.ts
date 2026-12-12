@@ -4375,6 +4375,16 @@ Please place your vehicle in water, click the button, and wait. Note that the th
       <source> (Test only)</source>
       <translation>（仅供测试）</translation>
     </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.cc" line="110"/>
+      <source>Save to SD card specified for application data. But no SD card present. Using internal storage.</source>
+      <translation>应用设置为将数据保存到 SD 卡，但未检测到 SD 卡。将使用内部存储。</translation>
+    </message>
+    <message>
+      <location filename="../src/Settings/AppSettings.cc" line="113"/>
+      <source>Save to SD card specified for application data. But SD card is write protected. Using internal storage.</source>
+      <translation>应用设置为将数据保存到 SD 卡，但 SD 卡处于写保护状态。将使用内部存储。</translation>
+    </message>
   </context>
   <context>
     <name>ArmedIndicator</name>
@@ -7903,6 +7913,11 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="1119"/>
       <source>%1 Version</source>
       <translation>%1 版本</translation>
+    </message>
+    <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="733"/>
+      <source>Save application data to SD Card</source>
+      <translation>将应用数据保存到 SD 卡</translation>
     </message>
   </context>
   <context>
