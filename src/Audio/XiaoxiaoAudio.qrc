@@ -52,6 +52,8 @@
         <file alias="7fc98bce134ebf4f54128cea2dc35e511e19fc58e6a3f8bd82b20af8bb3e8156.wav">xiaoxiao/7fc98bce134ebf4f54128cea2dc35e511e19fc58e6a3f8bd82b20af8bb3e8156.wav</file>
         <file alias="af3728e5329869b01ad8225bdc2d2b81713b32e9be8a147382dce088b35a832f.wav">xiaoxiao/af3728e5329869b01ad8225bdc2d2b81713b32e9be8a147382dce088b35a832f.wav</file>
         <file alias="c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.wav">xiaoxiao/c0e939109b5e561794415e4713e0c290580080ec87038802852c8ddf04125859.wav</file>
+        <file alias="7927adcbc590cfb9a09dcb168880800841df8dac70baf171c85e3b6ece7baaaf.wav">xiaoxiao/a79f2cb761bfff9abe1f78ffe4f9d3a6cd4df43e7c14aaf9a1d186fe67ff17a4.wav</file>
+        <file alias="7f710e24a471a71ca9ffcb8befe907cc3c075dc85464e6c31a06a0c7adf751ef.wav">xiaoxiao/13ebd601e28268983ea2a4973fe68b00810d8201c84c4ea3871032eef7385625.wav</file>
     </qresource>
     <qresource prefix="/Speech/zh-CN-XiaoxiaoNeural/parts">
         <file alias="fd2b3043a55655fd2e074f4f503496de22408644a3c8512caa1869ef05c04f6f.pcm">xiaoxiao/parts/fd2b3043a55655fd2e074f4f503496de22408644a3c8512caa1869ef05c04f6f.pcm</file>
@@ -109,5 +111,7 @@
         <file alias="34c01d4e4769a3bcc5356db9bceb5100d8e58979bdca5a5bdf8b66b623db70e2.pcm">xiaoxiao/parts/34c01d4e4769a3bcc5356db9bceb5100d8e58979bdca5a5bdf8b66b623db70e2.pcm</file>
         <file alias="753d8df9d0701c6e29ac02d6fbe6da0084901ccc616339f144829a0f72191897.pcm">xiaoxiao/parts/753d8df9d0701c6e29ac02d6fbe6da0084901ccc616339f144829a0f72191897.pcm</file>
         <file alias="6118cc8b4001c0b2ab8138152d8c17e7a5a90c85c8b01114a027766781674725.pcm">xiaoxiao/parts/6118cc8b4001c0b2ab8138152d8c17e7a5a90c85c8b01114a027766781674725.pcm</file>
+        <file alias="a79f2cb761bfff9abe1f78ffe4f9d3a6cd4df43e7c14aaf9a1d186fe67ff17a4.pcm">xiaoxiao/parts/a79f2cb761bfff9abe1f78ffe4f9d3a6cd4df43e7c14aaf9a1d186fe67ff17a4.pcm</file>
+        <file alias="13ebd601e28268983ea2a4973fe68b00810d8201c84c4ea3871032eef7385625.pcm">xiaoxiao/parts/13ebd601e28268983ea2a4973fe68b00810d8201c84c4ea3871032eef7385625.pcm</file>
     </qresource>
 </RCC>
