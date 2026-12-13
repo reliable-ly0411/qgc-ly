@@ -25,11 +25,11 @@
 #include "BluetoothLink.h"
 #endif
 
+#include "PositionManager.h"
+#include "UdpIODevice.h"
 #ifndef QGC_NO_SERIAL_LINK
 #include "SerialLink.h"
 #include "GPSManager.h"
-#include "PositionManager.h"
-#include "UdpIODevice.h"
 #include "GPSRtk.h"
 #endif
 
@@ -62,9 +62,7 @@ LinkManager::LinkManager(QObject *parent)
     : QObject(parent)
     , _portListTimer(new QTimer(this))
     , _qmlConfigurations(new QmlObjectListModel(this))
-#ifndef QGC_NO_SERIAL_LINK
     , _nmeaSocket(new UdpIODevice(this))
-#endif
 {
     // qCDebug(LinkManagerLog) << Q_FUNC_INFO << this;
 }
@@ -785,6 +783,8 @@ void LinkManager::resetMavlinkSigning()
     }
 }
 
+#ifndef QGC_NO_SERIAL_LINK // Serial Only Functions
+
 void LinkManager::_filterCompositePorts(QList<QGCSerialPortInfo> &portList)
 {
     typedef QPair<quint16, quint16> VidPidPair_t;
@@ -809,8 +809,6 @@ void LinkManager::_filterCompositePorts(QList<QGCSerialPortInfo> &portList)
         it++;
     }
 }
-
-#ifndef QGC_NO_SERIAL_LINK // Serial Only Functions
 
 void LinkManager::_addSerialAutoConnectLink()
 {

@@ -141,6 +141,7 @@ private:
 
     QTimer *_portListTimer = nullptr;
     QmlObjectListModel *_qmlConfigurations = nullptr;
+    UdpIODevice *_nmeaSocket = nullptr;
     AutoConnectSettings *_autoConnectSettings = nullptr;
 
     bool _configUpdateSuspended = false;            ///< true: stop updating configuration list
@@ -188,7 +189,6 @@ private:
     bool _portAlreadyConnected(const QString &portName) const;
     void _filterCompositePorts(QList<QGCSerialPortInfo> &portList);
 
-    UdpIODevice *_nmeaSocket = nullptr;
     QMap<QString, int> _autoconnectPortWaitList;   ///< key: QGCSerialPortInfo::systemLocation, value: wait count
     QList<SerialLink*> _activeLinkCheckList;       ///< List of links we are waiting for a vehicle to show up on
     QStringList _commPortList;

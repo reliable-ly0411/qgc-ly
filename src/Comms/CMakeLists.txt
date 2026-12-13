@@ -16,6 +16,8 @@ target_sources(${CMAKE_PROJECT_NAME}
         TCPLink.h
         UDPLink.cc
         UDPLink.h
+        UdpIODevice.cc
+        UdpIODevice.h
 )
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
@@ -33,8 +35,6 @@ else()
             QGCSerialPortInfo.h
             SerialLink.cc
             SerialLink.h
-            UdpIODevice.cc
-            UdpIODevice.h
     )
 
     if(NOT ANDROID AND NOT IOS)
