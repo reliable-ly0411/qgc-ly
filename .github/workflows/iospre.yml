@@ -1,4 +1,4 @@
-name: Prepare Qt 5 generated sources before the Xcode dependency scan
+name: Collect the Qt 5 arm64 device bundle from the Xcode product directory
 'on':
   push:
     branches:
@@ -79,13 +79,27 @@ jobs:
         test -s qrc_qmake_qmake_qm_files.cpp
         xcodebuild -project "$project" -configuration Release -sdk iphoneos -jobs 3 -quiet ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM="" IPHONEOS_DEPLOYMENT_TARGET=13.0 CONFIGURATION_BUILD_DIR="$PWD/product" build
 
-        app=$(find "$PWD" -type d -name 'QGroundControl.app' -print -quit)
+        app=""
+        find "$PWD" -name 'QGroundControl.app' -print
+        while IFS= read -r -d '' p; do
+          if [[ -s "$p/Info.plist" && -f "$p/QGroundControl" ]]; then
+            app="$p"
+            break
+          fi
+        done < <(find "$PWD/product" "$PWD" -type d -name 'QGroundControl.app' -print0)
         test -n "$app"
+        echo "$app"
         plutil -lint "$app/Info.plist"
-        exe=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$app/Info.plist")
-        test -n "$exe"
-        lipo -archs "$app/$exe" | grep -wx arm64
-        xcrun vtool -show-build "$app/$exe" | grep -E 'platform +IOS$'
+        plutil -replace CFBundleShortVersionString -string "$BASE" "$app/Info.plist"
+        plutil -replace CFBundleVersion -string "23" "$app/Info.plist"
+        plutil -replace CFBundleIdentifier -string "io.github.reliablely0411.qgc44" "$app/Info.plist"
+        plutil -replace CFBundleExecutable -string "QGroundControl" "$app/Info.plist"
+        plutil -insert QGCDerivativeVersion -string "$DERIVATIVE" "$app/Info.plist"
+        plutil -lint "$app/Info.plist"
+        lipo -archs "$app/QGroundControl" | grep -wx arm64
+        xcrun vtool -show-build "$app/QGroundControl" > device-info.txt
+        cat device-info.txt
+        grep -E 'platform +IOS *$|LC_VERSION_MIN_IPHONEOS' device-info.txt
         ditto -c -k --keepParent "$app" "$RUNNER_TEMP/qgc-out/QGroundControl-$BASE-zh-CN-$DERIVATIVE-ios-arm64-unsigned.zip"
     - name: Protect candidate for local validation pending voice rights review
       shell: bash
