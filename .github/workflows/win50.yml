@@ -1,0 +1,168 @@
+name: Windows Qt 6 build with literal SemVer arguments
+'on':
+  push:
+    branches:
+    - ci/zh-desktop-20261213
+    paths:
+    - .github/workflows/win50.yml
+permissions:
+  contents: read
+concurrency:
+  group: ci/zh-desktop-20261213-win50
+  cancel-in-progress: false
+jobs:
+  qgc50-windows:
+    name: qgc50-windows
+    runs-on: windows-2022
+    timeout-minutes: 85
+    env:
+      SOURCE_SHA: df35a02cb4a00b49e1e034c1699415da7fd109c3
+      QT_VERSION: 6.8.3
+      LIBEVENTS_SHA: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
+      QT_MODULES: qtcharts qtlocation qtpositioning qtspeech qt5compat qtmultimedia qtserialport qtimageformats qtshadertools qtconnectivity qtquick3d qtsensors
+      BASE: 5.0.8
+      DERIVATIVE: 1.0.0-alpha.19
+      QGC_OUT: qgc-out
+      CMAKE_BUILD_PARALLEL_LEVEL: '3'
+      TARGET: qgc50-windows
+    steps:
+    - name: Checkout exact public source and recursive submodules
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: df35a02cb4a00b49e1e034c1699415da7fd109c3
+        fetch-depth: 1
+        submodules: recursive
+        persist-credentials: false
+        path: qgc
+    - name: Check out compatible LibEvents snapshot
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        repository: mavlink/libevents
+        ref: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
+        fetch-depth: 1
+        submodules: recursive
+        persist-credentials: false
+        path: libevents-pin
+    - name: Establish source identity and empty package area
+      shell: bash
+      run: |
+        set -eu
+        test "$(git -C libevents-pin rev-parse HEAD)" = "$LIBEVENTS_SHA"
+        test "$(git -C qgc rev-parse HEAD)" = "$SOURCE_SHA"
+        git -C qgc submodule status --recursive > "$RUNNER_TEMP/submodules"
+        if grep -E '^[+U-]' "$RUNNER_TEMP/submodules"; then exit 1; fi
+        mkdir -p "$RUNNER_TEMP/qgc-build" "$RUNNER_TEMP/qgc-out"
+        echo "source=$SOURCE_SHA" > "$RUNNER_TEMP/qgc-out/build-info.txt"
+    - name: Set up Visual Studio x64
+      uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+      with:
+        arch: x64
+    - name: Install Windows GStreamer
+      uses: blinemedical/setup-gstreamer@8409da62de68441bf51593ad654231778de544e6
+      with:
+        version: 1.22.12
+    - name: Set up Windows Vulkan and NSIS
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $sdk = Join-Path $env:RUNNER_TEMP 'VulkanSDK'
+        $exe = Join-Path $env:RUNNER_TEMP 'vulkan-sdk.exe'
+        Invoke-WebRequest 'https://sdk.lunarg.com/sdk/download/1.4.321.1/windows/vulkan-sdk.exe' -OutFile $exe
+        $sig = Get-AuthenticodeSignature -FilePath $exe
+        if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'LunarG') { throw 'Invalid Vulkan SDK signer' }
+        & $exe --root $sdk --accept-licenses --default-answer --confirm-command install com.lunarg.vulkan.glm com.lunarg.vulkan.volk com.lunarg.vulkan.vma com.lunarg.vulkan.debug
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        "VULKAN_SDK=$sdk" >> $env:GITHUB_ENV
+        if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+          choco install nsis -y --no-progress
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        }
+    - name: Install desktop Qt or Android host Qt
+      uses: jurplel/install-qt-action@d325aaf2a8baeeda41ad0b5d39f84a6af9bcf005
+      with:
+        version: ${{ env.QT_VERSION }}
+        host: windows
+        target: desktop
+        arch: win64_msvc2022_64
+        dir: ${{ runner.temp }}
+        modules: ${{ env.QT_MODULES }}
+        cache: false
+    - name: Build and package Windows candidate
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $build = Join-Path $env:RUNNER_TEMP 'qgc-build'
+        $out = Join-Path $env:RUNNER_TEMP 'qgc-out'
+        $qtCmake = Join-Path $env:QT_ROOT_DIR 'bin\qt-cmake.bat'
+        cmake --version
+        $libeventsPin = (Join-Path $env:GITHUB_WORKSPACE 'libevents-pin').Replace('\', '/')
+        $env:CL = '/utf-8'
+        & $qtCmake -S "$env:GITHUB_WORKSPACE\qgc" -B $build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQGC_STABLE_BUILD=ON "-DQGC_UPSTREAM_VERSION:STRING=$env:BASE" "-DQGC_DERIVATIVE_VERSION:STRING=$env:DERIVATIVE" "-DCPM_libevents_SOURCE=$libeventsPin"
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        cmake --build $build --config Release
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        & "$build\Release\QGroundControl.exe" --simple-boot-test
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        cmake --install $build --config Release
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        Copy-Item "$build\QGroundControl-installer.exe" "$out\QGroundControl-5.0.8-zh-CN-1.0.0-alpha.19-Windows-x64.exe"
+        "smoke=executable simple boot passed; Authenticode not supplied" >> "$out\build-info.txt"
+    - name: Protect candidate for local validation pending voice rights review
+      shell: bash
+      run: |
+        python - <<'PY'
+        import hashlib,json,os,subprocess,shutil,sys
+        from pathlib import Path
+        out=Path(os.environ["GITHUB_WORKSPACE"])/"handoff"
+        out.mkdir()
+        source=Path(os.environ['QGC_OUT'])
+        if not source.is_absolute():source=Path(os.environ["RUNNER_TEMP"])/source
+        package,=[f for f in source.iterdir() if f.suffix.lower() in ('.exe','.dmg','.zip')]
+        assert package.stat().st_size>1000000
+        recipient=out.parent/"recipient.pem"
+        recipient.write_text('''-----BEGIN CERTIFICATE-----
+        MIIEJzCCAo+gAwIBAgIUf67jBy/r+L4PoCW5ZYNa/J+eEEwwDQYJKoZIhvcNAQEL
+        BQAwIzEhMB8GA1UEAwwYUUdDLWxvY2FsLWJ1aWxkLXRyYW5zZmVyMB4XDTI2MTIx
+        MzAyMjk1NFoXDTI2MTIxODAyMjk1NFowIzEhMB8GA1UEAwwYUUdDLWxvY2FsLWJ1
+        aWxkLXRyYW5zZmVyMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArQLg
+        Rr5IV/jf/woEdMeOnENKJZwgDWcDgZtFrjbHdCkFkl3sK5FDGXgN1CDwExjZFLHV
+        rtb48DKbI25X/rsP3XJKih8Sh41lXnLy36c0gaRGj3mjIuc4aj63mWh1tDkPtvn6
+        BiB6N6P4hlLaik63SNGx1j7OzjIjPcYqfUiRiR8zWBrdKGb/hilzVYNq9jpTbeJZ
+        /8vuaIqscCAJXm05S5ZI3EABO07J/F3KLsUVJcc7Wh/s6G/soM3wKsB5NDMotFMg
+        SB8ZV//Ef0LV9ThPTeIoshFT4EHg6ucpx7nbsolEWGON4vjaM8Y7JSm3VJLYyVpe
+        RDi/Lt8Pxy8v0XprI0hFxLyjqVpN7GNPVa5PmnERpBPWOzU8ZKp/WO1zrl4EBX/h
+        ZatbA7pgGa2IOQR1wqj7OD800B6eJG1KyO26aDejOb96NQe/Ap2ghfhM57fDKDe3
+        XgofAZDUKTz38idPZPi7ZUtg1gjgakSqooMoPEivg5By+Bu4gURSB7XSduQlAgMB
+        AAGjUzBRMB0GA1UdDgQWBBTL9WSgSC7T2nA0YR/sPZMgmw8ItTAfBgNVHSMEGDAW
+        gBTL9WSgSC7T2nA0YR/sPZMgmw8ItTAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+        DQEBCwUAA4IBgQBAie9y9BLHImWNSkk0LApmRJLk1C7lvABBowZKAiaPb8pNQJgy
+        FlvJ+PtZs/5shsliPtREq/r/82PjoBT+zgHTiIegUTGl/mAAOHGY/7Y7+dsRmZOc
+        wH99z4axfdRnFFRoJOBL2oPWZcRta5mOKgWFMh+kmVWSpCx+Zo3MHRLoZ9aVoJfC
+        U3z8dWpHhwhj9Z+gVcuvoy+FGhGcdiMiwvP/olCQC/IT4uuFxaY1YjyQ33b0X9ee
+        S2Kv2VDG+ReNErLp0pzsfHUPrJ5CZ/2X/yr7sNNyobvHgZvBKHvYPJL4dQ2rmp9P
+        cEobQb/LF2SQM/4Ukrfx2u6HI86lmtodXFFAdvVDNJXwY+dN00PmMvFb8v3DCv2O
+        N73FGXrbs0tntrWTKa0cq/OjZizMQ43L1BU2k0tTjRq2fXdGwPXz+ZqeHPr5ucMM
+        8jlAWijTgSAaizZwMCZ8sGgpqmh2W7Z0J0XJvqMeMtyPVbPYLQ4rmq6AcBk6OiRR
+        mfdxDh4j0SFAVQ0=
+        -----END CERTIFICATE-----
+        ''')
+        sealed=out/(package.name+'.cms')
+        openssl=shutil.which("openssl") or r"C:\Program Files\Git\usr\bin\openssl.exe"
+        subprocess.run([openssl,'cms','-encrypt','-binary','-aes-256-cbc','-outform','DER','-in',str(package),'-out',str(sealed),str(recipient)],check=True)
+        def digest(f):
+            h=hashlib.sha256()
+            with f.open('rb') as stream:
+                for chunk in iter(lambda: stream.read(1048576),b''): h.update(chunk)
+            return h.hexdigest()
+        details=dict(source=os.environ["SOURCE_SHA"],upstream=os.environ['BASE'],version=os.environ['DERIVATIVE'],target=os.environ['TARGET'],platform=os.environ['RUNNER_OS'],run=os.environ['GITHUB_RUN_ID'],name=package.name,bytes=package.stat().st_size,sha256=digest(package),transfer_sha256=digest(sealed))
+        assert os.environ['DERIVATIVE'] in package.name
+        print(json.dumps(details))
+        (out/'result.json').write_text(json.dumps(details,indent=2))
+        PY
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: qgc50-windows
+        path: handoff/
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 1
