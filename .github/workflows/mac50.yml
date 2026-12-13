@@ -1,0 +1,243 @@
+name: macOS Universal with checksum-verified GStreamer 1.24.13
+'on':
+  push:
+    branches:
+    - ci/zh-desktop-20261213
+    paths:
+    - .github/workflows/mac50.yml
+permissions:
+  contents: read
+concurrency:
+  group: ci/zh-desktop-20261213-mac50
+  cancel-in-progress: false
+jobs:
+  qgc50-macos:
+    name: qgc50-macos
+    runs-on: macos-15
+    timeout-minutes: 85
+    env:
+      SOURCE_SHA: df35a02cb4a00b49e1e034c1699415da7fd109c3
+      QT_VERSION: 6.8.3
+      LIBEVENTS_SHA: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
+      QT_MODULES: qtcharts qtlocation qtpositioning qtspeech qt5compat qtmultimedia qtserialport qtimageformats qtshadertools qtconnectivity qtquick3d qtsensors qtquicktimeline
+      BASE: 5.0.8
+      DERIVATIVE: 1.0.0-alpha.19
+      QGC_OUT: qgc-out
+      CMAKE_BUILD_PARALLEL_LEVEL: '3'
+      TARGET: qgc50-macos
+    steps:
+    - name: Checkout exact public source and recursive submodules
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: df35a02cb4a00b49e1e034c1699415da7fd109c3
+        fetch-depth: 1
+        submodules: recursive
+        persist-credentials: false
+        path: qgc
+    - name: Check out compatible LibEvents snapshot
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        repository: mavlink/libevents
+        ref: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
+        fetch-depth: 1
+        submodules: recursive
+        persist-credentials: false
+        path: libevents-pin
+    - name: Establish source identity and empty package area
+      shell: bash
+      run: |
+        set -eu
+        test "$(git -C libevents-pin rev-parse HEAD)" = "$LIBEVENTS_SHA"
+        test "$(git -C qgc rev-parse HEAD)" = "$SOURCE_SHA"
+        git -C qgc submodule status --recursive > "$RUNNER_TEMP/submodules"
+        if grep -E '^[+U-]' "$RUNNER_TEMP/submodules"; then exit 1; fi
+        mkdir -p "$RUNNER_TEMP/qgc-build" "$RUNNER_TEMP/qgc-out"
+        echo "source=$SOURCE_SHA" > "$RUNNER_TEMP/qgc-out/build-info.txt"
+    - name: Select Xcode 16 for Qt 6.8
+      uses: maxim-lobanov/setup-xcode@60606e260d2fc5762a71e64e74b2174e8ea3c8bd
+      with:
+        xcode-version: '16.4'
+    - name: Install macOS dependencies
+      shell: bash
+      working-directory: qgc/tools/setup
+      run: |
+        set -euo pipefail
+        command -v brew >/dev/null
+        brew install cmake ninja ccache git pkgconf create-dmg
+        cd "$RUNNER_TEMP"
+        for pkg in gstreamer-1.0-1.24.13-universal.pkg gstreamer-1.0-devel-1.24.13-universal.pkg; do
+          curl --fail --silent --show-error --location --retry 2 -o "$pkg" "https://gstreamer.freedesktop.org/data/pkg/osx/1.24.13/$pkg"
+        done
+        echo 'a18458c7cd61e5f2c71bb17c6eb88d54493adb964ec30dd53d96244aac537839  gstreamer-1.0-1.24.13-universal.pkg' | shasum -a 256 -c -
+        echo '95633de7eec859e1dbfc4e8e7b650b78a47a31075735eee7550ccf9b919ba398  gstreamer-1.0-devel-1.24.13-universal.pkg' | shasum -a 256 -c -
+        sudo installer -pkg gstreamer-1.0-1.24.13-universal.pkg -target /
+        sudo installer -pkg gstreamer-1.0-devel-1.24.13-universal.pkg -target /
+    - name: Install macOS Qt
+      uses: jurplel/install-qt-action@d325aaf2a8baeeda41ad0b5d39f84a6af9bcf005
+      with:
+        version: ${{ env.QT_VERSION }}
+        host: mac
+        target: desktop
+        arch: clang_64
+        dir: ${{ runner.temp }}
+        modules: ${{ env.QT_MODULES }}
+        cache: false
+    - name: Build, package, and inspect macOS universal candidate
+      shell: bash
+      run: |
+        set -euo pipefail
+        # The pinned upstream excludes bin/ but retains two Commands links
+        # referring to it. Exclude the links before install/deploy/sign/DMG.
+        python3 - "$GITHUB_WORKSPACE/qgc/src/VideoManager/VideoReceiver/GStreamer/CMakeLists.txt" <<'PYGST'
+        from pathlib import Path
+        import sys
+
+        path = Path(sys.argv[1])
+        source = path.read_text()
+        marker = '                PATTERN "*/bin" EXCLUDE\n'
+        if source.count(marker) != 1 or 'PATTERN "Commands" EXCLUDE' in source:
+            raise SystemExit("Pinned GStreamer install rule changed; refusing an ambiguous patch")
+        path.write_text(source.replace(marker, marker + '                PATTERN "Commands" EXCLUDE\n'))
+        PYGST
+        git -C "$GITHUB_WORKSPACE/qgc" diff --check
+        git -C "$GITHUB_WORKSPACE/qgc" diff -- src/VideoManager/VideoReceiver/GStreamer/CMakeLists.txt
+        echo 'packaging_patch=exclude GStreamer Commands symlinks whose bin directory is not shipped' >> "$RUNNER_TEMP/qgc-out/build-info.txt"
+        cd "$RUNNER_TEMP/qgc-build"
+        "$QT_ROOT_DIR/bin/qt-cmake" -S "$GITHUB_WORKSPACE/qgc" -B . -G Ninja -DCMAKE_BUILD_TYPE=Release '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64' -DQGC_STABLE_BUILD=ON -DQGC_UPSTREAM_VERSION=5.0.8 -DQGC_DERIVATIVE_VERSION=1.0.0-alpha.19 "-DCPM_libevents_SOURCE=$GITHUB_WORKSPACE/libevents-pin" -DQGC_MACOS_SIGN_WITH_IDENTITY=OFF
+        cmake --build . --config Release
+        cmake --install . --config Release
+        app="$PWD/staging/QGroundControl.app"
+        diag="$RUNNER_TEMP/qgc-macos-verification"
+        mkdir -p "$diag"
+        canon() {
+          python3 -c 'import sys; from pathlib import Path; print(Path(sys.argv[1]).resolve(strict=True))' "$1"
+        }
+        app="$(canon "$app")"
+        validate_signature() {
+          local phase="$1" bundle="$2"
+          echo "::group::Verify $phase app signature"
+          printf 'bundle=%s\n' "$bundle"
+          if /usr/bin/codesign --verify --all-architectures --deep --strict --verbose=4 "$bundle" 2>&1 | tee "$diag/$phase.log"; then
+            echo '::endgroup::'
+          else
+            local rc=$?
+            printf 'codesign failed with status %s\n' "$rc"
+            /usr/bin/codesign --display --verbose=4 "$bundle" 2>&1 | tee -a "$diag/$phase.log" || true
+            python3 - "$bundle" <<'PYLINKS' | tee -a "$diag/$phase.log" || true
+        import os
+        import sys
+        from pathlib import Path
+        root = Path(sys.argv[1]).resolve(strict=True)
+        for directory, directories, files in os.walk(root, followlinks=False):
+            for name in directories + files:
+                path = Path(directory) / name
+                if path.is_symlink():
+                    try:
+                        target = path.resolve(strict=True)
+                        if not target.is_relative_to(root):
+                            print(f"External link: {path.relative_to(root)} -> {os.readlink(path)}")
+                    except (OSError, RuntimeError):
+                        print(f"Unresolved link: {path.relative_to(root)} -> {os.readlink(path)}")
+        PYLINKS
+            echo '::endgroup::'
+            return "$rc"
+          fi
+        }
+
+        # Check both locations even when the staged app fails. This makes the
+        # same run distinguish original signing from changes during packaging.
+        staged_rc=0
+        validate_signature staged "$app" || staged_rc=$?
+        hdiutil verify QGroundControl.dmg 2>&1 | tee "$diag/image.log"
+        mount="$(canon "$(mktemp -d "$RUNNER_TEMP/qgc-mount.XXXXXXXX")")"
+        trap 'hdiutil detach "$mount" >/dev/null 2>&1 || true; rmdir "$mount" || true' EXIT
+        hdiutil attach -readonly -nobrowse -mountpoint "$mount" QGroundControl.dmg 2>&1 | tee -a "$diag/image.log"
+        ls -la "$mount" | tee -a "$diag/image.log"
+        mounted="$(canon "$mount/QGroundControl.app")"
+        exe="$mounted/Contents/MacOS/QGroundControl"
+        cmp "$exe" "$app/Contents/MacOS/QGroundControl"
+        archs="$(lipo -archs "$exe")"
+        printf 'Architectures: %s\n' "$archs" | tee -a "$diag/image.log"
+        [[ " $archs " == *' arm64 '* ]]
+        [[ " $archs " == *' x86_64 '* || " $archs " == *' x86_64h '* ]]
+        mounted_rc=0
+        validate_signature mounted "$mounted" || mounted_rc=$?
+        if (( staged_rc || mounted_rc )); then
+          printf 'Strict signature validation failed: staged=%s mounted=%s\n' "$staged_rc" "$mounted_rc" | tee -a "$diag/image.log"
+          exit 1
+        fi
+
+        # Simulate the normal install from the DMG rather than launching
+        # the application on a read-only disk image.
+        installed="$RUNNER_TEMP/qgc-smoke/QGroundControl.app"
+        mkdir -p "$(dirname "$installed")"
+        /usr/bin/ditto "$mounted" "$installed"
+        installed="$(canon "$installed")"
+        validate_signature installed "$installed"
+        python3 - "$installed/Contents/MacOS/QGroundControl" <<'PYBOOT' 2>&1 | tee "$diag/startup.log"
+        import subprocess
+        import sys
+        subprocess.run([sys.argv[1], "--simple-boot-test"], check=True, timeout=90)
+        PYBOOT
+        out="$RUNNER_TEMP/qgc-out"
+        cp QGroundControl.dmg "$out/QGroundControl-5.0.8-zh-CN-1.0.0-alpha.19-macOS-universal-adhoc.dmg"
+        echo 'smoke=DMG verified; x86_64/arm64 present; strict staged, mounted and copied app ad-hoc signature checks passed; copied app simple boot passed; not notarized' >> "$out/build-info.txt"
+    - name: Protect candidate for local validation pending voice rights review
+      shell: bash
+      run: |
+        python3 - <<'PY'
+        import hashlib,json,os,subprocess,shutil,sys
+        from pathlib import Path
+        out=Path(os.environ["GITHUB_WORKSPACE"])/"handoff"
+        out.mkdir()
+        source=Path(os.environ['QGC_OUT'])
+        if not source.is_absolute():source=Path(os.environ["RUNNER_TEMP"])/source
+        package,=[f for f in source.iterdir() if f.suffix.lower() in ('.exe','.dmg','.zip')]
+        assert package.stat().st_size>1000000
+        recipient=out.parent/"recipient.pem"
+        recipient.write_text('''-----BEGIN CERTIFICATE-----
+        MIIEJzCCAo+gAwIBAgIUf67jBy/r+L4PoCW5ZYNa/J+eEEwwDQYJKoZIhvcNAQEL
+        BQAwIzEhMB8GA1UEAwwYUUdDLWxvY2FsLWJ1aWxkLXRyYW5zZmVyMB4XDTI2MTIx
+        MzAyMjk1NFoXDTI2MTIxODAyMjk1NFowIzEhMB8GA1UEAwwYUUdDLWxvY2FsLWJ1
+        aWxkLXRyYW5zZmVyMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArQLg
+        Rr5IV/jf/woEdMeOnENKJZwgDWcDgZtFrjbHdCkFkl3sK5FDGXgN1CDwExjZFLHV
+        rtb48DKbI25X/rsP3XJKih8Sh41lXnLy36c0gaRGj3mjIuc4aj63mWh1tDkPtvn6
+        BiB6N6P4hlLaik63SNGx1j7OzjIjPcYqfUiRiR8zWBrdKGb/hilzVYNq9jpTbeJZ
+        /8vuaIqscCAJXm05S5ZI3EABO07J/F3KLsUVJcc7Wh/s6G/soM3wKsB5NDMotFMg
+        SB8ZV//Ef0LV9ThPTeIoshFT4EHg6ucpx7nbsolEWGON4vjaM8Y7JSm3VJLYyVpe
+        RDi/Lt8Pxy8v0XprI0hFxLyjqVpN7GNPVa5PmnERpBPWOzU8ZKp/WO1zrl4EBX/h
+        ZatbA7pgGa2IOQR1wqj7OD800B6eJG1KyO26aDejOb96NQe/Ap2ghfhM57fDKDe3
+        XgofAZDUKTz38idPZPi7ZUtg1gjgakSqooMoPEivg5By+Bu4gURSB7XSduQlAgMB
+        AAGjUzBRMB0GA1UdDgQWBBTL9WSgSC7T2nA0YR/sPZMgmw8ItTAfBgNVHSMEGDAW
+        gBTL9WSgSC7T2nA0YR/sPZMgmw8ItTAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+        DQEBCwUAA4IBgQBAie9y9BLHImWNSkk0LApmRJLk1C7lvABBowZKAiaPb8pNQJgy
+        FlvJ+PtZs/5shsliPtREq/r/82PjoBT+zgHTiIegUTGl/mAAOHGY/7Y7+dsRmZOc
+        wH99z4axfdRnFFRoJOBL2oPWZcRta5mOKgWFMh+kmVWSpCx+Zo3MHRLoZ9aVoJfC
+        U3z8dWpHhwhj9Z+gVcuvoy+FGhGcdiMiwvP/olCQC/IT4uuFxaY1YjyQ33b0X9ee
+        S2Kv2VDG+ReNErLp0pzsfHUPrJ5CZ/2X/yr7sNNyobvHgZvBKHvYPJL4dQ2rmp9P
+        cEobQb/LF2SQM/4Ukrfx2u6HI86lmtodXFFAdvVDNJXwY+dN00PmMvFb8v3DCv2O
+        N73FGXrbs0tntrWTKa0cq/OjZizMQ43L1BU2k0tTjRq2fXdGwPXz+ZqeHPr5ucMM
+        8jlAWijTgSAaizZwMCZ8sGgpqmh2W7Z0J0XJvqMeMtyPVbPYLQ4rmq6AcBk6OiRR
+        mfdxDh4j0SFAVQ0=
+        -----END CERTIFICATE-----
+        ''')
+        sealed=out/(package.name+'.cms')
+        openssl=shutil.which("openssl") or r"C:\Program Files\Git\usr\bin\openssl.exe"
+        subprocess.run([openssl,'cms','-encrypt','-binary','-aes-256-cbc','-outform','DER','-in',str(package),'-out',str(sealed),str(recipient)],check=True)
+        def digest(f):
+            h=hashlib.sha256()
+            with f.open('rb') as stream:
+                for chunk in iter(lambda: stream.read(1048576),b''): h.update(chunk)
+            return h.hexdigest()
+        details=dict(source=os.environ["SOURCE_SHA"],upstream=os.environ['BASE'],version=os.environ['DERIVATIVE'],target=os.environ['TARGET'],platform=os.environ['RUNNER_OS'],run=os.environ['GITHUB_RUN_ID'],name=package.name,bytes=package.stat().st_size,sha256=digest(package),transfer_sha256=digest(sealed))
+        assert os.environ['DERIVATIVE'] in package.name
+        print(json.dumps(details))
+        (out/'result.json').write_text(json.dumps(details,indent=2))
+        PY
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: qgc50-macos
+        path: handoff/
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 1
