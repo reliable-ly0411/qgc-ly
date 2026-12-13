@@ -1,0 +1,134 @@
+name: Windows Qt 5 build with UTF-8 source and literals
+'on':
+  push:
+    branches:
+    - ci/zh-desktop-20261213
+    paths:
+    - .github/workflows/win44.yml
+permissions:
+  contents: read
+concurrency:
+  group: ci/zh-desktop-20261213-win44
+  cancel-in-progress: false
+jobs:
+  qgc44-windows:
+    name: qgc44-windows
+    runs-on: windows-2022
+    timeout-minutes: 85
+    env:
+      SOURCE_SHA: d90a58a05e7b2aff3fbfa6a24217e2ccf8648140
+      QGC_SHA: d90a58a05e7b2aff3fbfa6a24217e2ccf8648140
+      BASE: 4.4.5
+      DERIVATIVE: 1.0.0-alpha.23
+      ARTIFACT_PREFIX: QGroundControl-4.4.5-zh-CN-1.0.0-alpha.23
+      QGC_OUT: qgc-out
+      TARGET: qgc44-windows
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: d90a58a05e7b2aff3fbfa6a24217e2ccf8648140
+        fetch-depth: 1
+        submodules: recursive
+        persist-credentials: false
+        path: source
+    - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06
+      with:
+        version: 5.15.2
+        arch: win64_msvc2019_64
+        modules: qtcharts
+        cache: false
+    - name: Check packaging tools and install upstream GStreamer dependencies
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        if ((git -C source rev-parse HEAD) -ne $env:QGC_SHA) { throw 'Wrong source commit' }
+        $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+        if (!$vs) { throw 'No Visual Studio C++ toolchain' }
+        if (!(Get-ChildItem "$vs\VC\Tools\MSVC" -Directory -Filter '14.29.*')) {
+          $p = Start-Process -FilePath "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe" -ArgumentList @('modify','--installPath',"`"$vs`"",'--add','Microsoft.VisualStudio.Component.VC.14.29.16.11.x86.x64','--quiet','--norestart') -Wait -PassThru
+          if ($p.ExitCode -notin @(0,3010)) { throw "MSVC v142 installation failed: $($p.ExitCode)" }
+        }
+        if (!(Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { throw 'NSIS not present at the upstream packaging path' }
+        Add-Content -Path $env:GITHUB_ENV -Value "QGC_VS=$vs"
+        & curl.exe --fail --show-error --location --retry 3 -o "$env:RUNNER_TEMP\jom.zip" https://download.qt.io/official_releases/jom/jom_1_1_4.zip
+        if ($LASTEXITCODE) { throw 'JOM download failed' }
+        Expand-Archive "$env:RUNNER_TEMP\jom.zip" "$env:RUNNER_TEMP\jom"
+        foreach ($component in @('gstreamer-1.0','gstreamer-1.0-devel')) {
+          $file = "$component-msvc-x86_64-1.18.1.msi"
+          $local = Join-Path $env:RUNNER_TEMP $file
+          & curl.exe --fail --show-error --location --retry 3 -o $local "https://s3-us-west-2.amazonaws.com/qgroundcontrol/dependencies/$file"
+          if ($LASTEXITCODE) { throw "Download failed: $file" }
+          $p = Start-Process msiexec.exe -ArgumentList @('/i',"`"$local`"",'/qn','/norestart','ADDLOCAL=ALL') -Wait -PassThru
+          if ($p.ExitCode -notin @(0,3010)) { throw "MSI failed: $file ($($p.ExitCode))" }
+        }
+        if (!(Test-Path 'C:\gstreamer\1.0\msvc_x86_64\include\gstreamer-1.0\gst\gst.h') -and !(Test-Path 'D:\gstreamer\1.0\msvc_x86_64\include\gstreamer-1.0\gst\gst.h')) { throw 'Upstream GStreamer development headers absent' }
+    - name: Build and stage Windows installer
+      shell: cmd
+      run: |
+        call "%QGC_VS%\VC\Auxiliary\Build\vcvarsall.bat" x64 -vcvars_ver=14.29 || exit /b 1
+        mkdir "%RUNNER_TEMP%\qgc44-build" || exit /b 1
+        cd /d "%RUNNER_TEMP%\qgc44-build" || exit /b 1
+        qmake -r "%GITHUB_WORKSPACE%\source\qgroundcontrol.pro" CONFIG+=installer CONFIG+=StableBuild "QMAKE_CXXFLAGS+=/utf-8" QGC_UPSTREAM_VERSION=4.4.5 QGC_DERIVATIVE_VERSION=1.0.0-alpha.23 || exit /b 1
+        "%RUNNER_TEMP%\jom\jom.exe" -j2 || exit /b 1
+        dumpbin /headers staging\QGroundControl.exe | findstr /c:"machine (x64)" || exit /b 1
+        mkdir "%RUNNER_TEMP%\qgc-out" || exit /b 1
+        copy /b staging\QGroundControl-installer.exe "%RUNNER_TEMP%\qgc-out\%ARTIFACT_PREFIX%-windows-x64-unsigned.exe" || exit /b 1
+    - name: Protect candidate for local validation pending voice rights review
+      shell: bash
+      run: |
+        python - <<'PY'
+        import hashlib,json,os,subprocess,shutil,sys
+        from pathlib import Path
+        out=Path(os.environ["GITHUB_WORKSPACE"])/"handoff"
+        out.mkdir()
+        source=Path(os.environ['QGC_OUT'])
+        if not source.is_absolute():source=Path(os.environ["RUNNER_TEMP"])/source
+        package,=[f for f in source.iterdir() if f.suffix.lower() in ('.exe','.dmg','.zip')]
+        assert package.stat().st_size>1000000
+        recipient=out.parent/"recipient.pem"
+        recipient.write_text('''-----BEGIN CERTIFICATE-----
+        MIIEJzCCAo+gAwIBAgIUf67jBy/r+L4PoCW5ZYNa/J+eEEwwDQYJKoZIhvcNAQEL
+        BQAwIzEhMB8GA1UEAwwYUUdDLWxvY2FsLWJ1aWxkLXRyYW5zZmVyMB4XDTI2MTIx
+        MzAyMjk1NFoXDTI2MTIxODAyMjk1NFowIzEhMB8GA1UEAwwYUUdDLWxvY2FsLWJ1
+        aWxkLXRyYW5zZmVyMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArQLg
+        Rr5IV/jf/woEdMeOnENKJZwgDWcDgZtFrjbHdCkFkl3sK5FDGXgN1CDwExjZFLHV
+        rtb48DKbI25X/rsP3XJKih8Sh41lXnLy36c0gaRGj3mjIuc4aj63mWh1tDkPtvn6
+        BiB6N6P4hlLaik63SNGx1j7OzjIjPcYqfUiRiR8zWBrdKGb/hilzVYNq9jpTbeJZ
+        /8vuaIqscCAJXm05S5ZI3EABO07J/F3KLsUVJcc7Wh/s6G/soM3wKsB5NDMotFMg
+        SB8ZV//Ef0LV9ThPTeIoshFT4EHg6ucpx7nbsolEWGON4vjaM8Y7JSm3VJLYyVpe
+        RDi/Lt8Pxy8v0XprI0hFxLyjqVpN7GNPVa5PmnERpBPWOzU8ZKp/WO1zrl4EBX/h
+        ZatbA7pgGa2IOQR1wqj7OD800B6eJG1KyO26aDejOb96NQe/Ap2ghfhM57fDKDe3
+        XgofAZDUKTz38idPZPi7ZUtg1gjgakSqooMoPEivg5By+Bu4gURSB7XSduQlAgMB
+        AAGjUzBRMB0GA1UdDgQWBBTL9WSgSC7T2nA0YR/sPZMgmw8ItTAfBgNVHSMEGDAW
+        gBTL9WSgSC7T2nA0YR/sPZMgmw8ItTAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+        DQEBCwUAA4IBgQBAie9y9BLHImWNSkk0LApmRJLk1C7lvABBowZKAiaPb8pNQJgy
+        FlvJ+PtZs/5shsliPtREq/r/82PjoBT+zgHTiIegUTGl/mAAOHGY/7Y7+dsRmZOc
+        wH99z4axfdRnFFRoJOBL2oPWZcRta5mOKgWFMh+kmVWSpCx+Zo3MHRLoZ9aVoJfC
+        U3z8dWpHhwhj9Z+gVcuvoy+FGhGcdiMiwvP/olCQC/IT4uuFxaY1YjyQ33b0X9ee
+        S2Kv2VDG+ReNErLp0pzsfHUPrJ5CZ/2X/yr7sNNyobvHgZvBKHvYPJL4dQ2rmp9P
+        cEobQb/LF2SQM/4Ukrfx2u6HI86lmtodXFFAdvVDNJXwY+dN00PmMvFb8v3DCv2O
+        N73FGXrbs0tntrWTKa0cq/OjZizMQ43L1BU2k0tTjRq2fXdGwPXz+ZqeHPr5ucMM
+        8jlAWijTgSAaizZwMCZ8sGgpqmh2W7Z0J0XJvqMeMtyPVbPYLQ4rmq6AcBk6OiRR
+        mfdxDh4j0SFAVQ0=
+        -----END CERTIFICATE-----
+        ''')
+        sealed=out/(package.name+'.cms')
+        openssl=shutil.which("openssl") or r"C:\Program Files\Git\usr\bin\openssl.exe"
+        subprocess.run([openssl,'cms','-encrypt','-binary','-aes-256-cbc','-outform','DER','-in',str(package),'-out',str(sealed),str(recipient)],check=True)
+        def digest(f):
+            h=hashlib.sha256()
+            with f.open('rb') as stream:
+                for chunk in iter(lambda: stream.read(1048576),b''): h.update(chunk)
+            return h.hexdigest()
+        details=dict(source=os.environ["SOURCE_SHA"],upstream=os.environ['BASE'],version=os.environ['DERIVATIVE'],target=os.environ['TARGET'],platform=os.environ['RUNNER_OS'],run=os.environ['GITHUB_RUN_ID'],name=package.name,bytes=package.stat().st_size,sha256=digest(package),transfer_sha256=digest(sealed))
+        assert os.environ['DERIVATIVE'] in package.name
+        print(json.dumps(details))
+        (out/'result.json').write_text(json.dumps(details,indent=2))
+        PY
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: qgc44-windows
+        path: handoff/
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 1
