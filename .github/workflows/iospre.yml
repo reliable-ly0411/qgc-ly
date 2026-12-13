@@ -77,7 +77,7 @@ jobs:
         make -f "$project/qt_preprocess.mak" -j3 preprocess
         test -s qrc_qgroundcontrol.cpp
         test -s qrc_qmake_qmake_qm_files.cpp
-        xcodebuild -continueBuildingAfterErrors -project "$project" -configuration Release -sdk iphoneos -jobs 3 -quiet ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM="" IPHONEOS_DEPLOYMENT_TARGET=13.0 CONFIGURATION_BUILD_DIR="$PWD/product" build
+        xcodebuild -project "$project" -configuration Release -sdk iphoneos -jobs 3 -quiet ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM="" IPHONEOS_DEPLOYMENT_TARGET=13.0 CONFIGURATION_BUILD_DIR="$PWD/product" build
 
         app=$(find "$PWD" -type d -name 'QGroundControl.app' -print -quit)
         test -n "$app"
