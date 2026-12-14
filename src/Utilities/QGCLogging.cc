@@ -36,7 +36,10 @@ static void msgHandler(QtMsgType type, const QMessageLogContext &context, const 
 
     // Filter out Qt Quick internals
     if (!QString(context.category).startsWith("qt.quick")) {
-        QGCLogging::instance()->log(message);
+        // Qt plugins may log during unload, after the global model has been destroyed.
+        if (QGCLogging *const model = QGCLogging::instance()) {
+            model->log(message);
+        }
     }
 
     // Call the previous handler if it exists
