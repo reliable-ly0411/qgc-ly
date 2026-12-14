@@ -1,6 +1,7 @@
 // Standalone test for check_fact_display.py. Link only the real Fact classes and Qt.
 #include "QGCApplication.h"
 #include "Fact.h"
+#include "ParameterSearch.h"
 #include "UnitsSettings.h"
 #include "SettingsManager.h"
 #include <QCoreApplication>
@@ -21,10 +22,8 @@ Fact *UnitsSettings::weightUnits() { abort(); }
 
 static bool matches(Fact *fact, const QString &query)
 {
-    const auto rgSearchStrings = query.split(' ', Qt::SkipEmptyParts);
-    bool matched = true;
-#include "search.inc"
-    return matched;
+    const ParameterSearch search(query.split(' ', Qt::SkipEmptyParts), qgcApp()->isEnhancedSimplifiedChinese());
+    return search.matches(*fact);
 }
 
 int main(int argc, char **argv)
@@ -44,6 +43,8 @@ int main(int argc, char **argv)
     const QStringList keys{"Stabilize", "PosHold", "Custom"};
     const QVariantList values{0, 16, 42};
     mode.setEnumInfo(keys, values);
+    mode.metaData()->setCategory("Standard");
+    mode.metaData()->setGroup("Battery Calibration");
     local.setEnumInfo(keys, values);
     mode.metaData()->setShortDescription("Flight Mode 1");
     mode.metaData()->setLongDescription("Flight mode when pwm of Flightmode channel(FLTMODE_CH) is <= 1230");
@@ -81,6 +82,20 @@ int main(int argc, char **argv)
         assert(mode.valueIndex(label) == 0 && mode.valueIndex("PosHold") == 1);
         assert(mode.valueIndex("missing") == -1);
         assert(matches(&mode, "飞行模式 1230") == enhanced);
+        assert(matches(&mode, "FLTMODE 自稳") == enhanced);
+        assert(matches(&mode, "^自稳$") == enhanced);
+        assert(matches(&mode, "标准 电池校准") == enhanced);
+        assert(matches(&mask, "罗盘") == enhanced); // Not currently selected.
+        assert(matches(&mask, "^气压计$") == enhanced);
+        assert(matches(&mask, "气压计(") == false);
+        assert(!matches(&mode, "自稳 罗盘"));
+        assert(!matches(&local, "自稳"));
+        assert(!matches(&mode, "Stabilize")); // Do not broaden upstream English queries.
+        assert(!matches(&mode, "Standard"));
+        assert(!matches(&mask, "VendorBit"));
+        mask.setFirmwareParameter(false);
+        assert(!matches(&mask, "气压计"));
+        mask.setFirmwareParameter(true);
         assert(matches(&mode, "^flight FLTMODE1") && !matches(&mode, "flight ["));
         for (int i = 0; i < keys.size(); ++i) {
             mode.containerSetRawValue(values[i]);

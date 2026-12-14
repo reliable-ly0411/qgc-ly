@@ -16,6 +16,7 @@ target_sources(${CMAKE_PROJECT_NAME}
         MavlinkActionManager.h
         ParameterEditorController.cc
         ParameterEditorController.h
+        ParameterSearch.h
         QGCFenceCircle.cc
         QGCFenceCircle.h
         QGCFencePolygon.cc
