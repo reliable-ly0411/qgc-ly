@@ -6188,7 +6188,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <source>Filter</source>
       <extracomment>Label for the file type selector in the Qt Quick file dialog.</extracomment>
-      <translation>文件类型</translation>
+      <translation>类型</translation>
     </message>
   </context>
   <context>

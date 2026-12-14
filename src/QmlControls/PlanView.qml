@@ -104,7 +104,8 @@ Item {
         if(visible) {
             editorMap.zoomLevel = QGroundControl.flightMapZoom
             editorMap.center    = QGroundControl.flightMapPosition
-            if (!_planMasterController.containsItems) {
+            // simulateClick toggles an already checked button off on view re-entry.
+            if (!_planMasterController.containsItems && toolStrip._dropPanel._dropDownComponent !== syncDropPanel) {
                 toolStrip.simulateClick(toolStrip.fileButtonIndex)
             }
         }
@@ -974,7 +975,9 @@ Item {
 
         ColumnLayout {
             id:         columnHolder
-            spacing:    _margin
+            // Keep the bottom actions in view with large text on short windows.
+            readonly property bool compact: toolStrip.maxHeight < ScreenTools.defaultFontPixelHeight * 24
+            spacing:    compact ? _margin / 2 : _margin
 
             property string _overwriteText: qsTr("Plan overwrite")
 
@@ -1020,7 +1023,8 @@ Item {
                             anchors.right:      parent.right
                             // Keep both rows of plan templates compact above the file actions.
                             height:             toolStrip.maxHeight < ScreenTools.defaultFontPixelHeight * 32
-                                                    ? ScreenTools.defaultFontPixelHeight * 1.8 : implicitHeight
+                                                    ? ScreenTools.defaultFontPixelHeight * (columnHolder.compact && _planMasterController.dirty ? 1.3 : 1.8)
+                                                    : implicitHeight
                             source:             object.imageResource
                             sourceSize.width:   width
                             fillMode:           Image.PreserveAspectFit
