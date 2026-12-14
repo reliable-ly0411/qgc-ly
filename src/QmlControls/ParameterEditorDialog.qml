@@ -118,7 +118,8 @@ QGCPopupDialog {
             QGCComboBox {
                 id:             factCombo
                 width:          _editFieldWidth
-                model:          fact.enumStrings
+                model:          fact.rawEnumStrings
+                displayLabels:  fact.enumStrings
                 sizeToContents: true
                 visible:        _showCombo
                 focus:          setFocus && visible
@@ -157,10 +158,10 @@ QGCPopupDialog {
 
             Repeater {
                 id:     bitmaskRepeater
-                model:  fact.bitmaskStrings
+                model:  fact.bitmaskValues
 
                 delegate : QGCCheckBox {
-                    text : modelData
+                    text: fact.bitmaskStrings[index]
                     checked : fact.value & fact.bitmaskValues[index]
 
                     onClicked: {

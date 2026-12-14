@@ -10,6 +10,7 @@
 #include "ParameterEditorController.h"
 #include "QGCApplication.h"
 #include "FirmwareTextZH.h"
+#include <QQmlApplicationEngine>
 #include "ParameterManager.h"
 #include "AppSettings.h"
 #include "Vehicle.h"
@@ -20,7 +21,14 @@ QGC_LOGGING_CATEGORY(ParameterEditorControllerLog, "qgc.qmlcontrols.parameteredi
 ParameterTableModel::ParameterTableModel(QObject* parent)
     : QAbstractTableModel(parent)
 {
-
+    connect(qgcApp(), &QGCApplication::languageChanged, this, [this]() {
+        for (int row = 0; row < rowCount(); ++row) {
+            _tableData[row][DescriptionColumn] = factAt(row)->shortDescription();
+        }
+        if (rowCount()) {
+            emit dataChanged(index(0, DescriptionColumn), index(rowCount() - 1, DescriptionColumn), {Qt::DisplayRole});
+        }
+    });
 }
 
 ParameterTableModel::~ParameterTableModel()
@@ -148,6 +156,11 @@ ParameterEditorController::ParameterEditorController(QObject *parent)
 
     _buildLists();
 
+    connect(qgcApp(), &QGCApplication::languageChanged, this, [this]() {
+        if (!_searchText.isEmpty()) {
+            _searchTextChanged();
+        }
+    });
     _searchTimer.setSingleShot(true);
     _searchTimer.setInterval(300);
 
@@ -490,7 +503,7 @@ void ParameterEditorController::_performSearch(void)
         regexList.reserve(rgSearchStrings.size());
         for (const QString &searchItem : rgSearchStrings) {
             QRegularExpression re(searchItem, QRegularExpression::CaseInsensitiveOption);
-            regexList.append(re.isValid() ? re : QRegularExpression());
+            regexList.append(re);
         }
 
         _searchParameters.beginReset();
@@ -578,5 +591,8 @@ void ParameterEditorController::setCurrentGroup(QObject* currentGroup)
 
 QString ParameterEditorController::groupLabel(const QString &source) const
 {
+    if (auto *engine = qmlEngine(this)) {
+        engine->markCurrentFunctionAsTranslationBinding();
+    }
     return qgcApp()->isEnhancedSimplifiedChinese() ? FirmwareTextZH::group(source) : source;
 }

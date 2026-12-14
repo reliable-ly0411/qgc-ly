@@ -783,6 +783,7 @@ void QGCApplication::shutdown()
 
     // This is bad, but currently qobject inheritances are incorrect and cause crashes on exit without
     delete _qmlAppEngine;
+    _qmlAppEngine = nullptr;
 }
 
 QString QGCApplication::numberToString(quint64 number)

@@ -184,7 +184,7 @@ ColumnLayout {
                     width:                      ScreenTools.defaultFontPixelWidth * 26
                     property Fact fact:         controller.parameterExists(-1, parameterName) ? controller.getParameterFact(-1, parameterName) : null
                     property Fact fact_shift:   controller.parameterExists(-1, parameterShiftName) ? controller.getParameterFact(-1, parameterShiftName) : null
-                    property var factOptions:   fact ? fact.enumStrings : [];
+                    property var factOptions:   fact ? fact.rawEnumStrings : [];
                     property var qgcActions:    _activeJoystick.assignableActionTitles.filter(
                         function(s) {
                             return [
@@ -204,7 +204,7 @@ ColumnLayout {
                         const titles = _activeJoystick ? _activeJoystick.assignableActionTitles : []
                         return _actionLabels.filter(function(label, i) {
                             return qgcActions.indexOf(titles[i]) !== -1
-                        })
+                        }).concat(fact ? Array.from(fact.enumStrings) : [])
                     }
                     property var isFwAction:    currentIndex >= qgcActions.length
                     sizeToContents: true
@@ -227,14 +227,13 @@ ColumnLayout {
                     Component.onCompleted:  _findCurrentButtonAction()
                     onModelChanged:         _findCurrentButtonAction()
                     onActivated:            function (optionIndex) {
-                        var func = textAt(optionIndex)
-                        if (factOptions.indexOf(func) > -1) {
+                        if (optionIndex >= qgcActions.length) {
                             // This is a FW action, set parameter to the action and set QGC's handler to No Action
-                            fact.enumStringValue = func
+                            fact.enumIndex = optionIndex - qgcActions.length
                             _activeJoystick.setButtonAction(modelData, "No Action")
                         } else {
                             // This is a QGC action, set parameters to Disabled and QGC to the desired action
-                            _activeJoystick.setButtonAction(modelData, func)
+                            _activeJoystick.setButtonAction(modelData, qgcActions[optionIndex])
                             fact.value = 0
                             fact_shift.value = 0
                         }

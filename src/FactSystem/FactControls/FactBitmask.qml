@@ -25,11 +25,11 @@ Flow {
 
     Repeater {
         id:     repeater
-        model:  fact ? fact.bitmaskStrings : []
+        model:  fact ? fact.bitmaskValues : []
 
         QGCCheckBox {
             id:         checkbox
-            text:       modelData
+            text:       fact.bitmaskStrings[index]
             checked:    fact.value & fact.bitmaskValues[index]
 
             onClicked: {

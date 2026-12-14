@@ -11,6 +11,9 @@
 #include "FactValueSliderListModel.h"
 #include "QGCApplication.h"
 #include "FirmwareTextZH.h"
+#include <QQmlApplicationEngine>
+#include <QCoreApplication>
+#include <QThread>
 #include "QGCCorePlugin.h"
 #include "QGCLoggingCategory.h"
 
@@ -237,7 +240,14 @@ int Fact::enumIndex()
 
 bool Fact::_useFirmwareTranslations() const
 {
-    return _firmwareParameter && qgcApp() && qgcApp()->isEnhancedSimplifiedChinese();
+    if (!_firmwareParameter || !qgcApp()) {
+        return false;
+    }
+    // Re-evaluate existing QML bindings on retranslate(), without emitting value/write signals.
+    if (QThread::currentThread() == QCoreApplication::instance()->thread() && qgcApp()->qmlAppEngine()) {
+        qgcApp()->qmlAppEngine()->markCurrentFunctionAsTranslationBinding();
+    }
+    return qgcApp()->isEnhancedSimplifiedChinese();
 }
 
 // C++ consumers such as the APM frame image lookup need the original keys.
@@ -256,6 +266,11 @@ QString Fact::displayEnumStringValue()
 {
     const QString label = enumStringValue();
     return _useFirmwareTranslations() ? FirmwareTextZH::option(label) : label;
+}
+
+QString Fact::displayEnumOrValueString()
+{
+    return _metaData && !_metaData->enumStrings().isEmpty() ? displayEnumStringValue() : enumOrValueString();
 }
 
 QStringList Fact::enumStrings() const

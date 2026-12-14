@@ -9,7 +9,8 @@ QGCComboBox {
     property Fact fact: Fact { }
     property bool indexModel: fact ? fact.enumValues.length === 0 : true // true: Fact values are indices, false: Fact values are FactMetadata.enumValues
 
-    model: fact ? fact.enumStrings : null
+    model: fact ? fact.rawEnumStrings : null
+    displayLabels: fact ? fact.enumStrings : []
 
     currentIndex: fact ? (indexModel ? fact.value : fact.enumIndex) : 0
 

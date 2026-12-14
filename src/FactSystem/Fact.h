@@ -33,6 +33,7 @@ class Fact : public QObject
     Q_PROPERTY(QString      defaultValueString      READ cookedDefaultValueString                               CONSTANT)
     Q_PROPERTY(bool         defaultValueAvailable   READ defaultValueAvailable                                  CONSTANT)
     Q_PROPERTY(int          enumIndex               READ enumIndex                  WRITE setEnumIndex          NOTIFY valueChanged)
+    Q_PROPERTY(QStringList  rawEnumStrings          READ enumStrings                                             NOTIFY enumsChanged)
     Q_PROPERTY(QStringList  enumStrings             READ displayEnumStrings                                      NOTIFY enumsChanged)
     Q_PROPERTY(QString      enumStringValue         READ displayEnumStringValue      WRITE setEnumStringValue    NOTIFY valueChanged)
     Q_PROPERTY(QVariantList enumValues              READ enumValues                                             NOTIFY enumsChanged)
@@ -54,7 +55,7 @@ class Fact : public QObject
     Q_PROPERTY(QVariant     rawValue                READ rawValue                   WRITE setRawValue           NOTIFY rawValueChanged)
     Q_PROPERTY(bool         valueEqualsDefault      READ valueEqualsDefault                                     NOTIFY valueChanged)
     Q_PROPERTY(QString      valueString             READ cookedValueString                                      NOTIFY valueChanged)
-    Q_PROPERTY(QString      enumOrValueString       READ enumOrValueString                                      NOTIFY valueChanged)
+    Q_PROPERTY(QString      enumOrValueString       READ displayEnumOrValueString                               NOTIFY valueChanged)
     Q_PROPERTY(double       increment               READ cookedIncrement                                        CONSTANT)
     Q_PROPERTY(bool         typeIsString            READ typeIsString                                           CONSTANT)
     Q_PROPERTY(bool         typeIsBool              READ typeIsBool                                             CONSTANT)
@@ -97,6 +98,7 @@ public:
     QStringList enumStrings() const;
     QStringList displayEnumStrings() const;
     QString displayEnumStringValue();
+    QString displayEnumOrValueString();
     void setFirmwareParameter(bool enabled) { _firmwareParameter = enabled; }
     QString enumStringValue();         // This is not const, since an unknown value can modify the enum lists
     QVariantList enumValues() const;

@@ -76,7 +76,9 @@ SetupPage {
                                                          Math.ceil(compassMotButton.implicitWidth))
 
             function rotationLabels(fact) {
-                return fact ? fact.enumStrings.map(label => label === "None" ? qsTr("None") : label) : []
+                if (!fact) return []
+                const keys = fact.rawEnumStrings
+                return fact.enumStrings.map((label, index) => keys[index] === "None" ? qsTr("None") : label)
             }
 
             property bool   _orientationsDialogShowCompass: true

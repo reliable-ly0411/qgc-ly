@@ -35,8 +35,8 @@ ColumnLayout {
         }
         FactComboBox {
             fact:               _airmode
-            displayLabels:      fact ? fact.enumStrings.map(label => {
-                switch (label) {
+            displayLabels:      fact ? fact.enumStrings.map((label, index) => {
+                switch (fact.rawEnumStrings[index]) {
                 case "Disabled": return qsTr("Disabled")
                 case "Roll/Pitch": return qsTr("Roll/Pitch")
                 case "Roll/Pitch/Yaw": return qsTr("Roll/Pitch/Yaw")
