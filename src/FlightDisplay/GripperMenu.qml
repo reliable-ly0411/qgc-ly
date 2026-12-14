@@ -14,7 +14,7 @@ import QGroundControl.Vehicle
 import QGroundControl.FlightMap
 
 QGCPopupDialog {
-    title: "Select one action"
+    title: qsTr("Select one action")
     property var  acceptFunction:     null
     buttons:  Dialog.Cancel
 
@@ -34,7 +34,7 @@ QGCPopupDialog {
     RowLayout {
         QGCColumnButton {
             id: grabButton
-            text:                   "Grab"
+            text:                   qsTr("Grab")
             iconSource:             "/res/GripperGrab.svg"
             font.pointSize:         ScreenTools.defaultFontPointSize * 3.5
             backRadius:             width / 40
@@ -50,7 +50,7 @@ QGCPopupDialog {
 
         QGCColumnButton {
             id: releaseButton
-            text:                   "Release"
+            text:                   qsTr("Release")
             iconSource:             "/res/GripperRelease.svg"
             font.pointSize:         ScreenTools.defaultFontPointSize * 3.5
             backRadius:             width / 40

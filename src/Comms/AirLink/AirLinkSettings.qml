@@ -60,7 +60,7 @@ ColumnLayout {
     }
 
     QGCLabel {
-        text: "Forgot Your AirLink Password?"
+        text: qsTr("Forgot Your AirLink Password?")
         font.underline: true
         Layout.columnSpan:  2
         MouseArea {

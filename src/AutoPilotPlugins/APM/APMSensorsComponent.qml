@@ -72,7 +72,12 @@ SetupPage {
             readonly property int _calTypeCompass:  1   ///< Calibrate compass
             readonly property int _calTypeAccel:    2   ///< Calibrate accel
             readonly property int _calTypeSet:      3   ///< Set orientations only
-            readonly property int _buttonWidth:     ScreenTools.defaultFontPixelWidth * 15
+            readonly property int _buttonWidth: Math.max(ScreenTools.defaultFontPixelWidth * 15,
+                                                         Math.ceil(compassMotButton.implicitWidth))
+
+            function rotationLabels(fact) {
+                return fact ? fact.enumStrings.map(label => label === "None" ? qsTr("None") : label) : []
+            }
 
             property bool   _orientationsDialogShowCompass: true
             property string _orientationDialogHelp:         orientationHelpSet
@@ -399,7 +404,9 @@ SetupPage {
                             QGCLabel { text: qsTr("Orientation:") }
 
                             FactComboBox {
-                                width:      rotationColumnWidth
+                                width:          rotationColumnWidth
+                                displayLabels:  rotationLabels(fact)
+                                padding:        Math.max(ScreenTools.comboBoxPadding, ScreenTools.defaultFontPixelWidth)
                                 indexModel: false
                                 fact:       sensorParams.rgCompassRotFact[index]
                             }
@@ -459,7 +466,9 @@ SetupPage {
                             QGCLabel { text: qsTr("Autopilot Rotation:") }
 
                             FactComboBox {
-                                width:      rotationColumnWidth
+                                width:          rotationColumnWidth
+                                displayLabels:  rotationLabels(fact)
+                                padding:        Math.max(ScreenTools.comboBoxPadding, ScreenTools.defaultFontPixelWidth)
                                 indexModel: false
                                 fact:       boardRot
                             }
@@ -477,7 +486,7 @@ SetupPage {
                             }
 
                             QGCCheckBox {
-                                text: "Simple Accelerometer Calibration"
+                                text: qsTr("Simple Accelerometer Calibration")
                                 onClicked: _doSimpleAccelCal = this.checked
                             }
                         }
@@ -729,6 +738,7 @@ SetupPage {
 
                     QGCButton {
                         width:      _buttonWidth
+                        id:         compassMotButton
                         text:       qsTr("CompassMot")
                         visible:    globals.activeVehicle ? globals.activeVehicle.supportsMotorInterference : false
                         onClicked:  compassMotDialogComponent.createObject(mainWindow).open()

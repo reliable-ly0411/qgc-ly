@@ -122,35 +122,31 @@ Column {
                         height: 4
                     }
 
-                    RowLayout {
-                        anchors.left:       parent.left
-                        anchors.right:      parent.right
+                    Item {
+                        width: parent.width
+                        height: Math.max(leftValueLabel.height, rightValueLabel.height, currentValueLabel.height)
+                                + (stackValue ? currentValueLabel.height : 0)
+
+                        readonly property real minX: leftValueLabel.width + _margins / 2
+                        readonly property real maxX: width - rightValueLabel.width - _margins / 2 - currentValueLabel.width
+                        readonly property bool stackValue: currentValueLabel.visible && maxX < minX
+
                         QGCLabel {
                             id: leftValueLabel
                             text: slider.from
-                            horizontalAlignment: Text.AlignLeft
                         }
-                        Item {
-                            QGCLabel {
-                                visible: slider.value != slider.from && slider.value != slider.to
-                                text: Math.round(slider._fact.value*100000)/100000
-                                x: getX()
-                                function getX() {
-                                    var span = slider.to - slider.from
-                                    var x = slider.handleWidth / 2 + (slider.value-slider.from)/span * (slider.width-slider.handleWidth) - width / 2
-                                    // avoid overlapping text
-                                    var minX = leftValueLabel.x + leftValueLabel.width + _margins/2
-                                    if (x < minX) x = minX
-                                    var maxX = rightValueLabel.x - _margins/2 - width
-                                    if (x > maxX) x = maxX
-                                    return x
-                                }
-                            }
+                        QGCLabel {
+                            id: currentValueLabel
+                            visible: slider.value !== slider.from && slider.value !== slider.to
+                            text: Math.round(slider._fact.value * 100000) / 100000
+                            x: parent.stackValue ? (parent.width - width) / 2
+                                                 : Math.max(parent.minX, Math.min(parent.maxX, slider.visualPosition * parent.width - width / 2))
+                            y: parent.stackValue ? Math.max(leftValueLabel.height, rightValueLabel.height) : 0
                         }
                         QGCLabel {
                             id: rightValueLabel
                             text: slider.to
-                            Layout.alignment: Qt.AlignRight
+                            anchors.right: parent.right
                         }
                     }
 

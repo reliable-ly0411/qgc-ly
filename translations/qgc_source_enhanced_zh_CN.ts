@@ -2039,7 +2039,7 @@
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="33"/>
       <source>Yaw</source>
-      <translation>水平</translation>
+      <translation>偏航</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="38"/>
@@ -3061,7 +3061,7 @@
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="40"/>
       <source>If mounted in the direction of flight, select None.</source>
-      <translation>如果安装与飞行方向一致, 请选择 "None"。</translation>
+      <translation>若安装方向与飞行方向一致，请选择“无旋转”。</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="41"/>
@@ -3071,7 +3071,7 @@
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="42"/>
       <source>If the compass or GPS module is mounted in flight direction, leave the default value (None)</source>
-      <translation>如果罗盘和GPS模块都是以飞行方向安装的话，直接用默认值（None）</translation>
+      <translation>若罗盘或 GPS 模块朝向飞行方向，请保留默认值“无旋转”。</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="44"/>
@@ -3442,7 +3442,7 @@ Click Ok to start calibration.</source>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="732"/>
       <source>CompassMot</source>
-      <translation>罗盘电机补偿CompassMot</translation>
+      <translation>罗盘电机补偿</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="754"/>
@@ -3483,6 +3483,14 @@ Click Ok to start calibration.</source>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.h" line="27"/>
       <source>Sensors Setup is used to calibrate the sensors within your vehicle.</source>
       <translation>传感器设置，用于校准你的飞机内的传感器。</translation>
+    </message>
+    <message>
+      <source>Simple Accelerometer Calibration</source>
+      <translation>简易加速度计校准</translation>
+    </message>
+    <message>
+      <source>None</source>
+      <translation>无旋转</translation>
     </message>
   </context>
   <context>
@@ -3777,7 +3785,7 @@ Blue Robotics的设备设计使用水来润滑，并非可以空转。但是可�
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="207"/>
       <source>Slide this switch to arm the vehicle and enable the motor test (CAUTION!)</source>
-      <translation>滑动此开关以解锁载具，并且启动电机电机测试(小心!)</translation>
+      <translation>警告！滑动此开关将解锁载具并启用电机测试。</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="217"/>
@@ -3790,6 +3798,10 @@ Blue Robotics的设备设计使用水来润滑，并非可以空转。但是可�
 Please place your vehicle in water, click the button, and wait. Note that the thrusters still need to be connected to the correct outputs (thrusters 2 and 3 can&apos;t be swapped, for example).</source>
       <translation>这将尝试自动检测推进器的方向（正常/反向）。
 请将你的模型放在水中，点击按钮后等待。请注意，推进器必须连接到正确相对应的输出（例如：推进器2和3不可以被交换）</translation>
+    </message>
+    <message>
+      <source>Auto-Detect Directions</source>
+      <translation>自动检测转向</translation>
     </message>
   </context>
   <context>
@@ -4003,7 +4015,7 @@ Please place your vehicle in water, click the button, and wait. Note that the th
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="549"/>
       <source>Yaw</source>
-      <translation>水平</translation>
+      <translation>偏航</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="556"/>
@@ -4019,6 +4031,10 @@ Please place your vehicle in water, click the button, and wait. Note that the th
       <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="572"/>
       <source>Yaw axis rate controller I gain</source>
       <translation>偏航角速度控制器 I 增益</translation>
+    </message>
+    <message>
+      <source>Rate</source>
+      <translation>角速度</translation>
     </message>
   </context>
   <context>
@@ -4223,6 +4239,10 @@ Please place your vehicle in water, click the button, and wait. Note that the th
       <location filename="../src/Comms/AirLink/AirLinkSettings.qml" line="133"/>
       <source>Click &quot;Refresh&quot; to authorize</source>
       <translation>点击“刷新”进行授权</translation>
+    </message>
+    <message>
+      <source>Forgot Your AirLink Password?</source>
+      <translation>忘记了 AirLink 密码？</translation>
     </message>
   </context>
   <context>
@@ -5745,6 +5765,14 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/AutoPilotPlugins/Common/ESP8266ComponentSummary.qml" line="60"/>
       <source>UART Baud Rate</source>
       <translation>串口波特率</translation>
+    </message>
+    <message>
+      <source>WiFi STA SSID</source>
+      <translation>Wi-Fi 客户端 SSID</translation>
+    </message>
+    <message>
+      <source>WiFi STA Password</source>
+      <translation>Wi-Fi 客户端密码</translation>
     </message>
   </context>
   <context>
@@ -7930,7 +7958,7 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/AnalyzeView/GeoTagPage.qml" line="91"/>
       <location filename="../src/AnalyzeView/GeoTagPage.qml" line="100"/>
       <source>Select image directory</source>
-      <translation>选择镜像目录</translation>
+      <translation>选择图像目录</translation>
     </message>
     <message>
       <location filename="../src/AnalyzeView/GeoTagPage.qml" line="117"/>
@@ -9014,6 +9042,10 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/Vehicle/VehicleSetup/JoystickConfig.qml" line="90"/>
       <source>Advanced</source>
       <translation>高级设置</translation>
+    </message>
+    <message>
+      <source>Joystick Setup is used to configure and calibrate joysticks.</source>
+      <translation>可在此配置和校准摇杆。</translation>
     </message>
   </context>
   <context>
@@ -11735,6 +11767,14 @@ Is this really what you want?</source>
       <source>Use manual tuning</source>
       <translation>使用手动调参</translation>
     </message>
+    <message>
+      <source>Response</source>
+      <translation>响应</translation>
+    </message>
+    <message>
+      <source>Setpoint</source>
+      <translation>设定值</translation>
+    </message>
   </context>
   <context>
     <name>PX4AutoPilotPlugin</name>
@@ -12338,7 +12378,7 @@ Is this really what you want?</source>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="36"/>
       <source>Yaw</source>
-      <translation>水平</translation>
+      <translation>偏航</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="41"/>
@@ -12470,6 +12510,10 @@ Is this really what you want?</source>
       <source>Increase for more responsiveness, reduce if the attitude overshoots (there is only a setpoint when yaw is fixed, i.e. when centering the stick).</source>
       <translation>增大增益可加快响应。如果姿态超调，请减小增益。只在锁定偏航时有设定值，例如摇杆回中时。</translation>
     </message>
+    <message>
+      <source>Attitude</source>
+      <translation>姿态</translation>
+    </message>
   </context>
   <context>
     <name>PX4TuningComponentCopterPosition</name>
@@ -12509,18 +12553,22 @@ Is this really what you want?</source>
       <source>Proportional gain (MPC_Z_P)</source>
       <translation>比例增益（MPC_Z_P）</translation>
     </message>
+    <message>
+      <source>Position</source>
+      <translation>位置</translation>
+    </message>
   </context>
   <context>
     <name>PX4TuningComponentCopterRate</name>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="32"/>
-      <source>Airmode (disable during tuning) &lt;b&gt;&lt;a href=&quot;https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter.html#airmode-mixer-saturation&quot;&gt;?&lt;/a&gt;&lt;/b&gt;</source>
-      <translation>Airmode（调参期间禁用） &lt;b&gt;&lt;a href="https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter.html#airmode-mixer-saturation"&gt;?&lt;/a&gt;&lt;/b&gt;</translation>
+      <source>Airmode (disable during tuning) &lt;b&gt;&lt;a href=&quot;https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter.html#airmode-mixer-saturation&quot;&gt;?&lt;/a&gt;&lt;/b&gt;</source>
+      <translation>空中模式（调参时禁用） &lt;b&gt;&lt;a href="https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter.html#airmode-mixer-saturation"&gt;?&lt;/a&gt;&lt;/b&gt;</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="49"/>
-      <source>Thrust curve &lt;b&gt;&lt;a href=&quot;https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter.html#thrust-curve&quot;&gt;?&lt;/a&gt;&lt;/b&gt;</source>
-      <translation>推力曲线 &lt;b&gt;&lt;a href="https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter.html#thrust-curve"&gt;?&lt;/a&gt;&lt;/b&gt;</translation>
+      <source>Thrust curve &lt;b&gt;&lt;a href=&quot;https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter.html#thrust-curve&quot;&gt;?&lt;/a&gt;&lt;/b&gt;</source>
+      <translation>推力曲线 &lt;b&gt;&lt;a href="https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter.html#thrust-curve"&gt;?&lt;/a&gt;&lt;/b&gt;</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterRate.qml" line="63"/>
@@ -12607,6 +12655,18 @@ Is this really what you want?</source>
       <source>Integral Gain (MC_YAWRATE_I)</source>
       <translation>积分增益（MC_YAWRATE_I）</translation>
     </message>
+    <message>
+      <source>Disabled</source>
+      <translation>禁用</translation>
+    </message>
+    <message>
+      <source>Roll/Pitch</source>
+      <translation>横滚/俯仰</translation>
+    </message>
+    <message>
+      <source>Roll/Pitch/Yaw</source>
+      <translation>横滚/俯仰/偏航</translation>
+    </message>
   </context>
   <context>
     <name>PX4TuningComponentCopterVelocity</name>
@@ -12682,6 +12742,10 @@ Is this really what you want?</source>
       <source>Differential gain (MPC_Z_VEL_D_ACC)</source>
       <translation>微分增益（MPC_Z_VEL_D_ACC）</translation>
     </message>
+    <message>
+      <source>Velocity</source>
+      <translation>速度</translation>
+    </message>
   </context>
   <context>
     <name>PX4TuningComponentPlaneAll</name>
@@ -12723,6 +12787,10 @@ Is this really what you want?</source>
       <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAttitude.qml" line="56"/>
       <source>The latency between a pitch step input and the achieved setpoint (inverse to a P gain)</source>
       <translation>俯仰阶跃指令发出后达到设定值的延迟，与 P 增益成反比。</translation>
+    </message>
+    <message>
+      <source>Attitude</source>
+      <translation>姿态</translation>
     </message>
   </context>
   <context>
@@ -12844,6 +12912,10 @@ Is this really what you want?</source>
       <source>Used to counteract the adverse yaw effect for fixed wings.</source>
       <translation>用于补偿固定翼飞行器的反向偏航。</translation>
     </message>
+    <message>
+      <source>Rate</source>
+      <translation>角速度</translation>
+    </message>
   </context>
   <context>
     <name>PX4TuningComponentPlaneTECS</name>
@@ -12861,6 +12933,22 @@ Is this really what you want?</source>
       <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneTECS.qml" line="41"/>
       <source>TODO</source>
       <translation>说明待补充</translation>
+    </message>
+    <message>
+      <source>Airspeed</source>
+      <translation>空速</translation>
+    </message>
+    <message>
+      <source>Airspeed Setpoint</source>
+      <translation>空速设定值</translation>
+    </message>
+    <message>
+      <source>Altitude (Rel)</source>
+      <translation>相对高度</translation>
+    </message>
+    <message>
+      <source>Altitude Setpoint</source>
+      <translation>高度设定值</translation>
     </message>
   </context>
   <context>
@@ -14247,6 +14335,14 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
       <source>Number of Cells</source>
       <translation>电池芯数</translation>
     </message>
+    <message>
+      <source>Battery Source</source>
+      <translation>电池数据来源</translation>
+    </message>
+    <message>
+      <source>N/A</source>
+      <translation>不可用</translation>
+    </message>
   </context>
   <context>
     <name>PreFlightBatteryCheck</name>
@@ -14482,7 +14578,7 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
     <message>
       <location filename="../src/API/QGCCorePlugin.cc" line="93"/>
       <source>MAVLink Console</source>
-      <translation>Mavlink 控制台</translation>
+      <translation>MAVLink 控制台</translation>
     </message>
     <message>
       <location filename="../src/API/QGCCorePlugin.cc" line="98"/>
@@ -15519,7 +15615,7 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
     <message>
       <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="242"/>
       <source>Yaw</source>
-      <translation>水平</translation>
+      <translation>偏航</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="271"/>
@@ -15728,7 +15824,15 @@ Click the Next button to upload calibration to board. Click Cancel if you don&ap
     <message>
       <location filename="../src/QmlControls/RallyPointEditorHeader.qml" line="51"/>
       <source>Rally Points provide alternate landing points when performing a Return to Launch (RTL).</source>
-      <translation>集结点，在执行返回返航模式（RTL）时提供备用着陆点。</translation>
+      <translation>返航（RTL）时，集结点可作为备用着陆点。</translation>
+    </message>
+    <message>
+      <source>Click in the map to add new rally points.</source>
+      <translation>点击地图添加集结点。</translation>
+    </message>
+    <message>
+      <source>This vehicle does not support Rally Points.</source>
+      <translation>此飞行器不支持集结点。</translation>
     </message>
   </context>
   <context>
@@ -17003,7 +17107,7 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="150"/>
       <source>Vehicle settings and info will display after connecting your vehicle.</source>
-      <translation>飞机设置和信息将在连接飞机后显示。</translation>
+      <translation>连接飞行器后将显示其设置和信息。</translation>
     </message>
     <message>
       <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="171"/>
@@ -17044,6 +17148,10 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
       <location filename="../src/Vehicle/VehicleSetup/SetupView.qml" line="263"/>
       <source>Parameters</source>
       <translation>参数</translation>
+    </message>
+    <message>
+      <source>Click Firmware on the left to upgrade your vehicle.</source>
+      <translation>点击左侧的“固件”即可升级飞行器固件。</translation>
     </message>
   </context>
   <context>
@@ -19311,6 +19419,21 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
       <location filename="../src/Viewer3D/Viewer3DQml/Models3D/Viewer3DVehicleItems.qml" line="72"/>
       <source>null</source>
       <translation>null</translation>
+    </message>
+  </context>
+  <context>
+    <name>GripperMenu</name>
+    <message>
+      <source>Select one action</source>
+      <translation>选择操作</translation>
+    </message>
+    <message>
+      <source>Grab</source>
+      <translation>抓取</translation>
+    </message>
+    <message>
+      <source>Release</source>
+      <translation>释放</translation>
     </message>
   </context>
 </TS>
