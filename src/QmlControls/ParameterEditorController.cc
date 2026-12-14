@@ -143,17 +143,24 @@ Fact* ParameterTableModel::factAt(int row) const
 }
 
 
+void ParameterEditorSection::enableFirmwareTranslations()
+{
+    // Sections only gain members. A later Fact can qualify an existing heading.
+    if (!_hasFirmwareTranslations) {
+        _hasFirmwareTranslations = true;
+        emit hasFirmwareTranslationsChanged();
+    }
+}
+
 ParameterEditorGroup::ParameterEditorGroup(int id, const Fact &fact, QObject *parent)
-    : QObject(parent)
+    : ParameterEditorSection(parent)
     , componentId(id)
-    , hasFirmwareTranslations(fact.hasFirmwareTranslations())
     , name(fact.group())
 {
 }
 
 ParameterEditorCategory::ParameterEditorCategory(const Fact &fact, QObject *parent)
-    : QObject(parent)
-    , hasFirmwareTranslations(fact.hasFirmwareTranslations())
+    : ParameterEditorSection(parent)
     , name(fact.category())
 {
 }
@@ -213,6 +220,10 @@ void ParameterEditorController::_buildListsForComponent(int compId)
             category->groups.append(group);
         }
 
+        if (compId == _vehicle->defaultComponentId() && fact->hasFirmwareTranslations()) {
+            category->enableFirmwareTranslations();
+            group->enableFirmwareTranslations();
+        }
         group->facts.append(fact);
     }
 }
@@ -312,6 +323,11 @@ void ParameterEditorController::_factAdded(int compId, Fact* fact)
         if (!inserted) {
             groups.append(group);
         }
+    }
+
+    if (compId == _vehicle->defaultComponentId() && fact->hasFirmwareTranslations()) {
+        category->enableFirmwareTranslations();
+        group->enableFirmwareTranslations();
     }
 
     // Insert in sorted order

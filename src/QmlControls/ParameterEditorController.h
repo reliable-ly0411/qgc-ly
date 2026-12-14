@@ -65,7 +65,25 @@ private:
     bool                _externalBeginResetModel = false;
 };
 
-class ParameterEditorGroup : public QObject
+class ParameterEditorSection : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(bool hasFirmwareTranslations READ hasFirmwareTranslations NOTIFY hasFirmwareTranslationsChanged)
+
+public:
+    using QObject::QObject;
+
+    bool hasFirmwareTranslations() const { return _hasFirmwareTranslations; }
+    void enableFirmwareTranslations();
+
+signals:
+    void hasFirmwareTranslationsChanged();
+
+private:
+    bool _hasFirmwareTranslations = false;
+};
+
+class ParameterEditorGroup : public ParameterEditorSection
 {
     Q_OBJECT
 
@@ -73,18 +91,16 @@ public:
     ParameterEditorGroup(int componentId, const Fact &fact, QObject *parent);
 
     Q_PROPERTY(QString              name    MEMBER name     CONSTANT)
-    Q_PROPERTY(bool hasFirmwareTranslations MEMBER hasFirmwareTranslations CONSTANT)
     Q_PROPERTY(QAbstractTableModel* facts   READ getFacts   CONSTANT)
 
     QAbstractTableModel*  getFacts(void) { return &facts; }
 
     const int           componentId;
-    const bool          hasFirmwareTranslations;
     QString             name;
     ParameterTableModel facts;
 };
 
-class ParameterEditorCategory : public QObject
+class ParameterEditorCategory : public ParameterEditorSection
 {
     Q_OBJECT
 
@@ -92,12 +108,10 @@ public:
     ParameterEditorCategory(const Fact &fact, QObject *parent);
 
     Q_PROPERTY(QString              name    MEMBER name     CONSTANT)
-    Q_PROPERTY(bool hasFirmwareTranslations MEMBER hasFirmwareTranslations CONSTANT)
     Q_PROPERTY(QmlObjectListModel*  groups  READ getGroups  CONSTANT)
 
     QmlObjectListModel*  getGroups(void) { return &groups; }
 
-    const bool          hasFirmwareTranslations;
     QString             name;
     QmlObjectListModel  groups;
     QMap<QString, ParameterEditorGroup*> mapGroupName2Group;
