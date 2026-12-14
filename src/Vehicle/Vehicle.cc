@@ -3073,6 +3073,43 @@ bool Vehicle::takeoffVehicleSupported() const
     return _firmwarePlugin->isCapable(this, FirmwarePlugin::TakeoffVehicleCapability);
 }
 
+QString Vehicle::px4FlightModeLabel(const QString& key, const QString& format, bool compact) const
+{
+    if (!px4Firmware() || key.isEmpty()) {
+        return key;
+    }
+
+    // The plugin caches translated keys at construction. Advertised modes use their own names.
+    const bool advertised = _standardModes->supported();
+    const bool enhanced = qgcApp()->isEnhancedSimplifiedChinese();
+    if (advertised && !enhanced) {
+        return key;
+    }
+    for (const auto& entry : px4ModeSpeech) {
+        const bool alias = entry.alternateName && key == QLatin1String(entry.alternateName);
+        if (advertised) {
+            if ((!alias && key != QLatin1String(entry.name)) || _standardModes->flightMode(entry.mode) != key) {
+                continue;
+            }
+        } else {
+            if (_firmwarePlugin->builtInFlightModeName(entry.mode) != key ||
+                _firmwarePlugin->flightMode(MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, entry.mode) != key) {
+                continue;
+            }
+            if (!enhanced) {
+                return QCoreApplication::translate("PX4FirmwarePlugin", entry.name);
+            }
+        }
+        const QString localized = QCoreApplication::translate("PX4FlightModeDisplay", entry.name);
+        if (localized == QLatin1String(entry.name)) {
+            return key;
+        }
+        return format.arg(compact ? localized + QLatin1Char('\n') : localized,
+                          alias ? key : QString::fromLatin1(entry.name));
+    }
+    return key;
+}
+
 QString Vehicle::gotoFlightMode() const
 {
     return _firmwarePlugin->gotoFlightMode();

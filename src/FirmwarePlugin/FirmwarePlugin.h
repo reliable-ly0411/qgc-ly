@@ -93,6 +93,9 @@ public:
     ///     @param custom_mode Custom mode from mavlink HEARTBEAT message
     virtual QString flightMode(uint8_t base_mode, uint32_t custom_mode) const;
 
+    // Original plugin key for display after changing translators.
+    QString builtInFlightModeName(uint32_t mode) const { return _builtInFlightModeNames.value(mode); }
+
     /// Sets base_mode and custom_mode to specified flight mode.
     ///     @param[out] base_mode Base mode for SET_MODE mavlink message
     ///     @param[out] custom_mode Custom mode for SET_MODE mavlink message
@@ -367,6 +370,8 @@ signals:
     void modeIndicatorsChanged(void);
 
 protected:
+    QMap<uint32_t, QString> _builtInFlightModeNames;
+
     // Arms the vehicle with validation and retries
     // @return: true - vehicle armed, false - vehicle failed to arm
     bool _armVehicleAndValidate(Vehicle* vehicle);

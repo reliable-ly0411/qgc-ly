@@ -28,6 +28,9 @@ Item {
     function _flightModeLabel(vehicle, modeName) {
         // Depend on the translated format even while showing an untranslated mode name.
         const format = _flightModeLabelFormat
+        if (vehicle && vehicle.px4Firmware) {
+            return vehicle.px4FlightModeLabel(modeName, format, false)
+        }
         const name = vehicle.localizedAPMFlightModeName(modeName)
         return name === modeName ? modeName : format.arg(name).arg(modeName)
     }

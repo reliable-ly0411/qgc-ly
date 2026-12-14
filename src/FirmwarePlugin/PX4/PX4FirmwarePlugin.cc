@@ -123,6 +123,10 @@ PX4FirmwarePlugin::PX4FirmwarePlugin()
         info.multiRotor =   pModes2Name->multiRotor;
 
         _flightModeInfoList.append(info);
+        px4_custom_mode mode{};
+        mode.main_mode = info.main_mode;
+        mode.sub_mode = info.sub_mode;
+        _builtInFlightModeNames.insert(mode.data, *info.name);
     }
 }
 

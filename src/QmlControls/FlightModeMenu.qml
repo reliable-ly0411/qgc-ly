@@ -28,6 +28,9 @@ QGCLabel {
 
     function _flightModeLabel(modeName, compact) {
         const format = _flightModeLabelFormat
+        if (currentVehicle && currentVehicle.px4Firmware) {
+            return currentVehicle.px4FlightModeLabel(modeName, format, !!compact)
+        }
         const name = currentVehicle ? currentVehicle.localizedAPMFlightModeName(modeName) : modeName
         return name === modeName ? modeName : format.arg(compact ? name + "\n" : name).arg(modeName)
     }

@@ -530,6 +530,7 @@ public:
     QString flightMode                      () const;
     void setFlightMode                      (const QString& flightMode);
     Q_INVOKABLE QString localizedAPMFlightModeName(const QString& modeName) const;
+    Q_INVOKABLE QString px4FlightModeLabel(const QString& key, const QString& format, bool compact) const;
 
     bool airship() const;
 

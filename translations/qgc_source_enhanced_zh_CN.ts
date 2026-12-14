@@ -12332,6 +12332,81 @@ Is this really what you want?</source>
     </message>
   </context>
   <context>
+    <name>PX4FlightModeDisplay</name>
+    <message>
+      <source>Manual</source>
+      <translation>手动</translation>
+    </message>
+    <message>
+      <source>Acro</source>
+      <translation>特技</translation>
+    </message>
+    <message>
+      <source>Stabilized</source>
+      <translation>自稳</translation>
+    </message>
+    <message>
+      <source>Rattitude</source>
+      <translation>半自稳</translation>
+    </message>
+    <message>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <source>Position</source>
+      <translation>定点</translation>
+    </message>
+    <message>
+      <source>Offboard</source>
+      <translation>外部控制</translation>
+    </message>
+    <message>
+      <source>Ready</source>
+      <translation>就绪</translation>
+    </message>
+    <message>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+    <message>
+      <source>Hold</source>
+      <translation>等待</translation>
+    </message>
+    <message>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <source>Return</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <source>Land</source>
+      <translation>降落</translation>
+    </message>
+    <message>
+      <source>Precision Land</source>
+      <translation>精准降落</translation>
+    </message>
+    <message>
+      <source>Return to Groundstation</source>
+      <translation>返回地面站</translation>
+    </message>
+    <message>
+      <source>Follow Me</source>
+      <translation>跟随</translation>
+    </message>
+    <message>
+      <source>Simple</source>
+      <translation>简易</translation>
+    </message>
+    <message>
+      <source>Orbit</source>
+      <translation>环绕</translation>
+    </message>
+  </context>
+  <context>
     <name>PX4FirmwarePlugin</name>
     <message>
       <location filename="../src/FirmwarePlugin/PX4/PX4FirmwarePlugin.cc" line="37"/>
