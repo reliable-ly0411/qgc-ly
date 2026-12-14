@@ -19,6 +19,7 @@ import QGroundControl.Controls      1.0
 
 T.ComboBox {
     id:             control
+    hoverEnabled:   !ScreenTools.isMobile
     padding:        ScreenTools.comboBoxPadding
     spacing:        ScreenTools.defaultFontPixelWidth
     font.pointSize: ScreenTools.defaultFontPointSize
