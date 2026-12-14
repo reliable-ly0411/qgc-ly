@@ -3,6 +3,7 @@ from collections import defaultdict
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import firmware_catalog
@@ -23,10 +24,63 @@ def record(family, field, method, source, required=False):
             cases.add(key)
 
 
-files = sorted(ap.glob("*/apm.pdef.xml"))
-assert files, f"No parameter XML under {ap}"
+def ap_groups(document):
+    """Mirror APMParameterMetaData's per-file maps and per-block singleton correction."""
+    maps = defaultdict(dict)
+    for section in document:
+        scope = "libraries"
+        for block in section.findall("parameters"):
+            block_name = block.attrib["name"]
+            if re.search(r"ArduCopter|ArduPlane|APMrover2|Rover|ArduSub|AntennaTracker", block_name):
+                scope = block_name
+            elif section.tag != "libraries":
+                continue
+            params = maps[scope]
+            members = defaultdict(list)
+            for param in block.findall("param"):
+                name = param.attrib["name"].split(":")[-1]
+                group = re.sub(r"[0-9]+$", "", name.split("_")[0])
+                # A duplicate updates its metadata but isn't counted as a new member.
+                if name not in params:
+                    members[group].append(name)
+                category = param.get("user") or params.get(name, ("Other", None))[0]
+                params[name] = category, group
+            for names in members.values():
+                if len(names) == 1:
+                    name = names[0]
+                    params[name] = params[name][0], "Misc"
+    for params in maps.values():
+        yield from params.values()
+
+
+# Two scopes, two blocks in one library map, and a duplicate. The last
+# occurrence retains the previous category but does not grow the new group.
+fixture = ET.fromstring("""
+<paramfile>
+  <vehicles><parameters name="ArduPlane">
+    <param name="ArduPlane:SERVO10_MIN"/><param name="ArduPlane:SERVO11_MAX"/>
+    <param name="ArduPlane:PTCH2SRV_P"/>
+  </parameters></vehicles>
+  <libraries>
+    <parameters name="one"><param name="SERVO10_MIN" user="Standard"/></parameters>
+    <parameters name="two"><param name="SERVO10_MIN"/><param name="SERVO12_MIN"/></parameters>
+  </libraries>
+</paramfile>""")
+assert list(ap_groups(fixture)) == [("Other", "SERVO"), ("Other", "SERVO"), ("Other", "Misc"),
+                                    ("Standard", "SERVO"), ("Other", "Misc")]
+
+resources = ET.parse(root / "src/FirmwarePlugin/APM/APMResources.qrc")
+files = [ap / Path(f.text).relative_to("ArduPilot-Parameter-Repository")
+         for f in resources.findall("qresource[@prefix='/FirmwarePlugin/APM']/file")
+         if f.text.endswith("/apm.pdef.xml")]
+assert files, "No AP XML resources"
 for file in files:
-    for p in ET.parse(file).iter("param"):
+    document = ET.parse(file).getroot()
+    for category, group in ap_groups(document):
+        record("AP", "category", "group", category, True)
+        # These prefixes cover different functions across vehicle types.
+        record("AP", "group", "group", group, group not in {"ATC", "GND"})
+    for p in document.iter("param"):
         name = p.get("name").split(":")[-1]
         example = file.parent.name == "Copter-4.6"
         for field in ("humanName", "documentation"):
@@ -68,6 +122,12 @@ keys = sorted(set(keys) | samples.keys())
 assert {("option", "GPS lock"), ("description", "Flight Mode 1"), ("option", "4S Battery"),
         ("airframe", "Generic Dodecarotor cox geometry")} <= cases
 expected = {
+    ("group", "SERVO"): "舵机输出",
+    ("group", "PTCH2SRV"): "俯仰舵机控制",
+    ("group", "WPNAV"): "航点导航",
+    ("group", "BATTA"): "电池 A",
+    ("group", "User"): "用户",
+    ("group", "Advanced    "): "高级",
     ("group", "Septentrio"): "Septentrio 接收机",
     ("airframe", "Aion Robotics R1 UGV"): "Aion Robotics R1 无人地面车",
     ("description", "Horizontal position on screen"): "屏幕上的水平位置",
@@ -97,6 +157,8 @@ for method, text in keys:
 # Every shipped key is an exact match. A newer or extended field must fall back to English.
 changed = [(method, text + " vNEXT") for method, text in sorted(cases | samples.keys())]
 changed.extend([
+    ("group", "ATC"), ("group", "GND"), ("group", "SERVO10"), ("group", "SERVO "),
+    ("group", "Advanced "), ("group", "Advanced   "), ("group", "BATTH"),
     ("option", " ESC 33"), ("option", " ESC 01"), ("option", "Motor 01"),
     ("option", "Module ID 63"), ("option", "Yaw 360°"), ("option", "Roll 90°, Pitch 68°, Yaw 294°"), ("option", "Motor 1 "),
     ("description", "RC channel 19 trim"), ("description", "RC channel 01 trim"),
@@ -158,4 +220,6 @@ for key in changed:
     assert translations[key] == key[1], key
 print(f"{len(files)} AP XML files, {len(cases)} required cases and {len(changed)} drift checks passed")
 for (family, field), values in fields.items():
-    print(f"{family} {field}: {sum(translations[k] != k[1] for k in values)}/{len(values)} occurrences")
+    distinct = set(values)
+    print(f"{family} {field}: {sum(translations[k] != k[1] for k in values)}/{len(values)} occurrences, "
+          f"{sum(translations[k] != k[1] for k in distinct)}/{len(distinct)} distinct")
