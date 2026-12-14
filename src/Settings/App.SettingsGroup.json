@@ -94,6 +94,12 @@
     "default":     false
 },
 {
+    "name":             "showMissingParameterDialog",
+    "shortDesc":        "Show missing firmware parameter warnings",
+    "type":             "bool",
+    "default":          true
+},
+{
     "name":             "audioMuted",
     "shortDesc": "Mute audio output",
     "longDesc":  "If this option is enabled all audio output will be muted.",

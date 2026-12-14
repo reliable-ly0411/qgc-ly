@@ -707,31 +707,41 @@ bool QGCApplication::_checkTelemetrySavePath(bool /*useMessageBox*/)
 
 void QGCApplication::reportMissingParameter(int componentId, const QString& name)
 {
-    QPair<int, QString>  missingParam(componentId, name);
+    const QPair<int, QString> missingParam(componentId, name);
 
     if (!_missingParams.contains(missingParam)) {
         _missingParams.append(missingParam);
     }
-    _missingParamsDelayedDisplayTimer.start();
+    // Repeated reports must not postpone the current batch indefinitely.
+    if (!_missingParamsDelayedDisplayTimer.isActive()) {
+        _missingParamsDelayedDisplayTimer.start();
+    }
 }
 
 /// Called when the delay timer fires to show the missing parameters warning
 void QGCApplication::_missingParamsDisplay(void)
 {
-    if (_missingParams.count()) {
-        QString params;
-        for (QPair<int, QString>& missingParam: _missingParams) {
-            QString param = QStringLiteral("%1:%2").arg(missingParam.first).arg(missingParam.second);
-            if (params.isEmpty()) {
-                params += param;
-            } else {
-                params += QStringLiteral(", %1").arg(param);
-            }
+    if (_missingParams.isEmpty()) {
+        return;
+    }
 
-        }
-        _missingParams.clear();
+    QObject* const root = _rootQmlObject();
+    if (!root && !runningUnitTests()) {
+        // Keep the batch separate from generic messages until the UI is ready.
+        _missingParamsDelayedDisplayTimer.start();
+        return;
+    }
 
-        showAppMessage(tr("Parameters are missing from firmware. You may be running a version of firmware which is not fully supported or your firmware has a bug in it. Missing params: %1").arg(params));
+    QStringList params;
+    for (const auto& missingParam : qAsConst(_missingParams)) {
+        params.append(QStringLiteral("%1:%2").arg(missingParam.first).arg(missingParam.second));
+    }
+    _missingParams.clear();
+
+    qWarning().noquote() << "Missing firmware parameters:" << params.join(QStringLiteral(", "));
+    if (root) {
+        QMetaObject::invokeMethod(root, "_showMissingParameterDialog",
+                                  Q_ARG(QVariant, applicationName()), Q_ARG(QVariant, params));
     }
 }
 

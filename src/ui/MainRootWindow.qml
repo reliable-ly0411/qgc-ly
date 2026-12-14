@@ -174,6 +174,81 @@ ApplicationWindow {
         simpleMessageDialogComponent.createObject(mainWindow, { title: dialogTitle, text: dialogText, buttons: buttons, acceptFunction: acceptFunction }).open()
     }
 
+    property var _activeMissingParameterDialog: null
+
+    function _showMissingParameterDialog(dialogTitle, params) {
+        const setting = QGroundControl.settingsManager.appSettings.showMissingParameterDialog
+        if (!setting.rawValue || !params.length) {
+            return
+        }
+
+        // Keep the popup and its checkbox in place, even under another warning.
+        const active = _activeMissingParameterDialog
+        const names = active ? active.parameterNames.slice() : []
+        const seen = new Set(names)
+        for (let i = 0; i < params.length; ++i) {
+            if (!seen.has(params[i])) {
+                seen.add(params[i])
+                names.push(params[i])
+            }
+        }
+        if (active) {
+            if (names.length !== active.parameterNames.length) {
+                active.parameterNames = names
+            }
+            return
+        }
+
+        _activeMissingParameterDialog = missingParameterDialog.createObject(mainWindow, {
+            title: dialogTitle, parameterNames: names, showWarning: setting
+        })
+        _activeMissingParameterDialog.open()
+    }
+
+    Component {
+        id: missingParameterDialog
+
+        QGCPopupDialog {
+            id: warningDialog
+            buttons: StandardButton.Ok | StandardButton.Cancel
+
+            property var parameterNames: []
+            property var showWarning
+            readonly property string warningTemplate: qsTranslate("QGCApplication", "Parameters are missing from firmware. You may be running a version of firmware which is not fully supported or your firmware has a bug in it. Missing params: %1")
+            readonly property string message: warningTemplate.arg(parameterNames.join(", "))
+
+            onWarningTemplateChanged: {
+                if (opened) {
+                    setupDialogButtons(buttons)
+                }
+            }
+            onAboutToHide: {
+                if (mainWindow._activeMissingParameterDialog === warningDialog) {
+                    mainWindow._activeMissingParameterDialog = null
+                }
+            }
+            onAccepted: {
+                if (suppressWarning.checked) {
+                    showWarning.rawValue = false
+                }
+            }
+
+            ColumnLayout {
+                QGCLabel {
+                    Layout.preferredWidth: mainWindow.width / (ScreenTools.isMobile ? 2 : 3)
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    text: warningDialog.message
+                }
+
+                QGCCheckBox {
+                    id: suppressWarning
+                    text: qsTr("Don't show this warning again")
+                }
+            }
+        }
+    }
+
     // This variant is only meant to be called by QGCApplication
     function _showMessageDialog(dialogTitle, dialogText) {
         showMessageDialog(dialogTitle, dialogText)

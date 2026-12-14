@@ -743,6 +743,12 @@ Rectangle {
                                     property Fact _checkInternet: QGroundControl.settingsManager.appSettings.checkInternet
                                 }
 
+                                FactCheckBox {
+                                    text:       qsTr("Show missing firmware parameter warnings")
+                                    fact:       QGroundControl.settingsManager.appSettings.showMissingParameterDialog
+                                    visible:    fact.visible
+                                }
+
                                 QGCCheckBox {
                                     id:         clearCheck
                                     text:       qsTr("Clear all settings on next start")

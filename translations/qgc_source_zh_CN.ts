@@ -7191,6 +7191,11 @@ Click Ok to start the auto-tuning process.
       <translation>使所有音频输出静音</translation>
     </message>
     <message>
+      <location filename="../src/ui/preferences/GeneralSettings.qml" line="747"/>
+      <source>Show missing firmware parameter warnings</source>
+      <translation>显示固件缺少参数的警告弹窗</translation>
+    </message>
+    <message>
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="626"/>
       <source>Clear all settings on next start</source>
       <translation>下次使用前清除所有数据</translation>
@@ -9451,6 +9456,11 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>MainRootWindow</name>
+    <message>
+      <location filename="../src/ui/MainRootWindow.qml"/>
+      <source>Don't show this warning again</source>
+      <translation>不再弹出此类缺少参数的警告</translation>
+    </message>
     <message>
       <location filename="../src/ui/MainRootWindow.qml" line="270"/>
       <location filename="../src/ui/MainRootWindow.qml" line="287"/>
