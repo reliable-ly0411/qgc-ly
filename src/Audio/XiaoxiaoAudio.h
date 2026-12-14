@@ -17,6 +17,7 @@
 #include <QStandardPaths>
 #include <QStringList>
 #include <QTemporaryFile>
+#include <QTimer>
 #include <QUrl>
 
 #include <functional>
@@ -31,6 +32,12 @@ public:
         : QObject(parent)
         , _finished(std::move(finished))
     {
+        _loadTimer.setSingleShot(true);
+        connect(&_loadTimer, &QTimer::timeout, this, [this] {
+            if (_state == State::Loading) {
+                _complete(false);
+            }
+        });
     }
 
     static QUrl clipFor(const QString &text)
@@ -139,7 +146,9 @@ public:
 
     void play(const QUrl &source, std::unique_ptr<QTemporaryFile> composedClip)
     {
-        _discardComposedClip();
+        if (isActive()) {
+            stop();
+        }
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
         // Qt 5 PulseAudio can leave a new source corked if its asynchronous flush
         // finishes after play(). Use a fresh effect when switching sources.
@@ -163,9 +172,15 @@ public:
         }
         _composedClip = std::move(composedClip);
         _state = State::Loading;
+        _loadTimer.start(3000);
         _effect->setSource(source);
         // A repeated file can already be loaded, so a status change is not guaranteed.
-        QMetaObject::invokeMethod(this, [this] { _startWhenReady(); }, Qt::QueuedConnection);
+        const QPointer<QSoundEffect> effect(_effect.get());
+        QMetaObject::invokeMethod(this, [this, effect] {
+            if (effect) {
+                _startWhenReady();
+            }
+        }, Qt::QueuedConnection);
     }
 
     bool isActive() const { return _state != State::Idle; }
@@ -181,11 +196,14 @@ public:
 
     void stop()
     {
+        _loadTimer.stop();
         _state = State::Idle;
         if (_effect) {
             _effect->stop();
         }
-        _discardComposedClip();
+        // Invalidate queued callbacks before a retry, even for the same URL.
+        _effect.reset();
+        _composedClip.reset();
     }
 
 private:
@@ -238,26 +256,35 @@ private:
             return;
         }
         if (_effect->status() == QSoundEffect::Ready) {
+            _loadTimer.stop();
             _state = State::Playing;
             _effect->play();
             if (!_effect->isPlaying()) {
                 _complete(false);
             }
-        } else if (_effect->status() == QSoundEffect::Error) {
+        } else if (_effect->status() == QSoundEffect::Null || _effect->status() == QSoundEffect::Error) {
             _complete(false);
         }
     }
 
     void _complete(bool played)
     {
+        _loadTimer.stop();
         _state = State::Idle;
-        _discardComposedClip();
+        if (played) {
+            _discardComposedClip();
+        } else {
+            // A timed-out backend may still be loading the old source.
+            _effect.reset();
+            _composedClip.reset();
+        }
         _finished(played);
     }
 
     // Destroy the effect before removing a file it may still be reading.
     std::unique_ptr<QTemporaryFile> _composedClip;
     std::unique_ptr<QSoundEffect> _effect;
+    QTimer _loadTimer;
     std::function<void(bool)> _finished;
     State _state = State::Idle;
 };
