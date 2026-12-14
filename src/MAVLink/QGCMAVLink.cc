@@ -7,7 +7,6 @@
  *
  ****************************************************************************/
 
-
 #include "QGCMAVLink.h"
 #include "QGCLoggingCategory.h"
 
