@@ -151,6 +151,30 @@ static QString chineseStatusNote(const QString &text)
         {"Radio Failsafe Cleared", "遥控失联保护已解除"},
         {"Takeoff detected", "检测到起飞"},
         {"Landing detected", "检测到着陆"},
+        // ArduPilot 913e171eca: AP_Baro, AP_Compass, AP_Logger and GCS_Common.
+        {"Calibrating barometer", "正在校准气压计"},
+        {"Updating barometer calibration", "正在更新气压计校准数据"},
+        {"Barometer calibration complete", "气压计校准完成"},
+        {"Baro: no sensors found, skipping calibration", "气压计：未找到传感器，跳过校准"},
+        {"Compass cal requires GPS lock", "罗盘校准需要 GPS 定位"},
+        {"Mag: no position available", "磁力计：无可用位置信息"},
+        {"Chip full, logging stopped", "存储芯片已满，日志记录已停止"},
+        // PX4 935addf1d6: commander/HealthAndArmingChecks/checks.
+        {"Preflight Fail: ekf2 missing data", "飞行前检查失败：EKF2 缺少数据"},
+        {"Preflight Fail: heading estimate invalid", "飞行前检查失败：航向估计无效"},
+        {"Preflight Fail: horizontal velocity unstable", "飞行前检查失败：水平速度不稳定"},
+        {"Preflight Fail: vertical velocity unstable", "飞行前检查失败：垂直速度不稳定"},
+        {"Preflight Fail: horizontal position unstable", "飞行前检查失败：水平位置不稳定"},
+        {"Preflight Fail: height estimate not stable", "飞行前检查失败：高度估计不稳定"},
+        {"Preflight Fail: High Accelerometer Bias", "飞行前检查失败：加速度计零偏过大"},
+        {"Preflight Fail: High Gyro Bias", "飞行前检查失败：陀螺仪零偏过大"},
+        {"Preflight Fail: no heading reference", "飞行前检查失败：无航向参考"},
+        {"Preflight Fail: Global position estimate required", "飞行前检查失败：需要全球位置估计"},
+        {"Preflight Fail: Home position required", "飞行前检查失败：需要返航点位置"},
+        {"Preflight Fail: system power unavailable", "飞行前检查失败：系统供电不可用"},
+        {"Preflight Fail: Missing FMU SD Card", "飞行前检查失败：未检测到 FMU 的 SD 卡"},
+        {"Preflight Fail: Crash dumps present on SD", "飞行前检查失败：SD 卡上有崩溃转储文件"},
+        {"Preflight Fail: Task watchdog dumps present on SD", "飞行前检查失败：SD 卡上有任务看门狗转储文件"},
         {"Preflight Fail: Battery unhealthy", "飞行前检查失败：电池状态异常"},
         {"Preflight Fail: Airspeed invalid", "飞行前检查失败：空速无效"},
         {"Preflight Fail: Airspeed too high", "飞行前检查失败：空速过高"},
@@ -167,7 +191,21 @@ static QString chineseStatusNote(const QString &text)
             {"RC not calibrated", "遥控器未校准"},
             {"Safety Switch", "安全开关处于保护状态"},
             {"Hardware safety switch", "硬件安全开关处于保护状态"},
-            {"GPS 1: Bad fix", "GPS 1 定位质量不佳"},
+            // ArduPilot 913e171eca: AP_Arming::check_failed details.
+            {"AHRS: waiting for home", "AHRS：正在等待返航点位置"},
+            {"Gyros not healthy", "陀螺仪状态异常"},
+            {"Gyros not calibrated", "陀螺仪未校准"},
+            {"Accels not healthy", "加速度计状态异常"},
+            {"3D Accel calibration needed", "需要进行加速度计三维校准"},
+            {"Accels calibrated requires reboot", "加速度计已校准，需要重启"},
+            {"temperature cal running", "正在进行温度校准"},
+            {"Compass calibration running", "正在校准罗盘"},
+            {"Compass calibrated requires reboot", "罗盘已校准，需要重启"},
+            {"Compass offsets too high", "罗盘偏移量过大"},
+            {"Compasses inconsistent", "罗盘读数不一致"},
+            {"No SD card", "未检测到 SD 卡"},
+            {"Downloading logs", "正在下载日志"},
+            {"Logging not started", "日志记录尚未开始"},
             {"Need 3D Fix", "需要三维定位"},
             {"High GPS HDOP", "GPS 水平精度因子过高"},
             {"Compass not calibrated", "罗盘未校准"},
@@ -182,18 +220,75 @@ static QString chineseStatusNote(const QString &text)
         if (check != checks.cend()) {
             return prefix + check.value();
         }
-        static const QRegularExpression gpsDistance(QStringLiteral(R"(^GPS positions differ by +([0-9]+\.[0-9])m\z)"));
+        static const QRegularExpression gpsFix(QStringLiteral(R"(^GPS ([1-9][0-9]*): (Bad fix|not healthy)\z)"));
+        const auto fix = gpsFix.match(detail);
+        if (fix.hasMatch()) {
+            return prefix + QStringLiteral("GPS %1 ").arg(fix.captured(1))
+                + (fix.captured(2) == "Bad fix" ? QStringLiteral("定位质量不佳") : QStringLiteral("状态异常"));
+        }
+        static const QRegularExpression gpsDistance(QStringLiteral(R"(^GPS (positions|and AHRS) differ by +([0-9]+\.[0-9])m\z)"));
         const auto match = gpsDistance.match(detail);
         if (match.hasMatch()) {
-            return prefix + QStringLiteral("GPS 定位相差 %1 米").arg(match.captured(1));
+            return prefix + (match.captured(1) == "positions" ? QStringLiteral("GPS 定位相差 %1 米")
+                                                             : QStringLiteral("GPS 与 AHRS 定位相差 %1 米")).arg(match.captured(2));
         }
     }
 
-    static const QRegularExpression ekf(QStringLiteral(R"(^(EKF[23] IMU[0-9]+) (is using GPS|tilt alignment complete)\z)"));
+    // Match the entire firmware format, substituting only a decimal instance number.
+    if (text.startsWith("Preflight Fail: ")) {
+        static const QHash<QString, QString> sensors = {
+            {"Accel Sensor %u missing", "未检测到加速度计 %1"},
+            {"Gyro Sensor %u missing", "未检测到陀螺仪 %1"},
+            {"Compass Sensor %u missing", "未检测到罗盘 %1"},
+            {"Distance Sensor %u missing", "未检测到距离传感器 %1"},
+            {"barometer %u missing", "未检测到气压计 %1"},
+            {"No valid data from Accel %u", "加速度计 %1 无有效数据"},
+            {"No valid data from Gyro %u", "陀螺仪 %1 无有效数据"},
+            {"No valid data from Compass %u", "罗盘 %1 无有效数据"},
+            {"No valid data from Baro %u", "气压计 %1 无有效数据"},
+            {"No valid distance sensor %u data", "距离传感器 %1 无有效数据"},
+            {"Accel %u uncalibrated", "加速度计 %1 未校准"},
+            {"Gyro %u uncalibrated", "陀螺仪 %1 未校准"},
+            {"Compass %u uncalibrated", "罗盘 %1 未校准"},
+            {"Compass %u fault", "罗盘 %1 故障"},
+        };
+        QString detail = text.mid(QStringLiteral("Preflight Fail: ").size());
+        static const QRegularExpression number(QStringLiteral(R"(\b(0|[1-9][0-9]*)\b)"));
+        const auto instance = number.match(detail);
+        if (instance.hasMatch()) {
+            detail.replace(instance.capturedStart(), instance.capturedLength(), QStringLiteral("%u"));
+            const auto sensor = sensors.constFind(detail);
+            if (sensor != sensors.cend()) {
+                return QStringLiteral("飞行前检查失败：") + sensor.value().arg(instance.captured());
+            }
+        }
+    }
+
+    static const QRegularExpression barometer(QStringLiteral(R"(^Barometer ([1-9][0-9]*) calibration complete\z)"));
+    const auto baro = barometer.match(text);
+    if (baro.hasMatch()) {
+        return QStringLiteral("气压计 %1 校准完成").arg(baro.captured(1));
+    }
+    static const QRegularExpression gpsMissing(QStringLiteral(R"(^GPS ([1-9][0-9]*): was not found\z)"));
+    const auto gps = gpsMissing.match(text);
+    if (gps.hasMatch()) {
+        return QStringLiteral("未找到 GPS %1").arg(gps.captured(1));
+    }
+
+    static const QRegularExpression ekf(QStringLiteral(R"(^(EKF[23] IMU[0-9]+) ([A-Za-z ]+)\z)"));
     const auto match = ekf.match(text);
     if (match.hasMatch()) {
-        return match.captured(1) + (match.captured(2) == "is using GPS"
-            ? QStringLiteral(" 正在使用 GPS") : QStringLiteral(" 已完成倾斜对准"));
+        static const QHash<QString, QString> ekfNotes = {
+            {"is using GPS", "正在使用 GPS"},
+            {"tilt alignment complete", "已完成倾斜对准"},
+            {"origin set", "已设置原点"},
+            {"is using external nav data", "正在使用外部导航数据"},
+            {"is using range beacons", "正在使用测距信标"},
+        };
+        const auto note = ekfNotes.constFind(match.captured(2));
+        if (note != ekfNotes.cend()) {
+            return match.captured(1) + QStringLiteral(" ") + note.value();
+        }
     }
     return {};
 }
