@@ -6140,7 +6140,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/VehicleSetup/FirmwareImage.cc" line="248"/>
       <source>Firmware file has invalid key: %1</source>
-      <translation>固件文件的密钥无效：%1</translation>
+      <translation>固件文件中的字段无效：%1</translation>
     </message>
     <message>
       <location filename="../src/VehicleSetup/FirmwareImage.cc" line="254"/>
@@ -14567,18 +14567,12 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
     <message>
       <location filename="../src/QGCApplication.cc" line="198"/>
       <source>You are running %1 as root. You should not do this since it will cause other issues with %1.%1 will now exit.&lt;br/&gt;&lt;br/&gt;If you are having serial port issues on Ubuntu, execute the following commands to fix most issues:&lt;br/&gt;&lt;pre&gt;sudo usermod -a -G dialout $USER&lt;br/&gt;sudo apt-get remove modemmanager&lt;/pre&gt;</source>
-      <translation>您正在以 root 用户运行 %1 。您不应该这样做，因为这会导致 %1的很多问题。%1 现在将退出。
-如果在 Ubuntu 上有串行端口问题，可执行以下命令来修复大多数问题：
-sudo usermod -a -G dialout $USER
-sudo apt-get remove modemmanager</translation>
+      <translation>您正在以 root 身份运行 %1。这会导致 %1 出现其他问题，请勿这样做。%1 即将退出。&lt;br/&gt;&lt;br/&gt;如果在 Ubuntu 上遇到串口问题，以下命令可解决大多数此类问题：&lt;br/&gt;&lt;pre&gt;sudo usermod -a -G dialout $USER&lt;br/&gt;sudo apt-get remove modemmanager&lt;/pre&gt;</translation>
     </message>
     <message>
       <location filename="../src/QGCApplication.cc" line="214"/>
       <source>The current user does not have the correct permissions to access serial devices. You should also remove modemmanager since it also interferes.&lt;br/&gt;&lt;br/&gt;If you are using Ubuntu, execute the following commands to fix these issues:&lt;br/&gt;&lt;pre&gt;sudo usermod -a -G dialout $USER&lt;br/&gt;sudo apt-get remove modemmanager&lt;/pre&gt;</source>
-      <translation>当前用户没有访问串行设备的正确权限。您还应该删除调制解调器管理器，因为它也会干扰。
-如果您正在使用 Ubuntu， 执行以下命令来解决这些问题：
-sudo usermod -a -G dialout $USER
-sudo apt-get 移除调制解调器管理器</translation>
+      <translation>当前用户没有访问串口设备的权限。ModemManager 也可能干扰串口通信，建议将其卸载。&lt;br/&gt;&lt;br/&gt;如果使用 Ubuntu，请执行以下命令：&lt;br/&gt;&lt;pre&gt;sudo usermod -a -G dialout $USER&lt;br/&gt;sudo apt-get remove modemmanager&lt;/pre&gt;</translation>
     </message>
     <message>
       <location filename="../src/QGCApplication.cc" line="580"/>
@@ -15305,7 +15299,7 @@ sudo apt-get 移除调制解调器管理器</translation>
     <message>
       <location filename="../src/JsonHelper.cc" line="46"/>
       <source>The following required keys are missing: %1</source>
-      <translation>缺少以下所需密钥：%1</translation>
+      <translation>缺少以下必填字段：%1</translation>
     </message>
     <message>
       <location filename="../src/JsonHelper.cc" line="60"/>
@@ -15325,12 +15319,12 @@ sudo apt-get 移除调制解调器管理器</translation>
     <message>
       <location filename="../src/JsonHelper.cc" line="151"/>
       <source>Incorrect value type - key:type:expected %1:%2:%3</source>
-      <translation>值类型不正确 - 键值：类型：期望 | %1：%2：%3</translation>
+      <translation>字段 %1 的值类型不正确，实际为 %2，预期为 %3</translation>
     </message>
     <message>
       <location filename="../src/JsonHelper.cc" line="209"/>
       <source>Incorrect file type key expected:%1 actual:%2</source>
-      <translation>文件类型密钥不正确，期望：%1 实际：%2</translation>
+      <translation>文件类型字段不正确，预期为 %1，实际为 %2</translation>
     </message>
     <message>
       <location filename="../src/JsonHelper.cc" line="216"/>
@@ -18867,42 +18861,42 @@ Confirm change?</source>
     <message>
       <location filename="../src/comm/QGCMAVLink.cc" line="149"/>
       <source>Airship</source>
-      <translation>Airship</translation>
+      <translation>飞艇</translation>
     </message>
     <message>
       <location filename="../src/comm/QGCMAVLink.cc" line="151"/>
       <source>Fixed Wing</source>
-      <translation>Fixed Wing</translation>
+      <translation>固定翼</translation>
     </message>
     <message>
       <location filename="../src/comm/QGCMAVLink.cc" line="153"/>
       <source>Rover-Boat</source>
-      <translation>Rover-Boat</translation>
+      <translation>车船</translation>
     </message>
     <message>
       <location filename="../src/comm/QGCMAVLink.cc" line="155"/>
       <source>Sub</source>
-      <translation>Sub</translation>
+      <translation>潜航器</translation>
     </message>
     <message>
       <location filename="../src/comm/QGCMAVLink.cc" line="157"/>
       <source>Multi-Rotor</source>
-      <translation>Multi-Rotor</translation>
+      <translation>多旋翼</translation>
     </message>
     <message>
       <location filename="../src/comm/QGCMAVLink.cc" line="159"/>
       <source>VTOL</source>
-      <translation>VTOL</translation>
+      <translation>垂直起降（VTOL）</translation>
     </message>
     <message>
       <location filename="../src/comm/QGCMAVLink.cc" line="161"/>
       <source>Generic</source>
-      <translation>Generic</translation>
+      <translation>通用</translation>
     </message>
     <message>
       <location filename="../src/comm/QGCMAVLink.cc" line="163"/>
       <source>Unknown</source>
-      <translation>Unknown</translation>
+      <translation>未知</translation>
     </message>
   </context>
   <context>

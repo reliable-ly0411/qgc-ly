@@ -4122,7 +4122,7 @@
       <extracomment>.QGC.MetaData.Facts[surveyInAccuracyLimit].shortDesc, </extracomment>
       <location filename="../src/Settings/RTK.SettingsGroup.json"/>
       <source>Survey in accuracy (U-blox only)</source>
-      <translation>精确度调查 (仅限U-blex)</translation>
+      <translation>基准站位置测定精度（仅限 U-blox）</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[surveyInAccuracyLimit].longDesc, </extracomment>
