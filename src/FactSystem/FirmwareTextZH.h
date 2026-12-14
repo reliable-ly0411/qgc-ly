@@ -258,6 +258,84 @@ inline void outputChannels(Lexicon &entries, bool descriptions)
     }
 }
 
+// Each reviewed OSD field has exactly these three humanName values in the AP XML.
+inline void osdDescriptions(Lexicon &entries)
+{
+    const auto field = [&](const QString &name, const QString &label) {
+        entries.insert(name + "_EN", "显示" + label);
+        entries.insert(name + "_X", label + "的水平位置");
+        entries.insert(name + "_Y", label + "的垂直位置");
+    };
+    field("ALTITUDE", "离地高度");
+    field("BATVOLT", "主电池电压");
+    field("RSSI", "遥控信号强度");
+    field("CURRENT", "主电池电流");
+    field("BATUSED", "主电池已用容量");
+    field("SATS", "已捕获卫星数");
+    field("FLTMODE", "飞行模式");
+    field("MESSAGE", "MAVLink 消息");
+    field("GSPEED", "GPS 地速");
+    field("HORIZON", "人工地平仪");
+    field("HOME", "返航点距离和相对方向");
+    field("HEADING", "航向");
+    field("THROTTLE", "实际油门百分比");
+    field("COMPASS", "罗盘刻度");
+    field("WIND", "风速和相对风向");
+    field("ASPEED", "融合空速");
+    field("VSPEED", "爬升率");
+    field("ESCTEMP", "电调温度");
+    field("ESCRPM", "电调转速");
+    field("ESCAMPS", "电调电流");
+    field("GPSLAT", "GPS 纬度");
+    field("GPSLONG", "GPS 经度");
+    field("ROLL", "横滚角");
+    field("PITCH", "俯仰角");
+    field("TEMP", "主气压计温度");
+    field("HDOP", "水平精度因子");
+    field("WAYPOINT", "下一航点方位和距离");
+    field("XTRACK", "航迹横向偏差");
+    field("DIST", "累计飞行距离");
+    field("STATS", "飞行统计");
+    field("FLTIME", "累计飞行时间");
+    field("CLIMBEFF", "爬升效率");
+    field("EFF", "飞行效率");
+    field("BTEMP", "备用气压计温度");
+    field("ATEMP", "主空速传感器温度");
+    field("BAT2VLT", "电池 2 电压");
+    field("BAT2USED", "电池 2 已用容量");
+    field("ASPD2", "空速传感器 2 读数");
+    field("ASPD1", "空速传感器 1 读数");
+    field("CLK", "本地时钟");
+    field("SIDEBARS", "人工地平仪侧栏");
+    field("CRSSHAIR", "人工地平仪十字准线");
+    field("HOMEDIST", "返航点距离");
+    field("HOMEDIR", "返航点相对方向");
+    field("POWER", "功率");
+    field("CELL_VOLT", "平均单体电压");
+    field("BATT_BAR", "电池用量条");
+    field("ARMING", "解锁状态");
+    field("PLUSCODE", "位置码（OLC）");
+    field("CALLSIGN", "呼号");
+    field("CURRENT2", "电池 2 电流");
+    field("VTX_PWR", "图传发射功率");
+    field("TER_HGT", "离地高度");
+    field("AVGCELLV", "平均单体电压");
+    field("RESTVOLT", "主电池静置电压");
+    field("FENCE", "围栏启用和越界状态");
+    field("RNGF", "测距仪距离");
+    field("ACRVOLT", "平均单体静置电压");
+    field("RPM", "主旋翼转速");
+    field("LINK_Q", "接收机链路质量");
+    field("RC_PWR", "遥控链路发射功率");
+    field("RSSIDBM", "遥控信号强度（dBm）");
+    field("RC_SNR", "遥控链路信噪比");
+    field("RC_ANT", "遥控链路当前天线");
+    field("RC_LQ", "遥控链路质量");
+    field("BLHTEMP", "首个电调温度");
+    field("BLHRPM", "首个电调转速");
+    field("BLHAMPS", "首个电调电流");
+}
+
 inline Lexicon descriptionEntries()
 {
     Lexicon entries {
@@ -442,7 +520,302 @@ inline Lexicon descriptionEntries()
         {"If not set to None, this motor is tilted by the configured tilt servo.", "未设为 None 时，此电机由配置的倾转舵机驱动倾转。"},
         {"This parameter defines the rotation of the sensor relative to the platform.", "定义传感器相对于平台的旋转方向。"},
         {"This parameter defines the rotation of the Mappydot sensor relative to the platform.", "定义 Mappydot 传感器相对于平台的旋转方向。"},
+        {"Enables display of altitude AGL", "启用离地高度（AGL）显示"},
+        {"Displays main battery voltage", "显示主电池电压"},
+        {"Displays RC signal strength", "显示遥控信号强度"},
+        {"Displays main battery current", "显示主电池电流"},
+        {"Displays primary battery mAh consumed", "显示主电池已用容量（mAh）"},
+        {"Displays flight mode", "显示飞行模式"},
+        {"Displays Mavlink messages", "显示 MAVLink 消息"},
+        {"Displays GPS ground speed", "显示 GPS 地速"},
+        {"Displays artificial horizon", "显示人工地平仪"},
+        {"Displays distance and relative direction to HOME", "显示到返航点（HOME）的距离和相对方向"},
+        {"Displays heading", "显示航向"},
+        {"Displays actual throttle percentage being sent to motor(s)", "显示实际发送给电机的油门百分比"},
+        {"Enables display of compass rose", "启用罗盘刻度显示"},
+        {"Displays airspeed value being used by TECS (fused value)", "显示 TECS 使用的空速（融合值）"},
+        {"Displays climb rate", "显示爬升率"},
+        {"Displays GPS latitude", "显示 GPS 纬度"},
+        {"Displays GPS longitude", "显示 GPS 经度"},
+        {"Displays degrees of roll from level", "显示相对于水平面的横滚角（度）"},
+        {"Displays degrees of pitch from level", "显示相对于水平面的俯仰角（度）"},
+        {"Displays temperature reported by primary barometer", "显示主气压计报告的温度"},
+        {"Displays Horizontal Dilution Of Position", "显示水平精度因子"},
+        {"Displays bearing and distance to next waypoint", "显示下一航点的方位和距离"},
+        {"Displays crosstrack error", "显示航迹横向偏差"},
+        {"Displays total distance flown", "显示累计飞行距离"},
+        {"Displays flight stats", "显示飞行统计"},
+        {"Displays total flight time", "显示累计飞行时间"},
+        {"Displays climb efficiency (climb rate/current)", "显示爬升效率（爬升率/电流）"},
+        {"Displays flight efficiency (mAh/km or /mi)", "显示飞行效率（mAh/km 或 mAh/mi）"},
+        {"Displays temperature reported by secondary barometer", "显示备用气压计报告的温度"},
+        {"Displays temperature reported by primary airspeed sensor", "显示主空速传感器报告的温度"},
+        {"Displays battery2 voltage", "显示电池 2 电压"},
+        {"Displays secondary battery mAh consumed", "显示副电池已用容量（mAh）"},
+        {"Displays airspeed reported directly from secondary airspeed sensor", "显示副空速传感器直接报告的空速"},
+        {"Displays airspeed reported directly from primary airspeed sensor", "显示主空速传感器直接报告的空速"},
+        {"Displays a clock panel based on AP_RTC local time", "显示基于 AP_RTC 本地时间的时钟面板"},
+        {"Displays number of acquired satellites", "显示已捕获的卫星数量"},
+        {"Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted", "显示风速和相对风向。对于装有风向标的 Rover，显示风向标测得的视风速和视风向。"},
+        {"Displays artificial horizon crosshair (MSP OSD only)", "显示人工地平仪十字准线（仅 MSP OSD）"},
+        {"Displays distance from HOME (MSP OSD only)", "显示与返航点（HOME）的距离（仅 MSP OSD）"},
+        {"Displays relative direction to HOME (MSP OSD only)", "显示返航点（HOME）的相对方向（仅 MSP OSD）"},
+        {"Displays power (MSP OSD only)", "显示功率（仅 MSP OSD）"},
+        {"Displays average cell voltage (MSP OSD only)", "显示平均单体电压（仅 MSP OSD）"},
+        {"Displays battery usage bar (MSP OSD only)", "显示电池用量条（仅 MSP OSD）"},
+        {"Displays arming status (MSP OSD only)", "显示解锁状态（仅 MSP OSD）"},
+        {"Displays pluscode (OLC) element", "显示位置码（OLC）"},
+        {"Displays callsign from callsign.txt on microSD card", "显示 microSD 卡上 callsign.txt 中的呼号"},
+        {"Displays 2nd battery current", "显示第 2 块电池的电流"},
+        {"Displays VTX Power", "显示图传发射功率"},
+        {"Displays Height above terrain", "显示相对地形的高度"},
+        {"Displays average cell voltage. WARNING: this can be inaccurate if the cell count is not detected or set properly. If the  the battery is far from fully charged the detected cell count might not be accurate if auto cell count detection is used (OSD_CELL_COUNT=0).", "显示平均单体电压。警告：若电芯数量检测或设置不正确，此值可能不准确。采用自动检测（OSD_CELL_COUNT=0）且电池电量远低于满电时，检测到的电芯数量可能不准确。"},
+        {"Displays main battery resting voltage", "显示主电池静置电压"},
+        {"Displays indication of fence enable and breach", "显示围栏启用和越界状态"},
+        {"Displays a rangefinder's distance in cm", "显示测距仪测得的距离（cm）"},
+        {"Displays first esc's temp", "显示首个电调的温度"},
+        {"Displays first esc's rpm", "显示首个电调的转速"},
+        {"Displays first esc's current", "显示首个电调的电流"},
+        {"Displays artificial horizon side bars", "显示人工地平仪侧栏"},
+        {"Displays Receiver link quality", "显示接收机链路质量"},
+        {"Displays main rotor revs/min", "显示主旋翼每分钟转数"},
+        {"Displays the RC link transmit (TX) power in mW or W, depending on level", "显示遥控链路发射（TX）功率，按功率大小使用 mW 或 W"},
+        {"Displays RC link signal strength in dBm", "显示遥控链路信号强度（dBm）"},
+        {"Displays RC link signal to noise ratio in dB", "显示遥控链路信噪比（dB）"},
+        {"Displays the current RC link active antenna", "显示遥控链路当前使用的天线"},
+        {"Displays the RC link quality (uplink, 0 to 100%) and also RF mode if bit 7 of OSD_OPTIONS is set", "显示遥控上行链路质量（0 至 100%）。若 OSD_OPTIONS 的第 7 位已置位，还会显示射频模式。"},
+        {"Displays number of acquired sattelites", "显示已捕获的卫星数量"},
+        {"Displays wind speed and relative direction", "显示风速和相对风向"},
+        {"Displays artificial horizon side bars (MSP OSD only)", "显示人工地平仪侧栏（仅 MSP OSD）"},
+        {"Sets the number of historic range results to use for calculating the current range result. When MAVG is greater than 1, the current range result will be the current measured value averaged with the N-1 previous results", "设置计算当前测距结果时使用的历史测距结果数量。MAVG 大于 1 时，将当前测量值与此前 N-1 次结果取平均值。"},
+        {"Sets the window size for the real-time median filter. When MEDF is greater than 0 the median filter is active", "设置实时中值滤波器的窗口大小。MEDF 大于 0 时启用中值滤波器。"},
+        {"Sets the repetition frequency of the ranging operation in Hertz. Upon entering the desired frequency the system will calculate the nearest frequency that it can handle according to the resolution of internal timers.", "设置重复测距频率（Hz）。输入目标频率后，系统会根据内部定时器的分辨率计算可实现的最接近频率。"},
+        {"Sets the number of pulses to be used in multi-pulse averaging mode. In this mode, a sequence of rapid fire ranges are taken and then averaged to improve the accuracy of the measurement", "设置多脉冲平均模式的脉冲数。此模式对连续快速测距的结果取平均值，以提高测量精度。"},
+        {"Sets the system sensitivity. Larger values of THR represent higher sensitivity. The system may limit the maximum value of THR to prevent excessive false alarm rates based on settings made at the factory. Set to -1 for automatic threshold adjustments", "设置系统灵敏度。THR 越大，灵敏度越高。系统可能根据出厂设置限制 THR 的最大值，避免误报率过高。设为 -1 时自动调整阈值。"},
+        {"Desired baud rate", "目标波特率"},
+        {"This parameter sets the estimated terrain distance in meters above which the sensor will be put into a power saving mode (if available). A value of zero means power saving is not enabled", "设置估算离地距离阈值（米）。超过此值时，支持省电模式的传感器将进入该模式。0 表示不启用省电模式。"},
+        {"This parameter sets the expected range measurement(in cm) that the range finder should return when the vehicle is on the ground.", "设置载具位于地面时测距仪预期返回的距离（cm）。"},
+        {"Orientation of rangefinder", "测距仪朝向"},
+        {"The receive ID of the CAN frames. A value of zero means all IDs are accepted.", "CAN 帧接收 ID。值为 0 时接受所有 ID。"},
+        {"Offset in volts for zero distance for analog rangefinders. Offset added to distance in centimeters for PWM lidars", "对于模拟测距仪，此值为距离为零时的电压偏移（V）。对于 PWM 激光雷达，此值为加到距离上的偏移量（厘米）。"},
+        {"X position of the rangefinder in body frame. Positive X is forward of the origin. Use the zero range datum point if supplied.", "测距仪在机体坐标系中的 X 轴位置。以原点为基准，向前为正。如有零距离基准点，则使用该点。"},
+        {"X position of the first rangefinder in body frame. Positive X is forward of the origin. Use the zero range datum point if supplied.", "第一个测距仪在机体坐标系中的 X 轴位置。以原点为基准，向前为正。如有零距离基准点，则使用该点。"},
+        {"Y position of the rangefinder in body frame. Positive Y is to the right of the origin. Use the zero range datum point if supplied.", "测距仪在机体坐标系中的 Y 轴位置。以原点为基准，向右为正。如有零距离基准点，则使用该点。"},
+        {"Y position of the first rangefinder in body frame. Positive Y is to the right of the origin. Use the zero range datum point if supplied.", "第一个测距仪在机体坐标系中的 Y 轴位置。以原点为基准，向右为正。如有零距离基准点，则使用该点。"},
+        {"Z position of the rangefinder in body frame. Positive Z is down from the origin. Use the zero range datum point if supplied.", "测距仪在机体坐标系中的 Z 轴位置。以原点为基准，向下为正。如有零距离基准点，则使用该点。"},
+        {"Z position of the first rangefinder in body frame. Positive Z is down from the origin. Use the zero range datum point if supplied.", "第一个测距仪在机体坐标系中的 Z 轴位置。以原点为基准，向下为正。如有零距离基准点，则使用该点。"},
+        {"Multiplier applied to all current related reports to allow for adjustment if no UAVCAN param access or current splitting applications", "应用于所有电流相关报告的倍率，适用于无法访问 UAVCAN 参数或电流分流时的调整。"},
+        {"ADSB stream rate to ground station", "向地面站发送 ADSB 数据的速率"},
+        {"Voltage offset at zero current on current sensor", "电流传感器在零电流时的电压偏移"},
+        {"The voltage seen on the analog pin when the fuel tank is empty. Note: For this type of battery monitor, the voltage seen by the analog pin is displayed as battery voltage on a GCS.", "油箱为空时模拟引脚测得的电压。注意：对于此类电池监测器，地面站将模拟引脚测得的电压显示为电池电压。"},
+        {"Voltage multiplier to determine what the full tank voltage reading is. This is calculated as 1 / (Voltage_Full - Voltage_Empty) Note: For this type of battery monitor, the voltage seen by the analog pin is displayed as battery voltage on a GCS.", "用于确定满箱电压读数的电压倍率，计算公式为 1 / (Voltage_Full - Voltage_Empty)。注意：对于此类电池监测器，地面站将模拟引脚测得的电压显示为电池电压。"},
+        {"Filter frequency in Hertz where a low pass filter is used. This is used to filter out tank slosh from the fuel level reading. A value of -1 disables the filter and unfiltered voltage is used to determine the fuel level. The suggested values at in the range of 0.2 Hz to 0.5 Hz.", "低通滤波器的频率（Hz），用于滤除燃油晃动对液位读数的影响。设为 -1 时关闭滤波器，使用未滤波的电压确定液位。建议范围为 0.2 Hz 至 0.5 Hz。"},
+        {"What type of rangefinder device that is connected", "所连接的测距仪类型"},
+        {"Scaling factor between rangefinder reading and distance. For the linear and inverted functions this is in meters per volt. For the hyperbolic function the units are meterVolts.", "测距仪读数与距离之间的换算系数。线性和反向函数的单位为米/伏，双曲函数的单位为米·伏。"},
+        {"Raw Control stream rate to ground station", "向地面站发送原始控制数据的速率"},
+        {"Type of connected rangefinder", "所连接的测距仪类型"},
+        {"Scaling factor between rangefinder reading and distance. For the linear and inverted functions this is in meters per volt. For the hyperbolic function the units are meterVolts. For Maxbotix serial sonar this is unit conversion to meters.", "测距仪读数与距离之间的换算系数。线性和反向函数的单位为米/伏，双曲函数的单位为米·伏。对于 Maxbotix 串口声呐，此系数用于将读数换算为米。"},
+        {"This sets the bus address of the sensor, where applicable. Used for the I2C and DroneCAN sensors to allow for multiple sensors on different addresses.", "设置传感器的总线地址（如适用）。I2C 和 DroneCAN 传感器可通过不同地址共用总线。"},
+        {"Horizontal position on screen (MSP OSD only)", "屏幕上的水平位置（仅 MSP OSD）"},
+        {"Vertical position on screen (MSP OSD only)", "屏幕上的垂直位置（仅 MSP OSD）"},
+        {"Voltage offset on voltage pin. This allows for an offset due to a diode. This voltage is subtracted before the scaling is applied.", "电压引脚的电压偏移，可补偿二极管引起的偏移。先减去此电压，再应用缩放系数。"},
+        {"Maximum voltage of battery. Provides scaling of current versus voltage", "电池最大电压，用于确定电流与电压的比例关系。"},
+        {"Enable this screen", "启用此屏幕"},
+        {"This sets the PWM lower limit for this screen", "设置此屏幕的 PWM 下限"},
+        {"This sets the PWM upper limit for this screen", "设置此屏幕的 PWM 上限"},
+        {"Serial protocol of DroneCAN serial port", "DroneCAN 串口的串行协议"},
+        {"Battery serial number, automatically filled in for SMBus batteries, otherwise will be -1. With UAVCAN it is the battery_id.", "电池序列号。SMBus 电池自动填入，其他情况为 -1。使用 UAVCAN 时为 battery_id。"},
+        {"ESC Telemetry Index to write to", "写入目标电调遥测索引"},
+        {"First order term", "一次项"},
+        {"Second order term", "二次项"},
+        {"Third order term", "三次项"},
+        {"Offset term", "偏移项"},
+        {"Battery monitor max current", "电池监测器最大电流"},
+        {"Battery monitor shunt resistor", "电池监测器分流电阻"},
+        {"Filter Type", "滤波器类型"},
+        {"ESC Telemetry Index to write voltage, current, consumption and temperature data to. Use 0 to disable.", "用于写入电压、电流、消耗量和温度数据的电调遥测索引。0 表示禁用。"},
+        {"First order polynomial fit term", "多项式拟合一次项"},
+        {"Second order polynomial fit term", "多项式拟合二次项"},
+        {"Third order polynomial fit term", "多项式拟合三次项"},
+        {"Offset polynomial fit term", "多项式拟合偏移项"},
+        {"Battery monitor I2C address. If this is zero then probe list of supported addresses", "电池监测器 I2C 地址。为 0 时探测支持的地址列表。"},
+        {"This controls the maximum current the INS2XX sensor will work with.", "设置 INS2XX 传感器的最大工作电流。"},
+        {"This sets the shunt resistor used in the device", "设置设备使用的分流电阻。"},
+        {"Use first IMU for attitude, velocity and position estimates", "使用第一个 IMU 估算姿态、速度和位置"},
+        {"Minimum signal strength", "最低信号强度"},
+        {"Minimum signal strength (SNR) to accept distance", "接受距离读数所需的最低信号强度（SNR）"},
+        {"General purpose user variable input for scripts", "脚本通用用户变量输入"},
+        {"Serial port number on remote CAN node", "远程 CAN 节点上的串口号"},
+        {"calibrated ground pressure in Pascals", "校准后的地面气压（帕）"},
+        {"Proximity sensor orientation", "接近传感器朝向"},
+        {"Proximity sensor yaw correction", "接近传感器偏航修正"},
+        {"Proximity sensor ignore angle 1", "接近传感器忽略角度 1"},
+        {"Proximity sensor ignore width 1", "接近传感器忽略区域宽度 1"},
+        {"Proximity sensor ignore angle 2", "接近传感器忽略角度 2"},
+        {"Proximity sensor ignore width 2", "接近传感器忽略区域宽度 2"},
+        {"Proximity sensor ignore angle 3", "接近传感器忽略角度 3"},
+        {"Proximity sensor ignore width 3", "接近传感器忽略区域宽度 3"},
+        {"Proximity sensor ignore angle 4", "接近传感器忽略角度 4"},
+        {"Proximity sensor ignore width 4", "接近传感器忽略区域宽度 4"},
+        {"Enabling this option enables use of CAN buses.", "启用此选项后可以使用 CAN 总线。"},
+        {"Bit rate can be set up to from 10000 to 1000000", "比特率设置范围为 10000 至 1000000"},
+        {"Enable use of specific protocol over virtual driver", "在虚拟驱动上启用指定协议"},
+        {"Index of virtual driver to be used with physical CAN interface", "物理 CAN 接口使用的虚拟驱动索引"},
+        {"Bitrate of CAN interface", "CAN 接口比特率"},
+        {"Enabling this option starts selected protocol that will use this virtual driver", "启用此选项后，将启动使用此虚拟驱动的所选协议。"},
+        {"Temperature Sensor Type", "温度传感器类型"},
+        {"Temperature sensor bus", "温度传感器总线"},
+        {"Temperature sensor address", "温度传感器地址"},
+        {"Sensor Source", "传感器来源"},
+        {"Sensor Source Identification", "传感器来源标识"},
+        {"Enables temperature sensors", "启用温度传感器"},
+        {"Temperature sensor bus number, typically used to select from multiple I2C buses", "温度传感器总线号，通常用于在多条 I2C 总线中进行选择"},
+        {"Temperature sensor address, typically used for I2C address", "温度传感器地址，通常为 I2C 地址"},
+        {"Sensor Source is used to designate which device's temperature report will be replaced by this temperature sensor's data. If 0 (None) then the data is only available via log. In the future a new Motor temperature report will be created for returning data directly.", "传感器来源指定用此温度传感器的数据替代哪个设备的温度报告。设为 0（None）时，只能通过日志查看数据。后续将新增电机温度报告以直接返回数据。"},
+        {"Sensor Source Identification is used to replace a specific instance of a system component's temperature report with the temp sensor's. Examples: TEMP_SRC = 1 (ESC), TEMP_SRC_ID = 1 will set the temp of ESC1. TEMP_SRC = 3 (BatteryIndex),TEMP_SRC_ID = 2 will set the temp of BATT2. TEMP_SRC = 4 (BatteryId/SerialNum),TEMP_SRC_ID=42 will set the temp of all batteries that have param BATTn_SERIAL = 42.", "传感器来源标识指定用本传感器的温度替代系统组件中哪个实例的温度报告。例如，TEMP_SRC = 1（ESC）、TEMP_SRC_ID = 1 对应 ESC1。TEMP_SRC = 3（BatteryIndex）、TEMP_SRC_ID = 2 对应 BATT2。TEMP_SRC = 4（BatteryId/SerialNum）、TEMP_SRC_ID=42 对应所有 BATTn_SERIAL = 42 的电池。"},
+        {"Sets the font index for this screen (MSP DisplayPort only)", "设置此屏幕的字体索引（仅 MSP DisplayPort）"},
+        {"Unused", "未使用"},
+        {"Serial baud rate on remote CAN node", "远程 CAN 节点上的串口波特率"},
+        {"Enable temperature calibration", "启用温度校准"},
+        {"Temperature calibration min", "温度校准下限"},
+        {"Temperature calibration max", "温度校准上限"},
+        {"Accelerometer 1st order temperature coefficient X axis", "加速度计 X 轴一阶温度系数"},
+        {"Accelerometer 1st order temperature coefficient Y axis", "加速度计 Y 轴一阶温度系数"},
+        {"Accelerometer 1st order temperature coefficient Z axis", "加速度计 Z 轴一阶温度系数"},
+        {"Accelerometer 2nd order temperature coefficient X axis", "加速度计 X 轴二阶温度系数"},
+        {"Accelerometer 2nd order temperature coefficient Y axis", "加速度计 Y 轴二阶温度系数"},
+        {"Accelerometer 2nd order temperature coefficient Z axis", "加速度计 Z 轴二阶温度系数"},
+        {"Accelerometer 3rd order temperature coefficient X axis", "加速度计 X 轴三阶温度系数"},
+        {"Accelerometer 3rd order temperature coefficient Y axis", "加速度计 Y 轴三阶温度系数"},
+        {"Accelerometer 3rd order temperature coefficient Z axis", "加速度计 Z 轴三阶温度系数"},
+        {"Gyroscope 1st order temperature coefficient X axis", "陀螺仪 X 轴一阶温度系数"},
+        {"Gyroscope 1st order temperature coefficient Y axis", "陀螺仪 Y 轴一阶温度系数"},
+        {"Gyroscope 1st order temperature coefficient Z axis", "陀螺仪 Z 轴一阶温度系数"},
+        {"Gyroscope 2nd order temperature coefficient X axis", "陀螺仪 X 轴二阶温度系数"},
+        {"Gyroscope 2nd order temperature coefficient Y axis", "陀螺仪 Y 轴二阶温度系数"},
+        {"Gyroscope 2nd order temperature coefficient Z axis", "陀螺仪 Z 轴二阶温度系数"},
+        {"Gyroscope 3rd order temperature coefficient X axis", "陀螺仪 X 轴三阶温度系数"},
+        {"Gyroscope 3rd order temperature coefficient Y axis", "陀螺仪 Y 轴三阶温度系数"},
+        {"Gyroscope 3rd order temperature coefficient Z axis", "陀螺仪 Z 轴三阶温度系数"},
+        {"Enable the use of temperature calibration parameters for this IMU. For automatic learning set to 2 and also set the INS_TCALn_TMAX to the target temperature, then reboot", "启用此 IMU 的温度校准参数。自动学习时设为 2，并将 INS_TCALn_TMAX 设为目标温度，然后重启。"},
+        {"The minimum temperature that the calibration is valid for", "校准有效的最低温度"},
+        {"The maximum temperature that the calibration is valid for. This must be at least 10 degrees above TMIN for calibration", "校准有效的最高温度。校准时，此值必须比 TMIN 至少高 10 度。"},
+        {"Antenna X position offset", "天线 X 轴位置偏移"},
+        {"Antenna Y position offset", "天线 Y 轴位置偏移"},
+        {"Antenna Z position offset", "天线 Z 轴位置偏移"},
+        {"Harmonic Notch Filter enable", "启用谐波陷波器"},
+        {"GNSS system configuration", "GNSS 系统配置"},
+        {"RPM scaling", "转速（RPM）缩放系数"},
+        {"What type of RPM sensor is connected", "所连接的转速传感器类型"},
+        {"Scaling factor between sensor reading and RPM.", "传感器读数与转速（RPM）之间的换算系数。"},
+        {"GPS horizontal position measurement noise (m)", "GPS 水平位置测量噪声（m）"},
+        {"GPS position measurement gate size", "GPS 位置测量门限"},
+        {"GPS glitch radius gate size (m)", "GPS 异常跳变半径门限（m）"},
+        {"Altitude measurement noise (m)", "高度测量噪声（m）"},
+        {"Height measurement gate size", "高度测量门限"},
+        {"Magnetometer measurement noise (Gauss)", "磁力计测量噪声（Gauss）"},
+        {"Magnetometer measurement gate size", "磁力计测量门限"},
+        {"Equivalent airspeed measurement noise (m/s)", "等效空速测量噪声（m/s）"},
+        {"Airspeed measurement gate size", "空速测量门限"},
+        {"Range finder measurement gate size", "测距仪测量门限"},
+        {"Maximum valid optical flow rate", "最大有效光流角速度"},
+        {"Optical flow measurement noise (rad/s)", "光流测量噪声（rad/s）"},
+        {"Optical Flow measurement gate size", "光流测量门限"},
+        {"Optical Flow measurement delay (msec)", "光流测量延迟（msec）"},
+        {"Rate gyro noise (rad/s)", "角速率陀螺仪噪声（rad/s）"},
+        {"Accelerometer noise (m/s^2)", "加速度计噪声（m/s^2）"},
+        {"Wind velocity process noise (m/s^2)", "风速过程噪声（m/s^2）"},
+        {"Earth magnetic field process noise (gauss/s)", "地磁场过程噪声（gauss/s）"},
+        {"Body magnetic field process noise (gauss/s)", "机体磁场过程噪声（gauss/s）"},
+        {"Use second IMU for attitude, velocity and position estimates", "使用第二个 IMU 估算姿态、速度和位置"},
+        {"Use third IMU for attitude, velocity and position estimates", "使用第三个 IMU 估算姿态、速度和位置"},
+        {"RangeFinder CAN receive ID", "测距仪 CAN 接收 ID"},
+        {"RangeFinder Minimum signal strength", "测距仪最低信号强度"},
+        {"This is the RMS value of noise in magnetometer measurements. Increasing it reduces the weighting on these measurements.", "磁力计测量噪声的均方根值。增大此值会降低这类测量的权重。"},
+        {"This is the RMS value of noise and errors in optical flow measurements. Increasing it reduces the weighting on these measurements.", "光流测量噪声和误差的均方根值。增大此值会降低这类测量的权重。"},
+        {"This is the number of msec that the optical flow measurements lag behind the inertial measurements. It is the time from the end of the optical flow averaging period and does not include the time delay due to the 100msec of averaging within the flow sensor.", "光流测量相对惯性测量的滞后时间（毫秒）。从光流平均周期结束时算起，不含光流传感器内部 100 毫秒平均处理造成的延迟。"},
+        {"RangeFinder Minimum signal strength (SNR) to accept distance", "测距仪接受距离读数所需的最低信号强度（SNR）"},
+        {"GPS horizontal velocity measurement noise (m/s)", "GPS 水平速度测量噪声（m/s）"},
+        {"GPS vertical velocity measurement noise (m/s)", "GPS 垂直速度测量噪声（m/s）"},
+        {"GPS velocity innovation gate size", "GPS 速度新息门限"},
+        {"Height measurement delay (msec)", "高度测量延迟（msec）"},
+        {"Range finder measurement noise (m)", "测距仪测量噪声（m）"},
+        {"Rate gyro bias stability (rad/s/s)", "角速率陀螺仪零偏稳定性（rad/s/s）"},
+        {"Accelerometer bias stability (m/s^3)", "加速度计零偏稳定性（m/s^3）"},
+        {"Bitmask of active IMUs", "启用的 IMU 位掩码"},
+        {"GPS accuracy check scaler (%)", "GPS 精度检查缩放比例（%）"},
+        {"Non-GPS operation position uncertainty (m)", "无 GPS 时的位置不确定度（m）"},
+        {"Yaw measurement noise (rad)", "偏航角测量噪声（rad）"},
+        {"Yaw measurement gate size", "偏航角测量门限"},
+        {"Output complementary filter time constant (centi-sec)", "输出互补滤波器时间常数（百分之一秒）"},
+        {"Range finder switch height percentage", "测距仪切换高度百分比"},
+        {"Maximum terrain gradient", "最大地形坡度"},
+        {"Range beacon measurement noise (m)", "测距信标测量噪声（m）"},
+        {"Range beacon measurement gate size", "测距信标测量门限"},
+        {"Range beacon measurement delay (msec)", "测距信标测量延迟（msec）"},
+        {"Raw sensor stream rate to ground station", "向地面站发送原始传感器数据的速率"},
+        {"Absolute Pressure", "绝对压力"},
+        {"Extended status stream rate", "扩展状态数据流速率"},
+        {"RC Channel stream rate", "遥控通道数据流速率"},
+        {"Position stream rate", "位置数据流速率"},
+        {"Extra data type 2 stream rate", "类型 2 附加数据流速率"},
+        {"Extra data type 3 stream rate", "类型 3 附加数据流速率"},
+        {"Parameter stream rate", "参数数据流速率"},
+        {"ADSB stream rate", "ADSB 数据流速率"},
+        {"Serial CAN remote node number", "串口 CAN 远程节点编号"},
+        {"IPv4 Address 1st byte", "IPv4 地址第 1 字节"},
+        {"IPv4 Address 2nd byte", "IPv4 地址第 2 字节"},
+        {"IPv4 Address 3rd byte", "IPv4 地址第 3 字节"},
+        {"IPv4 Address 4th byte", "IPv4 地址第 4 字节"},
+        {"Temperature sensor analog voltage sensing pin", "温度传感器模拟电压采样引脚"},
+        {"Temperature sensor analog 0th polynomial coefficient", "模拟温度传感器多项式 0 次项系数"},
+        {"Temperature sensor analog 1st polynomial coefficient", "模拟温度传感器多项式 1 次项系数"},
+        {"Temperature sensor analog 2nd polynomial coefficient", "模拟温度传感器多项式 2 次项系数"},
+        {"Temperature sensor analog 3rd polynomial coefficient", "模拟温度传感器多项式 3 次项系数"},
+        {"Temperature sensor analog 4th polynomial coefficient", "模拟温度传感器多项式 4 次项系数"},
+        {"What type of proximity sensor is connected", "所连接的接近传感器类型"},
+        {"Stream rate of VFR_HUD to ground station", "向地面站发送 VFR_HUD 的速率"},
+        {"Stream rate of PARAM_VALUE to ground station", "向地面站发送 PARAM_VALUE 的速率"},
+        {"MAVLink Stream rate of SERVO_OUTPUT_RAW and RC_CHANNELS", "SERVO_OUTPUT_RAW 和 RC_CHANNELS 的 MAVLink 数据流速率"},
+        {"MAVLink Stream rate of GLOBAL_POSITION_INT and LOCAL_POSITION_NED", "GLOBAL_POSITION_INT 和 LOCAL_POSITION_NED 的 MAVLink 数据流速率"},
+        {"MAVLink Stream rate of VFR_HUD", "VFR_HUD 的 MAVLink 数据流速率"},
+        {"MAVLink Stream rate of PARAM_VALUE", "PARAM_VALUE 的 MAVLink 数据流速率"},
+        {"IPv4 address. Example: 192.xxx.xxx.xxx", "IPv4 地址。示例：192.xxx.xxx.xxx"},
+        {"IPv4 address. Example: xxx.168.xxx.xxx", "IPv4 地址。示例：xxx.168.xxx.xxx"},
+        {"IPv4 address. Example: xxx.xxx.xxx.14", "IPv4 地址。示例：xxx.xxx.xxx.14"},
+        {"Range in which sample is accepted", "采样值接受范围"},
+        {"Extra data type 1 stream rate", "类型 1 附加数据流速率"},
+        {"Secondary protocol with 11 bit CAN addressing", "使用 11 位 CAN 寻址的辅助协议"},
+        {"DroneCAN Serial default baud rate", "DroneCAN 串口默认波特率"},
+        {"Accel 4 scaling factor", "加速度计 4 缩放系数"},
+        {"Raw Control stream rate", "原始控制数据流速率"},
+        {"MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, and SCALED_PRESSURE3", "RAW_IMU、SCALED_IMU2、SCALED_IMU3、SCALED_PRESSURE、SCALED_PRESSURE2 和 SCALED_PRESSURE3 的 MAVLink 数据流速率"},
+        {"MAVLink Stream rate of ATTITUDE, SIMSTATE (SIM only), AHRS2 and PID_TUNING", "ATTITUDE、SIMSTATE（仅仿真）、AHRS2 和 PID_TUNING 的 MAVLink 数据流速率"},
+        {"MAVLink ADSB stream rate", "MAVLink ADSB 数据流速率"},
+        {"CAN remote node number for serial port", "串口对应的 CAN 远程节点编号"},
+        {"MAVLink Raw Control stream rate of SERVO_OUT", "SERVO_OUT 的 MAVLink 原始控制数据流速率"},
+        {"Serial 1 flow control", "串口 1 流量控制"},
+        {"Serial 2 flow control", "串口 2 流量控制"},
+        {"Scheduler debug level", "调度器调试级别"},
+        {"Scheduling main loop rate", "主循环调度频率"},
+        {"Serial0 baud rate", "串口 0 波特率"},
+        {"Console protocol selection", "控制台协议选择"},
+        {"Telem1 protocol selection", "遥测端口 1 协议选择"},
+        {"Telem1 Baud Rate", "遥测端口 1 波特率"},
+        {"Telemetry 2 protocol selection", "遥测端口 2 协议选择"},
+        {"Telemetry 2 Baud Rate", "遥测端口 2 波特率"},
+        {"Serial 3 (GPS) protocol selection", "串口 3（GPS）协议选择"},
+        {"Serial 3 (GPS) Baud Rate", "串口 3（GPS）波特率"},
+        {"Serial4 protocol selection", "串口 4 协议选择"},
+        {"Serial 4 Baud Rate", "串口 4 波特率"},
+        {"Serial5 protocol selection", "串口 5 协议选择"},
+        {"Serial 5 Baud Rate", "串口 5 波特率"},
+        {"Serial6 protocol selection", "串口 6 协议选择"},
+        {"Serial 6 Baud Rate", "串口 6 波特率"},
+        {"Enable telemetry", "启用遥测"},
+        {"Telemetry Transmit power", "遥测发射功率"},
     };
+    osdDescriptions(entries);
     outputChannels(entries, true);
     numbered(entries, "Extra data type %1 stream rate to ground station", "向地面站发送类型 %1 附加数据的速率", 1, 3);
     numbered(entries, "RC channel %1 dead zone", "遥控通道 %1 死区", 1, 18);
