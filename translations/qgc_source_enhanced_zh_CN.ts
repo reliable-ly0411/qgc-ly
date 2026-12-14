@@ -3629,12 +3629,36 @@ Click Ok to start calibration.</source>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="87"/>
       <source>Not Supported(Over APM 4.1)</source>
-      <translation>当前固件不支持（需高于 APM 4.1）</translation>
+      <translation>不支持（需 APM &gt; 4.1）</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponentSummary.qml" line="74"/>
       <source>Ready</source>
       <translation>就绪</translation>
+    </message>
+    <message>
+      <source>Primary</source>
+      <translation>首选</translation>
+    </message>
+    <message>
+      <source>Secondary</source>
+      <translation>次选</translation>
+    </message>
+    <message>
+      <source>Tertiary</source>
+      <translation>第三顺位</translation>
+    </message>
+    <message>
+      <source>Unused</source>
+      <translation>未使用</translation>
+    </message>
+    <message>
+      <source>, External</source>
+      <translation>，外置</translation>
+    </message>
+    <message>
+      <source>, Internal</source>
+      <translation>，内置</translation>
     </message>
   </context>
   <context>
@@ -12399,7 +12423,7 @@ Is this really what you want?</source>
       <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="53"/>
       <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="58"/>
       <source>Disabled</source>
-      <translation>失效</translation>
+      <translation>已禁用</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="52"/>
