@@ -42,16 +42,28 @@ TextArea {
         return message;
     }
 
-    Component.onCompleted: {
-        messageText.text = formatMessage(_activeVehicle.formattedMessages)
-        if (_activeVehicle) {
-            _activeVehicle.resetAllMessages()
+    readonly property var messageVehicle: _activeVehicle
+    onMessageVehicleChanged: {
+        refreshMessages()
+        if (messageVehicle) {
+            messageVehicle.resetAllMessages()
         }
     }
 
+    function refreshMessages() {
+        messageText.text = messageVehicle ? formatMessage(messageVehicle.formattedMessages) : ""
+    }
+
     Connections {
-        target: _activeVehicle
-        onNewFormattedMessage: (formattedMessage) => { messageText.insert(0, formatMessage(formattedMessage)) }
+        target: messageVehicle
+        function onNewFormattedMessage(formattedMessage) { messageText.insert(0, formatMessage(formattedMessage)) }
+        function onFormattedMessagesChanged() { messageText.refreshMessages() }
+    }
+
+    // Rich-text spans retain their inline color until the document is rebuilt.
+    Connections {
+        target: qgcPal
+        function onPaletteChanged() { messageText.refreshMessages() }
     }
 
     FactPanelController {

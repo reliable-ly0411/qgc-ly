@@ -1673,7 +1673,7 @@ QString Vehicle::flightModeDisplayLabel(const QString& modeName, const QString& 
 {
     QString english = modeName;
     QString localized = localizedAPMFlightModeName(modeName);
-    if (px4Firmware() && qgcApp()->isEnhancedSimplifiedChinese()) {
+    if (px4Firmware() && !modeName.isEmpty()) {
         // The built-in PX4 list uses plugin translations as keys. Advertised modes can use English.
         // Keep both untouched for selection and hidden-mode preferences.
         static constexpr struct {
@@ -1700,11 +1700,15 @@ QString Vehicle::flightModeDisplayLabel(const QString& modeName, const QString& 
             { PX4CustomMode::POSCTL_ORBIT,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Orbit") },
         };
         for (const auto& entry : labels) {
-            if (modeName != QLatin1String(entry.name) &&
+            const bool builtIn = modeName == _firmwarePlugin->builtInFlightModeName(entry.mode);
+            if (!builtIn && modeName != QLatin1String(entry.name) &&
                 modeName != QCoreApplication::translate("PX4FirmwarePlugin", entry.name)) {
                 continue;
             }
             if (_firmwarePlugin->flightMode(MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, entry.mode) == modeName) {
+                if (!qgcApp()->isEnhancedSimplifiedChinese()) {
+                    return builtIn ? QCoreApplication::translate("PX4FirmwarePlugin", entry.name) : modeName;
+                }
                 english = QString::fromLatin1(entry.name);
                 localized = QCoreApplication::translate("PX4FlightModeDisplay", entry.name);
                 break;
@@ -4606,11 +4610,12 @@ QString Vehicle::formattedMessages() const { return m_statusTextHandler->formatt
 void Vehicle::_createStatusTextHandler()
 {
     m_statusTextHandler = new StatusTextHandler(this);
-    const auto updateLanguage = [handler = m_statusTextHandler]() {
-        handler->setEnhancedSimplifiedChinese(qgcApp()->isEnhancedSimplifiedChinese());
+    const auto updateLanguage = [this]() {
+        m_statusTextHandler->setEnhancedSimplifiedChinese(qgcApp()->isEnhancedSimplifiedChinese());
+        emit formattedMessagesChanged();
     };
     updateLanguage();
-    (void) connect(qgcApp(), &QGCApplication::languageChanged, m_statusTextHandler, updateLanguage);
+    (void) connect(qgcApp(), &QGCApplication::languageChanged, this, updateLanguage);
     (void) connect(m_statusTextHandler, &StatusTextHandler::messageTypeChanged, this, &Vehicle::messageTypeChanged);
     (void) connect(m_statusTextHandler, &StatusTextHandler::messageCountChanged, this, &Vehicle::messageCountChanged);
     (void) connect(m_statusTextHandler, &StatusTextHandler::newFormattedMessage, this, &Vehicle::newFormattedMessage);

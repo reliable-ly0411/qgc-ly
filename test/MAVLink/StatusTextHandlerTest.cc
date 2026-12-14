@@ -85,6 +85,17 @@ void StatusTextHandlerTest::_testChineseStatusNotes()
     QCOMPARE(enhanced.messageCount(), 4);
     QCOMPARE(enhanced.formattedMessages(), live);
 
+    const QString beforeSwitch = enhanced.formattedMessages();
+    enhanced.setEnhancedSimplifiedChinese(false);
+    const QString plain = enhanced.formattedMessages();
+    QVERIFY(!plain.contains("【译】"));
+    QVERIFY(plain.contains(gps));
+    QVERIFY(plain.contains("description"));
+    QCOMPARE(enhanced.getErrorCount(), 1);
+    QCOMPARE(enhanced.messageCount(), 4);
+    enhanced.setEnhancedSimplifiedChinese(true);
+    QCOMPARE(enhanced.formattedMessages(), beforeSwitch);
+    QCOMPARE(live, beforeSwitch); // No replay of received messages when reformatting.
     enhanced.setEnhancedSimplifiedChinese(false);
     enhanced.handleHTMLEscapedTextMessage(MAV_COMP_ID_AUTOPILOT1, MAV_SEVERITY_INFO, gps, {});
     QCOMPARE(live.count("【译】"), 3);

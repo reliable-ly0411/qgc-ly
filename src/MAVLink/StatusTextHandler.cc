@@ -17,10 +17,12 @@
 
 QGC_LOGGING_CATEGORY(StatusTextHandlerLog, "qgc.mavlink.statustexthandler")
 
-StatusText::StatusText(MAV_COMPONENT componentid, MAV_SEVERITY severity, const QString &text)
+StatusText::StatusText(MAV_COMPONENT componentid, MAV_SEVERITY severity, const QString &text, const QString &description, const QString &prefix)
     : m_compId(componentid)
     , m_severity(severity)
     , m_text(text)
+    , m_description(description)
+    , m_prefix(prefix)
 {
     // qCDebug(StatusTextHandlerLog) << Q_FUNC_INFO << this;
 }
@@ -196,8 +198,19 @@ static QString chineseStatusNote(const QString &text)
     return {};
 }
 
-void StatusTextHandler::handleHTMLEscapedTextMessage(MAV_COMPONENT compId, MAV_SEVERITY severity, const QString &text, const QString &description)
+void StatusTextHandler::setEnhancedSimplifiedChinese(bool enabled)
 {
+    m_enhancedSimplifiedChinese = enabled;
+    // The severity text can change even when switching between two non-enhanced locales.
+    for (StatusText *message : m_messages) {
+        message->setFormatedText(_formatMessage(*message));
+    }
+}
+
+QString StatusTextHandler::_formatMessage(const StatusText &message) const
+{
+    const QString text = message.getText();
+    const QString description = message.description();
     QString htmlText(text);
 
     (void) htmlText.replace("\n", "<br/>");
@@ -218,44 +231,8 @@ void StatusTextHandler::handleHTMLEscapedTextMessage(MAV_COMPONENT compId, MAV_S
         (void) htmlText.append(QStringLiteral("</small></small>"));
     }
 
-    if (m_activeComponent == MAV_COMPONENT::MAV_COMPONENT_ENUM_END) {
-        m_activeComponent = compId;
-    }
-
-    if (compId != m_activeComponent) {
-        m_multiComp = true;
-    }
-
-    MessageType messageType = MessageType::MessageNone;
-
-    // Color the output depending on the message severity. We have 3 distinct cases:
-    // 1: If we have an ERROR or worse, make it bigger, bolder, and highlight it red.
-    // 2: If we have a warning or notice, just make it bold and color it orange.
-    // 3: Otherwise color it the standard color, white.
-    QString style;
-    switch (severity) {
-        case MAV_SEVERITY_EMERGENCY:
-        case MAV_SEVERITY_ALERT:
-        case MAV_SEVERITY_CRITICAL:
-        case MAV_SEVERITY_ERROR:
-            style = QStringLiteral("<#E>");
-            messageType = MessageType::MessageError;
-            break;
-
-        case MAV_SEVERITY_NOTICE:
-        case MAV_SEVERITY_WARNING:
-            style = QStringLiteral("<#I>");
-            messageType = MessageType::MessageWarning;
-            break;
-
-        default:
-            style = QStringLiteral("<#N>");
-            messageType = MessageType::MessageNormal;
-            break;
-    }
-
     QString severityText;
-    switch (severity) {
+    switch (message.getSeverity()) {
         case MAV_SEVERITY_EMERGENCY:
             severityText = tr("EMERGENCY");
             break;
@@ -293,6 +270,47 @@ void StatusTextHandler::handleHTMLEscapedTextMessage(MAV_COMPONENT compId, MAV_S
             break;
     }
 
+    return message.prefix() + severityText + QStringLiteral(": ") + htmlText + QStringLiteral("</font><br/>");
+}
+
+void StatusTextHandler::handleHTMLEscapedTextMessage(MAV_COMPONENT compId, MAV_SEVERITY severity, const QString &text, const QString &description)
+{
+    if (m_activeComponent == MAV_COMPONENT::MAV_COMPONENT_ENUM_END) {
+        m_activeComponent = compId;
+    }
+
+    if (compId != m_activeComponent) {
+        m_multiComp = true;
+    }
+
+    MessageType messageType = MessageType::MessageNone;
+
+    // Color the output depending on the message severity. We have 3 distinct cases:
+    // 1: If we have an ERROR or worse, make it bigger, bolder, and highlight it red.
+    // 2: If we have a warning or notice, just make it bold and color it orange.
+    // 3: Otherwise color it the standard color, white.
+    QString style;
+    switch (severity) {
+        case MAV_SEVERITY_EMERGENCY:
+        case MAV_SEVERITY_ALERT:
+        case MAV_SEVERITY_CRITICAL:
+        case MAV_SEVERITY_ERROR:
+            style = QStringLiteral("<#E>");
+            messageType = MessageType::MessageError;
+            break;
+
+        case MAV_SEVERITY_NOTICE:
+        case MAV_SEVERITY_WARNING:
+            style = QStringLiteral("<#I>");
+            messageType = MessageType::MessageWarning;
+            break;
+
+        default:
+            style = QStringLiteral("<#N>");
+            messageType = MessageType::MessageNormal;
+            break;
+    }
+
     QString compString;
     if (m_multiComp) {
         compString = QString("COMP:%1").arg(compId);
@@ -300,12 +318,10 @@ void StatusTextHandler::handleHTMLEscapedTextMessage(MAV_COMPONENT compId, MAV_S
 
     const QString dateString = QDateTime::currentDateTime().toString("hh:mm:ss.zzz");
 
-    const QString formatText = QString("<font style=\"%1\">[%2 %3] %4: %5</font><br/>").arg(style, dateString, compString, severityText, htmlText);
-
-    StatusText* const message = new StatusText(compId, severity, text);
-    message->setFormatedText(formatText);
-
-    emit newFormattedMessage(formatText);
+    const QString prefix = QString("<font style=\"%1\">[%2 %3] ").arg(style, dateString, compString);
+    StatusText* const message = new StatusText(compId, severity, text, description, prefix);
+    message->setFormatedText(_formatMessage(*message));
+    emit newFormattedMessage(message->getFormattedText());
 
     (void) m_messages.append(message);
     const uint32_t count = m_messages.count();

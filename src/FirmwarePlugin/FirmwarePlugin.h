@@ -124,6 +124,9 @@ public:
     ///     @param custom_mode Custom mode from mavlink HEARTBEAT message
     virtual QString flightMode(uint8_t base_mode, uint32_t custom_mode) const;
 
+    /// Original plugin key, for display after switching translators without changing the live mode list.
+    QString builtInFlightModeName(uint32_t mode) const { return _builtInFlightModeNames.value(mode); }
+
     /// Sets base_mode and custom_mode to specified flight mode.
     ///     @param[out] base_mode Base mode for SET_MODE mavlink message
     ///     @param[out] custom_mode Custom mode for SET_MODE mavlink message
@@ -440,6 +443,7 @@ protected:
 
     FlightModeList _flightModeList;
     FlightModeCustomModeMap _modeEnumToString;
+    FlightModeCustomModeMap _builtInFlightModeNames;
 
     QVariantList _toolIndicatorList;
     QVariantList _modeIndicatorList;

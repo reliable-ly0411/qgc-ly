@@ -23,13 +23,15 @@ class QTimer;
 class StatusText
 {
 public:
-    StatusText(MAV_COMPONENT componentid, MAV_SEVERITY severity, const QString &text);
+    StatusText(MAV_COMPONENT componentid, MAV_SEVERITY severity, const QString &text, const QString &description = {}, const QString &prefix = {});
 
     bool severityIsError() const;
 
     MAV_COMPONENT getComponentID() const { return m_compId; }
     MAV_SEVERITY getSeverity() const { return m_severity; }
     QString getText() const { return m_text; }
+    QString description() const { return m_description; }
+    QString prefix() const { return m_prefix; }
     QString getFormattedText() const { return m_formatedText; }
 
     void setFormatedText(const QString &formatedText) { m_formatedText = formatedText; }
@@ -38,6 +40,8 @@ private:
     MAV_COMPONENT m_compId;
     MAV_SEVERITY m_severity;
     QString m_text;
+    QString m_description;
+    QString m_prefix;
     QString m_formatedText;
 };
 
@@ -59,7 +63,7 @@ public:
     void mavlinkMessageReceived(const mavlink_message_t &message);
     void handleHTMLEscapedTextMessage(MAV_COMPONENT componentid, MAV_SEVERITY severity, const QString &text, const QString &description);
 
-    void setEnhancedSimplifiedChinese(bool enabled) { m_enhancedSimplifiedChinese = enabled; }
+    void setEnhancedSimplifiedChinese(bool enabled);
     void clearMessages();
     void resetAllMessages();
     void resetErrorLevelMessages();
@@ -91,6 +95,7 @@ private slots:
     void _chunkedStatusTextTimeout();
 
 private:
+    QString _formatMessage(const StatusText &message) const;
     void _handleStatusText(const mavlink_message_t &message);
     void _handleTextMessage(uint32_t newCount, MessageType messageType = MessageType::MessageNone);
     void _chunkedStatusTextCompleted(MAV_COMPONENT compId);

@@ -100,6 +100,7 @@ PX4FirmwarePlugin::PX4FirmwarePlugin()
     };
 
     updateAvailableFlightModes(availableFlightModes);
+    _builtInFlightModeNames = _modeEnumToString;
 }
 
 PX4FirmwarePlugin::~PX4FirmwarePlugin()
