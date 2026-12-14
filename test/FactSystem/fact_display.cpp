@@ -2,23 +2,12 @@
 #include "QGCApplication.h"
 #include "Fact.h"
 #include "ParameterSearch.h"
-#include "UnitsSettings.h"
-#include "SettingsManager.h"
+#include "fact_unitless.h"
 #include <QCoreApplication>
 #include <QQmlContext>
 #include <QQmlComponent>
 #include <QRegularExpression>
 #include <cassert>
-
-// The unitless fixtures must never access global unit preferences.
-SettingsManager *SettingsManager::instance() { abort(); }
-UnitsSettings *SettingsManager::unitsSettings() const { abort(); }
-Fact *UnitsSettings::areaUnits() { abort(); }
-Fact *UnitsSettings::speedUnits() { abort(); }
-Fact *UnitsSettings::horizontalDistanceUnits() { abort(); }
-Fact *UnitsSettings::verticalDistanceUnits() { abort(); }
-Fact *UnitsSettings::temperatureUnits() { abort(); }
-Fact *UnitsSettings::weightUnits() { abort(); }
 
 static bool matches(Fact *fact, const QString &query)
 {

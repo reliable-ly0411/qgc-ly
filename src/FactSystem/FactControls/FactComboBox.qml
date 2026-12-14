@@ -12,7 +12,11 @@ QGCComboBox {
     model: fact ? fact.rawEnumStrings : null
     displayLabels: fact ? fact.enumStrings : []
 
-    currentIndex: fact ? (indexModel ? fact.value : fact.enumIndex) : 0
+    function _factIndex() {
+        return fact ? (indexModel ? fact.value : fact.enumIndex) : 0
+    }
+
+    currentIndex: _factIndex()
 
     onModelChanged: {
         // When the model changes, the index gets reset to 0, so make sure to
@@ -21,7 +25,8 @@ QGCComboBox {
         // avoid an event binding loop (the 2. call will for certain not trigger
         // another model change)
         Qt.callLater(function() {
-            currentIndex = fact ? (indexModel ? fact.value : fact.enumIndex) : 0
+            // A plain assignment drops the binding and hides later Fact refreshes.
+            currentIndex = Qt.binding(_factIndex)
         })
     }
 
