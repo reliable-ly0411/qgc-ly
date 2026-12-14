@@ -1408,7 +1408,9 @@ AndroidBuild {
 # Localization
 #
 
-TRANSLATIONS += $$files($$PWD/translations/qgc_*.ts)
+# Match the two catalog prefixes loaded by QGCApplication::setLanguage.
+TRANSLATIONS += $$files($$PWD/translations/qgc_source_*.ts) \
+                $$files($$PWD/translations/qgc_json_*.ts)
 CONFIG+=lrelease embed_translations
 
 #-------------------------------------------------------------------------------------

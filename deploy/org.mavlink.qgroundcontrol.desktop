@@ -1,8 +1,10 @@
 [Desktop Entry]
 Type=Application
 Name=QGroundControl
+Name[zh_CN]=QGroundControl 地面站
 GenericName=Ground Control Station
 Comment=UAS ground control station
+Comment[zh_CN]=规划航线、配置飞行器并查看实时遥测数据
 Icon=org.mavlink.qgroundcontrol
 Exec=QGroundControl
 Terminal=false
