@@ -11,6 +11,7 @@
 #include "AirframeComponentAirframes.h"
 #include "AppSettings.h"
 #include "FirmwareTextZH.h"
+#include "PX4AirframeLoader.h"
 #include "QGCMAVLink.h"
 #include "MultiVehicleManager.h"
 #include "QGCApplication.h"
@@ -83,7 +84,8 @@ AirframeComponentController::~AirframeComponentController()
 
 QString AirframeComponentController::airframeLabel(const QString& source, int language) const
 {
-    return language == AppSettings::EnhancedSimplifiedChinese ? FirmwareTextZH::airframe(source) : source;
+    return language == AppSettings::EnhancedSimplifiedChinese && PX4AirframeLoader::hasMatchingAirframeTranslations()
+        ? FirmwareTextZH::airframe(source) : source;
 }
 
 void AirframeComponentController::changeAutostart(void)

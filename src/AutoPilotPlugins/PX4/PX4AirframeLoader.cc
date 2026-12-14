@@ -24,6 +24,7 @@
 QGC_LOGGING_CATEGORY(PX4AirframeLoaderLog, "PX4AirframeLoaderLog")
 
 bool PX4AirframeLoader::_airframeMetaDataLoaded = false;
+bool PX4AirframeLoader::_matchingAirframeTranslations = false;
 
 PX4AirframeLoader::PX4AirframeLoader(AutoPilotPlugin* autopilot, UASInterface* uas, QObject* parent)
 {
@@ -62,7 +63,8 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
         // First look for meta data that comes from a firmware download. Fall back to resource if not there.
         airframeFilename = aiframeMetaDataFile();
     }
-    if (airframeFilename.isEmpty() || !QFile(airframeFilename).exists()) {
+    const bool bundled = airframeFilename.isEmpty() || !QFile(airframeFilename).exists();
+    if (bundled) {
         airframeFilename = ":/AutoPilotPlugins/PX4/AirframeFactMetaData.xml";
     }
 
@@ -92,6 +94,13 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
     QString         image;
     int             xmlState = XmlStateNone;
 
+    // The catalog covers schema 1, airframe revision 1.1.
+    // Keep this decision with the loaded table, even if the cache changes later.
+    bool matching = bundled ||
+                    (airframeFilename == aiframeMetaDataFile() && !QFileInfo(airframeFilename).isSymLink());
+    bool majorSeen = false;
+    bool minorSeen = false;
+
     while (!xml.atEnd()) {
         if (xml.isStartElement()) {
             QString elementName = xml.name().toString();
@@ -117,16 +126,21 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
                     qCWarning(PX4AirframeLoaderLog) << "Badly formed XML";
                     return;
                 }
+                matching = matching && intVersion == 1;
                 if (intVersion < 1) {
                     // We can't read these old files
                     qDebug() << "Airframe version stamp too old, skipping load. Found:" << intVersion << "Want: 3 File:" << airframeFilename;
                     return;
                 }
 
-            } else if (elementName == "airframe_version_major") {
-                // Just skip over for now
-            } else if (elementName == "airframe_version_minor") {
-                // Just skip over for now
+            } else if (elementName == "airframe_version_major" || elementName == "airframe_version_minor") {
+                bool& seen = elementName == "airframe_version_major" ? majorSeen : minorSeen;
+                if (seen || xmlState != XmlStateFoundVersion || !airframeGroup.isNull()) {
+                    matching = false;
+                } else {
+                    matching = matching && xml.readElementText().trimmed() == QStringLiteral("1");
+                }
+                seen = true;
 
             } else if (elementName == "airframe_group") {
                 if (xmlState != XmlStateFoundVersion) {
@@ -186,5 +200,6 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
         xml.readNext();
     }
 
+    _matchingAirframeTranslations = matching && majorSeen && minorSeen && !xml.hasError();
     _airframeMetaDataLoaded = true;
 }

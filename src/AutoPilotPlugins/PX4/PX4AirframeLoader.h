@@ -37,6 +37,7 @@ public:
     PX4AirframeLoader(AutoPilotPlugin* autpilot,UASInterface* uas, QObject* parent = nullptr);
 
     static void loadAirframeMetaData(void);
+    static bool hasMatchingAirframeTranslations() { return _matchingAirframeTranslations; }
 
     /// @return Location of PX4 airframe fact meta data file
     static QString aiframeMetaDataFile(void);
@@ -51,6 +52,7 @@ private:
         XmlStateDone
     };
 
+    static bool _matchingAirframeTranslations;
     static bool _airframeMetaDataLoaded;   ///< true: parameter meta data already loaded
     static QMap<QString, FactMetaData*> _mapParameterName2FactMetaData; ///< Maps from a parameter name to FactMetaData
 };
