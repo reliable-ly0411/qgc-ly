@@ -22,9 +22,9 @@ import QGroundControl.FactControls
 
 ColumnLayout {
     width:                  availableWidth
-    height:                 (globals.activeVehicle.supportsJSButton ? buttonCol.height : flowColumn.height) + (ScreenTools.defaultFontPixelHeight * 2)
     spacing:                ScreenTools.defaultFontPixelHeight
     
+    readonly property bool _supportsJSButton: globals.activeVehicle?.supportsJSButton ?? false
     readonly property var _actionLabels: {
         if (!_activeJoystick) {
             return []
@@ -63,10 +63,10 @@ ColumnLayout {
             id:                     buttonFlow
             Layout.preferredWidth:  parent.width
             spacing:                ScreenTools.defaultFontPixelWidth
-            visible:                !globals.activeVehicle.supportsJSButton
+            visible:                !_supportsJSButton
             Repeater {
                 id:             buttonActionRepeater
-                model:          _activeJoystick ? Math.min(_activeJoystick.totalButtonCount, _maxButtons) : []
+                model:          _activeJoystick && !_supportsJSButton ? Math.min(_activeJoystick.totalButtonCount, _maxButtons) : 0
                 Row {
                     spacing:    ScreenTools.defaultFontPixelWidth
                     property bool pressed
@@ -106,7 +106,7 @@ ColumnLayout {
                     QGCCheckBox {
                         id:                         repeatCheck
                         text:                       qsTr("Repeat")
-                        enabled:                    currentAssignableAction && _activeJoystick.calibrated && currentAssignableAction.canRepeat
+                        enabled:                    !!currentAssignableAction && !!_activeJoystick && _activeJoystick.calibrated && currentAssignableAction.canRepeat
                         onClicked: {
                             _activeJoystick.setButtonRepeat(modelData, checked)
                         }
@@ -128,7 +128,7 @@ ColumnLayout {
     Column {
         id:         buttonCol
         width:      parent.width
-        visible:    globals.activeVehicle.supportsJSButton
+        visible:    _supportsJSButton
         spacing:    ScreenTools.defaultFontPixelHeight / 3
         Row {
             spacing: ScreenTools.defaultFontPixelWidth
@@ -143,17 +143,17 @@ ColumnLayout {
             }
             QGCLabel {
                 width:                  ScreenTools.defaultFontPixelWidth * 26
-                visible:                globals.activeVehicle.supportsJSButton
+                visible:                _supportsJSButton
                 text:                   qsTr("Shift Function: ")
             }
         }
         Repeater {
             id:     jsButtonActionRepeater
-            model:  _activeJoystick && globals.activeVehicle.supportsJSButton ? Math.min(_activeJoystick.totalButtonCount, _maxButtons) : 0
+            model:  _activeJoystick && _supportsJSButton ? Math.min(_activeJoystick.totalButtonCount, _maxButtons) : 0
 
             Row {
                 spacing: ScreenTools.defaultFontPixelWidth
-                visible: globals.activeVehicle.supportsJSButton
+                visible: _supportsJSButton
                 property var parameterName: `BTN${index}_FUNCTION`
                 property var parameterShiftName: `BTN${index}_SFUNCTION`
                 property bool hasFirmwareSupport: controller.parameterExists(-1, parameterName)
@@ -185,7 +185,7 @@ ColumnLayout {
                     property Fact fact:         controller.parameterExists(-1, parameterName) ? controller.getParameterFact(-1, parameterName) : null
                     property Fact fact_shift:   controller.parameterExists(-1, parameterShiftName) ? controller.getParameterFact(-1, parameterShiftName) : null
                     property var factOptions:   fact ? fact.rawEnumStrings : [];
-                    property var qgcActions:    _activeJoystick.assignableActionTitles.filter(
+                    property var qgcActions:    _activeJoystick ? _activeJoystick.assignableActionTitles.filter(
                         function(s) {
                             return [
                                 s.includes("Camera")
@@ -196,7 +196,7 @@ ColumnLayout {
                                 , s.includes("No Action")
                             ].some(Boolean)
                         }
-                    )
+                    ) : []
 
                     model:                      [...qgcActions, ...factOptions]
                     // The existing filter selects by raw title. Keep each occurrence's original index.
@@ -209,44 +209,53 @@ ColumnLayout {
                     property var isFwAction:    currentIndex >= qgcActions.length
                     sizeToContents: true
 
+                    function _clearLocalAction() {
+                        // A firmware function and a local action would both run for one press.
+                        const action = _activeJoystick.getButtonAction(modelData)
+                        if (action && action !== _activeJoystick.disabledActionName) {
+                            _activeJoystick.setButtonAction(modelData, _activeJoystick.disabledActionName)
+                        }
+                    }
+
                     function _findCurrentButtonAction() {
-                        // Find the index in the dropdown of the current action, checks FW and QGC actions
-                        if(_activeJoystick) {
-                            if (fact && fact.value > 0) {
-                                // This is a firmware function
-                                currentIndex = qgcActions.length + fact.enumIndex
-                                // Local actions and firmware button bits are processed independently.
-                                // Resolve a real conflict, but don't rewrite an already disabled button on refresh.
-                                if (_activeJoystick.getButtonAction(modelData) !== _activeJoystick.disabledActionName) {
-                                    _activeJoystick.setButtonAction(modelData, _activeJoystick.disabledActionName)
-                                }
-                            } else {
-                                // If there is not firmware function, check QGC ones
-                                currentIndex = find(_activeJoystick.buttonActions[modelData])
-                            }
+                        if (!_activeJoystick || !_supportsJSButton) return
+                        if (fact && fact.value > 0) {
+                            const selected = fact.enumIndex
+                            currentIndex = selected >= 0 ? qgcActions.length + selected : -1
+                            _clearLocalAction()
+                        } else {
+                            currentIndex = qgcActions.indexOf(_activeJoystick.buttonActions[modelData])
                         }
                     }
 
                     Component.onCompleted:  _findCurrentButtonAction()
                     onModelChanged:         _findCurrentButtonAction()
-                    onActivated:            function (optionIndex) {
+                    onActivated: function(optionIndex) {
+                        if (!_activeJoystick || !_supportsJSButton || optionIndex < 0 || optionIndex >= count) return
+
+                        // Firmware and QGC titles can coincide. Route by the original index.
                         if (optionIndex >= qgcActions.length) {
-                            // This is a FW action, set parameter to the action and set QGC's handler to No Action
-                            fact.enumIndex = optionIndex - qgcActions.length
-                            _activeJoystick.setButtonAction(modelData, "No Action")
+                            const firmwareIndex = optionIndex - qgcActions.length
+                            if (!fact || firmwareIndex >= fact.enumValues.length) return
+                            if (fact.enumIndex !== firmwareIndex) fact.enumIndex = firmwareIndex
+                            _clearLocalAction()
                         } else {
-                            // This is a QGC action, set parameters to Disabled and QGC to the desired action
-                            _activeJoystick.setButtonAction(modelData, qgcActions[optionIndex])
-                            fact.value = 0
-                            fact_shift.value = 0
+                            const action = qgcActions[optionIndex]
+                            if (action === _activeJoystick.disabledActionName) {
+                                _clearLocalAction()
+                            } else {
+                                _activeJoystick.setButtonAction(modelData, action)
+                            }
+                            if (fact && fact.value !== 0) fact.value = 0
+                            if (fact_shift && fact_shift.value !== 0) fact_shift.value = 0
                         }
                     }
                 }
                 QGCCheckBox {
                     id:                         repeatCheck
                     text:                       qsTr("Repeat")
-                    enabled:                    currentAssignableAction && _activeJoystick.calibrated && currentAssignableAction.canRepeat
-                    visible:                    !globals.activeVehicle.supportsJSButton
+                    enabled:                    !!currentAssignableAction && !!_activeJoystick && _activeJoystick.calibrated && currentAssignableAction.canRepeat
+                    visible:                    !_supportsJSButton
 
                     onClicked: {
                         _activeJoystick.setButtonRepeat(modelData, checked)
@@ -268,7 +277,7 @@ ColumnLayout {
                     width:      ScreenTools.defaultFontPixelWidth * 26
                     fact:       controller.parameterExists(-1, parameterShiftName) ? controller.getParameterFact(-1, parameterShiftName) : null;
                     indexModel: false
-                    visible:    buttonActionCombo.isFwAction
+                    visible:    !!fact && buttonActionCombo.isFwAction
                     sizeToContents: true
                 }
 
