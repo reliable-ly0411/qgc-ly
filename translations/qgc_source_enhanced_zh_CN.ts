@@ -13980,6 +13980,11 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
   <context>
     <name>PlanToolBarIndicators</name>
     <message>
+      <location filename="../src/PlanView/PlanToolBarIndicators.qml" line="78"/>
+      <source>%1 days %2</source>
+      <translation>%1 天 %2</translation>
+    </message>
+    <message>
       <location filename="../src/PlanView/PlanToolBarIndicators.qml" line="61"/>
       <source> deg</source>
       <translation>°</translation>
@@ -14130,7 +14135,7 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
     <message>
       <location filename="../src/PlanView/PlanView.qml" line="685"/>
       <source>Pattern</source>
-      <translation>图案</translation>
+      <translation>模板</translation>
     </message>
     <message>
       <location filename="../src/PlanView/PlanView.qml" line="708"/>
@@ -14280,7 +14285,7 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
     <message>
       <location filename="../src/PlanView/PlanView.qml" line="1004"/>
       <source>Create complex pattern:</source>
-      <translation>创建复杂图案：</translation>
+      <translation>选择航线模板：</translation>
     </message>
     <message>
       <location filename="../src/PlanView/PlanView.qml" line="1029"/>

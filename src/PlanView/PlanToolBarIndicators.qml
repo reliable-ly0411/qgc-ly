@@ -69,20 +69,13 @@ Item {
     readonly property real _margins: ScreenTools.defaultFontPixelWidth
 
     function getMissionTime() {
-        if (!_missionTime) {
+        if (!isFinite(_missionTime) || _missionTime <= 0) {
             return "00:00:00"
         }
-        var t = new Date(2021, 0, 0, 0, 0, Number(_missionTime))
-        var days = Qt.formatDateTime(t, 'dd')
-        var complete
-
-        if (days == 31) {
-            days = '0'
-            complete = Qt.formatTime(t, 'hh:mm:ss')
-        } else {
-            complete = days + " days " + Qt.formatTime(t, 'hh:mm:ss')
-        }
-        return complete
+        const seconds = Math.floor(_missionTime)
+        const days = Math.floor(seconds / 86400)
+        const clock = new Date((seconds % 86400) * 1000).toISOString().slice(11, 19)
+        return days > 0 ? qsTr("%1 days %2").arg(days < 10 ? "0" + days : String(days)).arg(clock) : clock
     }
 
     // Progress bar

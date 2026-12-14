@@ -59,6 +59,19 @@ Item {
     readonly property int       _layerRallyPoints:          3
     readonly property string    _armedVehicleUploadPrompt:  qsTr("Vehicle is currently armed. Do you want to upload the mission to the vehicle?")
 
+    // The controller uses the original, statically initialized names as insertion keys.
+    function patternLabel(name) {
+        if (_appSettings.qLocaleLanguage.rawValue !== 10000) { // AppSettings::EnhancedSimplifiedChinese
+            return name
+        }
+        switch (name) {
+        case _missionController.surveyComplexItemName: return qsTranslate("SurveyComplexItem", "Survey")
+        case _missionController.corridorScanComplexItemName: return qsTranslate("CorridorScanComplexItem", "Corridor Scan")
+        case _missionController.structureScanComplexItemName: return qsTranslate("StructureScanComplexItem", "Structure Scan")
+        default: return name
+        }
+    }
+
     function mapCenter() {
         var coordinate = editorMap.center
         coordinate.latitude  = coordinate.latitude.toFixed(_decimalPlaces)
@@ -567,7 +580,7 @@ Item {
                         onMyAddROIOnClickChanged: checked = _addROIOnClick
                     },
                     ToolStripAction {
-                        text:               _singleComplexItem ? _missionController.complexMissionItemNames[0] : qsTr("Pattern")
+                        text:               _singleComplexItem ? _root.patternLabel(_missionController.complexMissionItemNames[0]) : qsTr("Pattern")
                         iconSource:         "/qmlimages/MapDrawShape.svg"
                         enabled:            _missionController.flyThroughCommandsAllowed
                         visible:            toolStrip._isMissionLayer
@@ -829,7 +842,7 @@ Item {
                 model: _missionController.complexMissionItemNames
 
                 QGCButton {
-                    text:               modelData
+                    text:               _root.patternLabel(modelData)
                     Layout.fillWidth:   true
 
                     onClicked: {
