@@ -1,0 +1,74 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "format": "24000 Hz mono S16LE raw PCM",
+  "source": "PCM slices verified against repository WAVs and the original numbered alert extraction records.",
+  "reconstruction_notes": "wav_file is relative to xiaoxiao/. Prepend leading_silence_frames zero frames to frames consecutive PCM frames beginning at zero-based start_frame in the WAV data.",
+  "items": [
+    {
+      "text": "状态异常",
+      "file": "34c01d4e4769a3bcc5356db9bceb5100d8e58979bdca5a5bdf8b66b623db70e2.pcm",
+      "bytes": 45930,
+      "pcm_sha256": "315399abfc58447de301c2f64302007488f1ad8e84d2189da50e3d1808f64d7b",
+      "reconstruction": {
+        "wav_file": "7f88aec41dfd02716f5d718b0cd2e5a0d79bec75e50f84ca0fc5f3d6d846e53e.wav",
+        "wav_sha256": "f12d3a85574da0a9afcef0b643893a878aa6bc8b585f82b4b2566ec77e554571",
+        "start_frame": 14039,
+        "frames": 22365,
+        "leading_silence_frames": 600
+      }
+    },
+    {
+      "text": "故障",
+      "file": "5a0cc6c04776e67e9e53f80e26914e22b7bf0d7831902a2df2a47bda08161aa0.pcm",
+      "bytes": 24838,
+      "pcm_sha256": "a15d3f9c9038472cf6aeea589ad6088b9a7d756a40d3788bcf1b6b9b9bfc211e",
+      "reconstruction": {
+        "wav_file": "f8654a37c9b5dec2358dc25f5cd88a4147dd7294ffa93dde12dc7023c628e508.wav",
+        "wav_sha256": "fa09296ac205850e68ac3f6d506224cb3658ed9d525f21ce1822da44235dd718",
+        "start_frame": 14281,
+        "frames": 11819,
+        "leading_silence_frames": 600
+      }
+    },
+    {
+      "text": "正在将通信切换到新的主链路",
+      "file": "6118cc8b4001c0b2ab8138152d8c17e7a5a90c85c8b01114a027766781674725.pcm",
+      "bytes": 126384,
+      "pcm_sha256": "16849c96ca5fca23677aacf8746e8de5eebbd72d23d30ebee1ece600077e82c6",
+      "reconstruction": {
+        "wav_file": "6118cc8b4001c0b2ab8138152d8c17e7a5a90c85c8b01114a027766781674725.wav",
+        "wav_sha256": "36efcef5a77157a7d9b5d1b8a5a54a6b854ccf3506587325867dfa4f9fc7b354",
+        "start_frame": 3876,
+        "frames": 63192,
+        "leading_silence_frames": 0
+      }
+    },
+    {
+      "text": "正在将通信切换到备用链路。",
+      "file": "753d8df9d0701c6e29ac02d6fbe6da0084901ccc616339f144829a0f72191897.pcm",
+      "bytes": 116274,
+      "pcm_sha256": "213e0cf6c1e5429ba21bf3650d93aad5f0a1851739696f1e38c90c9aec6beeff",
+      "reconstruction": {
+        "wav_file": "753d8df9d0701c6e29ac02d6fbe6da0084901ccc616339f144829a0f72191897.wav",
+        "wav_sha256": "a8b7cc7d44a38a9aa700c488580c3696936c9b43ab42e33a774ca37c7032a46f",
+        "start_frame": 4072,
+        "frames": 58137,
+        "leading_silence_frames": 0
+      }
+    },
+    {
+      "text": "电量告急",
+      "file": "b16533bbd547567f7f80e715194435c5c4427cab2d40c9c1d59afa4ef57e83ae.pcm",
+      "bytes": 45558,
+      "pcm_sha256": "35f6855a729b0549a33b42f8c87f714689b1d834acb99f496215ceae1c046be0",
+      "reconstruction": {
+        "wav_file": "b2955ce71628bf2823bd8f6c1f668beddfc5a3a374caf5fa88bb5edc58785a42.wav",
+        "wav_sha256": "3b9c7a761ec45ed02f128b8d9dce5bdf543e24f73a6f3b8ac91c57ee3a4c6423",
+        "start_frame": 14288,
+        "frames": 22179,
+        "leading_silence_frames": 600
+      }
+    }
+  ],
+  "total_bytes": 358984
+}
