@@ -258,7 +258,6 @@ Item {
         columnSpacing:      ScreenTools.defaultFontPixelWidth
         rowSpacing:         ScreenTools.defaultFontPixelHeight / 4
         model:              controller.parameters
-        contentWidth:       width
         clip:               true
 
         // Qt is supposed to adjust column widths automatically when larger widths come into view.
@@ -318,6 +317,16 @@ Item {
 
             QGCMouseArea {
                 anchors.fill: parent
+                hoverEnabled: true
+
+                ToolTip {
+                    delay: 400
+                    visible: parent.containsMouse && (label.truncated || column === 2)
+                    width: Math.min(implicitWidth, mainWindow.width * 0.75)
+                    x: (parent.width - width) / 2
+                    text: label.text
+                }
+
                 onClicked: mouse => {
                     _editorDialogFact = fact
                     editorDialogComponent.createObject(mainWindow).open()

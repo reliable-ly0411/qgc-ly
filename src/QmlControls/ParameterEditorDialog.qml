@@ -88,19 +88,19 @@ QGCPopupDialog {
     }
 
     ColumnLayout {
-        width:      Math.min(mainWindow.width * .75, Math.max(ScreenTools.defaultFontPixelWidth * 60, editRow.width))
+        width:      Math.min(mainWindow.width * .75, ScreenTools.defaultFontPixelWidth * 60)
         spacing:    globals.defaultTextHeight
 
         QGCLabel {
             id:                 validationError
             Layout.fillWidth:   true
-            wrapMode:           Text.WordWrap
+            wrapMode:           Text.Wrap
             color:              qgcPal.warningText
             visible:            text !== ""
         }
 
         RowLayout {
-            id:         editRow
+            Layout.fillWidth: true
             spacing:    ScreenTools.defaultFontPixelWidth
 
             QGCTextField {
@@ -117,10 +117,29 @@ QGCPopupDialog {
 
             QGCComboBox {
                 id:             factCombo
-                width:          _editFieldWidth
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
                 model:          fact.rawEnumStrings
                 displayLabels:  fact.enumStrings
-                sizeToContents: true
+                Binding {
+                    target: factCombo.contentItem
+                    property: "wrapMode"
+                    value: Text.Wrap
+                }
+                delegate: ItemDelegate {
+                    required property int index
+                    width: factCombo.width
+                    highlighted: factCombo.highlightedIndex === index
+                    contentItem: QGCLabel {
+                        text: factCombo.displayLabels[index] ?? ""
+                        font: factCombo.font
+                        wrapMode: Text.Wrap
+                        color: factCombo.currentIndex === index ? qgcPal.buttonHighlightText : qgcPal.buttonText
+                    }
+                    background: Rectangle {
+                        color: factCombo.currentIndex === index ? qgcPal.buttonHighlight : qgcPal.button
+                    }
+                }
                 visible:        _showCombo
                 focus:          setFocus && visible
 
@@ -153,6 +172,8 @@ QGCPopupDialog {
 
         Column {
             id:         bitmaskColumn
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
             spacing:    ScreenTools.defaultFontPixelHeight / 2
             visible:    fact.bitmaskStrings.length > 0
 
@@ -160,8 +181,15 @@ QGCPopupDialog {
                 id:     bitmaskRepeater
                 model:  fact.bitmaskValues
 
-                delegate : QGCCheckBox {
+                delegate: QGCCheckBox {
+                    id: bitCheck
+                    width: bitmaskColumn.width
                     text: fact.bitmaskStrings[index]
+                    Binding {
+                        target: bitCheck.contentItem
+                        property: "wrapMode"
+                        value: Text.Wrap
+                    }
                     checked : fact.value & fact.bitmaskValues[index]
 
                     onClicked: {
@@ -173,7 +201,7 @@ QGCPopupDialog {
 
         QGCLabel {
             Layout.fillWidth:   true
-            wrapMode:           Text.WordWrap
+            wrapMode:           Text.Wrap
             visible:            !longDescriptionLabel.visible
             text:               fact.shortDescription
         }
@@ -181,7 +209,7 @@ QGCPopupDialog {
         QGCLabel {
             id:                 longDescriptionLabel
             Layout.fillWidth:   true
-            wrapMode:           Text.WordWrap
+            wrapMode:           Text.Wrap
             visible:            fact.longDescription != ""
             text:               fact.longDescription
         }
