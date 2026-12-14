@@ -221,6 +221,17 @@ DECLARE_SETTINGSFACT_NO_FUNC(AppSettings, qLocaleLanguage)
 #endif
         metaData->setEnumInfo(rgEnumStrings, rgEnumValues);
 
+        // The language Fact outlives the translator. Refresh the System label
+        // without changing the language IDs or writing the selection again.
+        connect(qgcApp(), &QGCApplication::languageChanged, this, [this]() {
+            QStringList labels = _qLocaleLanguageFact->enumStrings();
+            const QString systemLabel = AppSettings::tr(_rgLanguageInfo[0].languageName);
+            if (!labels.isEmpty() && labels.first() != systemLabel) {
+                labels[0] = systemLabel;
+                _qLocaleLanguageFact->setEnumInfo(labels, _qLocaleLanguageFact->enumValues());
+            }
+        });
+
         if (_qLocaleLanguageFact->enumIndex() == -1) {
             _qLocaleLanguageFact->setRawValue(QLocale::AnyLanguage);
         }
