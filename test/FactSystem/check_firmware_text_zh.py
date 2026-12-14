@@ -83,13 +83,19 @@ expected = {
     ("option", "Roll 90°, Pitch 68°, Yaw 293°"): "横滚 90°，俯仰 68°，偏航 293°",
     ("option", "Yaw 315°"): "偏航 315°",
     ("option", "Motor 12"): "电机 12",
+    ("option", "Qloiter"): "垂直起降定点模式",
+    ("option", "QHOVER"): "垂直起降悬停",
+    ("description", "Glide slope minimum"): "采用下滑道的最小航点高度差",
+    ("description", "Landing slope re-calc threshold"): "重新计算着陆下滑道的高度修正阈值",
+    ("description", "Speed controller bandwidth"): "转速控制器带宽",
 }
 assert expected.keys() <= set(keys), expected.keys() - set(keys)
 cases.update(expected)
 for method, text in keys:
     if method == "description" and text.endswith(" PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit."):
         cases.add((method, text))
-changed = [(method, text + " vNEXT") for method, text in sorted(cases)]
+# Every shipped key is an exact match. A newer or extended field must fall back to English.
+changed = [(method, text + " vNEXT") for method, text in sorted(cases | samples.keys())]
 changed.extend([
     ("option", " ESC 33"), ("option", " ESC 01"), ("option", "Motor 01"),
     ("option", "Module ID 63"), ("option", "Yaw 360°"), ("option", "Roll 90°, Pitch 68°, Yaw 294°"), ("option", "Motor 1 "),
@@ -98,6 +104,8 @@ changed.extend([
     ("description", "UAVCANv1 ESC 1 Disarmed Value"),
     ("description", "PCA9685 Output Channel 17 Minimum Value"),
     ("airframe", "Holybro S500"), ("airframe", "Crazyflie 2.1"),
+    ("description", "Zenoh"), ("description", "SAVE_X"),
+    ("option", "CubeOrange"), ("option", "HMC5883"), ("option", "115200"),
 ])
 with tempfile.TemporaryDirectory() as tmp:
     exe = Path(tmp) / "lookup"
