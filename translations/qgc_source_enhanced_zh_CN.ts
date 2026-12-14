@@ -10427,6 +10427,11 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>MapLayerNames</name>
     <message>
+      <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="82"/>
+      <source>Custom</source>
+      <translation>自定义</translation>
+    </message>
+    <message>
       <location filename="../src/ui/preferences/GeneralSettings.qml" line="601"/>
       <source>Anaglyph</source>
       <translation>立体图</translation>
@@ -11571,7 +11576,25 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>OfflineMapButton</name>
+    <message>
+      <location filename="../src/QmlControls/OfflineMapButton.qml" line="64"/>
+      <source> (%1 tiles)</source>
+      <translation>（%1 个瓦片）</translation>
+    </message>
+  </context>
+  <context>
     <name>OfflineMap</name>
+    <message>
+      <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="814"/>
+      <source>Tile Set %1</source>
+      <translation>瓦片集 %1</translation>
+    </message>
+    <message>
+      <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="72"/>
+      <source>Default Tile Set</source>
+      <translation>默认瓦片集</translation>
+    </message>
     <message>
       <location filename="../src/QtLocationPlugin/QMLControl/OfflineMap.qml" line="217"/>
       <source>Tile Sets (*.qgctiledb)</source>

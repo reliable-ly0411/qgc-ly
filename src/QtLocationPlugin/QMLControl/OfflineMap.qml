@@ -66,6 +66,23 @@ Item {
 
     readonly property int _maxTilesForDownload: _settings ? _settings.maxTilesForDownload.rawValue : 0
 
+    readonly property bool _enhancedChinese: _appSettings.qLocaleLanguage.rawValue === 10000 // AppSettings::EnhancedSimplifiedChinese
+
+    function tileSetLabel(tileSet) {
+        return _enhancedChinese && tileSet.defaultSet ? qsTr("Default Tile Set") : tileSet.name
+    }
+
+    function mapTypeLabel(name) {
+        // The provider and layer together form the lookup key. Translate only the visible layer.
+        const split = name.indexOf(" ")
+        if (!_enhancedChinese || split < 0 || (name.indexOf("CustomURL ") === 0 && name !== "CustomURL Custom")) {
+            return name
+        }
+        const layer = name.slice(split + 1)
+        const label = layer === "Custom" ? qsTranslate("MapLayerNames", "Custom") : qsTranslate("MapLayerNames", layer)
+        return name.slice(0, split + 1) + label
+    }
+
     QGCPalette { id: qgcPal }
 
     Component.onCompleted: {
@@ -77,7 +94,7 @@ Item {
     Connections {
         target: QGroundControl.mapEngineManager
         onTileSetsChanged: {
-            setName.text = QGroundControl.mapEngineManager.getUniqueName()
+            setName.refreshSuggestion()
         }
         onErrorMessageChanged: {
             errorDialog.visible = true
@@ -107,8 +124,13 @@ Item {
     }
 
     function addNewSet() {
+        setName.refreshSuggestion()
         isMapInteractive = true
         mapType = _fmSettings.mapProvider.value + " " + _fmSettings.mapType.value
+        const mapIndex = mapCombo.find(mapType)
+        if (mapIndex >= 0) {
+            mapCombo.currentIndex = mapIndex
+        }
         resetMapToDefaults()
         handleChanges()
         _map.visible = true
@@ -487,7 +509,7 @@ Item {
                         anchors.left:   parent.left
                         anchors.right:  parent.right
                         wrapMode:       Text.WordWrap
-                        text:           offlineMapView._currentSelection ? offlineMapView._currentSelection.name : ""
+                        text:           offlineMapView._currentSelection ? offlineMapView.tileSetLabel(offlineMapView._currentSelection) : ""
                         font.pointSize: _saveRealEstate ? ScreenTools.defaultFontPointSize : ScreenTools.mediumFontPointSize
                         horizontalAlignment: Text.AlignHCenter
                         visible:        _defaultSet
@@ -508,7 +530,7 @@ Item {
                                 if(offlineMapView._currentSelection.defaultSet)
                                     return qsTr("System Wide Tile Cache");
                                 else
-                                    return "(" + offlineMapView._currentSelection.mapTypeStr + ")"
+                                    return "(" + offlineMapView.mapTypeLabel(offlineMapView._currentSelection.mapTypeStr) + ")"
                             } else
                                 return "";
                         }
@@ -785,6 +807,30 @@ Item {
                         QGCLabel { text: qsTr("Name:") }
                         QGCTextField {
                             id:             setName
+
+                            // Tile sets arrive asynchronously. Never replace a name the user edited.
+                            property bool edited: false
+                            property string suggestion: ""
+                            readonly property string nameTemplate: _enhancedChinese ? qsTr("Tile Set %1") : ""
+                            onNameTemplateChanged: refreshSuggestion()
+                            onTextChanged: if (text !== suggestion) edited = true
+
+                            function refreshSuggestion() {
+                                if (edited) {
+                                    return
+                                }
+                                const engine = QGroundControl.mapEngineManager
+                                if (nameTemplate) {
+                                    let number = 1
+                                    do {
+                                        suggestion = nameTemplate.arg(String(number++).padStart(3, "0"))
+                                    } while (engine.findName(suggestion))
+                                } else {
+                                    suggestion = engine.getUniqueName()
+                                }
+                                text = suggestion
+                            }
+
                             anchors.left:   parent.left
                             anchors.right:  parent.right
                         }
@@ -803,6 +849,13 @@ Item {
                             anchors.left:   parent.left
                             anchors.right:  parent.right
                             model:          QGroundControl.mapEngineManager.mapList
+                            displayLabels: {
+                                const labels = []
+                                for (let i = 0; i < model.length; ++i) {
+                                    labels.push(offlineMapView.mapTypeLabel(model[i]))
+                                }
+                                return labels
+                            }
                             onActivated: {
                                 mapType = textAt(index)
                             }
@@ -936,6 +989,7 @@ Item {
                             } // Slider - max zoom
 
                             GridLayout {
+                                width:      parent.width
                                 columns:    2
                                 rowSpacing: ScreenTools.isTinyScreen ? 0 : ScreenTools.defaultFontPixelHeight * 0.5
                                 QGCLabel {
@@ -943,6 +997,9 @@ Item {
                                     font.pointSize: _adjustableFontPointSize
                                 }
                                 QGCLabel {
+                                    Layout.fillWidth: true
+                                    horizontalAlignment: Text.AlignRight
+                                    wrapMode: Text.WrapAnywhere
                                     text:            QGroundControl.mapEngineManager.tileCountStr
                                     font.pointSize: _adjustableFontPointSize
                                 }
@@ -952,6 +1009,9 @@ Item {
                                     font.pointSize: _adjustableFontPointSize
                                 }
                                 QGCLabel {
+                                    Layout.fillWidth: true
+                                    horizontalAlignment: Text.AlignRight
+                                    wrapMode: Text.WrapAnywhere
                                     text:           QGroundControl.mapEngineManager.tileSizeStr
                                     font.pointSize: _adjustableFontPointSize
                                 }
@@ -978,6 +1038,7 @@ Item {
                                 if(QGroundControl.mapEngineManager.findName(setName.text)) {
                                     duplicateName.visible = true
                                 } else {
+                                    setName.edited = false
                                     QGroundControl.mapEngineManager.startDownload(setName.text, mapType);
                                     showList()
                                 }
@@ -1029,12 +1090,11 @@ Item {
                 Repeater {
                     model: QGroundControl.mapEngineManager.tileSets
                     delegate: OfflineMapButton {
-                        text:           object.name
+                        text:           offlineMapView.tileSetLabel(object)
                         size:           object.downloadStatus
                         tiles:          object.totalTileCount
                         complete:       object.complete
                         width:          firstButton.width
-                        height:         ScreenTools.defaultFontPixelHeight * (ScreenTools.isMobile ? 3 : 2)
                         currentSet:     _currentSelection
                         tileSet:        object
                         onClicked: {
@@ -1099,7 +1159,7 @@ Item {
                 Repeater {
                     model: QGroundControl.mapEngineManager.tileSets
                     delegate: QGCCheckBox {
-                        text:           object.name
+                        text:           offlineMapView.tileSetLabel(object)
                         checked:        object.selected
                         onClicked:      object.selected = checked
                         Connections {

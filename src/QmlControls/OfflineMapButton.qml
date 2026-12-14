@@ -15,7 +15,8 @@ import QGroundControl.ScreenTools   1.0
 
 Button {
     id:                 mapButton
-    height:             ScreenTools.defaultFontPixelHeight * 4
+    implicitHeight:     Math.max(ScreenTools.defaultFontPixelHeight * (ScreenTools.isMobile ? 3 : 2),
+                                 Math.max(nameLabel.implicitHeight, sizeLabel.implicitHeight) + ScreenTools.defaultFontPixelHeight / 2)
     autoExclusive:      true
 
     background: Rectangle {
@@ -44,6 +45,7 @@ Button {
         anchors.centerIn:   parent
         anchors.margins:    ScreenTools.defaultFontPixelWidth
         QGCLabel {
+            id:     nameLabel
             text:   mapButton.text
             width:  mapButton.width * 0.4
             color:  _showHighlight ? qgcPal.buttonHighlightText : qgcPal.buttonText
@@ -54,18 +56,20 @@ Button {
         QGCLabel {
             id:     sizeLabel
             width:  mapButton.width * 0.4
+            leftPadding: ScreenTools.defaultFontPixelWidth / 2
+            wrapMode: Text.Wrap
             horizontalAlignment: Text.AlignRight
             anchors.verticalCenter: parent.verticalCenter
             color:  _showHighlight ? qgcPal.buttonHighlightText : qgcPal.buttonText
-            text:   mapButton.size + (tiles > 0 ? " (" + tiles + " tiles)" : "")
+            text:   mapButton.size + (tiles > 0 ? qsTr(" (%1 tiles)").arg(tiles) : "")
         }
         Item {
             width:  ScreenTools.defaultFontPixelWidth * 2
             height: 1
         }
         Rectangle {
-            width:   sizeLabel.height * 0.5
-            height:  sizeLabel.height * 0.5
+            width:   ScreenTools.defaultFontPixelHeight * 0.5
+            height:  ScreenTools.defaultFontPixelHeight * 0.5
             radius:  width / 2
             color:   complete ? "#31f55b" : "#fc5656"
             opacity: sizeLabel.text.length > 0 ? 1 : 0
@@ -76,8 +80,8 @@ Button {
             height: 1
         }
         QGCColoredImage {
-            width:      sizeLabel.height * 0.8
-            height:     sizeLabel.height * 0.8
+            width:      ScreenTools.defaultFontPixelHeight * 0.8
+            height:     ScreenTools.defaultFontPixelHeight * 0.8
             sourceSize.height:  height
             source:     "/res/buttonRight.svg"
             mipmap:     true
