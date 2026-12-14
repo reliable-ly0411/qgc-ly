@@ -1730,7 +1730,7 @@
       <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="33"/>
       <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="33"/>
       <source>Yaw</source>
-      <translation>水平</translation>
+      <translation>偏航</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMRadioComponentSummary.qml" line="38"/>
@@ -2739,7 +2739,7 @@
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="40"/>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="40"/>
       <source>If mounted in the direction of flight, select None.</source>
-      <translation>如果安装与飞行方向一致, 请选择 "None"。</translation>
+      <translation>若安装方向与飞行方向一致，请选择“无旋转”。</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="41"/>
@@ -2751,7 +2751,7 @@
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="42"/>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="42"/>
       <source>If the compass or GPS module is mounted in flight direction, leave the default value (None)</source>
-      <translation>如果罗盘和GPS模块都是以飞行方向安装的话，直接用默认值（None）</translation>
+      <translation>若罗盘或 GPS 模块沿飞行方向安装，请保留默认值（无旋转）。</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="44"/>
@@ -3135,7 +3135,7 @@ Click Ok to start calibration.</source>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="684"/>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="684"/>
       <source>CompassMot</source>
-      <translation>罗盘电机补偿CompassMot</translation>
+      <translation>罗盘电机补偿</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="687"/>
@@ -3196,6 +3196,76 @@ Click Ok to start calibration.</source>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.cc" line="33"/>
       <source>Sensors Setup is used to calibrate the sensors within your vehicle.</source>
       <translation>传感器设置，用于校准你的飞机内的传感器。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="70"/>
+      <source>None</source>
+      <translation>无旋转</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="489"/>
+      <source>Simple accelerometer calibration is less precise but allows calibrating without rotating the vehicle. Check this if you have a large/heavy vehicle.</source>
+      <translation>简易加速度计校准的精度较低，但无需转动载具。若载具体积大或重量大，可勾选此项。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="493"/>
+      <source>Simple Accelerometer Calibration</source>
+      <translation>简易加速度计校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="541"/>
+      <source>Fast compass calibration given vehicle position and yaw. This </source>
+      <translation>利用载具位置和偏航角快速校准罗盘。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="542"/>
+      <source>results in zero diagonal and off-diagonal elements, so is only </source>
+      <translation>此方法会将对角元素和非对角元素均置零，因此仅</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="543"/>
+      <source>suitable for vehicles where the field is close to spherical. It is </source>
+      <translation>适用于磁场接近球形的载具。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="544"/>
+      <source>useful for large vehicles where moving the vehicle to calibrate it </source>
+      <translation>对于校准时难以移动的大型载具，</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="545"/>
+      <source>is difficult. Point the vehicle North before using it.</source>
+      <translation>此方法很有用。使用前请将载具朝向正北。</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="558"/>
+      <source>Fast Calibration</source>
+      <translation>快速校准</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="566"/>
+      <source>Vehicle has no Valid positon, please provide it</source>
+      <translation>载具没有有效位置，请提供位置信息</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="572"/>
+      <source>Use GCS position instead</source>
+      <translation>改用地面站位置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="578"/>
+      <source>Use current map position instead</source>
+      <translation>改用当前地图位置</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="585"/>
+      <source>Lat: %1 Lon: %2</source>
+      <translation>纬度：%1 经度：%2</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="612"/>
+      <source>Compass Motor Interference Calibration</source>
+      <translation>罗盘电机干扰校准</translation>
     </message>
   </context>
   <context>
@@ -3446,7 +3516,7 @@ Blue Robotics的设备设计使用水来润滑，并非可以空转。但是可�
       <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="207"/>
       <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="207"/>
       <source>Slide this switch to arm the vehicle and enable the motor test (CAUTION!)</source>
-      <translation>滑动此开关以解锁载具，并且启动电机电机测试(小心!)</translation>
+      <translation>滑动此开关将解锁载具并启用电机测试（请小心！）</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="217"/>
@@ -3461,6 +3531,11 @@ Blue Robotics的设备设计使用水来润滑，并非可以空转。但是可�
 Please place your vehicle in water, click the button, and wait. Note that the thrusters still need to be connected to the correct outputs (thrusters 2 and 3 can&apos;t be swapped, for example).</source>
       <translation>这将尝试自动检测推进器的方向（正常/反向）。
 请将你的模型放在水中，点击按钮后等待。请注意，推进器必须连接到正确相对应的输出（例如：推进器2和3不可以被交换）</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubMotorComponent.qml" line="239"/>
+      <source>Auto-Detect Directions</source>
+      <translation>自动检测转向</translation>
     </message>
   </context>
   <context>
@@ -8295,7 +8370,7 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/AnalyzeView/GeoTagPage.qml" line="95"/>
       <location filename="../src/AnalyzeView/GeoTagPage.qml" line="103"/>
       <source>Select image directory</source>
-      <translation>选择镜像目录</translation>
+      <translation>选择图像目录</translation>
     </message>
     <message>
       <location filename="../src/AnalyzeView/GeoTagPage.qml" line="122"/>
@@ -8316,6 +8391,11 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/AnalyzeView/GeoTagPage.qml" line="149"/>
       <source>Start Tagging</source>
       <translation>开始标记</translation>
+    </message>
+    <message>
+      <location filename="../src/AnalyzeView/GeoTagPage.qml" line="141"/>
+      <source>/TAGGED folder in your image folder</source>
+      <translation>图像目录下的 TAGGED 子目录</translation>
     </message>
   </context>
   <context>
@@ -12495,7 +12575,7 @@ Is this really what you want?</source>
       <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="36"/>
       <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="36"/>
       <source>Yaw</source>
-      <translation>水平</translation>
+      <translation>偏航</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4RadioComponentSummary.qml" line="41"/>
@@ -15025,7 +15105,7 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
     <message>
       <location filename="../src/api/QGCCorePlugin.cc" line="197"/>
       <source>MAVLink Console</source>
-      <translation>Mavlink 控制台</translation>
+      <translation>MAVLink 控制台</translation>
     </message>
     <message>
       <location filename="../src/api/QGCCorePlugin.cc" line="199"/>
@@ -16166,7 +16246,7 @@ Click the Next button to upload calibration to board. Click Cancel if you don&ap
     <message>
       <location filename="../src/PlanView/RallyPointEditorHeader.qml" line="51"/>
       <source>Rally Points provide alternate landing points when performing a Return to Launch (RTL).</source>
-      <translation>集结点，在执行返回返航模式（RTL）时提供备用着陆点。</translation>
+      <translation>返航（RTL）时，集结点可作为备用着陆点。</translation>
     </message>
   </context>
   <context>
@@ -17201,7 +17281,7 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/VehicleSetup/SetupView.qml" line="150"/>
       <source>Vehicle settings and info will display after connecting your vehicle.</source>
-      <translation>飞机设置和信息将在连接飞机后显示。</translation>
+      <translation>连接载具后将显示载具设置和信息。</translation>
     </message>
     <message>
       <location filename="../src/VehicleSetup/SetupView.qml" line="171"/>
@@ -17237,6 +17317,16 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
       <location filename="../src/VehicleSetup/SetupView.qml" line="293"/>
       <source>Parameters</source>
       <translation>参数</translation>
+    </message>
+    <message>
+      <location filename="../src/VehicleSetup/SetupView.qml" line="151"/>
+      <source>Click Firmware on the left to upgrade your vehicle.</source>
+      <translation>点击左侧的“固件”即可升级载具固件。</translation>
+    </message>
+    <message>
+      <location filename="../src/VehicleSetup/SetupView.qml" line="266"/>
+      <source>Buttons</source>
+      <translation>按钮</translation>
     </message>
   </context>
   <context>

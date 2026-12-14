@@ -62,6 +62,14 @@ SetupPage {
             readonly property int mainTextH1PointSize: ScreenTools.mediumFontPointSize // Seems to be unused
 
             readonly property int rotationColumnWidth: 250
+            readonly property int compassSettingsIndent: 2 * ScreenTools.defaultFontPixelWidth
+
+            // Keep FactComboBox activation indexed by the original enum order.
+            function rotationLabels(rotationFact) {
+                return rotationFact ? rotationFact.enumStrings.map(function(label) {
+                    return label === "None" ? qsTr("None") : label
+                }) : []
+            }
 
             property Fact noFact: Fact { }
 
@@ -73,7 +81,8 @@ SetupPage {
             readonly property int _calTypeCompass:  1   ///< Calibrate compass
             readonly property int _calTypeAccel:    2   ///< Calibrate accel
             readonly property int _calTypeSet:      3   ///< Set orientations only
-            readonly property int _buttonWidth:     ScreenTools.defaultFontPixelWidth * 15
+            readonly property int _buttonWidth: Math.max(ScreenTools.defaultFontPixelWidth * 15,
+                                                         Math.ceil(compassMotButton.implicitWidth))
 
             property bool   _orientationsDialogShowCompass: true
             property string _orientationDialogHelp:         orientationHelpSet
@@ -349,7 +358,7 @@ SetupPage {
                     }
 
                     Column {
-                        anchors.margins:    ScreenTools.defaultFontPixelWidth * 2
+                        anchors.margins:    compassSettingsIndent
                         anchors.left:       parent.left
                         spacing:            Math.round(ScreenTools.defaultFontPixelHeight / 4)
 
@@ -401,6 +410,7 @@ SetupPage {
 
                             FactComboBox {
                                 width:      rotationColumnWidth
+                                displayLabels: rotationLabels(fact)
                                 indexModel: false
                                 fact:       sensorParams.rgCompassRotFact[index]
                             }
@@ -447,7 +457,8 @@ SetupPage {
                     }
 
                     Column {
-                        width:      40 * ScreenTools.defaultFontPixelWidth
+                        width:      Math.max(40 * ScreenTools.defaultFontPixelWidth,
+                                             rotationColumnWidth + (_orientationsDialogShowCompass ? compassSettingsIndent : 0))
                         spacing:    ScreenTools.defaultFontPixelHeight
 
                         QGCLabel {
@@ -461,6 +472,7 @@ SetupPage {
 
                             FactComboBox {
                                 width:      rotationColumnWidth
+                                displayLabels: rotationLabels(fact)
                                 indexModel: false
                                 fact:       boardRot
                             }
@@ -478,7 +490,7 @@ SetupPage {
                             }
 
                             QGCCheckBox {
-                                text: "Simple Accelerometer Calibration"
+                                text: qsTr("Simple Accelerometer Calibration")
                                 onClicked: _doSimpleAccelCal = this.checked
                             }
                         }
@@ -570,7 +582,7 @@ SetupPage {
                                 width:      parent.width
                                 visible:    useMapPositionCheckbox.checked
                                 wrapMode:   Text.WordWrap
-                                text:       qsTr(`Lat: ${_mapPosition.latitude.toFixed(4)} Lon: ${_mapPosition.longitude.toFixed(4)}`)
+                                text:       qsTr("Lat: %1 Lon: %2").arg(_mapPosition.latitude.toFixed(4)).arg(_mapPosition.longitude.toFixed(4))
                             }
 
                             FactTextField {
@@ -729,6 +741,7 @@ SetupPage {
                     }
 
                     QGCButton {
+                        id:         compassMotButton
                         width:      _buttonWidth
                         text:       qsTr("CompassMot")
                         visible:    globals.activeVehicle ? globals.activeVehicle.supportsMotorInterference : false
