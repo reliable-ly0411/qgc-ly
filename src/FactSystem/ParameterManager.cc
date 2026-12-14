@@ -66,6 +66,20 @@ const QHash<int, QString> _mavlinkCompIdHash {
     { MAV_COMP_ID_GPS2,     "GPS2" }
 };
 
+void ParameterManager::_attachParameterMetaData(Fact* fact)
+{
+    const int componentId = fact->componentId();
+    CompInfoParam* const source = _vehicle->compInfoManager()->compInfoParam(componentId);
+    FactMetaData* const metadata = source->factMetaDataForName(fact->name(), fact->type());
+    // Generic fallback metadata has no parameter name. Keep its original presentation.
+    fact->setFirmwareParameter(componentId == _vehicle->defaultComponentId()
+                               && (_vehicle->apmFirmware() || _vehicle->px4Firmware())
+                               && source->hasMatchingParameterTranslations()
+                               && !metadata->name().isEmpty() && metadata->name() == fact->name()
+                               && metadata->type() == fact->type());
+    fact->setMetaData(metadata);
+}
+
 ParameterManager::ParameterManager(Vehicle* vehicle)
     : QObject                           (vehicle)
     , _vehicle                          (vehicle)
@@ -379,8 +393,7 @@ void ParameterManager::_handleParamValue(int componentId, QString parameterName,
         qCDebug(ParameterManagerVerbose1Log) << _logVehiclePrefix(componentId) << "Adding new fact" << parameterName;
 
         fact = new Fact(componentId, parameterName, mavTypeToFactType(mavParamType), this);
-        FactMetaData* factMetaData = _vehicle->compInfoManager()->compInfoParam(componentId)->factMetaDataForName(parameterName, fact->type());
-        fact->setMetaData(factMetaData);
+        _attachParameterMetaData(fact);
 
         _mapCompId2FactMap[componentId][parameterName] = fact;
 
@@ -1361,8 +1374,7 @@ void ParameterManager::_loadOfflineEditingParams(void)
 
         Fact* fact = new Fact(defaultComponentId, paramName, mavTypeToFactType(paramType), this);
 
-        FactMetaData* factMetaData = _vehicle->compInfoManager()->compInfoParam(defaultComponentId)->factMetaDataForName(paramName, fact->type());
-        fact->setMetaData(factMetaData);
+        _attachParameterMetaData(fact);
 
         _mapCompId2FactMap[defaultComponentId][paramName] = fact;
     }
@@ -1594,8 +1606,7 @@ bool ParameterManager::_parseParamFile(const QString& filename)
             qCDebug(ParameterManagerVerbose1Log) << _logVehiclePrefix(componentId) << "Adding new fact" << parameterName;
 
             fact = new Fact(componentId, parameterName, factType, this);
-            FactMetaData* factMetaData = _vehicle->compInfoManager()->compInfoParam(componentId)->factMetaDataForName(parameterName, fact->type());
-            fact->setMetaData(factMetaData);
+            _attachParameterMetaData(fact);
 
             _mapCompId2FactMap[componentId][parameterName] = fact;
 
