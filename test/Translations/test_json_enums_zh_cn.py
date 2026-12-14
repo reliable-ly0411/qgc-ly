@@ -58,6 +58,17 @@ class ChineseJsonEnums(unittest.TestCase):
         self.assertNotIn("", items, text)
         return items
 
+    def test_language_names(self):
+        path = ROOT / "src/Settings/App.SettingsGroup.json"
+        facts = json.loads(path.read_text(encoding="utf-8"))["QGC.MetaData.Facts"]
+        source = next(f["enumStrings"] for f in facts if f["name"] == "qLocaleLanguage")
+        # AppSettings translates System separately and adds the enhanced choice at runtime.
+        self.assertEqual(source.split(",", 1)[0], "System")
+        for suffix in ("zh_CN", "enhanced_zh_CN"):
+            with self.subTest(catalog=suffix):
+                translations = catalog(ROOT / f"translations/qgc_json_{suffix}.ts")
+                self.assertEqual(translations.get((path.name, source)), source)
+
     def test_enum_alignment(self):
         enums = list(metadata_enums())
         self.assertTrue(enums)
