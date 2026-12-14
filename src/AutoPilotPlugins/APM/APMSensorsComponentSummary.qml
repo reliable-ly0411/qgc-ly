@@ -3,6 +3,7 @@ import QtQuick.Controls         1.2
 import QtQuick.Controls.Styles  1.4
 import QtQuick.Layouts          1.2
 
+import QGroundControl.ScreenTools   1.0
 import QGroundControl.FactSystem    1.0
 import QGroundControl.FactControls  1.0
 import QGroundControl.Controls      1.0
@@ -24,77 +25,110 @@ Item {
         factPanelController:    controller
     }
 
-    Column {
-        anchors.fill:       parent
+    QGCFlickable {
+        width: parent.width
+        // VehicleSummary's loader has no explicit height. Stay inside its 13-line
+        // card, excluding the two-line title and the loader margins.
+        height: parent.height > 0 ? parent.height : 11 * ScreenTools.defaultFontPixelHeight - 2 * ScreenTools.defaultFontPixelWidth
+        contentWidth: width
+        contentHeight: summaryColumn.height
+        flickableDirection: Flickable.VerticalFlick
 
-        VehicleSummaryRow {
-        labelText:  qsTr("Compasses:")
-        valueText: ""
-        }
+        Column {
+            id: summaryColumn
+            width: parent.width
 
-        Repeater {
-            model: sensorParams.rgCompassAvailable.length
-            RowLayout {
-                Layout.fillWidth: true
-                width: parent.width
+            VehicleSummaryRow {
+                labelText: qsTr("Compasses:")
+                valueText: ""
+            }
 
-                QGCLabel {
+            Repeater {
+                model: sensorParams.rgCompassAvailable.length
+                RowLayout {
+                    Layout.fillWidth: true
+                    width: parent.width
 
-                    text:  sensorParams.rgCompassAvailable[index] ?
-                                (sensorParams.rgCompassCalibrated[index] ?
-                                     getPriority(index) +
-                                     (sensorParams.rgCompassExternalParamAvailable[index] ?
-                                          (sensorParams.rgCompassExternal[index] ? ", External" : ", Internal" ) :
-                                          "") :
-                                     qsTr("Setup required")) :
-                                qsTr("Not installed")
+                    QGCLabel {
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        wrapMode: Text.Wrap
+                        text:  sensorParams.rgCompassAvailable[index] ?
+                                    (sensorParams.rgCompassCalibrated[index] ?
+                                         getPriority(index) +
+                                         (sensorParams.rgCompassExternalParamAvailable[index] ?
+                                              (sensorParams.rgCompassExternal[index] ? ", External" : ", Internal" ) :
+                                              "") :
+                                         qsTr("Setup required")) :
+                                    qsTr("Not installed")
 
-                    function getPriority (index) {
-                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[0].value) {
-                            return "Primary"
+                        function getPriority (index) {
+                            if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[0].value) {
+                                return "Primary"
+                            }
+                            if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[1].value) {
+                                return "Secondary"
+                            }
+                            if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[2].value) {
+                                return "Tertiary"
+                            }
+                            return "Unused"
                         }
-                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[1].value) {
-                            return "Secondary"
-                        }
-                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[2].value) {
-                            return "Tertiary"
-                        }
-                        return "Unused"
+                    }
+
+                    APMSensorIdDecoder {
+                        horizontalAlignment:    Text.AlignRight
+                        Layout.fillWidth:       true
+                        Layout.minimumWidth:    0
+                        wrapMode:               Text.Wrap
+
+                        fact: sensorParams.rgCompassPrio[index]
                     }
                 }
+            }
 
-                APMSensorIdDecoder {
-                    horizontalAlignment:    Text.AlignRight
-                    Layout.alignment:       Qt.AlignRight
-
-                    fact: sensorParams.rgCompassPrio[index]
+            RowLayout {
+                width: parent.width
+                QGCLabel { text: qsTr("Accelerometer(s):") }
+                QGCLabel {
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    horizontalAlignment: Text.AlignRight
+                    wrapMode: Text.Wrap
+                    text: controller.accelSetupNeeded ? qsTr("Setup required") : qsTr("Ready")
                 }
             }
-        }
 
-        VehicleSummaryRow {
-            labelText: qsTr("Accelerometer(s):")
-            valueText: controller.accelSetupNeeded ? qsTr("Setup required") : qsTr("Ready")
-        }
-
-        Repeater {
-            model: sensorParams.rgInsId.length
-            APMSensorIdDecoder {
-                fact:          sensorParams.rgInsId[index]
-                anchors.right: parent.right
+            Repeater {
+                model: sensorParams.rgInsId.length
+                APMSensorIdDecoder {
+                    fact:          sensorParams.rgInsId[index]
+                    width: parent.width
+                    horizontalAlignment: Text.AlignRight
+                    wrapMode: Text.Wrap
+                }
             }
-        }
 
-        VehicleSummaryRow {
-            labelText: qsTr("Barometer(s):")
-            valueText: sensorParams.baroIdAvailable ? "" : qsTr("Not Supported(Over APM 4.1)")
-        }
+            RowLayout {
+                width: parent.width
+                QGCLabel { text: qsTr("Barometer(s):") }
+                QGCLabel {
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    horizontalAlignment: Text.AlignRight
+                    wrapMode: Text.Wrap
+                    text: sensorParams.baroIdAvailable ? "" : qsTr("Not Supported(Over APM 4.1)")
+                }
+            }
 
-        Repeater {
-            model: sensorParams.rgBaroId.length
-            APMSensorIdDecoder {
-                fact:          sensorParams.rgBaroId[index]
-                anchors.right: parent.right
+            Repeater {
+                model: sensorParams.rgBaroId.length
+                APMSensorIdDecoder {
+                    fact:          sensorParams.rgBaroId[index]
+                    width: parent.width
+                    horizontalAlignment: Text.AlignRight
+                    wrapMode: Text.Wrap
+                }
             }
         }
     }

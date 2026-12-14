@@ -8,7 +8,7 @@
  ****************************************************************************/
 
 
-import QtQuick                  2.3
+import QtQuick                  2.11
 import QtQuick.Controls         1.2
 import QtQuick.Controls.Styles  1.4
 import QtQuick.Dialogs          1.2
@@ -61,7 +61,24 @@ SetupPage {
             readonly property int sideBarH1PointSize:  ScreenTools.mediumFontPointSize
             readonly property int mainTextH1PointSize: ScreenTools.mediumFontPointSize // Seems to be unused
 
-            readonly property int rotationColumnWidth: 250
+            // Allow for the longest displayed orientation, including bilingual labels,
+            // plus the combo arrow and padding in both the field and the popup.
+            readonly property int rotationColumnWidth: {
+                var widest = 0
+                const facts = [boardRot].concat(sensorParams.rgCompassRotFact)
+                for (var i = 0; i < facts.length; ++i) {
+                    const labels = rotationLabels(facts[i])
+                    for (var j = 0; j < labels.length; ++j) {
+                        widest = Math.max(widest, rotationMetrics.advanceWidth(labels[j]))
+                    }
+                }
+                return Math.max(250, Math.ceil(widest + Math.max(32, 4 * ScreenTools.defaultFontPixelWidth)))
+            }
+            FontMetrics {
+                id: rotationMetrics
+                font.family: ScreenTools.normalFontFamily
+                font.pointSize: ScreenTools.defaultFontPointSize
+            }
             readonly property int compassSettingsIndent: 2 * ScreenTools.defaultFontPixelWidth
 
             // Keep FactComboBox activation indexed by the original enum order.
