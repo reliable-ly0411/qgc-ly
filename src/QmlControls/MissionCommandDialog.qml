@@ -75,6 +75,8 @@ QGCPopupDialog {
                     anchors.top:        parent.top
 
                     QGCLabel {
+                        width:          parent.width
+                        wrapMode:       Text.Wrap
                         text:           mavCmdInfo.friendlyName
                         color:          textColor
                         font.bold:      true
@@ -85,7 +87,7 @@ QGCPopupDialog {
                         anchors.left:       parent.left
                         anchors.right:      parent.right
                         text:               mavCmdInfo.description
-                        wrapMode:           Text.WordWrap
+                        wrapMode:           Text.Wrap
                         color:              textColor
                     }
                 }

@@ -33,8 +33,14 @@ QGCPopupDialog {
     ColumnLayout {
         QGCLabel {
             id:                     label
-            Layout.preferredWidth:  Math.max(mainWindow.width / (ScreenTools.isMobile ? 2 : 3), headerMinWidth)
-            wrapMode:               Text.WordWrap
+            readonly property bool hasPreformattedText: text.includes("<pre>")
+            readonly property real defaultWidth: Math.max(mainWindow.width / (ScreenTools.isMobile ? 2 : 3), headerMinWidth)
+
+            // Leave room for command lines before falling back to wrapping on narrow screens.
+            Layout.preferredWidth:  hasPreformattedText
+                                    ? Math.max(defaultWidth, Math.min(implicitWidth, mainWindow.width - 6 * _contentMargin, mainWindow.width * 0.6))
+                                    : defaultWidth
+            wrapMode:               hasPreformattedText ? Text.Wrap : Text.WordWrap
         }
     }
 }
