@@ -1,0 +1,84 @@
+"""Offline enum alignment checks for the Qt 5 JSON catalogs."""
+
+import json
+from pathlib import Path
+import unittest
+import xml.etree.ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def enum_pairs(node):
+    if isinstance(node, dict):
+        if "enumStrings" in node:
+            yield node["enumStrings"], node["enumValues"]
+        for child in node.values():
+            yield from enum_pairs(child)
+    elif isinstance(node, list):
+        for child in node:
+            yield from enum_pairs(child)
+
+
+def metadata_enums():
+    # JsonHelper translates by filename and key before FactMetaData resolves defines.
+    prefix = "QGC.MetaData.Defines."
+    for path in (ROOT / "src").rglob("*.json"):
+        raw = path.read_bytes()
+        if b'"enumStrings"' not in raw:
+            continue
+        data = json.loads(raw)
+        if not isinstance(data, dict) or data.get("fileType") not in ("FactMetaData", "MavCmdInfo"):
+            continue
+        keys = data.get("translateKeys", "enumStrings").split(",")
+        defines = data.get("QGC.MetaData.Defines", {})
+        for labels, values in enum_pairs(data):
+            key = "enumStrings"
+            if labels.startswith(prefix):
+                key = labels[len(prefix):]
+                labels = defines[key]
+            if values.startswith(prefix):
+                values = defines[values[len(prefix):]]
+            yield path.name, labels, values, key in keys
+
+
+def catalog(path):
+    # Default lrelease includes nonempty unfinished translations.
+    return {(ctx.findtext("name"), msg.findtext("source")): tr.text
+            for ctx in ET.parse(path).findall("context") for msg in ctx.findall("message")
+            for tr in msg.findall("translation")
+            if tr.get("type") not in ("obsolete", "vanished") and tr.text}
+
+
+class ChineseJsonEnums(unittest.TestCase):
+    def split_items(self, text):
+        # Both 4.4.5 parsers split on ASCII commas only. Reject empty fields
+        # explicitly so SkipEmptyParts cannot hide an accidental extra separator.
+        items = [item.strip() for item in text.split(",")]
+        self.assertNotIn("", items, text)
+        return items
+
+    def test_enum_alignment(self):
+        enums = list(metadata_enums())
+        self.assertTrue(enums)
+        for suffix in ("zh_CN", "enhanced_zh_CN"):
+            translations = catalog(ROOT / f"translations/qgc_json_{suffix}.ts")
+            for context, source, values, translated in enums:
+                with self.subTest(catalog=suffix, context=context, source=source):
+                    expected = len(self.split_items(values))
+                    self.assertEqual(len(self.split_items(source)), expected)
+                    text = translations.get((context, source), source) if translated else source
+                    self.assertEqual(len(self.split_items(text)), expected, text)
+
+            # Counts alone cannot detect swapped labels or a missing translation.
+            with self.subTest(catalog=suffix):
+                for context in ("APM-MavCmdInfoCommon.json", "MavCmdInfoCommon.json"):
+                    self.assertEqual(self.split_items(translations.get((context, "Enable,Disable"), "")),
+                                     ["启用", "禁用"])
+                firmware = ("FirmwareUpgrade.SettingsGroup.json", "Multi-Rotor,Helicopter,Plane,Rover,Sub")
+                self.assertEqual(self.split_items(translations.get(firmware, "")),
+                                 ["多旋翼", "直升机", "固定翼", "无人车", "潜航器"])
+
+
+if __name__ == "__main__":
+    unittest.main()
