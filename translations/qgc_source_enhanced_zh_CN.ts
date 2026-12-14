@@ -7594,6 +7594,10 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>GeneralSettings</name>
     <message>
+      <source>Show missing firmware parameter warnings</source>
+      <translation>显示固件缺少参数的警告弹窗</translation>
+    </message>
+    <message>
       <location filename="../src/UI/AppSettings/GeneralSettings.qml" line="164"/>
       <source>Units</source>
       <translation>单位</translation>
@@ -10376,6 +10380,10 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>MainWindow</name>
+    <message>
+      <source>Don't show this warning again</source>
+      <translation>不再弹出此类缺少参数的警告</translation>
+    </message>
     <message>
       <location filename="../src/UI/MainWindow.qml" line="143"/>
       <location filename="../src/UI/MainWindow.qml" line="367"/>

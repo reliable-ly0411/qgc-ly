@@ -168,6 +168,43 @@ ApplicationWindow {
         simpleMessageDialogComponent.createObject(mainWindow, { title: dialogTitle, text: dialogText, buttons: buttons, acceptFunction: acceptFunction, closeFunction: closeFunction }).open()
     }
 
+    function _showMissingParameterDialog(dialogTitle, dialogText) {
+        const setting = QGroundControl.settingsManager.appSettings.showMissingParameterDialog
+        if (setting.rawValue) {
+            missingParameterDialog.createObject(mainWindow, {
+                title: dialogTitle, message: dialogText, showWarning: setting
+            }).open()
+        }
+    }
+
+    Component {
+        id: missingParameterDialog
+
+        QGCPopupDialog {
+            required property string message
+            required property var showWarning
+
+            onAccepted: {
+                if (suppressWarning.checked) {
+                    showWarning.rawValue = false
+                }
+            }
+
+            ColumnLayout {
+                QGCLabel {
+                    Layout.preferredWidth: Math.max(mainWindow.width / (ScreenTools.isMobile ? 2 : 3), headerMinWidth)
+                    wrapMode: Text.WordWrap
+                    text: message
+                }
+
+                QGCCheckBox {
+                    id: suppressWarning
+                    text: qsTr("Don't show this warning again")
+                }
+            }
+        }
+    }
+
     // This variant is only meant to be called by QGCApplication
     function _showMessageDialog(dialogTitle, dialogText) {
         showMessageDialog(dialogTitle, dialogText)

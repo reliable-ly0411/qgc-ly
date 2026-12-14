@@ -448,6 +448,13 @@ void QGCApplication::_missingParamsDisplay()
         return;
     }
 
+    QObject *const root = _rootQmlObject();
+    if (!root && !runningUnitTests()) {
+        // Keep this batch separate from generic messages until the UI is ready.
+        _missingParamsDelayedDisplayTimer.start();
+        return;
+    }
+
     QString params;
     for (QPair<int, QString>& missingParam: _missingParams) {
         const QString param = QStringLiteral("%1:%2").arg(missingParam.first).arg(missingParam.second);
@@ -460,7 +467,12 @@ void QGCApplication::_missingParamsDisplay()
     }
     _missingParams.clear();
 
-    showAppMessage(tr("Parameters are missing from firmware. You may be running a version of firmware which is not fully supported or your firmware has a bug in it. Missing params: %1").arg(params));
+    qCWarning(QGCApplicationLog).noquote() << "Missing firmware parameters:" << params;
+    if (root) {
+        const QString message = tr("Parameters are missing from firmware. You may be running a version of firmware which is not fully supported or your firmware has a bug in it. Missing params: %1").arg(params);
+        QMetaObject::invokeMethod(root, "_showMissingParameterDialog",
+                                  Q_ARG(QVariant, applicationName()), Q_ARG(QVariant, message));
+    }
 }
 
 QObject *QGCApplication::_rootQmlObject()

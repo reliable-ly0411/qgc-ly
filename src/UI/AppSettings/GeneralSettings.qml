@@ -71,6 +71,13 @@ SettingsPage {
             property Fact _androidSaveToSDCard: _appSettings.androidSaveToSDCard
         }
 
+        FactCheckBoxSlider {
+            Layout.fillWidth: true
+            text:       qsTr("Show missing firmware parameter warnings")
+            fact:       _appSettings.showMissingParameterDialog
+            visible:    fact.visible
+        }
+
         QGCCheckBoxSlider {
             Layout.fillWidth: true
             text:       qsTr("Clear all settings on next start")
