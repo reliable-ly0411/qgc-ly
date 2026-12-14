@@ -27,9 +27,7 @@ QGCLabel {
     readonly property string _flightModeLabelFormat: qsTranslate("APMFlightModeDisplay", "%1 (%2)")
 
     function _flightModeLabel(modeName, compact) {
-        const format = _flightModeLabelFormat
-        const name = currentVehicle ? currentVehicle.localizedAPMFlightModeName(modeName) : modeName
-        return name === modeName ? modeName : format.arg(compact ? name + "\n" : name).arg(modeName)
+        return currentVehicle ? currentVehicle.flightModeDisplayLabel(modeName, _flightModeLabelFormat, !!compact) : modeName
     }
 
     // Leave room for the vehicle ID and instruments in the compact card.

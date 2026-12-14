@@ -1669,6 +1669,54 @@ QString Vehicle::flightMode() const
     return _firmwarePlugin->flightMode(_base_mode, _custom_mode);
 }
 
+QString Vehicle::flightModeDisplayLabel(const QString& modeName, const QString& format, bool compact) const
+{
+    QString english = modeName;
+    QString localized = localizedAPMFlightModeName(modeName);
+    if (px4Firmware() && qgcApp()->isEnhancedSimplifiedChinese()) {
+        // The built-in PX4 list uses plugin translations as keys. Advertised modes can use English.
+        // Keep both untouched for selection and hidden-mode preferences.
+        static constexpr struct {
+            uint32_t mode;
+            const char* name;
+        } labels[] = {
+            { PX4CustomMode::MANUAL,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Manual") },
+            { PX4CustomMode::ACRO,                QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Acro") },
+            { PX4CustomMode::STABILIZED,          QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Stabilized") },
+            { PX4CustomMode::RATTITUDE,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Rattitude") },
+            { PX4CustomMode::ALTCTL,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Altitude") },
+            { PX4CustomMode::POSCTL_POSCTL,       QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Position") },
+            { PX4CustomMode::OFFBOARD,            QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Offboard") },
+            { PX4CustomMode::AUTO_READY,          QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Ready") },
+            { PX4CustomMode::AUTO_TAKEOFF,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Takeoff") },
+            { PX4CustomMode::AUTO_LOITER,         QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Hold") },
+            { PX4CustomMode::AUTO_MISSION,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Mission") },
+            { PX4CustomMode::AUTO_RTL,            QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Return") },
+            { PX4CustomMode::AUTO_LAND,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Land") },
+            { PX4CustomMode::AUTO_PRECLAND,       QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Precision Land") },
+            { PX4CustomMode::AUTO_RTGS,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Return to Groundstation") },
+            { PX4CustomMode::AUTO_FOLLOW_TARGET,  QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Follow Me") },
+            { PX4CustomMode::SIMPLE,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Simple") },
+            { PX4CustomMode::POSCTL_ORBIT,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Orbit") },
+        };
+        for (const auto& entry : labels) {
+            if (modeName != QLatin1String(entry.name) &&
+                modeName != QCoreApplication::translate("PX4FirmwarePlugin", entry.name)) {
+                continue;
+            }
+            if (_firmwarePlugin->flightMode(MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, entry.mode) == modeName) {
+                english = QString::fromLatin1(entry.name);
+                localized = QCoreApplication::translate("PX4FlightModeDisplay", entry.name);
+                break;
+            }
+        }
+    }
+    if (localized == english) {
+        return modeName;
+    }
+    return format.arg(compact ? localized + QLatin1Char('\n') : localized, english);
+}
+
 QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
 {
     if (!apmFirmware()) {
@@ -1705,6 +1753,17 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         { APMCopterMode::POS_HOLD,  unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Position Hold") }, unavailable, APMSubMode::POSHOLD },
         { APMCopterMode::BRAKE,     unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Brake") } },
         { APMCopterMode::SMART_RTL, unavailable,            { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Smart RTL") }, APMRoverMode::SMART_RTL },
+        { APMCopterMode::DRIFT,       unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Drift") } },
+        { APMCopterMode::SPORT,       unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Sport") } },
+        { APMCopterMode::FLIP,        unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Flip") } },
+        { APMCopterMode::THROW,       unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Throw") } },
+        { APMCopterMode::GUIDED_NOGPS, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Guided No GPS") } },
+        { APMCopterMode::FLOWHOLD,    unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Flow Hold") } },
+        { APMCopterMode::ZIGZAG,      unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "ZigZag") } },
+        { APMCopterMode::SYSTEMID,    unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "SystemID") } },
+        { APMCopterMode::AUTOROTATE,  unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "AutoRotate") } },
+        { APMCopterMode::AUTO_RTL,    unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "AutoRTL") } },
+        { APMCopterMode::TURTLE,      unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Turtle") } },
         { unavailable,             APMPlaneMode::MANUAL,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Manual") }, APMRoverMode::MANUAL, APMSubMode::MANUAL },
         { unavailable,             APMPlaneMode::TAKEOFF,   { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Takeoff") } },
         { unavailable,             APMPlaneMode::FLY_BY_WIRE_A, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "FBW A") } },
@@ -1713,12 +1772,12 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         { unavailable,             APMPlaneMode::QLOITER,       { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Loiter") } },
         { unavailable,             APMPlaneMode::QLAND,         { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Land") } },
         { unavailable,             APMPlaneMode::QRTL,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane RTL") } },
-        { unavailable,             APMPlaneMode::CIRCLE,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Circle") }, APMRoverMode::CIRCLE, APMSubMode::CIRCLE },
+        { APMCopterMode::CIRCLE,   APMPlaneMode::CIRCLE,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Circle") }, APMRoverMode::CIRCLE, APMSubMode::CIRCLE },
         { unavailable,             APMPlaneMode::TRAINING,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Training") } },
-        { unavailable,             APMPlaneMode::ACRO,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Acro") }, APMRoverMode::ACRO, APMSubMode::ACRO },
+        { APMCopterMode::ACRO,     APMPlaneMode::ACRO,          { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Acro") }, APMRoverMode::ACRO, APMSubMode::ACRO },
         { unavailable,             APMPlaneMode::CRUISE,        { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Cruise") } },
-        { unavailable,             APMPlaneMode::AUTOTUNE,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Autotune") } },
-        { unavailable,             APMPlaneMode::AVOID_ADSB,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Avoid ADSB") } },
+        { APMCopterMode::AUTOTUNE, APMPlaneMode::AUTOTUNE,      { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Autotune") } },
+        { APMCopterMode::AVOID_ADSB,APMPlaneMode::AVOID_ADSB,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Avoid ADSB") } },
         { unavailable,             APMPlaneMode::INITIALIZING,  { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Initializing") }, APMRoverMode::INITIALIZING },
         { unavailable,             APMPlaneMode::QSTABILIZE,    { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane Stabilize") } },
         { unavailable,             APMPlaneMode::QAUTOTUNE,     { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "QuadPlane AutoTune") } },
@@ -1730,7 +1789,7 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Steering") }, APMRoverMode::STEERING },
         { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Hold") }, APMRoverMode::HOLD },
         { unavailable, unavailable, QT_TRANSLATE_NOOP3("APMFlightModeDisplay", "Loiter", "ArduRover"), APMRoverMode::LOITER },
-        { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Follow") }, APMRoverMode::FOLLOW },
+        { APMCopterMode::FOLLOW, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Follow") }, APMRoverMode::FOLLOW },
         { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Simple") }, APMRoverMode::SIMPLE },
         { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Dock") }, APMRoverMode::DOCK },
         { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Depth Hold") }, unavailable, APMSubMode::ALT_HOLD },
@@ -2202,6 +2261,22 @@ constexpr ModeSpeech planeModeSpeech[] = {
     { APMPlaneMode::QRTL, "QuadPlane RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "QuadPlane RTL flight mode")} },
 };
 
+constexpr ModeSpeech roverModeSpeech[] = {
+    { APMRoverMode::MANUAL, "Manual", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Manual flight mode")} },
+    { APMRoverMode::AUTO, "Auto", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Auto flight mode")} },
+    { APMRoverMode::GUIDED, "Guided", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Guided flight mode")} },
+    { APMRoverMode::RTL, "RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "RTL flight mode")} },
+    { APMRoverMode::SMART_RTL, "Smart RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Smart RTL flight mode")} },
+};
+
+constexpr ModeSpeech subModeSpeech[] = {
+    { APMSubMode::MANUAL, "Manual", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Manual flight mode")} },
+    { APMSubMode::STABILIZE, "Stabilize", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Stabilize flight mode")} },
+    { APMSubMode::AUTO, "Auto", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Auto flight mode")} },
+    { APMSubMode::GUIDED, "Guided", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Guided flight mode")} },
+    { APMSubMode::POSHOLD, "Position Hold", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Position Hold flight mode")} },
+};
+
 template<size_t Size>
 ModeAnnouncement findModeAnnouncement(const ModeSpeech (&table)[Size], uint32_t mode,
                                       const char* labelContext, const QString& currentName)
@@ -2231,6 +2306,12 @@ ModeAnnouncement flightModeAnnouncement(const Vehicle& vehicle, uint32_t customM
         return findModeAnnouncement(px4ModeSpeech, customMode, "PX4FirmwarePlugin", currentName);
     }
     if (vehicle.apmFirmware()) {
+        if (vehicle.rover()) {
+            return findModeAnnouncement(roverModeSpeech, customMode, "ArduRoverFirmwarePlugin", currentName);
+        }
+        if (vehicle.sub()) {
+            return findModeAnnouncement(subModeSpeech, customMode, "ArduSubFirmwarePlugin", currentName);
+        }
         if (vehicle.multiRotor()) {
             return findModeAnnouncement(copterModeSpeech, customMode, "ArduCopterFirmwarePlugin", currentName);
         }

@@ -891,6 +891,125 @@
       <source>Surftrak</source>
       <translation>海底跟踪</translation>
     </message>
+    <message>
+      <source>Drift</source>
+      <translation>漂移</translation>
+    </message>
+    <message>
+      <source>Sport</source>
+      <translation>运动</translation>
+    </message>
+    <message>
+      <source>Flip</source>
+      <translation>翻滚</translation>
+    </message>
+    <message>
+      <source>Throw</source>
+      <translation>手抛起飞</translation>
+    </message>
+    <message>
+      <source>Guided No GPS</source>
+      <translation>无 GPS 引导</translation>
+    </message>
+    <message>
+      <source>Flow Hold</source>
+      <translation>光流定点</translation>
+    </message>
+    <message>
+      <source>ZigZag</source>
+      <translation>之字形</translation>
+    </message>
+    <message>
+      <source>SystemID</source>
+      <translation>系统辨识</translation>
+    </message>
+    <message>
+      <source>AutoRotate</source>
+      <translation>自转着陆</translation>
+    </message>
+    <message>
+      <source>AutoRTL</source>
+      <translation>自动返航</translation>
+    </message>
+    <message>
+      <source>Turtle</source>
+      <translation>翻身</translation>
+    </message>
+  </context>
+  <context>
+    <name>PX4FlightModeDisplay</name>
+    <message>
+      <source>Manual</source>
+      <translation>手动</translation>
+    </message>
+    <message>
+      <source>Acro</source>
+      <translation>特技</translation>
+    </message>
+    <message>
+      <source>Stabilized</source>
+      <translation>自稳</translation>
+    </message>
+    <message>
+      <source>Rattitude</source>
+      <translation>半自稳</translation>
+    </message>
+    <message>
+      <source>Altitude</source>
+      <translation>高度</translation>
+    </message>
+    <message>
+      <source>Position</source>
+      <translation>定点</translation>
+    </message>
+    <message>
+      <source>Offboard</source>
+      <translation>外部控制</translation>
+    </message>
+    <message>
+      <source>Ready</source>
+      <translation>就绪</translation>
+    </message>
+    <message>
+      <source>Takeoff</source>
+      <translation>起飞</translation>
+    </message>
+    <message>
+      <source>Hold</source>
+      <translation>等待</translation>
+    </message>
+    <message>
+      <source>Mission</source>
+      <translation>任务</translation>
+    </message>
+    <message>
+      <source>Return</source>
+      <translation>返航</translation>
+    </message>
+    <message>
+      <source>Land</source>
+      <translation>降落</translation>
+    </message>
+    <message>
+      <source>Precision Land</source>
+      <translation>精准降落</translation>
+    </message>
+    <message>
+      <source>Return to Groundstation</source>
+      <translation>返回地面站</translation>
+    </message>
+    <message>
+      <source>Follow Me</source>
+      <translation>跟随</translation>
+    </message>
+    <message>
+      <source>Simple</source>
+      <translation>简易</translation>
+    </message>
+    <message>
+      <source>Orbit</source>
+      <translation>环绕</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>

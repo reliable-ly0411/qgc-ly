@@ -36,10 +36,7 @@ RowLayout {
     readonly property string _flightModeLabelFormat: qsTranslate("APMFlightModeDisplay", "%1 (%2)")
 
     function _flightModeLabel(vehicle, modeName) {
-        // Depend on the translated format even while showing an untranslated mode name.
-        const format = _flightModeLabelFormat
-        const name = vehicle.localizedAPMFlightModeName(modeName)
-        return name === modeName ? modeName : format.arg(name).arg(modeName)
+        return vehicle ? vehicle.flightModeDisplayLabel(modeName, _flightModeLabelFormat, false) : modeName
     }
 
     RowLayout {
@@ -71,6 +68,8 @@ RowLayout {
         id: drawerComponent
 
         ToolIndicatorPage {
+            readonly property bool showVerticalScrollBar: true
+
             showExpand:         true
             waitForParameters:  control.waitForParameters
 

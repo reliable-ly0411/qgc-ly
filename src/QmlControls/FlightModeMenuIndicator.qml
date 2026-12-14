@@ -23,6 +23,8 @@ RowLayout {
     id:     _root
     spacing: 0
 
+    readonly property string _flightModeLabelFormat: qsTranslate("APMFlightModeDisplay", "%1 (%2)")
+
     property bool showIndicator: true
 
     property real fontPointSize: ScreenTools.largeFontPointSize
@@ -56,7 +58,7 @@ RowLayout {
         }
 
         QGCLabel {
-            text:               activeVehicle ? activeVehicle.flightMode : qsTr("N/A", "No data to display")
+            text:               activeVehicle ? activeVehicle.flightModeDisplayLabel(activeVehicle.flightMode, _flightModeLabelFormat, false) : qsTr("N/A", "No data to display")
             font.pointSize:     fontPointSize
             Layout.alignment:   Qt.AlignCenter
 
@@ -106,11 +108,11 @@ RowLayout {
                         model: activeVehicle ? activeVehicle.flightModes : []
 
                         QGCButton {
-                            text:               modelData
+                            text:               activeVehicle ? activeVehicle.flightModeDisplayLabel(modelData, _flightModeLabelFormat, false) : modelData
                             Layout.fillWidth:   true
 
                             onClicked: {
-                                activeVehicle.flightMode = text
+                                activeVehicle.flightMode = modelData
                                 indicatorDrawer.close()
                             }
                         }

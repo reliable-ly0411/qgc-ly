@@ -742,6 +742,19 @@ ApplicationWindow {
             contentWidth:   indicatorDrawerLoader.width
             contentHeight:  indicatorDrawerLoader.height
 
+            ScrollBar.vertical: ScrollBar {
+                // Keep the drag handle outside the clipped list and clear of mode buttons.
+                parent: indicatorDrawer.background
+                policy: indicatorDrawerLoader.item?.showVerticalScrollBar && indicatorDrawerLoaderFlickable.contentHeight > indicatorDrawerLoaderFlickable.height
+                        ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                anchors.topMargin: indicatorDrawer.topPadding
+                anchors.bottomMargin: indicatorDrawer.bottomPadding
+                width: indicatorDrawer.rightPadding
+            }
+
             Loader {
                 id: indicatorDrawerLoader
 
