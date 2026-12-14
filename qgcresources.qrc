@@ -1,4 +1,10 @@
 <RCC>
+    <qresource prefix="/firmware/zh_CN">
+        <file alias="Groups.json">translations/firmware/zh_CN/Groups.json</file>
+        <file alias="Airframes.json">translations/firmware/zh_CN/Airframes.json</file>
+        <file alias="Options.json">translations/firmware/zh_CN/Options.json</file>
+        <file alias="Descriptions.json">translations/firmware/zh_CN/Descriptions.json</file>
+    </qresource>
     <qresource prefix="/fonts">
         <file alias="opensans">resources/fonts/OpenSans-Regular.ttf</file>
         <file alias="opensans-demibold">resources/fonts/OpenSans-Semibold.ttf</file>
