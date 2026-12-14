@@ -36,10 +36,10 @@ TextArea {
     property var _fact: null
 
     function formatMessage(message) {
-        message = message.replace(new RegExp("<#E>", "g"), "color: " + qgcPal.warningText + "; font: " + (ScreenTools.defaultFontPointSize.toFixed(0) - 1) + "pt monospace;");
-        message = message.replace(new RegExp("<#I>", "g"), "color: " + qgcPal.warningText + "; font: " + (ScreenTools.defaultFontPointSize.toFixed(0) - 1) + "pt monospace;");
-        message = message.replace(new RegExp("<#N>", "g"), "color: " + qgcPal.text + "; font: " + (ScreenTools.defaultFontPointSize.toFixed(0) - 1) + "pt monospace;");
-        return message;
+        // Preserve firmware whitespace in copied text while allowing long lines to wrap.
+        const style = "; font: " + (ScreenTools.defaultFontPointSize.toFixed(0) - 1) + "pt monospace; white-space: pre-wrap;"
+        return message.replace(/<#[EI]>/g, "color: " + qgcPal.warningText + style)
+                      .replace(/<#N>/g, "color: " + qgcPal.text + style)
     }
 
     readonly property var messageVehicle: _activeVehicle
@@ -119,6 +119,7 @@ TextArea {
             fillItem: parent
             onClicked: {
                 _activeVehicle.clearMessages()
+                messageText.refreshMessages()
                 mainWindow.closeIndicatorDrawer()
             }
         }
