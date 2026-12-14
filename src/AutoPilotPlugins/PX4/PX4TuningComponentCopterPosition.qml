@@ -27,12 +27,15 @@ ColumnLayout {
         columns: 2
 
         QGCLabel {
-            text:               qsTr("Position control mode (set this to 'simple' during tuning):")
+            text: _mcPosMode && _mcPosMode.rawEnumStrings.some(option => option.toLowerCase() === "simple")
+                  ? qsTr("Position control mode (set this to 'simple' during tuning):")
+                  : qsTr("Position control mode:")
             visible:            _mcPosMode
         }
         FactComboBox {
             fact:               _mcPosMode
             indexModel:         false
+            sizeToContents:     true
             visible:            _mcPosMode
         }
     }

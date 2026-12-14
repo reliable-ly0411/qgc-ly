@@ -12551,7 +12551,12 @@ Is this really what you want?</source>
   <context>
     <name>PX4TuningComponentCopterPosition</name>
     <message>
-      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="30"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="32"/>
+      <source>Position control mode:</source>
+      <translation>位置控制模式：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterPosition.qml" line="31"/>
       <source>Position control mode (set this to &apos;simple&apos; during tuning):</source>
       <translation>位置控制模式（调参期间设为 simple）：</translation>
     </message>
@@ -12704,7 +12709,12 @@ Is this really what you want?</source>
   <context>
     <name>PX4TuningComponentCopterVelocity</name>
     <message>
-      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="30"/>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="32"/>
+      <source>Position control mode:</source>
+      <translation>位置控制模式：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentCopterVelocity.qml" line="31"/>
       <source>Position control mode (set this to &apos;simple&apos; during tuning):</source>
       <translation>位置控制模式（调参期间设为 simple）：</translation>
     </message>

@@ -42,6 +42,52 @@ class SetupDisplay(unittest.TestCase):
                         self.assertEqual(re.findall('href="([^"]+)"', key[1]),
                                          re.findall('href="([^"]+)"', labels[key]))
 
+    def test_position_mode_options(self):
+        # Exercise both real header layouts with current and legacy PX4 enum names.
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            (tmp / "QGCLabel.qml").write_text("import QtQuick\nText {}")
+            (tmp / "FactComboBox.qml").write_text("""import QtQuick
+Item {
+    property var fact
+    property bool indexModel
+    property bool sizeToContents
+}
+""")
+            for page in ("Position", "Velocity"):
+                source = (SRC / f"AutoPilotPlugins/PX4/PX4TuningComponentCopter{page}.qml").read_text()
+                header = source[source.index("GridLayout {"):source.index("PIDTuning {")]
+                (tmp / f"tst_{page}.qml").write_text("""
+import QtQuick
+import QtQuick.Layouts
+import QtTest
+Item {
+    property var _mcPosMode: options
+    QtObject {
+        id: options
+        property list<string> rawEnumStrings: ["Direct velocity", "Acceleration based"]
+    }
+    HEADER
+    TestCase {
+        name: "PAGE"
+        when: windowShown
+        function test_options() {
+            const label = grid.children[0]
+            compare(label.text, "Position control mode:")
+            verify(grid.children[1].sizeToContents)
+            options.rawEnumStrings = ["Simple"]
+            verify(label.text.includes("simple"))
+            options.rawEnumStrings = ["Simple variant"]
+            compare(label.text, "Position control mode:")
+            _mcPosMode = null
+            verify(!label.visible)
+        }
+    }
+}
+""".replace("HEADER", header.replace("GridLayout {", "GridLayout { id: grid")).replace("PAGE", page))
+            subprocess.run(["qmltestrunner", "-input", tmp], check=True,
+                           env=dict(os.environ, QT_QPA_PLATFORM="offscreen", QSG_RHI_BACKEND="software"))
+
     def test_geotag_scroll(self):
         # Load the actual form and button layouts without a controller or filesystem dialogs.
         with tempfile.TemporaryDirectory() as directory:
