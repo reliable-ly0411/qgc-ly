@@ -67,6 +67,8 @@ Column {
                     anchors.top:        sliderRect.top
 
                     QGCLabel {
+                        width:          parent.width
+                        wrapMode:       Text.Wrap
                         text:           title
                         font.family:    ScreenTools.demiboldFontFamily
                     }
@@ -120,35 +122,39 @@ Column {
                         height: 4
                     }
 
-                    RowLayout {
-                        anchors.left:       parent.left
-                        anchors.right:      parent.right
+                    Item {
+                        width: parent.width
+                        height: endpointHeight + (stackValue ? currentValueLabel.height : 0)
+
+                        readonly property bool stackEndpoints: leftValueLabel.width + rightValueLabel.width + _margins / 2 > width
+                        readonly property real endpointHeight: Math.max(leftValueLabel.height, rightValueLabel.y + rightValueLabel.height)
+
+                        readonly property real span: slider.maximumValue - slider.minimumValue
+                        readonly property real handleCenter: slider.handleWidth / 2 + (span > 0
+                            ? (slider.value - slider.minimumValue) / span * (slider.width - slider.handleWidth) : 0)
+                        readonly property real minX: leftValueLabel.width + _margins / 2
+                        readonly property real maxX: width - rightValueLabel.width - _margins / 2 - currentValueLabel.width
+                        readonly property bool stackValue: currentValueLabel.visible && maxX < minX
+
                         QGCLabel {
                             id: leftValueLabel
                             text: slider.minimumValue
-                            horizontalAlignment: Text.AlignLeft
                         }
-                        Item {
-                            QGCLabel {
-                                visible: slider.value != slider.minimumValue && slider.value != slider.maximumValue
-                                text: Math.round(slider._fact.value*100000)/100000
-                                x: getX()
-                                function getX() {
-                                    var span = slider.maximumValue - slider.minimumValue
-                                    var x = slider.handleWidth / 2 + (slider.value-slider.minimumValue)/span * (slider.width-slider.handleWidth) - width / 2
-                                    // avoid overlapping text
-                                    var minX = leftValueLabel.x + leftValueLabel.width + _margins/2
-                                    if (x < minX) x = minX
-                                    var maxX = rightValueLabel.x - _margins/2 - width
-                                    if (x > maxX) x = maxX
-                                    return x
-                                }
-                            }
+                        QGCLabel {
+                            id: currentValueLabel
+                            width: Math.min(implicitWidth, parent.width)
+                            fontSizeMode: Text.HorizontalFit
+                            visible: slider.value !== slider.minimumValue && slider.value !== slider.maximumValue
+                            text: Math.round(slider._fact.value * 100000) / 100000
+                            x: parent.stackValue ? (parent.width - width) / 2
+                                                 : Math.max(parent.minX, Math.min(parent.maxX, parent.handleCenter - width / 2))
+                            y: parent.stackValue ? parent.endpointHeight : 0
                         }
                         QGCLabel {
                             id: rightValueLabel
                             text: slider.maximumValue
-                            Layout.alignment: Qt.AlignRight
+                            y: parent.stackEndpoints ? leftValueLabel.height : 0
+                            anchors.right: parent.right
                         }
                     }
 

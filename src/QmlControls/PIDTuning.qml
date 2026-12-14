@@ -232,7 +232,9 @@ RowLayout {
                 visible:   !_autotuneSelectRow.visible || !autotuningEnabled.checked
 
                 Column {
-                    RowLayout {
+                    width: parent.width
+                    Flow {
+                        width: parent.width
                         spacing: _margins
                         visible: axis.length > 1
 
@@ -262,9 +264,11 @@ RowLayout {
                 }
 
                 Column {
+                    width: parent.width
                     QGCLabel { text: qsTr("Clipboard Values:") }
 
                     GridLayout {
+                        width:          Math.min(implicitWidth, parent.width)
                         rows:           savedRepeater.model.length
                         flow:           GridLayout.TopToBottom
                         rowSpacing:     0
@@ -273,7 +277,11 @@ RowLayout {
                         Repeater {
                             model: axis[_currentAxis].params
 
-                            QGCLabel { text: param }
+                            QGCLabel {
+                                Layout.fillWidth: true
+                                wrapMode: Text.WrapAnywhere
+                                text: param
+                            }
                         }
 
                         Repeater {
@@ -284,7 +292,8 @@ RowLayout {
                     }
                 }
 
-                RowLayout {
+                Flow {
+                    width: parent.width
                     spacing: _margins
 
                     QGCButton {
