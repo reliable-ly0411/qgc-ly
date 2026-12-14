@@ -1669,6 +1669,34 @@ QString Vehicle::flightMode() const
     return _firmwarePlugin->flightMode(_base_mode, _custom_mode);
 }
 
+static const auto& px4ModeLabels()
+{
+    static constexpr struct {
+        uint32_t mode;
+        const char* name;
+    } labels[] = {
+        { PX4CustomMode::MANUAL,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Manual") },
+        { PX4CustomMode::ACRO,                QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Acro") },
+        { PX4CustomMode::STABILIZED,          QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Stabilized") },
+        { PX4CustomMode::RATTITUDE,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Rattitude") },
+        { PX4CustomMode::ALTCTL,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Altitude") },
+        { PX4CustomMode::POSCTL_POSCTL,       QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Position") },
+        { PX4CustomMode::OFFBOARD,            QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Offboard") },
+        { PX4CustomMode::AUTO_READY,          QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Ready") },
+        { PX4CustomMode::AUTO_TAKEOFF,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Takeoff") },
+        { PX4CustomMode::AUTO_LOITER,         QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Hold") },
+        { PX4CustomMode::AUTO_MISSION,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Mission") },
+        { PX4CustomMode::AUTO_RTL,            QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Return") },
+        { PX4CustomMode::AUTO_LAND,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Land") },
+        { PX4CustomMode::AUTO_PRECLAND,       QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Precision Land") },
+        { PX4CustomMode::AUTO_RTGS,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Return to Groundstation") },
+        { PX4CustomMode::AUTO_FOLLOW_TARGET,  QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Follow Me") },
+        { PX4CustomMode::SIMPLE,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Simple") },
+        { PX4CustomMode::POSCTL_ORBIT,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Orbit") },
+    };
+    return labels;
+}
+
 QString Vehicle::flightModeDisplayLabel(const QString& modeName, const QString& format, bool compact) const
 {
     QString english = modeName;
@@ -1676,30 +1704,7 @@ QString Vehicle::flightModeDisplayLabel(const QString& modeName, const QString& 
     if (px4Firmware() && !modeName.isEmpty()) {
         // The built-in PX4 list uses plugin translations as keys. Advertised modes can use English.
         // Keep both untouched for selection and hidden-mode preferences.
-        static constexpr struct {
-            uint32_t mode;
-            const char* name;
-        } labels[] = {
-            { PX4CustomMode::MANUAL,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Manual") },
-            { PX4CustomMode::ACRO,                QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Acro") },
-            { PX4CustomMode::STABILIZED,          QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Stabilized") },
-            { PX4CustomMode::RATTITUDE,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Rattitude") },
-            { PX4CustomMode::ALTCTL,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Altitude") },
-            { PX4CustomMode::POSCTL_POSCTL,       QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Position") },
-            { PX4CustomMode::OFFBOARD,            QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Offboard") },
-            { PX4CustomMode::AUTO_READY,          QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Ready") },
-            { PX4CustomMode::AUTO_TAKEOFF,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Takeoff") },
-            { PX4CustomMode::AUTO_LOITER,         QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Hold") },
-            { PX4CustomMode::AUTO_MISSION,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Mission") },
-            { PX4CustomMode::AUTO_RTL,            QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Return") },
-            { PX4CustomMode::AUTO_LAND,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Land") },
-            { PX4CustomMode::AUTO_PRECLAND,       QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Precision Land") },
-            { PX4CustomMode::AUTO_RTGS,           QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Return to Groundstation") },
-            { PX4CustomMode::AUTO_FOLLOW_TARGET,  QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Follow Me") },
-            { PX4CustomMode::SIMPLE,              QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Simple") },
-            { PX4CustomMode::POSCTL_ORBIT,        QT_TRANSLATE_NOOP("PX4FlightModeDisplay", "Orbit") },
-        };
-        for (const auto& entry : labels) {
+        for (const auto& entry : px4ModeLabels()) {
             const bool builtIn = modeName == _firmwarePlugin->builtInFlightModeName(entry.mode);
             if (!builtIn && modeName != QLatin1String(entry.name) &&
                 modeName != QCoreApplication::translate("PX4FirmwarePlugin", entry.name)) {
@@ -1721,19 +1726,8 @@ QString Vehicle::flightModeDisplayLabel(const QString& modeName, const QString& 
     return format.arg(compact ? localized + QLatin1Char('\n') : localized, english);
 }
 
-QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
+static const auto& apmModeLabels()
 {
-    if (!apmFirmware()) {
-        return modeName;
-    }
-
-    const bool copter = multiRotor();
-    const bool plane = fixedWing() || vtol();
-    const bool surfaceVehicle = rover();
-    if (!copter && !plane && !surfaceVehicle && !sub()) {
-        return modeName;
-    }
-
     constexpr uint32_t unavailable = UINT32_MAX;
     struct ModeLabel {
         uint32_t copterMode;
@@ -1744,6 +1738,14 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         } label;
         uint32_t roverMode = UINT32_MAX;
         uint32_t subMode = UINT32_MAX;
+
+        uint32_t modeFor(const Vehicle& vehicle) const
+        {
+            return vehicle.multiRotor() ? copterMode
+                 : vehicle.fixedWing() || vehicle.vtol() ? planeMode
+                 : vehicle.rover() ? roverMode
+                 : vehicle.sub() ? subMode : UINT32_MAX;
+        }
     };
     static const ModeLabel labels[] = {
         { APMCopterMode::STABILIZE, APMPlaneMode::STABILIZE, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Stabilize") }, unavailable, APMSubMode::STABILIZE },
@@ -1802,10 +1804,21 @@ QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
         { unavailable, unavailable, { QT_TRANSLATE_NOOP("APMFlightModeDisplay", "Surftrak") }, unavailable, APMSubMode::SURFTRAK },
     };
 
-    for (const auto& entry : labels) {
-        const uint32_t mode = copter ? entry.copterMode : plane ? entry.planeMode
-                              : surfaceVehicle ? entry.roverMode : entry.subMode;
-        if (mode == unavailable || modeName != QLatin1String(entry.label.name)) {
+    return labels;
+}
+
+QString Vehicle::localizedAPMFlightModeName(const QString& modeName) const
+{
+    if (!apmFirmware()) {
+        return modeName;
+    }
+
+    for (const auto& entry : apmModeLabels()) {
+        if (modeName != QLatin1String(entry.label.name)) {
+            continue;
+        }
+        const uint32_t mode = entry.modeFor(*this);
+        if (mode == UINT32_MAX) {
             continue;
         }
 
@@ -2326,6 +2339,32 @@ ModeAnnouncement flightModeAnnouncement(const Vehicle& vehicle, uint32_t customM
     return {};
 }
 
+// A firmware-supplied name may reuse a standard ID. Only use an English
+// fallback when both the ID and the advertised key identify a known mode.
+QString englishModeForSpeech(Vehicle& vehicle, uint32_t mode, const QString& key)
+{
+    if (key.isEmpty()) {
+        return {};
+    }
+    if (vehicle.px4Firmware()) {
+        // The plugin may still hold the original key after a language change.
+        const QString builtIn = vehicle.firmwarePlugin()->builtInFlightModeName(mode);
+        for (const auto& entry : px4ModeLabels()) {
+            if (entry.mode == mode && (key == builtIn || key == QLatin1String(entry.name) ||
+                                       key == QCoreApplication::translate("PX4FirmwarePlugin", entry.name))) {
+                return QString::fromLatin1(entry.name);
+            }
+        }
+    } else if (vehicle.apmFirmware() && mode != UINT32_MAX) {
+        for (const auto& entry : apmModeLabels()) {
+            if (key == QLatin1String(entry.label.name) && entry.modeFor(vehicle) == mode) {
+                return key;
+            }
+        }
+    }
+    return {};
+}
+
 } // namespace
 
 void Vehicle::_handleFlightModeChanged(const QString& flightMode)
@@ -2334,13 +2373,19 @@ void Vehicle::_handleFlightModeChanged(const QString& flightMode)
     ModeAnnouncement announcement;
     if (qgcApp()->isEnhancedSimplifiedChinese() && vehicleCount > 0 && (_base_mode & MAV_MODE_FLAG_CUSTOM_MODE_ENABLED)) {
         announcement = flightModeAnnouncement(*this, _custom_mode, flightMode);
+        if (announcement.englishModeName.isEmpty()) {
+            announcement.englishModeName = englishModeForSpeech(*this, _custom_mode, flightMode);
+        }
     }
-    if (announcement.localized.isEmpty()) {
+    if (announcement.englishModeName.isEmpty()) {
         _say(tr("%1 %2 flight mode").arg(_vehicleIdSpeech()).arg(flightMode));
     } else {
-        _say(_vehicleIdSpeech() + announcement.localized,
-             QStringLiteral("%1 %2 flight mode").arg(_vehicleIdSpeech(false), announcement.englishModeName),
-             _vehicleIdSpeechParts(announcement.localized));
+        const QString english = QStringLiteral("%1 %2 flight mode").arg(_vehicleIdSpeech(false), announcement.englishModeName);
+        if (announcement.localized.isEmpty()) {
+            _say(english);
+        } else {
+            _say(_vehicleIdSpeech() + announcement.localized, english, _vehicleIdSpeechParts(announcement.localized));
+        }
     }
     emit guidedModeChanged(_firmwarePlugin->isGuidedMode(this));
 }

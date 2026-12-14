@@ -7,8 +7,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 QT = Path(os.environ["QT_ROOT"])
 source = (ROOT / "src/Vehicle/Vehicle.cc").read_text()
-method = source[source.index("QString Vehicle::flightModeDisplayLabel"):
-                source.index("QString Vehicle::localizedAPMFlightModeName")]
+method = source[source.index("static const auto& px4ModeLabels"):
+                source.index("static const auto& apmModeLabels")]
 
 fixture = """
 #include <QCoreApplication>
