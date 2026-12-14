@@ -149,7 +149,7 @@ ColumnLayout {
         }
         Repeater {
             id:     jsButtonActionRepeater
-            model:  _activeJoystick ? Math.min(_activeJoystick.totalButtonCount, _maxButtons) : 0
+            model:  _activeJoystick && globals.activeVehicle.supportsJSButton ? Math.min(_activeJoystick.totalButtonCount, _maxButtons) : 0
 
             Row {
                 spacing: ScreenTools.defaultFontPixelWidth
@@ -215,8 +215,11 @@ ColumnLayout {
                             if (fact && fact.value > 0) {
                                 // This is a firmware function
                                 currentIndex = qgcActions.length + fact.enumIndex
-                                // For sanity reasons, make sure qgc is set to "no action" if the firmware is set to do something
-                                _activeJoystick.setButtonAction(modelData, "No Action")
+                                // Local actions and firmware button bits are processed independently.
+                                // Resolve a real conflict, but don't rewrite an already disabled button on refresh.
+                                if (_activeJoystick.getButtonAction(modelData) !== _activeJoystick.disabledActionName) {
+                                    _activeJoystick.setButtonAction(modelData, _activeJoystick.disabledActionName)
+                                }
                             } else {
                                 // If there is not firmware function, check QGC ones
                                 currentIndex = find(_activeJoystick.buttonActions[modelData])
