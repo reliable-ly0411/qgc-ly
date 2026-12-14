@@ -61,6 +61,7 @@ SetupPage {
             readonly property int mainTextH1PointSize: ScreenTools.mediumFontPointSize // Seems to be unused
 
             readonly property int rotationColumnWidth: 250
+            readonly property real compassSettingsIndent: ScreenTools.defaultFontPixelWidth * 2
 
             property Fact noFact: Fact { }
 
@@ -355,7 +356,7 @@ SetupPage {
                     }
 
                     Column {
-                        anchors.margins:    ScreenTools.defaultFontPixelWidth * 2
+                        anchors.margins:    compassSettingsIndent
                         anchors.left:       parent.left
                         spacing:            Math.round(ScreenTools.defaultFontPixelHeight / 4)
 
@@ -455,7 +456,8 @@ SetupPage {
                     }
 
                     Column {
-                        width:      40 * ScreenTools.defaultFontPixelWidth
+                        width:      Math.max(40 * ScreenTools.defaultFontPixelWidth,
+                                             rotationColumnWidth + (_orientationsDialogShowCompass ? compassSettingsIndent : 0))
                         spacing:    ScreenTools.defaultFontPixelHeight
 
                         QGCLabel {
