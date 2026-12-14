@@ -108,11 +108,11 @@ FactMetaData* CompInfoParam::factMetaDataForName(const QString& name, FactMetaDa
             for (int i=0; i<_indexedNameMetaDataList.count(); i++) {
                 const RegexFactMetaDataPair_t& pair = _indexedNameMetaDataList[i];
 
-                QString indexedName = pair.first;
-                const QString indexedRegex("(\\d+)");
-                indexedName.replace(_indexedNameTag, indexedRegex);
-
-                const QRegularExpression      regex(indexedName);
+                // Only the numbered placeholder is variable. A substring match would
+                // also apply this parameter's type and limits to unrelated identifiers.
+                QString pattern = QRegularExpression::escape(pair.first);
+                pattern.replace(QRegularExpression::escape(_indexedNameTag), QStringLiteral("([0-9]+)"));
+                const QRegularExpression regex(QRegularExpression::anchoredPattern(pattern));
                 const QRegularExpressionMatch match = regex.match(name);
 
                 const QStringList captured = match.capturedTexts();
@@ -126,6 +126,7 @@ FactMetaData* CompInfoParam::factMetaDataForName(const QString& name, FactMetaDa
                     QString longDescription = factMetaData->longDescription();
                     longDescription.replace(_indexedNameTag, captured[1]);
                     factMetaData->setLongDescription(longDescription);
+                    break;
                 }
             }
 
