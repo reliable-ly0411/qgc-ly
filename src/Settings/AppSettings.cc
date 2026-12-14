@@ -217,14 +217,31 @@ DECLARE_SETTINGSFACT_NO_FUNC(AppSettings, qLocaleLanguage)
         // Only daily builds include full set
         for (int i=0; i<rgOriginalStrings.count(); i++) {
             int languageId = rgOriginalValues[i].toInt();
-            if (languageId != QLocale::Chinese &&
+            if (languageId != QLocale::AnyLanguage && languageId != QLocale::Chinese &&
                 (!_rgReleaseLanguages.contains(languageId) || !_rgPartialLanguages.contains(languageId))) {
                 rgUpdatedStrings.append(rgOriginalStrings[i] + AppSettings::tr(" (Test only)"));
                 rgUpdatedValues.append(rgOriginalValues[i].toInt());
             }
         }
 #endif
+        const bool hasSystem = !rgUpdatedValues.isEmpty() && rgUpdatedValues.first().toInt() == QLocale::AnyLanguage
+                               && rgUpdatedStrings.first() == QStringLiteral("System");
+        if (hasSystem) {
+            rgUpdatedStrings[0] = AppSettings::tr("System");
+        }
         metaData->setEnumInfo(rgUpdatedStrings, rgUpdatedValues);
+
+        // The cached language Fact survives translator changes. Refresh only its first label.
+        if (hasSystem) {
+            connect(qgcApp(), &QGCApplication::languageChanged, this, [this]() {
+                QStringList labels = _qLocaleLanguageFact->enumStrings();
+                const QString systemLabel = AppSettings::tr("System");
+                if (!labels.isEmpty() && labels.first() != systemLabel) {
+                    labels[0] = systemLabel;
+                    _qLocaleLanguageFact->setEnumInfo(labels, _qLocaleLanguageFact->enumValues());
+                }
+            });
+        }
     }
     return _qLocaleLanguageFact;
 }

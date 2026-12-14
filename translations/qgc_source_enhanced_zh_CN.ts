@@ -4372,6 +4372,12 @@ Please place your vehicle in water, click the button, and wait. Note that the th
   <context>
     <name>AppSettings</name>
     <message>
+      <location filename="../src/Settings/AppSettings.cc" line="229"/>
+      <location filename="../src/Settings/AppSettings.cc" line="237"/>
+      <source>System</source>
+      <translation>跟随系统</translation>
+    </message>
+    <message>
       <location filename="../src/Settings/AppSettings.cc" line="30"/>
       <source>Parameters</source>
       <translation>参数</translation>
