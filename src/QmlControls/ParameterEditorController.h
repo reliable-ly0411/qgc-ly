@@ -70,14 +70,16 @@ class ParameterEditorGroup : public QObject
     Q_OBJECT
 
 public:
-    ParameterEditorGroup(QObject* parent);
+    ParameterEditorGroup(int componentId, const Fact &fact, QObject *parent);
 
     Q_PROPERTY(QString              name    MEMBER name     CONSTANT)
+    Q_PROPERTY(bool hasFirmwareTranslations MEMBER hasFirmwareTranslations CONSTANT)
     Q_PROPERTY(QAbstractTableModel* facts   READ getFacts   CONSTANT)
 
     QAbstractTableModel*  getFacts(void) { return &facts; }
 
-    int                 componentId;
+    const int           componentId;
+    const bool          hasFirmwareTranslations;
     QString             name;
     ParameterTableModel facts;
 };
@@ -87,13 +89,15 @@ class ParameterEditorCategory : public QObject
     Q_OBJECT
 
 public:
-    ParameterEditorCategory(QObject* parent) : QObject(parent) { }
+    ParameterEditorCategory(const Fact &fact, QObject *parent);
 
     Q_PROPERTY(QString              name    MEMBER name     CONSTANT)
+    Q_PROPERTY(bool hasFirmwareTranslations MEMBER hasFirmwareTranslations CONSTANT)
     Q_PROPERTY(QmlObjectListModel*  groups  READ getGroups  CONSTANT)
 
     QmlObjectListModel*  getGroups(void) { return &groups; }
 
+    const bool          hasFirmwareTranslations;
     QString             name;
     QmlObjectListModel  groups;
     QMap<QString, ParameterEditorGroup*> mapGroupName2Group;

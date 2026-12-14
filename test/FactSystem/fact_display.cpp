@@ -93,6 +93,10 @@ int main(int argc, char **argv)
         assert(!matches(&mode, "Stabilize")); // Do not broaden upstream English queries.
         assert(!matches(&mode, "Standard"));
         assert(!matches(&mask, "VendorBit"));
+        mode.setFirmwareParameter(false);
+        assert(!matches(&mode, "电池校准") && !matches(&mode, "标准"));
+        assert(!matches(&mode, "自稳") && !matches(&mode, "飞行模式"));
+        mode.setFirmwareParameter(true);
         mask.setFirmwareParameter(false);
         assert(!matches(&mask, "气压计"));
         mask.setFirmwareParameter(true);

@@ -143,10 +143,19 @@ Fact* ParameterTableModel::factAt(int row) const
 }
 
 
-ParameterEditorGroup::ParameterEditorGroup(QObject* parent) 
-    : QObject(parent) 
-{ 
+ParameterEditorGroup::ParameterEditorGroup(int id, const Fact &fact, QObject *parent)
+    : QObject(parent)
+    , componentId(id)
+    , hasFirmwareTranslations(fact.hasFirmwareTranslations())
+    , name(fact.group())
+{
+}
 
+ParameterEditorCategory::ParameterEditorCategory(const Fact &fact, QObject *parent)
+    : QObject(parent)
+    , hasFirmwareTranslations(fact.hasFirmwareTranslations())
+    , name(fact.category())
+{
 }
 
 ParameterEditorController::ParameterEditorController(QObject *parent)
@@ -190,8 +199,7 @@ void ParameterEditorController::_buildListsForComponent(int compId)
         if (_mapCategoryName2Category.contains(fact->category())) {
             category = _mapCategoryName2Category[fact->category()];
         } else {
-            category        = new ParameterEditorCategory(this);
-            category->name  = fact->category();
+            category = new ParameterEditorCategory(*fact, this);
             _mapCategoryName2Category[fact->category()] = category;
             _categories.append(category);
         }
@@ -200,9 +208,7 @@ void ParameterEditorController::_buildListsForComponent(int compId)
         if (category->mapGroupName2Group.contains(fact->group())) {
             group = category->mapGroupName2Group[fact->group()];
         } else {
-            group               = new ParameterEditorGroup(this);
-            group->componentId  = compId;
-            group->name         = fact->group();
+            group = new ParameterEditorGroup(compId, *fact, this);
             category->mapGroupName2Group[fact->group()] = group;
             category->groups.append(group);
         }
@@ -269,8 +275,7 @@ void ParameterEditorController::_factAdded(int compId, Fact* fact)
     if (_mapCategoryName2Category.contains(fact->category())) {
         category = _mapCategoryName2Category[fact->category()];
     } else {
-        category        = new ParameterEditorCategory(this);
-        category->name  = fact->category();
+        category = new ParameterEditorCategory(*fact, this);
         _mapCategoryName2Category[fact->category()] = category;
 
         // Insert in sorted order
@@ -291,9 +296,7 @@ void ParameterEditorController::_factAdded(int compId, Fact* fact)
     if (category->mapGroupName2Group.contains(fact->group())) {
         group = category->mapGroupName2Group[fact->group()];
     } else {
-        group               = new ParameterEditorGroup(this);
-        group->componentId  = compId;
-        group->name         = fact->group();
+        group = new ParameterEditorGroup(compId, *fact, this);
         category->mapGroupName2Group[fact->group()] = group;
 
         // Insert in sorted order

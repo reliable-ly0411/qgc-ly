@@ -206,7 +206,7 @@ Item {
                         id:             categoryHeader
                         anchors.left:   parent.left
                         anchors.right:  parent.right
-                        text:           controller.groupLabel(object.name)
+                        text:           object.hasFirmwareTranslations ? controller.groupLabel(object.name) : object.name
                         checked:        object == controller.currentCategory
 
                         onCheckedChanged: {
@@ -222,7 +222,7 @@ Item {
                         QGCButton {
                             id:             groupButton
                             width:          groupScroll.width
-                            text:           controller.groupLabel(object.name)
+                            text:           object.hasFirmwareTranslations ? controller.groupLabel(object.name) : object.name
                             height:         Math.max(_rowHeight, implicitContentHeight + topPadding + bottomPadding)
                             heightFactor:   0.25
                             contentItem: QGCLabel {

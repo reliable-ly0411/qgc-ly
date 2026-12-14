@@ -39,7 +39,7 @@ public:
             if (_enhanced && meta && (meta->shortDescription().contains(re) || meta->longDescription().contains(re))) {
                 continue;
             }
-            if (term.chinese && meta &&
+            if (term.chinese && meta && fact.hasFirmwareTranslations() &&
                 (matchesLabel(re, FirmwareTextZH::group(fact.category()), fact.category()) ||
                  matchesLabel(re, FirmwareTextZH::group(fact.group()), fact.group()) ||
                  matchesOptions(re, fact.displayEnumStrings(), meta->enumStrings()) ||

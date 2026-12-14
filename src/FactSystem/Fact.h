@@ -100,6 +100,7 @@ public:
     QString displayEnumStringValue();
     QString displayEnumOrValueString();
     void setFirmwareParameter(bool enabled) { _firmwareParameter = enabled; }
+    bool hasFirmwareTranslations() const { return _firmwareParameter; }
     QString enumStringValue();         // This is not const, since an unknown value can modify the enum lists
     QVariantList enumValues() const;
     QString category() const;
