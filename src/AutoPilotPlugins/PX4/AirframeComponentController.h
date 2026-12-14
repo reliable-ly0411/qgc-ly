@@ -41,6 +41,7 @@ public:
     
     Q_PROPERTY(int autostartId MEMBER _autostartId NOTIFY autostartIdChanged)
     
+    Q_INVOKABLE QString airframeLabel(const QString& source, int language) const;
     Q_INVOKABLE void changeAutostart(void);
     
     int currentAirframeIndex(void);

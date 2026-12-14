@@ -10,9 +10,11 @@
 
 import QtQuick 2.3
 import QtQuick.Controls 1.2
+import QtQuick.Controls 2.4 as Controls2
 import QtQuick.Controls.Styles 1.4
 import QtQuick.Dialogs 1.2
 
+import QGroundControl 1.0
 import QGroundControl.FactSystem 1.0
 import QGroundControl.FactControls 1.0
 import QGroundControl.Palette 1.0
@@ -23,6 +25,9 @@ import QGroundControl.ScreenTools 1.0
 SetupPage {
     id:             airframePage
     pageComponent:  (controller && controller.showCustomConfigPanel) ? customFrame : pageComponent
+
+    // Pass the language explicitly so Qt 5 re-evaluates labels when it changes.
+    readonly property int _language: QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue
 
     AirframeComponentController {
         id:         controller
@@ -107,11 +112,11 @@ SetupPage {
                     id:             helpText
                     width:          parent.width - applyButton.width - 5
                     text:           (controller.currentVehicleName != "" ?
-                                         qsTr("You've connected a %1.").arg(controller.currentVehicleName) :
+                                         qsTr("You've connected a %1.").arg(controller.airframeLabel(controller.currentVehicleName, _language)) :
                                          qsTr("Airframe is not set.")) +
                                     qsTr("To change this configuration, select the desired airframe below then click 'Apply and Restart'.")
                     font.family:    ScreenTools.demiboldFontFamily
-                    wrapMode:       Text.WordWrap
+                    wrapMode:       Text.Wrap
                 }
 
                 QGCButton {
@@ -166,7 +171,9 @@ SetupPage {
 
                         QGCLabel {
                             id:     title
-                            text:   modelData.name
+                            width:  parent.width - 2 * innerMargin
+                            text:   controller.airframeLabel(modelData.name, _language)
+                            wrapMode: Text.Wrap
                         }
 
                         Rectangle {
@@ -214,6 +221,33 @@ SetupPage {
                                 anchors.right:      parent.right
                                 model:              modelData.airframes
                                 textRole:           "text"
+                                displayLabels:      modelData.airframes.map(function(frame) {
+                                    return controller.airframeLabel(frame.text, _language)
+                                })
+
+                                contentItem: QGCLabel {
+                                    id: selectedLabel
+                                    text: combo.displayLabels[combo.currentIndex] || ""
+                                    font: combo.font
+                                    verticalAlignment: Text.AlignVCenter
+                                    wrapMode: Text.Wrap
+                                }
+                                height: Math.max(combo.implicitHeight, selectedLabel.paintedHeight + combo.topPadding + combo.bottomPadding)
+                                baselineOffset: topPadding + selectedLabel.baselineOffset
+
+                                delegate: Controls2.ItemDelegate {
+                                    width: combo.width
+                                    highlighted: combo.highlightedIndex === index
+                                    contentItem: QGCLabel {
+                                        text: combo.displayLabels[index] || ""
+                                        color: combo.currentIndex === index ? qgcPal.buttonHighlightText : qgcPal.buttonText
+                                        font: combo.font
+                                        wrapMode: Text.Wrap
+                                    }
+                                    background: Rectangle {
+                                        color: combo.currentIndex === index ? qgcPal.buttonHighlight : qgcPal.button
+                                    }
+                                }
 
                                 Component.onCompleted: {
                                     if (airframeCheckBox.checked) {
