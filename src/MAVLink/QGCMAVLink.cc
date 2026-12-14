@@ -7,6 +7,7 @@
  *
  ****************************************************************************/
 
+
 #include "QGCMAVLink.h"
 #include "QGCLoggingCategory.h"
 
@@ -202,21 +203,21 @@ QString QGCMAVLink::vehicleClassToUserVisibleString(VehicleClass_t vehicleClass)
 {
     switch (vehicleClass) {
     case VehicleClassAirship:
-        return QT_TRANSLATE_NOOP("Vehicle Class", "Airship");
+        return QCoreApplication::translate("Vehicle Class", "Airship");
     case VehicleClassFixedWing:
-        return QT_TRANSLATE_NOOP("Vehicle Class", "Fixed Wing");
+        return QCoreApplication::translate("Vehicle Class", "Fixed Wing");
     case VehicleClassRoverBoat:
-        return QT_TRANSLATE_NOOP("Vehicle Class", "Rover-Boat");
+        return QCoreApplication::translate("Vehicle Class", "Rover-Boat");
     case VehicleClassSub:
-        return QT_TRANSLATE_NOOP("Vehicle Class", "Sub");
+        return QCoreApplication::translate("Vehicle Class", "Sub");
     case VehicleClassMultiRotor:
-        return QT_TRANSLATE_NOOP("Vehicle Class", "Multi-Rotor");
+        return QCoreApplication::translate("Vehicle Class", "Multi-Rotor");
     case VehicleClassVTOL:
-        return QT_TRANSLATE_NOOP("Vehicle Class", "VTOL");
+        return QCoreApplication::translate("Vehicle Class", "VTOL");
     case VehicleClassGeneric:
-        return QT_TRANSLATE_NOOP("Vehicle Class", "Generic");
+        return QCoreApplication::translate("Vehicle Class", "Generic");
     default:
-        return QT_TRANSLATE_NOOP("Vehicle Class", "Unknown");
+        return QCoreApplication::translate("Vehicle Class", "Unknown");
     }
 }
 

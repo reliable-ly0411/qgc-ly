@@ -645,7 +645,7 @@
       <extracomment>.QGC.MetaData.Facts[surveyInAccuracyLimit].shortDesc, </extracomment>
       <location filename="../src/Settings/RTK.SettingsGroup.json"/>
       <source>Survey in accuracy (U-blox only)</source>
-      <translation>精确度调查 (仅限U-blex)</translation>
+      <translation>基准站位置测定精度（仅限 U-blox）</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[surveyInAccuracyLimit].longDesc, </extracomment>
@@ -2954,7 +2954,7 @@
     <message>
       <extracomment>.QGC.MetaData.Facts[LandingDistance].shortDesc, </extracomment>
       <location filename="../src/MissionManager/VTOLLandingPattern.FactMetaData.json"/>
-      <source>Distance between landing and approach points.</source>
+      <source>Distance between approach and land points.</source>
       <translation>着陆点与进近点之间的距离。</translation>
     </message>
     <message>
@@ -2968,6 +2968,18 @@
       <location filename="../src/MissionManager/VTOLLandingPattern.FactMetaData.json"/>
       <source>Altitude to begin landing approach from.</source>
       <translation>开始着陆进近的高度。</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[UseDoChangeSpeed].shortDesc, </extracomment>
+      <location filename="../src/MissionManager/VTOLLandingPattern.FactMetaData.json"/>
+      <source>Command a specific speed for the approach, useful for reducing energy before the glide slope.</source>
+      <translation>指定进近速度，有助于在进入下滑道前降低能量。</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[FinalApproachSpeed].shortDesc, </extracomment>
+      <location filename="../src/MissionManager/VTOLLandingPattern.FactMetaData.json"/>
+      <source>Speed to perform the approach at.</source>
+      <translation>进近速度。</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[LoiterRadius].shortDesc, </extracomment>
@@ -3731,7 +3743,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_GUIDED_ENABLE].friendlyName, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Guided enable</source>
-      <translation>启用引用</translation>
+      <translation>启用引导</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_GUIDED_ENABLE].description, </extracomment>
@@ -3975,20 +3987,20 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_HOME].friendlyName, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Set launch location</source>
-      <translation>设置启动位置</translation>
+      <translation>设置返航点</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_HOME].description, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Changes the launch location either to the current location or a specified location.</source>
-      <translation>更改起飞位置到当前位置或指定位置。</translation>
+      <translation>将返航点设为当前位置或指定位置。</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_HOME].param1.enumStrings, </extracomment>
       <translatorcomment>Only use english comma &apos;,&apos; to separate strings</translatorcomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Vehicle position,Specified position</source>
-      <translation>无人机位置，指定位置</translation>
+      <translation>飞行器位置,指定位置</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_PARAMETER].friendlyName, </extracomment>
@@ -4006,7 +4018,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_RELAY].description, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Set relay to a condition.</source>
-      <translation>将继电器设置为条件。</translation>
+      <translation>设置继电器的开关状态。</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_RELAY].param1.label, .mavCmdInfo[MAV_CMD_DO_REPEAT_RELAY].param1.label, </extracomment>
@@ -4051,7 +4063,7 @@
       <translation>设置舵机</translation>
     </message>
     <message>
-      <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_SERVO].description, .mavCmdInfo[MAV_CMD_DO_REPEAT_SERVO].description, </extracomment>
+      <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_SERVO].description, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Set servo to specified PWM value.</source>
       <translation>设置舵机为指定的 PWM 值。</translation>
@@ -4072,7 +4084,13 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_REPEAT_SERVO].friendlyName, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Cycle servo</source>
-      <translation>循环伺服</translation>
+      <translation>循环切换舵机</translation>
+    </message>
+    <message>
+      <extracomment>.mavCmdInfo[MAV_CMD_DO_REPEAT_SERVO].description, </extracomment>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Cycle servo output for the specified number of cycles and cycle time.</source>
+      <translation>按指定次数和周期循环切换舵机输出。</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_ACTUATOR].friendlyName, </extracomment>
@@ -4623,13 +4641,13 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_AUTOTUNE_ENABLE].friendlyName, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>AutoTune Enable</source>
-      <translation>自动调试启用</translation>
+      <translation>启用自动调参</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_AUTOTUNE_ENABLE].description, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>AutoTune Enable.</source>
-      <translation>自动调试已启用</translation>
+      <translation>启用自动调参。</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_AUTOTUNE_ENABLE].param1.enumStrings, </extracomment>
@@ -4642,7 +4660,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_GUIDED_LIMITS].friendlyName, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Guided limits</source>
-      <translation>指导限制</translation>
+      <translation>引导限制</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_GUIDED_LIMITS].description, </extracomment>

@@ -39,7 +39,7 @@ QList<QLocale::Language> AppSettings::_rgPartialLanguages = {
 };
 
 AppSettings::LanguageInfo_t AppSettings::_rgLanguageInfo[] = {
-    { QLocale::AnyLanguage,     "System" },                     // Must be first
+    { QLocale::AnyLanguage,     QT_TRANSLATE_NOOP("AppSettings", "System") },                     // Must be first
     { QLocale::Azerbaijani,     "Azerbaijani (Azerbaijani)" },
     { QLocale::Bulgarian,       "български (Bulgarian)" },
     { QLocale::Chinese,         "简体中文" },
@@ -191,7 +191,7 @@ DECLARE_SETTINGSFACT_NO_FUNC(AppSettings, qLocaleLanguage)
         QVariantList    rgEnumValues;
 
         // System is always an available selection
-        rgEnumStrings.append(_rgLanguageInfo[0].languageName);
+        rgEnumStrings.append(AppSettings::tr(_rgLanguageInfo[0].languageName));
         rgEnumValues.append(_rgLanguageInfo[0].languageId);
 
         for (const auto& languageInfo: _rgLanguageInfo) {

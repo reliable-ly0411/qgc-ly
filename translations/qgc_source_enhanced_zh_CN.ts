@@ -4461,6 +4461,10 @@ Please place your vehicle in water, click the button, and wait. Note that the th
   <context>
     <name>AppSettings</name>
     <message>
+      <source>System</source>
+      <translation>跟随系统</translation>
+    </message>
+    <message>
       <location filename="../src/Settings/AppSettings.h" line="107"/>
       <source>Parameters</source>
       <translation>参数</translation>
@@ -6149,6 +6153,10 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>FileDialog</name>
+    <message>
+      <source>File name</source>
+      <translation>文件名</translation>
+    </message>
     <message>
       <source>Filter</source>
       <extracomment>Label for the file type selector in the Qt Quick file dialog.</extracomment>
@@ -11616,6 +11624,14 @@ Is this really what you want?</source>
   <context>
     <name>OfflineMapInfo</name>
     <message>
+      <source>Default Tile Set</source>
+      <translation>默认瓦片集</translation>
+    </message>
+    <message>
+      <source> (%1 tiles)</source>
+      <translation>（%1 个瓦片）</translation>
+    </message>
+    <message>
       <location filename="../src/QmlControls/OfflineMapInfo.qml" line="47"/>
       <source>Edit</source>
       <translation>编辑</translation>
@@ -13487,6 +13503,10 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
   <context>
     <name>PlanToolBarIndicators</name>
     <message>
+      <source>%1 days %2</source>
+      <translation>%1 天 %2</translation>
+    </message>
+    <message>
       <location filename="../src/QmlControls/PlanToolBarIndicators.qml" line="132"/>
       <source>Selected Waypoint</source>
       <translation>选定的航点</translation>
@@ -13628,7 +13648,7 @@ Note that this will also completely reset everything, including UAVCAN nodes, al
     <message>
       <location filename="../src/QmlControls/PlanView.qml" line="621"/>
       <source>Pattern</source>
-      <translation>图案</translation>
+      <translation>模板</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/PlanView.qml" line="648"/>
@@ -13785,7 +13805,7 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
     <message>
       <location filename="../src/QmlControls/PlanView.qml" line="933"/>
       <source>Create complex pattern:</source>
-      <translation>创建复杂图案：</translation>
+      <translation>选择航线模板：</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/PlanView.qml" line="977"/>
@@ -14403,10 +14423,7 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
     <message>
       <location filename="../src/QGCApplication.cc" line="377"/>
       <source>The current user does not have the correct permissions to access serial devices. You should also remove modemmanager since it also interferes.&lt;br/&gt;&lt;br/&gt;If you are using Ubuntu, execute the following commands to fix these issues:&lt;br/&gt;&lt;pre&gt;sudo usermod -a -G dialout $USER&lt;br/&gt;sudo apt-get remove modemmanager&lt;/pre&gt;</source>
-      <translation>当前用户没有访问串行设备的正确权限。您还应该删除调制解调器管理器，因为它也会干扰。
-如果您正在使用 Ubuntu， 执行以下命令来解决这些问题：
-sudo usermod -a -G dialout $USER
-sudo apt-get 移除调制解调器管理器</translation>
+      <translation>当前用户没有访问串口设备的权限。ModemManager 也可能干扰串口通信，建议将其卸载。&lt;br/&gt;&lt;br/&gt;如果使用 Ubuntu，请执行以下命令：&lt;br/&gt;&lt;pre&gt;sudo usermod -a -G dialout $USER&lt;br/&gt;sudo apt-get remove modemmanager&lt;/pre&gt;</translation>
     </message>
     <message>
       <location filename="../src/QGCApplication.cc" line="403"/>
@@ -14731,6 +14748,13 @@ sudo apt-get 移除调制解调器管理器</translation>
       <location filename="../src/AnalyzeView/MAVLinkSystem.cc" line="142"/>
       <source>Comp %1</source>
       <translation>组件 %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>QGCMapEngineManager</name>
+    <message>
+      <source>Tile Set %1</source>
+      <translation>瓦片集 %1</translation>
     </message>
   </context>
   <context>
@@ -15074,7 +15098,7 @@ sudo apt-get 移除调制解调器管理器</translation>
     <message>
       <location filename="../src/Utilities/JsonHelper.cc" line="64"/>
       <source>The following required keys are missing: %1</source>
-      <translation>缺少以下所需密钥：%1</translation>
+      <translation>缺少以下必填字段：%1</translation>
     </message>
     <message>
       <location filename="../src/Utilities/JsonHelper.cc" line="74"/>
@@ -15104,7 +15128,7 @@ sudo apt-get 移除调制解调器管理器</translation>
     <message>
       <location filename="../src/Utilities/JsonHelper.cc" line="206"/>
       <source>Incorrect file type key expected:%1 actual:%2</source>
-      <translation>文件类型密钥不正确，期望：%1 实际：%2</translation>
+      <translation>文件类型字段不正确，预期为 %1，实际为 %2</translation>
     </message>
     <message>
       <location filename="../src/Utilities/JsonHelper.cc" line="212"/>
@@ -18886,42 +18910,42 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="203"/>
       <source>Airship</source>
-      <translation type="unfinished">Airship</translation>
+      <translation>飞艇</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="205"/>
       <source>Fixed Wing</source>
-      <translation type="unfinished">Fixed Wing</translation>
+      <translation>固定翼</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="207"/>
       <source>Rover-Boat</source>
-      <translation type="unfinished">Rover-Boat</translation>
+      <translation>车船</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="209"/>
       <source>Sub</source>
-      <translation type="unfinished">Sub</translation>
+      <translation>潜航器</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="211"/>
       <source>Multi-Rotor</source>
-      <translation type="unfinished">Multi-Rotor</translation>
+      <translation>多旋翼</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="213"/>
       <source>VTOL</source>
-      <translation type="unfinished">VTOL</translation>
+      <translation>垂直起降（VTOL）</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="215"/>
       <source>Generic</source>
-      <translation type="unfinished">Generic</translation>
+      <translation>通用</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="217"/>
       <source>Unknown</source>
-      <translation type="unfinished">Unknown</translation>
+      <translation>未知</translation>
     </message>
   </context>
   <context>

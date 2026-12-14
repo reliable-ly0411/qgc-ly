@@ -421,7 +421,7 @@ QString QGCMapEngineManager::getUniqueName() const
 {
     int count = 1;
     while (true) {
-        const QString name = QStringLiteral("Tile Set ") + QString::asprintf("%03d", count++);
+        const QString name = tr("Tile Set %1").arg(count++, 3, 10, QLatin1Char('0'));
         if (!findName(name)) {
             return name;
         }

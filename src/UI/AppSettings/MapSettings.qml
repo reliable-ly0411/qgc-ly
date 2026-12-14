@@ -301,7 +301,7 @@ Item {
                         model: _mapEngineManager.tileSets
 
                         QGCCheckBox {
-                            text:       object.name
+                            text:       object.defaultSet ? qsTranslate("OfflineMapInfo", "Default Tile Set") : object.name
                             checked:    object.selected
                             onClicked:  object.selected = checked
                         }

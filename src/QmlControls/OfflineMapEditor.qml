@@ -51,6 +51,15 @@ FlightMap {
     property real   savedZoom:          3
     property string savedMapType:       ""
     property bool   _showPreview:       true
+    // Keep provider names, custom URLs and the raw map model intact.
+    function mapTypeLabel(name) {
+        const split = name.indexOf(" ")
+        if (split < 0 || name.startsWith("CustomURL ")) {
+            return name
+        }
+        return name.slice(0, split + 1) + qsTranslate("MapLayerNames", name.slice(split + 1))
+    }
+
     property bool   _defaultSet:        tileSet && tileSet.defaultSet
     property real   _margins:           ScreenTools.defaultFontPixelWidth * 0.5
     property real   _buttonSize:        ScreenTools.defaultFontPixelWidth * 12
@@ -230,7 +239,7 @@ FlightMap {
                     anchors.left:   parent.left
                     anchors.right:  parent.right
                     wrapMode:       Text.WordWrap
-                    text:           tileSet ? tileSet.name : ""
+                    text:           qsTranslate("OfflineMapInfo", "Default Tile Set")
                     font.pointSize: _saveRealEstate ? ScreenTools.defaultFontPointSize : ScreenTools.mediumFontPointSize
                     horizontalAlignment: Text.AlignHCenter
                     visible:        _defaultSet
@@ -251,7 +260,7 @@ FlightMap {
                             if(tileSet.defaultSet)
                                 return qsTr("System Wide Tile Cache");
                             else
-                                return "(" + tileSet.mapTypeStr + ")"
+                                return "(" + _map.mapTypeLabel(tileSet.mapTypeStr) + ")"
                         } else
                             return "";
                     }
@@ -534,6 +543,13 @@ FlightMap {
                                 anchors.left:   parent.left
                                 anchors.right:  parent.right
                                 model:          QGroundControl.mapEngineManager.mapList
+                                displayLabels: {
+                                    const labels = []
+                                    for (let i = 0; i < model.length; ++i) {
+                                        labels.push(_map.mapTypeLabel(model[i]))
+                                    }
+                                    return labels
+                                }
                                 onActivated: (index) => {
                                     mapType = textAt(index)
                                 }
@@ -667,6 +683,8 @@ FlightMap {
                                 } // Slider - max zoom
 
                                 GridLayout {
+                                    width:      parent.width - ScreenTools.defaultFontPixelWidth
+                                    anchors.horizontalCenter: parent.horizontalCenter
                                     columns:    2
                                     rowSpacing: ScreenTools.isTinyScreen ? 0 : ScreenTools.defaultFontPixelHeight * 0.5
                                     QGCLabel {
@@ -675,6 +693,10 @@ FlightMap {
                                     }
                                     QGCLabel {
                                         text:            QGroundControl.mapEngineManager.tileCountStr
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 0
+                                        horizontalAlignment: Text.AlignRight
+                                        wrapMode: Text.WrapAnywhere
                                         font.pointSize: _adjustableFontPointSize
                                     }
 
@@ -684,6 +706,10 @@ FlightMap {
                                     }
                                     QGCLabel {
                                         text:           QGroundControl.mapEngineManager.tileSizeStr
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 0
+                                        horizontalAlignment: Text.AlignRight
+                                        wrapMode: Text.WrapAnywhere
                                         font.pointSize: _adjustableFontPointSize
                                     }
                                 }

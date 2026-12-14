@@ -70,6 +70,16 @@ Item {
     readonly property string    _armedVehicleUploadPrompt:  qsTr("Vehicle is currently armed. Do you want to upload the mission to the vehicle?")
 
 
+    // The controller and plugins identify templates by their original names.
+    function patternLabel(name) {
+        switch (name) {
+        case "Survey": return qsTranslate("SurveyComplexItem", "Survey")
+        case "Corridor Scan": return qsTranslate("CorridorScanComplexItem", "Corridor Scan")
+        case "Structure Scan": return qsTranslate("StructureScanComplexItem", "Structure Scan")
+        default: return name
+        }
+    }
+
     function mapCenter() {
         var coordinate = editorMap.center
         coordinate.latitude  = coordinate.latitude.toFixed(_decimalPlaces)
@@ -618,7 +628,7 @@ Item {
                         onMyAddROIOnClickChanged: checked = _addROIOnClick
                     },
                     ToolStripAction {
-                        text:               _singleComplexItem ? _missionController.complexMissionItemNames[0] : qsTr("Pattern")
+                        text:               _singleComplexItem ? _root.patternLabel(_missionController.complexMissionItemNames[0]) : qsTr("Pattern")
                         iconSource:         "/qmlimages/MapDrawShape.svg"
                         enabled:            _missionController.flyThroughCommandsAllowed
                         visible:            toolStrip._isMissionLayer
@@ -936,7 +946,7 @@ Item {
                 model: _missionController.complexMissionItemNames
 
                 QGCButton {
-                    text:               modelData
+                    text:               _root.patternLabel(modelData)
                     Layout.fillWidth:   true
 
                     onClicked: {

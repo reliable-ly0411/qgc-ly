@@ -630,7 +630,7 @@
             "id":           184,
             "rawName":      "MAV_CMD_DO_REPEAT_SERVO",
             "friendlyName": "Cycle servo",
-            "description":  "Set servo to specified PWM value.",
+            "description":  "Cycle servo output for the specified number of cycles and cycle time.",
             "param1": {
                 "label":            "Servo",
                 "default":          1,
