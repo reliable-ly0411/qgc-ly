@@ -33,8 +33,8 @@ ColumnLayout {
         property var roll: QtObject {
             property string name: qsTr("Roll")
             property var plot: [
-                { name: "Response", value: globals.activeVehicle.rollRate.value },
-                { name: "Setpoint", value: globals.activeVehicle.setpoint.rollRate.value }
+                { name: qsTranslate("PIDTuning", "Response"), value: globals.activeVehicle.rollRate.value },
+                { name: qsTranslate("PIDTuning", "Setpoint"), value: globals.activeVehicle.setpoint.rollRate.value }
             ]
             property var params: ListModel {
                 ListElement {
@@ -74,8 +74,8 @@ ColumnLayout {
         property var pitch: QtObject {
             property string name: qsTr("Pitch")
             property var plot: [
-                { name: "Response", value: globals.activeVehicle.pitchRate.value },
-                { name: "Setpoint", value: globals.activeVehicle.setpoint.pitchRate.value }
+                { name: qsTranslate("PIDTuning", "Response"), value: globals.activeVehicle.pitchRate.value },
+                { name: qsTranslate("PIDTuning", "Setpoint"), value: globals.activeVehicle.setpoint.pitchRate.value }
             ]
             property var params: ListModel {
                 ListElement {
@@ -115,8 +115,8 @@ ColumnLayout {
         property var yaw: QtObject {
             property string name: qsTr("Yaw")
             property var plot: [
-                { name: "Response", value: globals.activeVehicle.yawRate.value },
-                { name: "Setpoint", value: globals.activeVehicle.setpoint.yawRate.value }
+                { name: qsTranslate("PIDTuning", "Response"), value: globals.activeVehicle.yawRate.value },
+                { name: qsTranslate("PIDTuning", "Setpoint"), value: globals.activeVehicle.setpoint.yawRate.value }
             ]
             property var params: ListModel {
                 ListElement {
@@ -161,9 +161,9 @@ ColumnLayout {
                 }
             }
         }
-        title: "Rate"
+        title: qsTr("Rate")
         tuningMode: Vehicle.ModeRateAndAttitude
-        unit: "deg/s"
+        unit: qsTr("deg/s")
         axis: [ roll, pitch, yaw ]
         chartDisplaySec: 3
         showAutoModeChange: true

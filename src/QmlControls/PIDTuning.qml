@@ -20,6 +20,7 @@ import QGroundControl.ScreenTools   1.0
 import QGroundControl.Vehicle       1.0
 
 RowLayout {
+    id:              tuning
     layoutDirection: Qt.RightToLeft
 
     property var    axis
@@ -91,15 +92,25 @@ RowLayout {
         }
     }
 
+    // Qt Charts copies series names at creation. Retranslate in place without resetting the plot.
+    Connections {
+        target: QGroundControl.settingsManager.appSettings.qLocaleLanguage
+        function onRawValueChanged() {
+            Qt.callLater(tuning.refreshLegend)
+        }
+    }
+
+    function refreshLegend() {
+        for (var i = 0; i < chart.count; ++i) {
+            chart.series(i).name = axis[_currentAxis].plot[i].name
+        }
+    }
+
     function axisIndexChanged() {
         chart.removeAllSeries()
         axis[_currentAxis].plot.forEach(function(e) {
             chart.createSeries(ChartView.SeriesTypeLine, e.name, xAxis, yAxis);
         })
-        var chartTitle = axis[_currentAxis].plotTitle
-        if (chartTitle == null)
-            chartTitle = axis[_currentAxis].name
-        chart.title = chartTitle + " " + title
         saveTuningParamValues()
         resetGraphs()
     }
@@ -293,6 +304,11 @@ RowLayout {
     ColumnLayout {
         ChartView {
             id:                 chart
+            title: {
+                if (!axis || !axis[_currentAxis]) return ""
+                var current = axis[_currentAxis]
+                return (current.plotTitle == null ? current.name : current.plotTitle) + " " + tuning.title
+            }
             antialiasing:       true
             legend.alignment:   Qt.AlignBottom
             Layout.fillHeight:  true
