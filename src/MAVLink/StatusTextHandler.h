@@ -59,6 +59,7 @@ public:
     void mavlinkMessageReceived(const mavlink_message_t &message);
     void handleHTMLEscapedTextMessage(MAV_COMPONENT componentid, MAV_SEVERITY severity, const QString &text, const QString &description);
 
+    void setEnhancedSimplifiedChinese(bool enabled) { m_enhancedSimplifiedChinese = enabled; }
     void clearMessages();
     void resetAllMessages();
     void resetErrorLevelMessages();
@@ -96,6 +97,7 @@ private:
 
     QTimer *m_chunkedStatusTextTimer = nullptr;
 
+    bool m_enhancedSimplifiedChinese = false;
     bool m_multiComp = false;
     MAV_COMPONENT m_activeComponent = MAV_COMPONENT::MAV_COMPONENT_ENUM_END;
     uint32_t m_errorCount = 0;

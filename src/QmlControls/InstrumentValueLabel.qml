@@ -68,7 +68,15 @@ ColumnLayout {
         Layout.alignment:   Qt.AlignVCenter
         height:             _tightHeight
         font.pointSize:     ScreenTools.smallFontPointSize
-        text:               instrumentValueData.text
+        // Translate persisted defaults only at display time. Keep custom labels and settings intact.
+        text: {
+            const data = instrumentValueData
+            if (data.factGroupName === "Vehicle" && QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue === 10000) {
+                if (data.factName === "AirSpeed" && data.text === "AirSpd") return "空速"
+                if (data.factName === "ThrottlePct" && data.text === "Thr") return "油门"
+            }
+            return data.text
+        }
         color:              _color
         opacity:            instrumentValueData.currentOpacity
         visible:            !_iconVisible

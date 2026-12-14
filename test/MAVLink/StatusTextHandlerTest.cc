@@ -48,3 +48,45 @@ void StatusTextHandlerTest::_testHandleTextMessage()
     QCOMPARE(statusTextHandler->getWarningCount(), 0);
     QCOMPARE(statusTextHandler->messageCount(), 0);
 }
+
+void StatusTextHandlerTest::_testChineseStatusNotes()
+{
+    const QString gps = QStringLiteral("EKF3 IMU0 is using GPS");
+    StatusTextHandler standard;
+    standard.handleHTMLEscapedTextMessage(MAV_COMP_ID_AUTOPILOT1, MAV_SEVERITY_INFO, gps, {});
+    QVERIFY(!standard.formattedMessages().contains("【译】"));
+
+    StatusTextHandler enhanced;
+    enhanced.setEnhancedSimplifiedChinese(true);
+    QString live;
+    connect(&enhanced, &StatusTextHandler::newFormattedMessage, this, [&live](const QString &message) {
+        live.prepend(message);
+    });
+    enhanced.handleHTMLEscapedTextMessage(MAV_COMP_ID_AUTOPILOT1, MAV_SEVERITY_INFO, gps, {});
+    QVERIFY(live.contains("EKF3 IMU0 is using GPS<br/>【译】EKF3 IMU0 正在使用 GPS"));
+    QCOMPARE(enhanced.messages().first()->getText(), gps);
+
+    const QString prearm = QStringLiteral("PreArm: RC not calibrated");
+    QString error;
+    connect(&enhanced, &StatusTextHandler::newErrorMessage, this, [&error](const QString &message) {
+        error = message;
+    });
+    enhanced.handleHTMLEscapedTextMessage(MAV_COMP_ID_AUTOPILOT1, MAV_SEVERITY_ERROR, prearm, "description");
+    QCOMPARE(error, prearm);
+    QVERIFY(live.contains("PreArm: RC not calibrated<br/>【译】解锁前检查：遥控器未校准"));
+    QVERIFY(live.indexOf("description") < live.indexOf(gps));
+    QCOMPARE(enhanced.getErrorCount(), 1);
+
+    enhanced.handleHTMLEscapedTextMessage(MAV_COMP_ID_AUTOPILOT1, MAV_SEVERITY_WARNING, "Preflight Fail: Battery unhealthy", {});
+    QVERIFY(live.contains("飞行前检查失败：电池状态异常"));
+    enhanced.handleHTMLEscapedTextMessage(MAV_COMP_ID_AUTOPILOT1, MAV_SEVERITY_INFO, gps + " &lt;unknown&gt;", {});
+    QVERIFY(live.contains(gps + " &lt;unknown&gt;</font>"));
+    QCOMPARE(live.count("【译】"), 3);
+    QCOMPARE(enhanced.messageCount(), 4);
+    QCOMPARE(enhanced.formattedMessages(), live);
+
+    enhanced.setEnhancedSimplifiedChinese(false);
+    enhanced.handleHTMLEscapedTextMessage(MAV_COMP_ID_AUTOPILOT1, MAV_SEVERITY_INFO, gps, {});
+    QCOMPARE(live.count("【译】"), 3);
+    QCOMPARE(enhanced.messageCount(), 5);
+}

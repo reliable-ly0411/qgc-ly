@@ -28,6 +28,7 @@ TextArea {
     placeholderText:        qsTr("No Messages")
     placeholderTextColor:   qgcPal.text
     padding:                0
+    rightPadding:           clearButton.visible ? clearButton.width + ScreenTools.defaultFontPixelWidth : 0
     wrapMode:               TextEdit.Wrap
 
     property bool noMessages: messageText.length === 0
@@ -80,6 +81,7 @@ TextArea {
     }
 
     Rectangle {
+        id:              clearButton
         anchors.right:   parent.right
         anchors.top:     parent.top
         width:                      ScreenTools.defaultFontPixelHeight * 1.25

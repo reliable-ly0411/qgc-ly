@@ -4525,6 +4525,11 @@ QString Vehicle::formattedMessages() const { return m_statusTextHandler->formatt
 void Vehicle::_createStatusTextHandler()
 {
     m_statusTextHandler = new StatusTextHandler(this);
+    const auto updateLanguage = [handler = m_statusTextHandler]() {
+        handler->setEnhancedSimplifiedChinese(qgcApp()->isEnhancedSimplifiedChinese());
+    };
+    updateLanguage();
+    (void) connect(qgcApp(), &QGCApplication::languageChanged, m_statusTextHandler, updateLanguage);
     (void) connect(m_statusTextHandler, &StatusTextHandler::messageTypeChanged, this, &Vehicle::messageTypeChanged);
     (void) connect(m_statusTextHandler, &StatusTextHandler::messageCountChanged, this, &Vehicle::messageCountChanged);
     (void) connect(m_statusTextHandler, &StatusTextHandler::newFormattedMessage, this, &Vehicle::newFormattedMessage);

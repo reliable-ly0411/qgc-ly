@@ -9643,6 +9643,10 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>MAVLink SYS_STATUS_SENSOR value</name>
     <message>
+      <source>Extended status in use</source>
+      <translation>已使用扩展状态位</translation>
+    </message>
+    <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="271"/>
       <source>Gyro</source>
       <translation>陀螺仪</translation>
@@ -9670,7 +9674,7 @@ Click Ok to start the auto-tuning process.
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="276"/>
       <source>GPS</source>
-      <translation>GPS</translation>
+      <translation>卫星定位（GPS）</translation>
     </message>
     <message>
       <location filename="../src/MAVLink/QGCMAVLink.cc" line="277"/>

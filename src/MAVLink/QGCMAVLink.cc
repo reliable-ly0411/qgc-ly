@@ -10,6 +10,8 @@
 #include "QGCMAVLink.h"
 #include "QGCLoggingCategory.h"
 
+#include <QtCore/QCoreApplication>
+
 QGC_LOGGING_CATEGORY(QGCMAVLinkLog, "qgc.mavlink.qgcmavlink")
 
 const QHash<int, QString> QGCMAVLink::mavlinkCompIdHash {
@@ -264,7 +266,7 @@ QString QGCMAVLink::mavSysStatusSensorToString(MAV_SYS_STATUS_SENSOR sysStatusSe
 {
     struct sensorInfo_s {
         uint32_t    bit;
-        QString     sensorName;
+        const char *sensorName;
     };
 
     static const sensorInfo_s rgSensorInfo[] = {
@@ -298,19 +300,20 @@ QString QGCMAVLink::mavSysStatusSensorToString(MAV_SYS_STATUS_SENSOR sysStatusSe
         { MAV_SYS_STATUS_SENSOR_SATCOM,                 QT_TRANSLATE_NOOP("MAVLink SYS_STATUS_SENSOR value", "Satellite Communication") },
         { MAV_SYS_STATUS_PREARM_CHECK,                  QT_TRANSLATE_NOOP("MAVLink SYS_STATUS_SENSOR value", "Pre-Arm Check") },
         { MAV_SYS_STATUS_OBSTACLE_AVOIDANCE,            QT_TRANSLATE_NOOP("MAVLink SYS_STATUS_SENSOR value", "Avoidance/collision prevention") },
-        { MAV_SYS_STATUS_SENSOR_PROPULSION,             QT_TRANSLATE_NOOP("MAVLink SYS_STATUS_SENSOR value", "Propulsion") }
+        { MAV_SYS_STATUS_SENSOR_PROPULSION,             QT_TRANSLATE_NOOP("MAVLink SYS_STATUS_SENSOR value", "Propulsion") },
+        { MAV_SYS_STATUS_EXTENSION_USED,               QT_TRANSLATE_NOOP("MAVLink SYS_STATUS_SENSOR value", "Extended status in use") }
     };
 
     for (size_t i=0; i<sizeof(rgSensorInfo)/sizeof(sensorInfo_s); i++) {
         const sensorInfo_s* pSensorInfo = &rgSensorInfo[i];
         if (sysStatusSensor == pSensorInfo->bit) {
-            return pSensorInfo->sensorName;
+            return QCoreApplication::translate("MAVLink SYS_STATUS_SENSOR value", pSensorInfo->sensorName);
         }
     }
 
     qWarning() << "QGCMAVLink::mavSysStatusSensorToString: Unknown sensor" << sysStatusSensor;
 
-    return QT_TRANSLATE_NOOP("MAVLink unknown SYS_STATUS_SENSOR value", "Unknown sensor");
+    return QCoreApplication::translate("MAVLink unknown SYS_STATUS_SENSOR value", "Unknown sensor");
 }
 
 QString QGCMAVLink::mavTypeToString(MAV_TYPE mavType) {

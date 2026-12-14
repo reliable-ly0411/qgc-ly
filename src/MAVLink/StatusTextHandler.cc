@@ -10,6 +10,8 @@
 #include "StatusTextHandler.h"
 #include <QGCLoggingCategory.h>
 
+#include <QtCore/QHash>
+#include <QtCore/QRegularExpression>
 #include <QtCore/QTimer>
 #include <QtCore/QDateTime>
 
@@ -137,11 +139,75 @@ void StatusTextHandler::resetErrorLevelMessages()
     }
 }
 
+// Match whole messages only. Never interpret arbitrary firmware text as markup.
+static QString chineseStatusNote(const QString &text)
+{
+    static const QHash<QString, QString> notes = {
+        {"GCS Failsafe", "地面站通信丢失保护已触发"},
+        {"GCS Failsafe Cleared", "地面站通信丢失保护已解除"},
+        {"Radio Failsafe", "遥控失联保护已触发"},
+        {"Radio Failsafe Cleared", "遥控失联保护已解除"},
+        {"Takeoff detected", "检测到起飞"},
+        {"Landing detected", "检测到着陆"},
+        {"Preflight Fail: Battery unhealthy", "飞行前检查失败：电池状态异常"},
+        {"Preflight Fail: Airspeed invalid", "飞行前检查失败：空速无效"},
+        {"Preflight Fail: Airspeed too high", "飞行前检查失败：空速过高"},
+        {"Preflight Fail: Power module not connected", "飞行前检查失败：电源模块未连接"},
+        {"Preflight Fail: ESC telemetry missing", "飞行前检查失败：缺少电调遥测数据"},
+    };
+    const auto it = notes.constFind(text);
+    if (it != notes.cend()) {
+        return it.value();
+    }
+
+    if (text.startsWith("PreArm: ") || text.startsWith("Arm: ")) {
+        static const QHash<QString, QString> checks = {
+            {"RC not calibrated", "遥控器未校准"},
+            {"Safety Switch", "安全开关处于保护状态"},
+            {"Hardware safety switch", "硬件安全开关处于保护状态"},
+            {"GPS 1: Bad fix", "GPS 1 定位质量不佳"},
+            {"Need 3D Fix", "需要三维定位"},
+            {"High GPS HDOP", "GPS 水平精度因子过高"},
+            {"Compass not calibrated", "罗盘未校准"},
+            {"Compass not healthy", "罗盘状态异常"},
+            {"Accels inconsistent", "加速度计读数不一致"},
+            {"Gyros inconsistent", "陀螺仪读数不一致"},
+            {"Logging failed", "日志记录失败"},
+        };
+        const QString prefix = text.startsWith("PreArm: ") ? QStringLiteral("解锁前检查：") : QStringLiteral("解锁检查：");
+        const QString detail = text.section(": ", 1);
+        const auto check = checks.constFind(detail);
+        if (check != checks.cend()) {
+            return prefix + check.value();
+        }
+        static const QRegularExpression gpsDistance(QStringLiteral(R"(^GPS positions differ by +([0-9]+\.[0-9])m\z)"));
+        const auto match = gpsDistance.match(detail);
+        if (match.hasMatch()) {
+            return prefix + QStringLiteral("GPS 定位相差 %1 米").arg(match.captured(1));
+        }
+    }
+
+    static const QRegularExpression ekf(QStringLiteral(R"(^(EKF[23] IMU[0-9]+) (is using GPS|tilt alignment complete)\z)"));
+    const auto match = ekf.match(text);
+    if (match.hasMatch()) {
+        return match.captured(1) + (match.captured(2) == "is using GPS"
+            ? QStringLiteral(" 正在使用 GPS") : QStringLiteral(" 已完成倾斜对准"));
+    }
+    return {};
+}
+
 void StatusTextHandler::handleHTMLEscapedTextMessage(MAV_COMPONENT compId, MAV_SEVERITY severity, const QString &text, const QString &description)
 {
     QString htmlText(text);
 
     (void) htmlText.replace("\n", "<br/>");
+
+    if (m_enhancedSimplifiedChinese) {
+        const QString note = chineseStatusNote(text);
+        if (!note.isEmpty()) {
+            htmlText += QStringLiteral("<br/>【译】") + note.toHtmlEscaped();
+        }
+    }
 
     // TODO: handle text + description separately in the UI
     if (!description.isEmpty()) {
