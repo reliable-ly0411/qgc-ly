@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
 import QGroundControl.FactSystem
 import QGroundControl.FactControls
@@ -17,17 +18,37 @@ Item {
 
     property bool autoStartSet: sysAutoStartFact ? (sysAutoStartFact.value !== 0) : false
 
+    // Long bilingual airframe names need more than one line on compact cards.
+    component AirframeNameRow: RowLayout {
+        property alias labelText: label.text
+        property alias valueText: value.text
+
+        width: parent.width
+
+        QGCLabel {
+            id: label
+            Layout.alignment: Qt.AlignTop
+        }
+        QGCLabel {
+            id: value
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            horizontalAlignment: Text.AlignRight
+            wrapMode: Text.Wrap
+        }
+    }
+
     Column {
         anchors.fill:       parent
         VehicleSummaryRow {
             labelText: qsTr("System ID")
             valueText: sysIdFact ? sysIdFact.valueString : ""
         }
-        VehicleSummaryRow {
+        AirframeNameRow {
             labelText: qsTr("Airframe type")
             valueText: autoStartSet ? controller.airframeLabel(controller.currentAirframeType) : qsTr("Setup required")
         }
-        VehicleSummaryRow {
+        AirframeNameRow {
             labelText: qsTr("Vehicle")
             valueText: autoStartSet ? controller.airframeLabel(controller.currentVehicleName) : qsTr("Setup required")
         }
