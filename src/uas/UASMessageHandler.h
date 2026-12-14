@@ -39,23 +39,23 @@ public:
     /**
      * @brief Get (html escaped) message text (e.g. "[pm] sending list")
      */
-    QString getText()           { return _text; }
+    QString getText() const { return _text + _description; }
     /**
      * @brief Get (html) formatted text (in the form: "[11:44:21.137 - COMP:50] Info: [pm] sending list")
      */
-    QString getFormatedText()   { return _formatedText; }
+    QString getFormatedText() const;
     /**
      * @return true: This message is a of a severity which is considered an error
      */
     bool severityIsError() const;
 
 private:
-    UASMessage(int componentid, int severity, QString text);
-    void _setFormatedText(const QString formatedText) { _formatedText = formatedText; }
+    UASMessage(int componentid, int severity, const QString& text, const QString& description, const QString& prefix);
     int _compId;
     int _severity;
     QString _text;
-    QString _formatedText;
+    QString _description;
+    QString _prefix;
 };
 
 class UASMessageHandler : public QGCTool
