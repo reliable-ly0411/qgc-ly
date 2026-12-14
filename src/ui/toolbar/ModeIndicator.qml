@@ -21,8 +21,9 @@ import QGroundControl.Palette               1.0
 //-- Mode Indicator
 QGCComboBox {
     anchors.verticalCenter: parent.verticalCenter
-    alternateText:          _activeVehicle ? _activeVehicle.flightMode : ""
+    alternateText:          _activeVehicle ? _flightModeLabel(_activeVehicle.flightMode) : ""
     model:                  _flightModes
+    displayLabels:          _flightModes.map(_flightModeLabel)
     font.pointSize:         ScreenTools.mediumFontPointSize
     currentIndex:           -1
     sizeToContents:         true
@@ -31,6 +32,14 @@ QGCComboBox {
 
     property var _activeVehicle:    QGroundControl.multiVehicleManager.activeVehicle
     property var _flightModes:      _activeVehicle ? _activeVehicle.flightModes : [ ]
+
+    readonly property string _flightModeLabelFormat: qsTranslate("APMFlightModeDisplay", "%1 (%2)")
+
+    function _flightModeLabel(modeName) {
+        const format = _flightModeLabelFormat
+        const name = _activeVehicle ? _activeVehicle.localizedAPMFlightModeName(modeName) : modeName
+        return name === modeName ? modeName : format.arg(name).arg(modeName)
+    }
 
     onActivated: {
         _activeVehicle.flightMode = _flightModes[index]

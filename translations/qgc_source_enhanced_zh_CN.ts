@@ -697,6 +697,61 @@
       <source>Motor Detection</source>
       <translation>电机检测</translation>
     </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2340"/>
+      <source>Drift</source>
+      <translation>漂移</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2341"/>
+      <source>Sport</source>
+      <translation>运动</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2342"/>
+      <source>Flip</source>
+      <translation>翻滚</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2343"/>
+      <source>Throw</source>
+      <translation>手抛起飞</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2344"/>
+      <source>Guided No GPS</source>
+      <translation>无 GPS 引导</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2345"/>
+      <source>Flow Hold</source>
+      <translation>光流定点</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2346"/>
+      <source>ZigZag</source>
+      <translation>之字形</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2347"/>
+      <source>SystemID</source>
+      <translation>系统辨识</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2348"/>
+      <source>AutoRotate</source>
+      <translation>自转着陆</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2349"/>
+      <source>AutoRTL</source>
+      <translation>自动返航</translation>
+    </message>
+    <message>
+      <location filename="../src/Vehicle/Vehicle.cc" line="2350"/>
+      <source>Turtle</source>
+      <translation>翻身</translation>
+    </message>
   </context>
   <context>
     <name>APMFlightModesComponent</name>
