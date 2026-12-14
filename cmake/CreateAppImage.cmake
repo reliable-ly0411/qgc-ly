@@ -61,6 +61,18 @@ if(NOT folderlistmodel_override STREQUAL "")
     message(STATUS "Staged downstream Qt 6.8.3 FolderListModel")
 endif()
 
+# A host path can still resolve on the builder. Check all links before packing.
+if(NOT "$ENV{QGC_APPDIR_QT_PREFIX}" STREQUAL "")
+    set(qgc_qt_prefix "$ENV{QGC_APPDIR_QT_PREFIX}")
+endif()
+if(qgc_qt_prefix)
+    set(qgc_repair_args --qt-prefix "${qgc_qt_prefix}")
+endif()
+execute_process(
+    COMMAND python3 "${CMAKE_CURRENT_LIST_DIR}/../deploy/linux/appdir_links.py"
+            "${APPDIR_PATH}" ${qgc_repair_args}
+    COMMAND_ERROR_IS_FATAL ANY)
+
 set(ENV{ARCH} x86_64)
 # set(ENV{VERSION} 5.0)
 execute_process(COMMAND ${APPIMAGETOOL_PATH} ${APPDIR_PATH}
