@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import firmware_catalog
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "src"
@@ -42,7 +43,7 @@ struct QGCCorePlugin {
     match = search[search.index("if (matched)"):search.rindex("if (matched)")]
     (tmp / "search.inc").write_text(regex + match)
 
-    sources = [Path(__file__).with_name("fact_display.cpp")]
+    sources = [Path(__file__).with_name("fact_display.cpp"), *firmware_catalog.sources(QT, tmp)]
     for name in ("Fact", "FactMetaData", "FactValueSliderListModel"):
         moc = tmp / f"moc_{name}.cpp"
         subprocess.run([QT / "libexec/moc", FACT / f"{name}.h", "-o", moc], check=True)

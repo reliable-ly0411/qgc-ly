@@ -3,6 +3,8 @@ target_sources(${CMAKE_PROJECT_NAME}
         Fact.cc
         Fact.h
         FirmwareTextZH.h
+        FirmwareTextZH.cc
+        ${CMAKE_SOURCE_DIR}/translations/firmware/FirmwareTextZH.qrc
         FactGroup.cc
         FactGroup.h
         FactMetaData.cc

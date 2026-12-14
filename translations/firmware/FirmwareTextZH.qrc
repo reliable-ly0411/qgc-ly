@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/firmware">
+        <file>zh_CN/Groups.json</file>
+        <file>zh_CN/Airframes.json</file>
+        <file>zh_CN/Options.json</file>
+        <file>zh_CN/Descriptions.json</file>
+    </qresource>
+</RCC>

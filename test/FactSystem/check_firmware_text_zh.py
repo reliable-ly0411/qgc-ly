@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import firmware_catalog
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[2]
@@ -55,6 +56,14 @@ for field in ("airframe_group", "airframe"):
 
 # Query the actual C++ lookup functions once per distinct input, including version drift.
 keys = sorted({key for values in fields.values() for key in values} | cases)
+# Check all shipped strings, including otherwise rare (older) firmware variants.
+samples = {}
+for method, name in (("option", "Options"), ("description", "Descriptions"),
+                     ("group", "Groups"), ("airframe", "Airframes")):
+    path = firmware_catalog.CATALOG / f"zh_CN/{name}.json"
+    for source, label in json.loads(path.read_text(encoding="utf-8")).items():
+        samples[method, source] = label
+keys = sorted(set(keys) | samples.keys())
 assert {("option", "GPS lock"), ("description", "Flight Mode 1"), ("option", "4S Battery"),
         ("airframe", "Generic Dodecarotor cox geometry")} <= cases
 expected = {
@@ -92,9 +101,10 @@ changed.extend([
 with tempfile.TemporaryDirectory() as tmp:
     exe = Path(tmp) / "lookup"
     subprocess.run(["c++", "-std=c++20", "-fPIC", "-I", root / "src/FactSystem",
-                    "-I", qt / "include", "-L", qt / "lib", "-x", "c++", "-", "-lQt6Core", "-o", exe],
+                    "-I", qt / "include", "-L", qt / "lib", *firmware_catalog.sources(qt, tmp), "-x", "c++", "-", "-lQt6Core", "-o", exe],
                    text=True, check=True, input=r"""
 #include "FirmwareTextZH.h"
+#include <QtCore/QHash>
 #include <QtCore/QJsonArray>
 #include <QtCore/QJsonDocument>
 #include <iostream>
@@ -119,6 +129,8 @@ for key, label in translations.items():
     if label != key[1]:
         assert label.endswith(" (" + key[1] + ")"), key
         assert any("\u4e00" <= c <= "\u9fff" for c in label.removesuffix(" (" + key[1] + ")")), key
+for key, label in samples.items():
+    assert translations[key] == f"{label} ({key[1]})", key
 for key, label in expected.items():
     assert translations[key] == f"{label} ({key[1]})", key
 missing = [key for key in sorted(cases) if translations[key] == key[1]]
