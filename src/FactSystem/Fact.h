@@ -38,18 +38,19 @@ public:
     Q_PROPERTY(int          componentId             READ componentId                                        CONSTANT)
     Q_PROPERTY(QStringList  bitmaskStrings          READ bitmaskStrings                                     NOTIFY bitmaskStringsChanged)
     Q_PROPERTY(QVariantList bitmaskValues           READ bitmaskValues                                      NOTIFY bitmaskValuesChanged)
-    Q_PROPERTY(QStringList  selectedBitmaskStrings  READ selectedBitmaskStrings                             NOTIFY valueChanged)
+    Q_PROPERTY(QStringList  selectedBitmaskStrings  READ selectedBitmaskStrings                             NOTIFY displayValueChanged)
     Q_PROPERTY(int          decimalPlaces           READ decimalPlaces                                      CONSTANT)
     Q_PROPERTY(QVariant     defaultValue            READ cookedDefaultValue                                 CONSTANT)
     Q_PROPERTY(QString      defaultValueString      READ cookedDefaultValueString                           CONSTANT)
     Q_PROPERTY(bool         defaultValueAvailable   READ defaultValueAvailable                              CONSTANT)
     Q_PROPERTY(int          enumIndex               READ enumIndex              WRITE setEnumIndex          NOTIFY valueChanged)
-    Q_PROPERTY(QStringList  enumStrings             READ enumStrings                                        NOTIFY enumsChanged)
-    Q_PROPERTY(QString      enumStringValue         READ enumStringValue        WRITE setEnumStringValue    NOTIFY valueChanged)
+    Q_PROPERTY(QStringList  rawEnumStrings          READ enumStrings                                        NOTIFY enumsChanged)
+    Q_PROPERTY(QStringList  enumStrings             READ displayEnumStrings                                 NOTIFY displayEnumsChanged)
+    Q_PROPERTY(QString      enumStringValue         READ displayEnumStringValue WRITE setEnumStringValue    NOTIFY displayValueChanged)
     Q_PROPERTY(QVariantList enumValues              READ enumValues                                         NOTIFY enumsChanged)
     Q_PROPERTY(QString      category                READ category                                           CONSTANT)
     Q_PROPERTY(QString      group                   READ group                                              CONSTANT)
-    Q_PROPERTY(QString      longDescription         READ longDescription                                    CONSTANT)
+    Q_PROPERTY(QString      longDescription         READ longDescription                                    NOTIFY descriptionsChanged)
     Q_PROPERTY(QVariant     max                     READ cookedMax                                          CONSTANT)
     Q_PROPERTY(QString      maxString               READ cookedMaxString                                    CONSTANT)
     Q_PROPERTY(bool         maxIsDefaultForType     READ maxIsDefaultForType                                CONSTANT)
@@ -59,13 +60,13 @@ public:
     Q_PROPERTY(QString      name                    READ name                                               CONSTANT)
     Q_PROPERTY(bool         vehicleRebootRequired   READ vehicleRebootRequired                              CONSTANT)
     Q_PROPERTY(bool         qgcRebootRequired       READ qgcRebootRequired                                  CONSTANT)
-    Q_PROPERTY(QString      shortDescription        READ shortDescription                                   CONSTANT)
+    Q_PROPERTY(QString      shortDescription        READ shortDescription                                   NOTIFY descriptionsChanged)
     Q_PROPERTY(QString      units                   READ cookedUnits                                        CONSTANT)
     Q_PROPERTY(QVariant     value                   READ cookedValue            WRITE setCookedValue        NOTIFY valueChanged)
     Q_PROPERTY(QVariant     rawValue                READ rawValue               WRITE setRawValue           NOTIFY rawValueChanged)
     Q_PROPERTY(bool         valueEqualsDefault      READ valueEqualsDefault                                 NOTIFY valueChanged)
     Q_PROPERTY(QString      valueString             READ cookedValueString                                  NOTIFY valueChanged)
-    Q_PROPERTY(QString      enumOrValueString       READ enumOrValueString                                  NOTIFY valueChanged)
+    Q_PROPERTY(QString      enumOrValueString       READ displayEnumOrValueString                           NOTIFY displayValueChanged)
     Q_PROPERTY(double       increment               READ cookedIncrement                                    CONSTANT)
     Q_PROPERTY(bool         typeIsString            READ typeIsString                                       CONSTANT)
     Q_PROPERTY(bool         typeIsBool              READ typeIsBool                                         CONSTANT)
@@ -93,6 +94,12 @@ public:
     QVariantList    bitmaskValues           (void) const;
     QStringList     selectedBitmaskStrings  (void) const;
     int             enumIndex               (void);         // This is not const, since an unknown value can modify the enum lists
+    void setFirmwareParameter(bool enabled);
+    bool hasFirmwareTranslations() const { return _firmwareParameter; }
+    QStringList displayEnumStrings() const;
+    QString displayEnumStringValue();
+    QString displayEnumOrValueString();
+
     QStringList     enumStrings             (void) const;
     QString         enumStringValue         (void);         // This is not const, since an unknown value can modify the enum lists
     QVariantList    enumValues              (void) const;
@@ -173,6 +180,9 @@ public:
     void setEnumInfo(const QStringList& strings, const QVariantList& values);
 
 signals:
+    void descriptionsChanged();
+    void displayEnumsChanged();
+    void displayValueChanged();
     void bitmaskStringsChanged(void);
     void bitmaskValuesChanged(void);
     void enumsChanged(void);
@@ -197,6 +207,9 @@ private slots:
 
 private:
     void _init(void);
+    void _refreshFirmwareText();
+    bool _useFirmwareTranslations() const;
+    bool _firmwareParameter = false;
     
 protected:
     QString _variantToString(const QVariant& variant, int decimalPlaces) const;

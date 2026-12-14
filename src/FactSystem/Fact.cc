@@ -8,6 +8,7 @@
  ****************************************************************************/
 
 #include "Fact.h"
+#include "FirmwareTextZH.h"
 #include "FactValueSliderListModel.h"
 #include "QGCMAVLink.h"
 #include "QGCApplication.h"
@@ -82,6 +83,9 @@ Fact::Fact(const Fact& other, QObject* parent)
 void Fact::_init(void)
 {
     QQmlEngine::setObjectOwnership(this, QQmlEngine::CppOwnership);
+    connect(this, &Fact::valueChanged, this, &Fact::displayValueChanged);
+    connect(this, &Fact::enumsChanged, this, &Fact::displayEnumsChanged);
+    connect(this, &Fact::displayEnumsChanged, this, &Fact::displayValueChanged);
     connect(this, &Fact::_containerRawValueChanged, this, &Fact::_checkForRebootMessaging);
 }
 
@@ -101,6 +105,7 @@ const Fact& Fact::operator=(const Fact& other)
         _metaData = nullptr;
     }
     
+    setFirmwareParameter(other._firmwareParameter);
     return *this;
 }
 
@@ -163,6 +168,13 @@ int Fact::valueIndex(const QString& value)
 void Fact::setEnumStringValue(const QString& value)
 {
     int index = valueIndex(value);
+    // Some QML callers pass the displayed option back. Raw keys always win.
+    if (index == -1 && _useFirmwareTranslations()) {
+        const QStringList labels = displayEnumStrings();
+        if (labels.count(value) == 1) {
+            index = labels.indexOf(value);
+        }
+    }
     if (index != -1) {
         setCookedValue(_metaData->enumValues()[index]);
     }
@@ -254,6 +266,58 @@ int Fact::enumIndex(void)
     return -1;
 }
 
+void Fact::setFirmwareParameter(bool enabled)
+{
+    if (_firmwareParameter == enabled) {
+        return;
+    }
+    _firmwareParameter = enabled;
+    if (qgcApp()) {
+        if (enabled) {
+            connect(qgcApp(), &QGCApplication::languageChanged, this, &Fact::_refreshFirmwareText);
+        } else {
+            disconnect(qgcApp(), &QGCApplication::languageChanged, this, &Fact::_refreshFirmwareText);
+        }
+    }
+    _refreshFirmwareText();
+}
+
+void Fact::_refreshFirmwareText()
+{
+    // Qt 5 retranslate() does not refresh C++ property bindings. Keep value and raw model signals untouched.
+    emit descriptionsChanged();
+    emit bitmaskStringsChanged();
+    emit displayEnumsChanged();
+}
+
+bool Fact::_useFirmwareTranslations() const
+{
+    return _firmwareParameter && qgcApp() && qgcApp()->isEnhancedSimplifiedChinese();
+}
+
+// C++ consumers such as the APM frame image lookup need the original keys.
+QStringList Fact::displayEnumStrings() const
+{
+    QStringList labels = enumStrings();
+    if (_useFirmwareTranslations()) {
+        for (QString &label : labels) {
+            label = FirmwareTextZH::option(label);
+        }
+    }
+    return labels;
+}
+
+QString Fact::displayEnumStringValue()
+{
+    const QString label = enumStringValue();
+    return _useFirmwareTranslations() ? FirmwareTextZH::option(label) : label;
+}
+
+QString Fact::displayEnumOrValueString()
+{
+    return _metaData && !_metaData->enumStrings().isEmpty() ? displayEnumStringValue() : enumOrValueString();
+}
+
 QStringList Fact::enumStrings(void) const
 {
     if (_metaData) {
@@ -287,7 +351,13 @@ void Fact::setEnumInfo(const QStringList& strings, const QVariantList& values)
 QStringList Fact::bitmaskStrings(void) const
 {
     if (_metaData) {
-        return _metaData->bitmaskStrings();
+        QStringList labels = _metaData->bitmaskStrings();
+        if (_useFirmwareTranslations()) {
+            for (QString &label : labels) {
+                label = FirmwareTextZH::option(label);
+            }
+        }
+        return labels;
     } else {
         qWarning() << kMissingMetadata << name();
         return QStringList();
@@ -313,7 +383,7 @@ QStringList Fact::selectedBitmaskStrings(void) const
 {
     if (_metaData) {
         const auto values = _metaData->bitmaskValues();
-        const auto strings = _metaData->bitmaskStrings();
+        const auto strings = bitmaskStrings();
         if(values.size() != strings.size()) {
             qWarning() << "Size of bitmask value and string is different."  << name();
             return {};
@@ -440,7 +510,8 @@ FactMetaData::ValueType_t Fact::type(void) const
 QString Fact::shortDescription(void) const
 {
     if (_metaData) {
-        return _metaData->shortDescription();
+        const QString source = _metaData->shortDescription();
+        return _useFirmwareTranslations() ? FirmwareTextZH::description(source) : source;
     } else {
         qWarning() << kMissingMetadata << name();
         return QString();
@@ -450,7 +521,8 @@ QString Fact::shortDescription(void) const
 QString Fact::longDescription(void) const
 {
     if (_metaData) {
-        return _metaData->longDescription();
+        const QString source = _metaData->longDescription();
+        return _useFirmwareTranslations() ? FirmwareTextZH::description(source) : source;
     } else {
         qWarning() << kMissingMetadata << name();
         return QString();
@@ -580,6 +652,11 @@ QString Fact::group(void) const
 void Fact::setMetaData(FactMetaData* metaData, bool setDefaultFromMetaData)
 {
     _metaData = metaData;
+    if (_firmwareParameter) {
+        emit descriptionsChanged();
+        emit bitmaskStringsChanged();
+        emit enumsChanged();
+    }
     if (setDefaultFromMetaData && metaData->defaultValueAvailable()) {
         setRawValue(rawDefaultValue());
     }

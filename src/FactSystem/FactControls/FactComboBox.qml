@@ -10,9 +10,24 @@ QGCComboBox {
     property Fact fact: Fact { }
     property bool indexModel: true  ///< true: model must be specifed, selected index is fact value, false: use enum meta data
 
-    model: fact ? fact.enumStrings : null
+    model: fact ? fact.rawEnumStrings : null
+    displayLabels: {
+        // Some pages supply their own model (e.g. sensor rotations).
+        if (!fact || !model || model.length !== fact.rawEnumStrings.length)
+            return []
+        var raw = fact.rawEnumStrings
+        for (var i = 0; i < raw.length; ++i) {
+            if (model[i] !== raw[i])
+                return []
+        }
+        return fact.enumStrings
+    }
 
-    currentIndex: fact ? (indexModel ? fact.value : fact.enumIndex) : 0
+    function _factIndex() {
+        return fact ? (indexModel ? fact.value : fact.enumIndex) : 0
+    }
+
+    currentIndex: _factIndex()
 
     onModelChanged: {
         // When the model changes, the index gets reset to 0, so make sure to
@@ -21,7 +36,7 @@ QGCComboBox {
         // avoid an event binding loop (the 2. call will for certain not trigger
         // another model change)
         Qt.callLater(function() {
-            currentIndex = fact ? (indexModel ? fact.value : fact.enumIndex) : 0
+            currentIndex = Qt.binding(_factIndex)
         })
     }
 
