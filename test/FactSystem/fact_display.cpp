@@ -47,8 +47,8 @@ int main(int argc, char **argv)
     local.setEnumInfo(keys, values);
     mode.metaData()->setShortDescription("Flight Mode 1");
     mode.metaData()->setLongDescription("Flight mode when pwm of Flightmode channel(FLTMODE_CH) is <= 1230");
-    mask.metaData()->setBitmaskInfo({"Barometer", "Compass", "Custom"}, {2, 4, 128});
-    mask.containerSetRawValue(130);
+    mask.metaData()->setBitmaskInfo({"Barometer", "Compass", "Custom", "VendorBit"}, {2, 4, 128, 256});
+    mask.containerSetRawValue(2 | 128 | 256);
 
     app.engine.rootContext()->setContextProperty("sample", &mode);
     app.engine.rootContext()->setContextProperty("maskFact", &mask);
@@ -73,11 +73,11 @@ int main(int argc, char **argv)
         assert(view->property("option") == label && view->property("raw") == keys[0]);
         assert(view->property("description").toString().contains("飞行模式") == enhanced);
         assert(view->property("details").toString().contains("飞行模式") == enhanced);
-        assert(view->property("bits") == (enhanced ? "气压计 (Barometer),Custom" : "Barometer,Custom"));
+        assert(view->property("bits") == (enhanced ? "气压计 (Barometer),自定义 (Custom),VendorBit" : "Barometer,Custom,VendorBit"));
         assert(mode.enumStrings() == keys && mode.enumValues() == values);
         assert(mode.enumStringValue() == keys[0] && mode.enumOrValueString() == keys[0]);
         assert(local.property("enumStrings").toStringList() == keys);
-        assert(mask.bitmaskValues() == QVariantList({2, 4, 128}));
+        assert(mask.bitmaskValues() == QVariantList({2, 4, 128, 256}));
         assert(mode.valueIndex(label) == 0 && mode.valueIndex("PosHold") == 1);
         assert(mode.valueIndex("missing") == -1);
         assert(matches(&mode, "飞行模式 1230") == enhanced);
