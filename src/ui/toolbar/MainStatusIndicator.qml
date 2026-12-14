@@ -217,7 +217,12 @@ RowLayout {
                             model: _activeVehicle.sysStatusSensorInfo.sensorNames
 
                             QGCLabel {
-                                text: modelData
+                                // Keys are marked with QT_TRANSLATE_NOOP in QGCMAVLink.
+                                text: {
+                                    if (QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue !== 10000) return modelData
+                                    if (modelData === "Unknown sensor") return qsTranslate("MAVLink unknown SYS_STATUS_SENSOR value", "Unknown sensor")
+                                    return qsTranslate("MAVLink SYS_STATUS_SENSOR value", modelData)
+                                }
                             }
                         }
 
