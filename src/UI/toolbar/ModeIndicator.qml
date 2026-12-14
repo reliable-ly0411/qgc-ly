@@ -27,6 +27,8 @@ QGCComboBox {
     font.pointSize:         ScreenTools.mediumFontPointSize
     currentIndex:           -1
     sizeToContents:         true
+    // Re-measure after the popup metrics have received the new toolbar font.
+    onFontChanged: Qt.callLater(_calcPopupWidth)
 
     readonly property string _flightModeLabelFormat: qsTranslate("APMFlightModeDisplay", "%1 (%2)")
 
