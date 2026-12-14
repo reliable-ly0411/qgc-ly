@@ -16,6 +16,7 @@
 #include "QGCApplication.h"
 
 #include <QFile>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QJsonDocument>
 #include <QJsonArray>
@@ -109,24 +110,23 @@ FactMetaData* CompInfoParam::factMetaDataForName(const QString& name, FactMetaDa
             for (int i=0; i<_indexedNameMetaDataList.count(); i++) {
                 const RegexFactMetaDataPair_t& pair = _indexedNameMetaDataList[i];
 
-                QString indexedName = pair.first;
-                QString indexedRegex("(\\d+)");
-                indexedName.replace(_indexedNameTag, indexedRegex);
-
-                QRegularExpression      regex(indexedName);
-                QRegularExpressionMatch match = regex.match(name);
-
-                QStringList captured = match.capturedTexts();
-                if (captured.count() == 2) {
+                // Only a single {n} varies. Other characters belong to the literal parameter name.
+                QString pattern = QRegularExpression::escape(pair.first);
+                pattern.replace(QRegularExpression::escape(_indexedNameTag), QStringLiteral("([0-9]+)"));
+                const QRegularExpression regex(QRegularExpression::anchoredPattern(pattern));
+                const QRegularExpressionMatch match = regex.match(name);
+                if (match.hasMatch() && match.lastCapturedIndex() == 1) {
+                    const QString index = match.captured(1);
                     factMetaData = new FactMetaData(*pair.second, this);
                     factMetaData->setName(name);
 
                     QString shortDescription = factMetaData->shortDescription();
-                    shortDescription.replace(_indexedNameTag, captured[1]);
+                    shortDescription.replace(_indexedNameTag, index);
                     factMetaData->setShortDescription(shortDescription);
-                    QString longDescription = factMetaData->shortDescription();
-                    longDescription.replace(_indexedNameTag, captured[1]);
+                    QString longDescription = factMetaData->longDescription();
+                    longDescription.replace(_indexedNameTag, index);
                     factMetaData->setLongDescription(longDescription);
+                    break;
                 }
             }
 
