@@ -27,7 +27,7 @@ T.ComboBox {
                              contentItem.implicitWidth + leftPadding + rightPadding + padding)
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              Math.max(contentItem.implicitHeight, indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
-    baselineOffset: contentItem.y + text.baselineOffset
+    baselineOffset: contentItem.y + selectedLabel.baselineOffset
     leftPadding:    padding + (!control.mirrored || !indicator || !indicator.visible ? 0 : indicator.width + spacing)
     rightPadding:   padding + (control.mirrored || !indicator || !indicator.visible ? 0 : indicator.width)
 
@@ -38,7 +38,12 @@ T.ComboBox {
 
     property var    _qgcPal:            QGCPalette { colorGroupEnabled: enabled }
     property real   _largestTextWidth:  0
-    property real   _popupWidth:        sizeToContents ? _largestTextWidth + itemDelegateMetrics.leftPadding + itemDelegateMetrics.rightPadding : control.width
+    readonly property real _popupMargin: 6
+    readonly property real _popupWidth: {
+        const measured = Math.ceil(_largestTextWidth) + itemDelegateMetrics.leftPadding + itemDelegateMetrics.rightPadding
+        const preferred = sizeToContents ? Math.max(control.width, measured) : control.width
+        return control.Window.width > 0 ? Math.min(preferred, Math.max(0, control.Window.width - 2 * _popupMargin)) : preferred
+    }
     property bool   _onCompleted:       false
 
     TextMetrics {
@@ -69,6 +74,8 @@ T.ComboBox {
     }
 
     onModelChanged: _adjustSizeToContents()
+    onSizeToContentsChanged: _adjustSizeToContents()
+    onFontChanged: _adjustSizeToContents()
     onDisplayLabelsChanged: _adjustSizeToContents()
 
     Component.onCompleted: {
@@ -79,7 +86,10 @@ T.ComboBox {
     // The items in the popup
     delegate: ItemDelegate {
         width:  _popupWidth
-        height: Math.round(popupItemMetrics.height * 1.75)
+        // Preserve single-line spacing while allowing a wrapped option to grow.
+        topPadding: Math.round(popupItemMetrics.height * 0.375)
+        bottomPadding: topPadding
+        height: contentItem.implicitHeight + topPadding + bottomPadding
 
         property string _text: control._itemLabel(index, control.textRole
                                                   ? (Array.isArray(control.model) ? modelData[control.textRole] : model[control.textRole])
@@ -92,6 +102,7 @@ T.ComboBox {
         }
 
         contentItem: Text {
+            wrapMode:               Text.Wrap
             text:                   _text
             font:                   control.font
             color:                  control.currentIndex === index ? _qgcPal.buttonHighlightText : _qgcPal.buttonText
@@ -117,13 +128,18 @@ T.ComboBox {
 
     // The label of the button
     contentItem: Item {
-        implicitWidth:                  text.implicitWidth
-        implicitHeight:                 text.implicitHeight
+        implicitWidth:                  selectedLabel.implicitWidth
+        implicitHeight:                 selectedLabel.implicitHeight
 
         QGCLabel {
-            id:                         text
+            id:                         selectedLabel
             anchors.verticalCenter:     parent.verticalCenter
-            anchors.horizontalCenter:   centeredLabel ? parent.horizontalCenter : undefined
+            width:                      parent.width
+            elide:                      Text.ElideRight
+            horizontalAlignment:        control.centeredLabel ? Text.AlignHCenter : Text.AlignLeft
+            ToolTip.visible:            control.hovered && truncated && !control.popup.visible
+            ToolTip.text:               selectedLabel.text
+            ToolTip.delay:              400
             text:                       control.alternateText === "" ? control._itemLabel(control.currentIndex, control.currentText) : control.alternateText
             font:                       control.font
             color:                      _qgcPal.text
@@ -141,8 +157,15 @@ T.ComboBox {
         y:              control.height
         width:          _popupWidth
         height:         Math.min(contentItem.implicitHeight, control.Window.height - topMargin - bottomMargin)
-        topMargin:      6
-        bottomMargin:   6
+        margins:        control._popupMargin
+        onOpened: Qt.callLater(function() {
+            // Delegate heights can change when a translated list is reopened.
+            if (control.popup.visible && control.highlightedIndex >= 0) {
+                const list = control.popup.contentItem
+                list.forceLayout()
+                list.positionViewAtIndex(control.highlightedIndex, ListView.Center)
+            }
+        })
 
         contentItem: ListView {
             clip:                   true
