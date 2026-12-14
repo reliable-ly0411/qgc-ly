@@ -26,6 +26,7 @@ public:
 private slots:
     void _basic_test();
     void _indexedParameterMetadata();
+    void _firstPX4Parameter();
 private:
     void readJson(const QByteArray& bytes, QJsonDocument& jsonDoc);
 };

@@ -11,6 +11,7 @@
 #include "ComponentInformationTranslationTest.h"
 #include "ComponentInformationTranslation.h"
 #include "CompInfoParam.h"
+#include "PX4ParameterMetaData.h"
 #include "QGCCachedFileDownload.h"
 
 #include <QtCore/QTemporaryFile>
@@ -88,4 +89,35 @@ void ComponentInformationTranslationTest::_indexedParameterMetadata()
     CompInfoParam unsupported(MAV_COMP_ID_AUTOPILOT1, nullptr);
     unsupported.setJson(newer.fileName());
     QVERIFY(!unsupported.hasMatchingParameterTranslations());
+}
+
+void ComponentInformationTranslationTest::_firstPX4Parameter()
+{
+    QTemporaryFile file;
+    QVERIFY(file.open());
+    const QByteArray xml = R"(<parameters>
+        <version>3</version>
+        <group name="Examples">
+          <parameter name="FIRST" type="INT32" default="23">
+            <short_desc>First field</short_desc><long_desc>First details</long_desc>
+            <unit>Hz</unit><min>10</min><max>75</max>
+          </parameter>
+          <parameter name="NEXT" type="INT32"><short_desc>Next field</short_desc></parameter>
+        </group>
+    </parameters>)";
+    QCOMPARE(file.write(xml), xml.size());
+    file.close();
+
+    PX4ParameterMetaData reader;
+    reader.loadParameterFactMetaDataFile(file.fileName());
+    const auto *first = reader.getMetaDataForFact("FIRST", MAV_TYPE_GENERIC, FactMetaData::valueTypeInt32);
+    QCOMPARE(first->shortDescription(), QStringLiteral("First field"));
+    QCOMPARE(first->longDescription(), QStringLiteral("First details"));
+    QCOMPARE(first->rawUnits(), QStringLiteral("Hz"));
+    QCOMPARE(first->rawMin().toInt(), 10);
+    QCOMPARE(first->rawMax().toInt(), 75);
+    QCOMPARE(first->rawDefaultValue().toInt(), 23);
+    const auto *next = reader.getMetaDataForFact("NEXT", MAV_TYPE_GENERIC, FactMetaData::valueTypeInt32);
+    QCOMPARE(next->shortDescription(), QStringLiteral("Next field"));
+    QVERIFY(next->longDescription().isEmpty());
 }

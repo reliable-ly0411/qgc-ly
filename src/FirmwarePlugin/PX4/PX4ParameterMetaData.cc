@@ -111,7 +111,7 @@ void PX4ParameterMetaData::loadParameterFactMetaDataFile(const QString& metaData
     QString         errorString;
     FactMetaData*   metaData = nullptr;
     int             xmlState = XmlStateNone;
-    bool            badMetaData = true;
+    bool            badMetaData = false; // The first parameter is valid unless it is a duplicate.
     
     while (!xml.atEnd()) {
         if (xml.isStartElement()) {
