@@ -40,7 +40,8 @@ Item {
 
         Rectangle {
             width: flickable.width + (ScreenTools.defaultFontPixelWidth * 2)
-            height: flickable.height + (ScreenTools.defaultFontPixelWidth * 2)
+            height: Math.min(mainWindow.contentItem.height - 2 * indicatorPopup.padding,
+                             Math.ceil(mainLayout.height) + 2 * ScreenTools.defaultFontPixelWidth)
             radius: ScreenTools.defaultFontPixelHeight * 0.5
             color: qgcPal.window
             border.color: qgcPal.text
@@ -51,12 +52,17 @@ Item {
                 anchors.top: parent.top
                 anchors.left: parent.left
                 width: mainLayout.width
-                height: _fullWindowHeight <= mainLayout.height ? _fullWindowHeight : mainLayout.height
+                height: Math.max(0, Math.min(parent.height, indicatorPopup.availableHeight) - 2 * anchors.margins)
                 flickableDirection: Flickable.VerticalFlick
-                contentHeight: mainLayout.height
+                contentHeight: Math.ceil(mainLayout.height)
                 contentWidth: mainLayout.width
 
-                property real _fullWindowHeight: mainWindow.contentItem.height - (indicatorPopup.padding * 2) - (ScreenTools.defaultFontPixelWidth * 2)
+                // The shared popup is positioned only when loaded. A wider model can arrive later.
+                property bool positioned: false
+                Component.onCompleted: Qt.callLater(function() { positioned = true })
+                readonly property real availableWidth: Math.max(1, mainWindow.contentItem.width
+                    - (positioned ? Math.max(0, indicatorPopup.x) : 0)
+                    - 2 * indicatorPopup.padding - 3 * ScreenTools.defaultFontPixelWidth)
 
                 ColumnLayout {
                     id: mainLayout
@@ -64,8 +70,22 @@ Item {
 
                     Repeater {
                         model: activeVehicle ? activeVehicle.flightModes : []
+                        onModelChanged: {
+                            flickable.cancelFlick()
+                            flickable.contentY = 0
+                        }
 
                         QGCButton {
+                            id: modeButton
+                            Layout.minimumWidth: 0
+                            Layout.maximumWidth: flickable.availableWidth
+                            contentItem: QGCLabel {
+                                text: modeButton.text
+                                color: modeButton._showHighlight ? qgcPal.buttonHighlightText : qgcPal.buttonText
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                                wrapMode: Text.Wrap
+                            }
                             text: _flightModeLabel(activeVehicle, modelData)
                             Layout.fillWidth: true
                             onClicked: {
