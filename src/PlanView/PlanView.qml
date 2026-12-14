@@ -311,6 +311,7 @@ Item {
 
     QGCFileDialog {
         id:             fileDialog
+        compactNameFilters: planFiles && selectExisting
         folder:         _appSettings ? _appSettings.missionSavePath : ""
 
         property bool planFiles: true    ///< true: working with plan files, false: working with kml file
@@ -870,7 +871,9 @@ Item {
 
         ColumnLayout {
             id:         columnHolder
-            spacing:    _margin
+            readonly property bool compact: toolStrip.maxHeight < ScreenTools.defaultFontPixelHeight * 24
+            readonly property bool textOnly: toolStrip.maxHeight < ScreenTools.defaultFontPixelHeight * 18
+            spacing:    textOnly ? _margin / 4 : compact ? _margin / 2 : _margin
 
             property string _overwriteText: qsTr("Plan overwrite")
 
@@ -894,9 +897,9 @@ Item {
             GridLayout {
                 columns:            2
                 columnSpacing:      _margin
-                rowSpacing:         _margin
+                rowSpacing:         columnHolder.spacing
                 Layout.fillWidth:   true
-                visible:            createSection.visible
+                visible:            createSection.checked
 
                 Repeater {
                     model: _planMasterController.planCreators
@@ -914,6 +917,10 @@ Item {
                             id:                 planCreatorImage
                             anchors.left:       parent.left
                             anchors.right:      parent.right
+                            visible:            !columnHolder.textOnly
+                            height:             columnHolder.textOnly ? 0 : toolStrip.maxHeight < ScreenTools.defaultFontPixelHeight * 32
+                                                    ? ScreenTools.defaultFontPixelHeight * (columnHolder.compact ? 1.3 : 1.8)
+                                                    : implicitHeight
                             source:             object.imageResource
                             sourceSize.width:   width
                             fillMode:           Image.PreserveAspectFit
@@ -955,17 +962,19 @@ Item {
 
             SectionHeader {
                 id:                 storageSection
+                showSpacer:         !columnHolder.compact
                 Layout.fillWidth:   true
                 text:               qsTr("Storage")
             }
 
             GridLayout {
                 columns:            3
-                rowSpacing:         _margin
+                rowSpacing:         columnHolder.spacing
                 columnSpacing:      ScreenTools.defaultFontPixelWidth
-                visible:            storageSection.visible
+                visible:            storageSection.checked
 
                 QGCButton {
+                    heightFactor:       columnHolder.compact ? 0.25 : 0.5
                     text:               qsTr("Open...")
                     Layout.fillWidth:   true
                     enabled:            !_planMasterController.syncInProgress
@@ -980,6 +989,7 @@ Item {
                 }
 
                 QGCButton {
+                    heightFactor:       columnHolder.compact ? 0.25 : 0.5
                     text:               qsTr("Save")
                     Layout.fillWidth:   true
                     enabled:            !_planMasterController.syncInProgress && _planMasterController.currentPlanFile !== ""
@@ -994,6 +1004,7 @@ Item {
                 }
 
                 QGCButton {
+                    heightFactor:       columnHolder.compact ? 0.25 : 0.5
                     text:               qsTr("Save As...")
                     Layout.fillWidth:   true
                     enabled:            !_planMasterController.syncInProgress && _planMasterController.containsItems
@@ -1004,6 +1015,7 @@ Item {
                 }
 
                 QGCButton {
+                    heightFactor:       columnHolder.compact ? 0.25 : 0.5
                     Layout.columnSpan:  3
                     Layout.fillWidth:   true
                     text:               qsTr("Save Mission Waypoints As KML...")
@@ -1022,6 +1034,7 @@ Item {
 
             SectionHeader {
                 id:                 vehicleSection
+                showSpacer:         !columnHolder.compact
                 Layout.fillWidth:   true
                 text:               qsTr("Vehicle")
             }
@@ -1029,9 +1042,10 @@ Item {
             RowLayout {
                 Layout.fillWidth:   true
                 spacing:            _margin
-                visible:            vehicleSection.visible
+                visible:            vehicleSection.checked
 
                 QGCButton {
+                    heightFactor:       columnHolder.compact ? 0.25 : 0.5
                     text:               qsTr("Upload")
                     Layout.fillWidth:   true
                     enabled:            !_planMasterController.offline && !_planMasterController.syncInProgress && _planMasterController.containsItems
@@ -1043,6 +1057,7 @@ Item {
                 }
 
                 QGCButton {
+                    heightFactor:       columnHolder.compact ? 0.25 : 0.5
                     text:               qsTr("Download")
                     Layout.fillWidth:   true
                     enabled:            !_planMasterController.offline && !_planMasterController.syncInProgress
@@ -1055,6 +1070,7 @@ Item {
                 }
 
                 QGCButton {
+                    heightFactor:       columnHolder.compact ? 0.25 : 0.5
                     text:               qsTr("Clear")
                     Layout.fillWidth:   true
                     Layout.columnSpan:  2

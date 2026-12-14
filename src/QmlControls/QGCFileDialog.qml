@@ -16,6 +16,7 @@ Item {
 
     property string folder              // Local directory path
     property var    nameFilters:    []  // Important: Only name filters with simple wildcarding like *.foo are supported.
+    property bool   compactNameFilters: false
     property string title
     property bool   selectExisting: true
     property bool   selectFolder:   false
@@ -90,7 +91,16 @@ Item {
     FileDialog {
         id:             fullFileDialog
         folder:         _configuredFolder
-        nameFilters:    _root.nameFilters ? _root.nameFilters : []
+        // The Qt 5 Linux widget sizes the filter independently of the QML window.
+        // Keep multi-pattern globs intact and leave the mobile extension parser alone.
+        nameFilters: {
+            const filters = _root.nameFilters || []
+            if (!_root.compactNameFilters || Qt.platform.os !== "linux") return filters
+            return filters.map(function(filter) {
+                const match = /\((\*\.\w+(?: \*\.\w+)+)\)$/.exec(filter)
+                return match ? match[1] : filter
+            })
+        }
         title:          _root.title
         selectExisting: _root.selectExisting
         selectMultiple: false
