@@ -2814,9 +2814,9 @@ struct ModeSpeech {
     uint32_t mode;
     const char* name;
     struct {
-        const char* source;
+        const char* source = nullptr; // No matching recording: English TTS only.
         const char* disambiguation = nullptr;
-    } speech;
+    } speech{};
     const char* alternateName = nullptr;
 };
 
@@ -2842,6 +2842,14 @@ constexpr ModeSpeech px4ModeSpeech[] = {
     { px4ModeKey(PX4_CUSTOM_MAIN_MODE_AUTO, PX4_CUSTOM_SUB_MODE_AUTO_LAND), "Land", QT_TRANSLATE_NOOP3("FlightModeSpeech", "Land flight mode", "PX4") },
     { px4ModeKey(PX4_CUSTOM_MAIN_MODE_AUTO, PX4_CUSTOM_SUB_MODE_AUTO_TAKEOFF), "Takeoff", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Takeoff flight mode")} },
     { px4ModeKey(PX4_CUSTOM_MAIN_MODE_OFFBOARD, 0), "Offboard", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Offboard flight mode")} },
+    { px4ModeKey(PX4_CUSTOM_MAIN_MODE_ACRO, 0), "Acro" },
+    { px4ModeKey(PX4_CUSTOM_MAIN_MODE_RATTITUDE, 0), "Rattitude" },
+    { px4ModeKey(PX4_CUSTOM_MAIN_MODE_SIMPLE, 0), "Simple" },
+    { px4ModeKey(PX4_CUSTOM_MAIN_MODE_POSCTL, PX4_CUSTOM_SUB_MODE_POSCTL_ORBIT), "Orbit" },
+    { px4ModeKey(PX4_CUSTOM_MAIN_MODE_AUTO, PX4_CUSTOM_SUB_MODE_AUTO_FOLLOW_TARGET), "Follow Me" },
+    { px4ModeKey(PX4_CUSTOM_MAIN_MODE_AUTO, PX4_CUSTOM_SUB_MODE_AUTO_PRECLAND), "Precision Land" },
+    { px4ModeKey(PX4_CUSTOM_MAIN_MODE_AUTO, PX4_CUSTOM_SUB_MODE_AUTO_READY), "Ready" },
+    { px4ModeKey(PX4_CUSTOM_MAIN_MODE_AUTO, PX4_CUSTOM_SUB_MODE_AUTO_RTGS), "Return to Groundstation" },
 };
 
 constexpr ModeSpeech copterModeSpeech[] = {
@@ -2855,6 +2863,22 @@ constexpr ModeSpeech copterModeSpeech[] = {
     { APMCopterMode::POS_HOLD, "Position Hold", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Position Hold flight mode")} },
     { APMCopterMode::BRAKE, "Brake", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Brake flight mode")} },
     { APMCopterMode::SMART_RTL, "Smart RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Smart RTL flight mode")} },
+    { APMCopterMode::ACRO, "Acro" },
+    { APMCopterMode::CIRCLE, "Circle" },
+    { APMCopterMode::DRIFT, "Drift" },
+    { APMCopterMode::SPORT, "Sport" },
+    { APMCopterMode::FLIP, "Flip" },
+    { APMCopterMode::AUTOTUNE, "Autotune" },
+    { APMCopterMode::THROW, "Throw" },
+    { APMCopterMode::AVOID_ADSB, "Avoid ADSB" },
+    { APMCopterMode::GUIDED_NOGPS, "Guided No GPS" },
+    { APMCopterMode::FLOWHOLD, "Flow Hold" },
+    { APMCopterMode::FOLLOW, "Follow" },
+    { APMCopterMode::ZIGZAG, "ZigZag" },
+    { APMCopterMode::SYSTEMID, "SystemID" },
+    { APMCopterMode::AUTOROTATE, "AutoRotate" },
+    { APMCopterMode::AUTO_RTL, "AutoRTL" },
+    { APMCopterMode::TURTLE, "Turtle" },
 };
 
 constexpr ModeSpeech planeModeSpeech[] = {
@@ -2871,6 +2895,45 @@ constexpr ModeSpeech planeModeSpeech[] = {
     { APMPlaneMode::QLOITER, "QuadPlane Loiter", {QT_TRANSLATE_NOOP("FlightModeSpeech", "QuadPlane Loiter flight mode")} },
     { APMPlaneMode::QLAND, "QuadPlane Land", {QT_TRANSLATE_NOOP("FlightModeSpeech", "QuadPlane Land flight mode")} },
     { APMPlaneMode::QRTL, "QuadPlane RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "QuadPlane RTL flight mode")} },
+    { APMPlaneMode::CIRCLE, "Circle" },
+    { APMPlaneMode::TRAINING, "Training" },
+    { APMPlaneMode::ACRO, "Acro" },
+    { APMPlaneMode::CRUISE, "Cruise" },
+    { APMPlaneMode::AUTOTUNE, "Autotune" },
+    { APMPlaneMode::AVOID_ADSB, "Avoid ADSB" },
+    { APMPlaneMode::INITIALIZING, "Initializing" },
+    { APMPlaneMode::QSTABILIZE, "QuadPlane Stabilize" },
+    { APMPlaneMode::QAUTOTUNE, "QuadPlane AutoTune" },
+    { APMPlaneMode::QACRO, "QuadPlane Acro" },
+    { APMPlaneMode::THERMAL, "Thermal" },
+};
+
+constexpr ModeSpeech roverModeSpeech[] = {
+    { APMRoverMode::MANUAL, "Manual", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Manual flight mode")} },
+    { APMRoverMode::ACRO, "Acro" },
+    { APMRoverMode::STEERING, "Steering" },
+    { APMRoverMode::HOLD, "Hold" },
+    { APMRoverMode::LOITER, "Loiter" },
+    { APMRoverMode::FOLLOW, "Follow" },
+    { APMRoverMode::SIMPLE, "Simple" },
+    { APMRoverMode::AUTO, "Auto", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Auto flight mode")} },
+    { APMRoverMode::RTL, "RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "RTL flight mode")} },
+    { APMRoverMode::SMART_RTL, "Smart RTL", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Smart RTL flight mode")} },
+    { APMRoverMode::GUIDED, "Guided", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Guided flight mode")} },
+    { APMRoverMode::INITIALIZING, "Initializing" },
+};
+
+constexpr ModeSpeech subModeSpeech[] = {
+    { APMSubMode::MANUAL, "Manual", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Manual flight mode")} },
+    { APMSubMode::STABILIZE, "Stabilize", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Stabilize flight mode")} },
+    { APMSubMode::ACRO, "Acro" },
+    { APMSubMode::ALT_HOLD, "Depth Hold" },
+    { APMSubMode::AUTO, "Auto", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Auto flight mode")} },
+    { APMSubMode::GUIDED, "Guided", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Guided flight mode")} },
+    { APMSubMode::CIRCLE, "Circle" },
+    { APMSubMode::SURFACE, "Surface" },
+    { APMSubMode::POSHOLD, "Position Hold", {QT_TRANSLATE_NOOP("FlightModeSpeech", "Position Hold flight mode")} },
+    { APMSubMode::MOTORDETECTION, "Motor Detection" },
 };
 
 template<size_t Size>
@@ -2887,11 +2950,12 @@ ModeAnnouncement findModeAnnouncement(const ModeSpeech (&table)[Size], uint32_t 
             return {};
         }
 
-        const QString localized = QCoreApplication::translate("FlightModeSpeech", entry.speech.source, entry.speech.disambiguation);
-        if (localized == QLatin1String(entry.speech.source)) {
-            return {};
+        const QString english = englishName ? currentName : QString::fromLatin1(entry.name);
+        if (!entry.speech.source) {
+            return {QString(), english};
         }
-        return {localized, englishName ? currentName : QString::fromLatin1(entry.name)};
+        const QString localized = QCoreApplication::translate("FlightModeSpeech", entry.speech.source, entry.speech.disambiguation);
+        return {localized == QLatin1String(entry.speech.source) ? QString() : localized, english};
     }
     return {};
 }
@@ -2905,6 +2969,12 @@ ModeAnnouncement flightModeAnnouncement(const Vehicle& vehicle, uint32_t customM
         return findModeAnnouncement(px4ModeSpeech, mode, "PX4FirmwarePlugin", currentName);
     }
     if (vehicle.apmFirmware()) {
+        if (vehicle.rover()) {
+            return findModeAnnouncement(roverModeSpeech, customMode, "ArduRoverFirmwarePlugin", currentName);
+        }
+        if (vehicle.sub()) {
+            return findModeAnnouncement(subModeSpeech, customMode, "ArduSubFirmwarePlugin", currentName);
+        }
         if (vehicle.multiRotor()) {
             return findModeAnnouncement(copterModeSpeech, customMode, "ArduCopterFirmwarePlugin", currentName);
         }
@@ -2924,12 +2994,15 @@ void Vehicle::_handleFlightModeChanged(const QString& flightMode)
     if (qgcApp()->isEnhancedSimplifiedChinese() && vehicleCount > 0 && (_base_mode & MAV_MODE_FLAG_CUSTOM_MODE_ENABLED)) {
         announcement = flightModeAnnouncement(*this, _custom_mode, flightMode);
     }
-    if (announcement.localized.isEmpty()) {
+    if (announcement.englishModeName.isEmpty()) {
         _say(tr("%1 %2 flight mode").arg(_vehicleIdSpeech()).arg(flightMode));
     } else {
-        _say(_vehicleIdSpeech() + announcement.localized,
-             QStringLiteral("%1 %2 flight mode").arg(_vehicleIdSpeech(false), announcement.englishModeName),
-             _vehicleIdSpeechParts(announcement.localized));
+        const QString english = QStringLiteral("%1 %2 flight mode").arg(_vehicleIdSpeech(false), announcement.englishModeName);
+        if (announcement.localized.isEmpty()) {
+            _say(english);
+        } else {
+            _say(_vehicleIdSpeech() + announcement.localized, english, _vehicleIdSpeechParts(announcement.localized));
+        }
     }
     emit guidedModeChanged(_firmwarePlugin->isGuidedMode(this));
 }
