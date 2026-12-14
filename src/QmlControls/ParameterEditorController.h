@@ -18,36 +18,51 @@
 #include "QmlObjectListModel.h"
 #include "ParameterManager.h"
 
-class ParameterEditorGroup : public QObject
+class ParameterEditorSection : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(QString name MEMBER name CONSTANT)
+    Q_PROPERTY(QString displayName READ displayName NOTIFY displayNameChanged)
+
+public:
+    explicit ParameterEditorSection(QObject* parent) : QObject(parent) { }
+    QString name;
+    QString displayName() const;
+    void enableFirmwareTranslations();
+
+signals:
+    void displayNameChanged();
+
+private:
+    bool _translatable = false;
+};
+
+class ParameterEditorGroup : public ParameterEditorSection
 {
     Q_OBJECT
 
 public:
-    ParameterEditorGroup(QObject* parent) : QObject(parent) { }
+    ParameterEditorGroup(QObject* parent) : ParameterEditorSection(parent) { }
 
-    Q_PROPERTY(QString              name    MEMBER name     CONSTANT)
     Q_PROPERTY(QmlObjectListModel*  facts   READ getFacts   CONSTANT)
 
     QmlObjectListModel*  getFacts(void) { return &facts; }
 
     int                 componentId;
-    QString             name;
     QmlObjectListModel  facts;
 };
 
-class ParameterEditorCategory : public QObject
+class ParameterEditorCategory : public ParameterEditorSection
 {
     Q_OBJECT
 
 public:
-    ParameterEditorCategory(QObject* parent) : QObject(parent) { }
+    ParameterEditorCategory(QObject* parent) : ParameterEditorSection(parent) { }
 
-    Q_PROPERTY(QString              name    MEMBER name     CONSTANT)
     Q_PROPERTY(QmlObjectListModel*  groups  READ getGroups  CONSTANT)
 
     QmlObjectListModel*  getGroups(void) { return &groups; }
 
-    QString             name;
     QmlObjectListModel  groups;
     QMap<QString, ParameterEditorGroup*> mapGroupName2Group;
 };

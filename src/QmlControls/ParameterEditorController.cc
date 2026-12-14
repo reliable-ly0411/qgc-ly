@@ -13,12 +13,69 @@
 #include "SettingsManager.h"
 #include "AppSettings.h"
 
+#include "FirmwareTextZH.h"
+
+#include <QRegularExpression>
 #include <QStandardPaths>
+
+QString ParameterEditorSection::displayName() const
+{
+    return _translatable && qgcApp()->isEnhancedSimplifiedChinese() ? FirmwareTextZH::group(name) : name;
+}
+
+void ParameterEditorSection::enableFirmwareTranslations()
+{
+    if (!_translatable) {
+        _translatable = true;
+        connect(qgcApp(), &QGCApplication::languageChanged, this, &ParameterEditorSection::displayNameChanged);
+        emit displayNameChanged();
+    }
+}
+
+namespace {
+bool matchesLabel(const QRegularExpression& re, const QString& label, const QString& original)
+{
+    if (original.contains(re) || label.contains(re)) {
+        return true;
+    }
+    const QString suffix = QStringLiteral(" (") + original + QLatin1Char(')');
+    return label.endsWith(suffix) && label.chopped(suffix.size()).contains(re);
+}
+
+bool matchesOptions(const QRegularExpression& re, const QStringList& labels, const QStringList& originals)
+{
+    for (int i = 0; i < labels.size() && i < originals.size(); ++i) {
+        if (matchesLabel(re, labels.at(i), originals.at(i))) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool matchesDescription(Fact& fact, const QRegularExpression& re, bool enhanced)
+{
+    const auto* meta = fact.metaData();
+    if (!enhanced || !meta || !fact.hasFirmwareTranslations()) {
+        return fact.shortDescription().contains(re) || fact.longDescription().contains(re);
+    }
+    return matchesLabel(re, fact.shortDescription(), meta->shortDescription()) ||
+           matchesLabel(re, fact.longDescription(), meta->longDescription()) ||
+           matchesLabel(re, FirmwareTextZH::group(fact.category()), fact.category()) ||
+           matchesLabel(re, FirmwareTextZH::group(fact.group()), fact.group()) ||
+           matchesOptions(re, fact.displayEnumStrings(), meta->enumStrings()) ||
+           matchesOptions(re, fact.bitmaskStrings(), meta->bitmaskStrings());
+}
+} // namespace
 
 ParameterEditorController::ParameterEditorController(void)
     : _parameterMgr(_vehicle->parameterManager())
 {
     _buildLists();
+    connect(qgcApp(), &QGCApplication::languageChanged, this, [this]() {
+        if (!_searchText.isEmpty()) {
+            _searchTextChanged();
+        }
+    });
 
     connect(this, &ParameterEditorController::currentCategoryChanged,   this, &ParameterEditorController::_currentCategoryChanged);
     connect(this, &ParameterEditorController::currentGroupChanged,      this, &ParameterEditorController::_currentGroupChanged);
@@ -62,6 +119,10 @@ void ParameterEditorController::_buildListsForComponent(int compId)
             category->groups.append(group);
         }
 
+        if (compId == _vehicle->defaultComponentId() && fact->hasFirmwareTranslations()) {
+            category->enableFirmwareTranslations();
+            group->enableFirmwareTranslations();
+        }
         group->facts.append(fact);
     }
 }
@@ -106,9 +167,9 @@ void ParameterEditorController::_buildLists(void)
         for (int j=0; j<category->groups.count(); j++) {
             ParameterEditorGroup* group = category->groups.value<ParameterEditorGroup*>(j);
             if (group->name == FactMetaData::kDefaultGroup) {
-                if (j != _categories.count() - 1) {
+                if (j != category->groups.count() - 1) {
                     category->groups.removeAt(j);
-                    category->groups.append(category);
+                    category->groups.append(group);
                 }
                 break;
             }
@@ -166,6 +227,10 @@ void ParameterEditorController::_factAdded(int compId, Fact* fact)
         }
     }
 
+    if (compId == _vehicle->defaultComponentId() && fact->hasFirmwareTranslations()) {
+        category->enableFirmwareTranslations();
+        group->enableFirmwareTranslations();
+    }
     // Insert in sorted order
     QmlObjectListModel& facts = group->facts;
     inserted = false;
@@ -184,6 +249,8 @@ void ParameterEditorController::_factAdded(int compId, Fact* fact)
 QStringList ParameterEditorController::searchParameters(const QString& searchText, bool searchInName, bool searchInDescriptions)
 {
     QStringList list;
+    const QRegularExpression literal(QRegularExpression::escape(searchText), QRegularExpression::CaseInsensitiveOption);
+    const bool enhanced = qgcApp()->isEnhancedSimplifiedChinese();
 
     for(const QString &paramName: _parameterMgr->parameterNames(_vehicle->defaultComponentId())) {
         if (searchText.isEmpty()) {
@@ -193,7 +260,7 @@ QStringList ParameterEditorController::searchParameters(const QString& searchTex
 
             if (searchInName && fact->name().contains(searchText, Qt::CaseInsensitive)) {
                 list += paramName;
-            } else if (searchInDescriptions && (fact->shortDescription().contains(searchText, Qt::CaseInsensitive) || fact->longDescription().contains(searchText, Qt::CaseInsensitive))) {
+            } else if (searchInDescriptions && matchesDescription(*fact, literal, enhanced)) {
                 list += paramName;
             }
         }
@@ -367,8 +434,6 @@ bool ParameterEditorController::_shouldShow(Fact* fact) const
 
 void ParameterEditorController::_searchTextChanged(void)
 {
-    QObjectList newParameterList;
-
     QStringList rgSearchStrings = _searchText.split(' ', Qt::SkipEmptyParts);
 
     if (rgSearchStrings.isEmpty() && !_showModifiedOnly) {
@@ -376,29 +441,25 @@ void ParameterEditorController::_searchTextChanged(void)
         setCurrentCategory(category);
         _searchParameters.clear();
     } else {
+        QList<QRegularExpression> terms;
+        for (const QString& word : rgSearchStrings) {
+            QRegularExpression re(word, QRegularExpression::CaseInsensitiveOption);
+            if (!re.isValid()) {
+                re.setPattern(QRegularExpression::escape(word));
+            }
+            terms.append(re);
+        }
+        const bool enhanced = qgcApp()->isEnhancedSimplifiedChinese();
         _searchParameters.beginReset();
         _searchParameters.clear();
 
         for (const QString &paraName: _parameterMgr->parameterNames(_vehicle->defaultComponentId())) {
             Fact* fact = _parameterMgr->getParameter(_vehicle->defaultComponentId(), paraName);
             bool matched = _shouldShow(fact);
-            // All of the search items must match in order for the parameter to be added to the list
-            if (matched) {
-                for (const auto& searchItem : rgSearchStrings) {
-                    QRegularExpression re = QRegularExpression(searchItem, QRegularExpression::CaseInsensitiveOption);
-                    if (re.isValid()) {
-                        if (!fact->name().contains(re) &&
-                                !fact->shortDescription().contains(re) &&
-                                !fact->longDescription().contains(re)) {
-                            matched = false;
-                        }
-                    } else {
-                        if (!fact->name().contains(searchItem, Qt::CaseInsensitive) &&
-                                !fact->shortDescription().contains(searchItem, Qt::CaseInsensitive) &&
-                                !fact->longDescription().contains(searchItem, Qt::CaseInsensitive)) {
-                            matched = false;
-                        }
-                    }
+            for (const auto& term : qAsConst(terms)) {
+                if (!matched || (!fact->name().contains(term) && !matchesDescription(*fact, term, enhanced))) {
+                    matched = false;
+                    break;
                 }
             }
             if (matched) {

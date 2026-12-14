@@ -33,12 +33,11 @@ QGCPopupDialog {
 
     signal valueChanged
 
-    property real   _editFieldWidth:            ScreenTools.defaultFontPixelWidth * 20
     property bool   _longDescriptionAvailable:  fact.longDescription != ""
     property bool   _editingParameter:          fact.componentId != 0
     property bool   _allowForceSave:            QGroundControl.corePlugin.showAdvancedUI || !_editingParameter
     property bool   _allowDefaultReset:         fact.defaultValueAvailable && (QGroundControl.corePlugin.showAdvancedUI || !_editingParameter)
-    property bool   _showCombo:                 fact.enumStrings.length !== 0 && fact.bitmaskStrings.length === 0 && !validate
+    property bool   _showCombo:                 fact.rawEnumStrings.length !== 0 && fact.bitmaskStrings.length === 0 && !validate
 
     ParameterEditorController { id: controller; }
 
@@ -50,6 +49,10 @@ QGCPopupDialog {
             fact.valueChanged(fact.value)
             valueChanged()
         } else if (factCombo.visible && !manualEntry.checked) {
+            if (factCombo.currentIndex < 0 || factCombo.currentIndex >= fact.enumValues.length) {
+                preventClose = true
+                return
+            }
             fact.enumIndex = factCombo.currentIndex
             valueChanged()
         } else {
@@ -94,24 +97,24 @@ QGCPopupDialog {
     }
 
     ColumnLayout {
-        width:      editRow.width
+        width:      Math.min(mainWindow.width * 0.75, ScreenTools.defaultFontPixelWidth * 60)
         spacing:    globals.defaultTextHeight
 
         QGCLabel {
             id:                 validationError
             Layout.fillWidth:   true
-            wrapMode:           Text.WordWrap
+            wrapMode:           Text.Wrap
             color:              qgcPal.warningText
             visible:            text !== ""
         }
 
-        RowLayout {
-            id:         editRow
+        ColumnLayout {
+            Layout.fillWidth: true
             spacing:    ScreenTools.defaultFontPixelWidth
 
             QGCTextField {
                 id:                 valueField
-                width:              _editFieldWidth
+                Layout.fillWidth:   true
                 text:               validate ? validateValue : fact.valueString
                 unitsLabel:         fact.units
                 showUnits:          fact.units != ""
@@ -124,21 +127,48 @@ QGCPopupDialog {
 
             QGCComboBox {
                 id:         factCombo
-                width:      _editFieldWidth
-                model:      fact.enumStrings
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                model: fact.rawEnumStrings
+                displayLabels: fact.enumStrings
+                contentItem: QGCLabel {
+                    text: factCombo._itemLabel(factCombo.currentIndex, factCombo.currentText)
+                    wrapMode: Text.Wrap
+                    verticalAlignment: Text.AlignVCenter
+                }
+                baselineOffset: contentItem.y + contentItem.baselineOffset
+                delegate: ItemDelegate {
+                    id: enumOption
+                    width: factCombo.width
+                    highlighted: factCombo.highlightedIndex === index
+                    contentItem: QGCLabel {
+                        text: factCombo._itemLabel(index, modelData)
+                        wrapMode: Text.Wrap
+                        color: enumOption.highlighted ? qgcPal.buttonHighlightText : qgcPal.buttonText
+                    }
+                    background: Rectangle {
+                        color: enumOption.highlighted ? qgcPal.buttonHighlight : qgcPal.button
+                    }
+                }
                 visible:    _showCombo
                 focus:      setFocus && visible
 
-                Component.onCompleted: {
-                    // We can't bind directly to fact.enumIndex since that would add an unknown value
-                    // if there are no enum strings.
-                    if (_showCombo) {
+                // A raw model reset can move the same value to another index. Label changes
+                // must not reset a pending selection. Unknown values may extend the raw model.
+                function syncIndex() {
+                    if (_showCombo && fact) {
                         currentIndex = fact.enumIndex
                     }
                 }
+                Component.onCompleted: syncIndex()
+                onModelChanged: Qt.callLater(syncIndex)
+                Connections {
+                    target: fact
+                    function onRawValueChanged() { factCombo.syncIndex() }
+                }
 
                 onCurrentIndexChanged: {
-                    if (currentIndex >=0 && currentIndex < model.length) {
+                    if (currentIndex >= 0 && currentIndex < fact.enumValues.length) {
                         valueField.text = fact.enumValues[currentIndex]
                     }
                 }
@@ -158,16 +188,28 @@ QGCPopupDialog {
 
         Column {
             id:         bitmaskColumn
+            Layout.fillWidth: true
             spacing:    ScreenTools.defaultFontPixelHeight / 2
             visible:    fact.bitmaskStrings.length > 0
 
             Repeater {
                 id:     bitmaskRepeater
-                model:  fact.bitmaskStrings
+                model:  fact.bitmaskValues
 
                 delegate : QGCCheckBox {
-                    text : modelData
-                    checked : fact.value & fact.bitmaskValues[index]
+                    width: bitmaskColumn.width
+                    height: Math.max(implicitHeight, optionLabel.implicitHeight)
+                    checked: (fact.value & modelData) !== 0
+                    Accessible.name: optionLabel.text
+                    QGCLabel {
+                        id: optionLabel
+                        anchors.left: parent.left
+                        anchors.leftMargin: ScreenTools.checkBoxIndicatorSize + ScreenTools.defaultFontPixelWidth
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: fact.bitmaskStrings[index]
+                        wrapMode: Text.Wrap
+                    }
 
                     onClicked: {
                         valueField.text = bitmaskValue()
@@ -178,7 +220,7 @@ QGCPopupDialog {
 
         QGCLabel {
             Layout.fillWidth:   true
-            wrapMode:           Text.WordWrap
+            wrapMode:           Text.Wrap
             visible:            !longDescriptionLabel.visible
             text:               fact.shortDescription
         }
@@ -186,7 +228,7 @@ QGCPopupDialog {
         QGCLabel {
             id:                 longDescriptionLabel
             Layout.fillWidth:   true
-            wrapMode:           Text.WordWrap
+            wrapMode:           Text.Wrap
             visible:            fact.longDescription != ""
             text:               fact.longDescription
         }
@@ -228,7 +270,7 @@ QGCPopupDialog {
 
         QGCLabel {
             Layout.fillWidth:   true
-            wrapMode:   Text.WordWrap
+            wrapMode:   Text.Wrap
             text:       qsTr("Warning: Modifying values while vehicle is in flight can lead to vehicle instability and possible vehicle loss. ") +
                         qsTr("Make sure you know what you are doing and double-check your values before Save!")
             visible:    fact.componentId != -1

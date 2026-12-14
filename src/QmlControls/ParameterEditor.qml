@@ -25,7 +25,6 @@ Item {
 
     property Fact   _editorDialogFact: Fact { }
     property int    _rowHeight:         ScreenTools.defaultFontPixelHeight * 2
-    property int    _rowWidth:          10 // Dynamic adjusted at runtime
     property bool   _searchFilter:      searchText.text.trim() != "" || controller.showModifiedOnly  ///< true: showing results of search
     property var    _searchResults      ///< List of parameter names from search results
     property var    _activeVehicle:     QGroundControl.multiVehicleManager.activeVehicle
@@ -182,7 +181,7 @@ Item {
                         id:             categoryHeader
                         anchors.left:   parent.left
                         anchors.right:  parent.right
-                        text:           object.name
+                        text:           object.displayName
                         checked:        object == controller.currentCategory
                         exclusiveGroup: sectionGroup
 
@@ -197,14 +196,22 @@ Item {
                         model: categoryHeader.checked ? object.groups : 0
 
                         QGCButton {
-                            width:          ScreenTools.defaultFontPixelWidth * 25
-                            text:           object.name
-                            height:         _rowHeight
+                            id:             groupButton
+                            width:          groupScroll.width
+                            text:           object.displayName
+                            height:         Math.max(_rowHeight, contentItem.implicitHeight + topPadding + bottomPadding)
+                            heightFactor:   0.25
+                            contentItem: QGCLabel {
+                                text: groupButton.text
+                                color: groupButton._showHighlight ? qgcPal.buttonHighlightText : qgcPal.buttonText
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                                wrapMode: Text.Wrap
+                            }
                             checked:        object == controller.currentGroup
                             autoExclusive:  true
 
                             onClicked: {
-                                if (!checked) _rowWidth = 10
                                 checked = true
                                 controller.currentGroup = object
                             }
@@ -229,8 +236,8 @@ Item {
         clip:               true
 
         delegate: Rectangle {
-            height: _rowHeight
-            width:  _rowWidth
+            height: Math.max(_rowHeight, factRow.height + ScreenTools.defaultFontPixelHeight / 2)
+            width:  editorListView.width
             color:  Qt.rgba(0,0,0,0)
 
             Row {
@@ -239,45 +246,52 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
 
                 property Fact modelFact: object
+                onModelFactChanged: Qt.callLater(valueLabel.refreshValue)
 
                 QGCLabel {
                     id:     nameLabel
-                    width:  ScreenTools.defaultFontPixelWidth  * 20
+                    width:  Math.min(ScreenTools.defaultFontPixelWidth * 20, editorListView.width * 0.3)
+                    wrapMode: Text.Wrap
                     text:   factRow.modelFact.name
                     clip:   true
                 }
 
                 QGCLabel {
                     id:     valueLabel
-                    width:  ScreenTools.defaultFontPixelWidth  * 20
+                    width:  Math.min(ScreenTools.defaultFontPixelWidth * 20, editorListView.width * 0.3)
+                    wrapMode: Text.Wrap
                     color:  factRow.modelFact.defaultValueAvailable ? (factRow.modelFact.valueEqualsDefault ? qgcPal.text : qgcPal.warningText) : qgcPal.text
-                    text:   {
-                        if(factRow.modelFact.enumStrings.length === 0) {
-                            return factRow.modelFact.valueString + " " + factRow.modelFact.units
+                    // Reading an unknown enum can extend its model and emit displayValueChanged.
+                    // Refresh outside the binding to avoid recursively evaluating the same label.
+                    function refreshValue() {
+                        const fact = factRow.modelFact
+                        if (!fact) {
+                            text = ""
+                        } else if (!fact.rawEnumStrings.length) {
+                            text = fact.valueString + " " + fact.units
+                        } else if (fact.bitmaskStrings.length) {
+                            text = fact.selectedBitmaskStrings.join(',')
+                        } else {
+                            text = fact.enumStringValue
                         }
-
-                        if(factRow.modelFact.bitmaskStrings.length != 0) {
-                            return factRow.modelFact.selectedBitmaskStrings.join(',')
-                        }
-
-                        return factRow.modelFact.enumStringValue
+                    }
+                    Component.onCompleted: refreshValue()
+                    Connections {
+                        target: factRow.modelFact
+                        function onDisplayValueChanged() { Qt.callLater(valueLabel.refreshValue) }
                     }
                     clip:   true
                 }
 
                 QGCLabel {
-                    text:   factRow.modelFact.shortDescription
-                }
-
-                Component.onCompleted: {
-                    if(_rowWidth < factRow.width + ScreenTools.defaultFontPixelWidth) {
-                        _rowWidth = factRow.width + ScreenTools.defaultFontPixelWidth
-                    }
+                    width: Math.max(0, editorListView.width - nameLabel.width - valueLabel.width - factRow.spacing * 3)
+                    wrapMode: Text.Wrap
+                    text: factRow.modelFact.shortDescription
                 }
             }
 
             Rectangle {
-                width:  _rowWidth
+                width:  parent.width
                 height: 1
                 color:  qgcPal.text
                 opacity: 0.15
