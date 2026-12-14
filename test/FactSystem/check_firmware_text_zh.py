@@ -1,7 +1,8 @@
 """Check the bundled 4.4.5 firmware strings offline. Requires Qt 5.15 on PATH.
 
 Set APM_XML_ROOT to the pinned ArduPilot-Parameter-Repository if it is outside
-this checkout. Counts represent XML fields, not active parameters on a vehicle.
+this checkout. AP groups and categories count final metadata records per file
+and scope. Other fields count XML occurrences, not active vehicle parameters.
 """
 
 from collections import Counter, defaultdict
@@ -20,6 +21,58 @@ CATALOG = ROOT / "translations/firmware/zh_CN"
 FILES = {"group": "Groups", "airframe": "Airframes", "option": "Options", "description": "Descriptions"}
 
 
+def ap_groups(document):
+    """Match APMParameterMetaData's per-file maps and per-block singleton correction."""
+    scopes = defaultdict(dict)
+    for section in document:
+        scope = "libraries"
+        for block in section.findall("parameters"):
+            block_name = block.attrib["name"]
+            if re.search(r"ArduCopter|ArduPlane|APMrover2|Rover|ArduSub|AntennaTracker", block_name):
+                scope = block_name
+            elif section.tag != "libraries":
+                continue
+            params = scopes[scope]
+            members = defaultdict(list)
+            for p in block.findall("param"):
+                name = p.attrib["name"].rsplit(":", 1)[-1]
+                group = re.sub(r"[0-9]+$", "", name.partition("_")[0])
+                # A duplicate updates the group but does not add another member.
+                if name not in params:
+                    members[group].append(name)
+                category = p.get("user") or params.get(name, ("Other", None))[0]
+                params[name] = category, group
+            for names in members.values():
+                if len(names) == 1:
+                    name = names[0]
+                    params[name] = params[name][0], "Misc"
+    for params in scopes.values():
+        for name, (category, group) in params.items():
+            yield name, category, group
+
+
+def check_ap_groups():
+    fixture = ET.fromstring("""
+    <paramfile>
+      <vehicles>
+        <parameters name="ArduPlane">
+          <param name="ArduPlane:SERVO10_MIN"/><param name="ArduPlane:SERVO11_MAX"/>
+          <param name="PTCH2SRV_P" user="Advanced"/><param name="PTCH2SRV_I"/>
+        </parameters>
+        <parameters name="Unsupported"><param name="IGNORED"/></parameters>
+      </vehicles>
+      <libraries>
+        <parameters name="one"><param name="SERVO10_MIN" user="Standard"/></parameters>
+        <parameters name="two"><param name="SERVO10_MIN" user=""/><param name="SERVO12_MIN"/></parameters>
+      </libraries>
+    </paramfile>""")
+    assert list(ap_groups(fixture)) == [
+        ("SERVO10_MIN", "Other", "SERVO"), ("SERVO11_MAX", "Other", "SERVO"),
+        ("PTCH2SRV_P", "Advanced", "PTCH2SRV"), ("PTCH2SRV_I", "Other", "PTCH2SRV"),
+        ("SERVO10_MIN", "Standard", "SERVO"), ("SERVO12_MIN", "Other", "Misc"),
+    ]
+
+
 def fields():
     """Yield field, lookup function, original text, example parameter name."""
     ap = PLUGIN / "APM"
@@ -30,16 +83,12 @@ def fields():
     for entry in files:
         path = repo / Path(entry.text).relative_to("ArduPilot-Parameter-Repository")
         doc = ET.parse(path)
+        for name, category, group in ap_groups(doc.getroot()):
+            yield "AP.category", "group", category, name
+            yield "AP.group", "group", group, name
         for block in doc.iter("parameters"):
-            params = block.findall("param")
-            # APMParameterMetaData strips trailing digits and regroups singletons.
-            groups = {p.get("name").split(":")[-1] for p in params}
-            counts = Counter(re.sub(r"[0-9]+$", "", name.split("_")[0]) for name in groups)
-            for group, count in counts.items():
-                yield "AP.group", "group", group if count > 1 else "Misc", block.get("name")
-            for p in params:
+            for p in block.findall("param"):
                 name = p.get("name")
-                yield "AP.category", "group", p.get("user") or "Other", name
                 for attr in ("humanName", "documentation"):
                     yield "AP." + attr, "description", p.get(attr), name
                 for v in p.iter("value"):
@@ -139,6 +188,7 @@ int main(int argc, char **argv)
 
 
 def main():
+    check_ap_groups()
     counts = defaultdict(Counter)
     for field, method, text, _ in fields():
         if text:
@@ -150,12 +200,17 @@ def main():
                           object_pairs_hook=unique_fields)
         samples.update({(method, text): label for text, label in data.items()})
     assert samples.keys() <= set(keys), samples.keys() - set(keys)
+    # ATC and GND have different meanings across vehicle types.
+    assert counts["AP.group"].keys() - samples.keys() == {("group", "ATC"), ("group", "GND")}
+    assert counts["AP.category"].keys() <= samples.keys()
+    assert sum(counts["AP.group"].values()) == sum(counts["AP.category"].values())
     for key in [("group", "Standard"), ("group", "Advanced"), ("group", "Battery Calibration"),
                 ("description", "Flight Mode 1"), ("option", "GPS lock"), ("option", " ESC 10"),
                 ("airframe", "Generic Flying Wing")]:
         assert key in samples, key
     drift = [(method, text + " vNEXT") for method, text in samples]
-    drift += [("option", "Motor 1 "), ("option", "115200"), ("airframe", "Crazyflie 2"),
+    drift += [("group", "NAVL1"), ("group", "MSP "), ("group", "TRQD2"),
+              ("option", "Motor 1 "), ("option", "115200"), ("airframe", "Crazyflie 2"),
               ("description", "Battery 1 current per volt (mA/V)")]
     assert samples.keys().isdisjoint(drift)
     queries = keys + drift
@@ -167,8 +222,9 @@ def main():
     print(f"Qt 5.15: {len(samples)}/{len(keys)} distinct field keys, {len(drift)} fallback checks")
     for field, values in sorted(counts.items()):
         hits = [k for k in values if k in samples]
+        unit = "records" if field in ("AP.group", "AP.category") else "occurrences"
         print(f"{field}: {len(hits)}/{len(values)} distinct, "
-              f"{sum(values[k] for k in hits)}/{sum(values.values())} occurrences")
+              f"{sum(values[k] for k in hits)}/{sum(values.values())} {unit}")
 
 
 if __name__ == "__main__":
