@@ -9,6 +9,7 @@
 
 #include "ParameterEditorController.h"
 #include "QGCApplication.h"
+#include "FirmwareTextZH.h"
 #include "ParameterManager.h"
 #include "AppSettings.h"
 #include "Vehicle.h"
@@ -505,7 +506,11 @@ void ParameterEditorController::_performSearch(void)
                     if (re.isValid()) {
                         if (!fact->name().contains(re) &&
                                 !fact->shortDescription().contains(re) &&
-                                !fact->longDescription().contains(re)) {
+                                !fact->longDescription().contains(re) &&
+                                // Preserve anchored English expressions on bilingual fields.
+                                !(qgcApp()->isEnhancedSimplifiedChinese() && fact->metaData() &&
+                                  (fact->metaData()->shortDescription().contains(re) ||
+                                   fact->metaData()->longDescription().contains(re)))) {
                             matched = false;
                         }
                     } else {
@@ -569,4 +574,9 @@ void ParameterEditorController::setCurrentGroup(QObject* currentGroup)
         _currentGroup = group;
         emit currentGroupChanged();
     }
+}
+
+QString ParameterEditorController::groupLabel(const QString &source) const
+{
+    return qgcApp()->isEnhancedSimplifiedChinese() ? FirmwareTextZH::group(source) : source;
 }

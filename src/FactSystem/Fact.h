@@ -33,8 +33,8 @@ class Fact : public QObject
     Q_PROPERTY(QString      defaultValueString      READ cookedDefaultValueString                               CONSTANT)
     Q_PROPERTY(bool         defaultValueAvailable   READ defaultValueAvailable                                  CONSTANT)
     Q_PROPERTY(int          enumIndex               READ enumIndex                  WRITE setEnumIndex          NOTIFY valueChanged)
-    Q_PROPERTY(QStringList  enumStrings             READ enumStrings                                            NOTIFY enumsChanged)
-    Q_PROPERTY(QString      enumStringValue         READ enumStringValue            WRITE setEnumStringValue    NOTIFY valueChanged)
+    Q_PROPERTY(QStringList  enumStrings             READ displayEnumStrings                                      NOTIFY enumsChanged)
+    Q_PROPERTY(QString      enumStringValue         READ displayEnumStringValue      WRITE setEnumStringValue    NOTIFY valueChanged)
     Q_PROPERTY(QVariantList enumValues              READ enumValues                                             NOTIFY enumsChanged)
     Q_PROPERTY(QString      category                READ category                                               CONSTANT)
     Q_PROPERTY(QString      group                   READ group                                                  CONSTANT)
@@ -95,6 +95,9 @@ public:
     QStringList selectedBitmaskStrings() const;
     int enumIndex(); // This is not const, since an unknown value can modify the enum lists
     QStringList enumStrings() const;
+    QStringList displayEnumStrings() const;
+    QString displayEnumStringValue();
+    void setFirmwareParameter(bool enabled) { _firmwareParameter = enabled; }
     QString enumStringValue();         // This is not const, since an unknown value can modify the enum lists
     QVariantList enumValues() const;
     QString category() const;
@@ -202,4 +205,6 @@ private slots:
 
 private:
     void _init();
+    bool _useFirmwareTranslations() const;
+    bool _firmwareParameter = false;
 };

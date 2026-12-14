@@ -106,7 +106,7 @@ SetupPage {
                     id:             helpText
                     width:          parent.width - applyButton.width - 5
                     text:           (controller.currentVehicleName != "" ?
-                                         qsTr("You've connected a %1.").arg(controller.currentVehicleName) :
+                                         qsTr("You've connected a %1.").arg(controller.airframeLabel(controller.currentVehicleName)) :
                                          qsTr("Airframe is not set.")) +
                                     qsTr("To change this configuration, select the desired airframe below then click 'Apply and Restart'.")
                     font.bold:      true
@@ -165,7 +165,9 @@ SetupPage {
 
                         QGCLabel {
                             id:     title
-                            text:   modelData.name
+                            width:  parent.width
+                            text:   controller.airframeLabel(modelData.name)
+                            wrapMode: Text.Wrap
                         }
 
                         Rectangle {
@@ -213,6 +215,30 @@ SetupPage {
                                 anchors.right:      parent.right
                                 model:              modelData.airframes
                                 textRole:           "text"
+                                displayLabels:      modelData.airframes.map(frame => controller.airframeLabel(frame.text))
+                                hoverEnabled:       true
+                                ToolTip.visible:    hovered && currentIndex >= 0
+                                ToolTip.text:       displayLabels[currentIndex] ?? ""
+                                ToolTip.delay:      400
+                                delegate: ItemDelegate {
+                                    required property int index
+                                    width: combo.width
+                                    highlighted: combo.highlightedIndex === index
+                                    contentItem: QGCLabel {
+                                        text: combo.displayLabels[index] ?? ""
+                                        color: combo.currentIndex === index ? qgcPal.buttonHighlightText : qgcPal.buttonText
+                                        font: combo.font
+                                        wrapMode: Text.Wrap
+                                    }
+                                    background: Rectangle {
+                                        color: combo.currentIndex === index ? qgcPal.buttonHighlight : qgcPal.button
+                                    }
+                                }
+                                Binding {
+                                    target: combo.contentItem
+                                    property: "wrapMode"
+                                    value: Text.Wrap
+                                }
 
                                 Component.onCompleted: {
                                     if (airframeCheckBox.checked) {

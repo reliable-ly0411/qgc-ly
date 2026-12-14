@@ -10,6 +10,7 @@
 #include "Fact.h"
 #include "FactValueSliderListModel.h"
 #include "QGCApplication.h"
+#include "FirmwareTextZH.h"
 #include "QGCCorePlugin.h"
 #include "QGCLoggingCategory.h"
 
@@ -76,6 +77,7 @@ void Fact::_init()
 
 const Fact &Fact::operator=(const Fact& other)
 {
+    _firmwareParameter = other._firmwareParameter;
     _name = other._name;
     _componentId = other._componentId;
     _rawValue = other._rawValue;
@@ -142,7 +144,8 @@ void Fact::setCookedValue(const QVariant& value)
 int Fact::valueIndex(const QString &value) const
 {
     if (_metaData) {
-        return _metaData->enumStrings().indexOf(value);
+        const int rawIndex = _metaData->enumStrings().indexOf(value);
+        return rawIndex < 0 && _useFirmwareTranslations() ? displayEnumStrings().indexOf(value) : rawIndex;
     }
     qCWarning(FactLog) << kMissingMetadata << name();
     return -1;
@@ -232,6 +235,29 @@ int Fact::enumIndex()
     return -1;
 }
 
+bool Fact::_useFirmwareTranslations() const
+{
+    return _firmwareParameter && qgcApp() && qgcApp()->isEnhancedSimplifiedChinese();
+}
+
+// C++ consumers such as the APM frame image lookup need the original keys.
+QStringList Fact::displayEnumStrings() const
+{
+    QStringList labels = enumStrings();
+    if (_useFirmwareTranslations()) {
+        for (QString &label : labels) {
+            label = FirmwareTextZH::option(label);
+        }
+    }
+    return labels;
+}
+
+QString Fact::displayEnumStringValue()
+{
+    const QString label = enumStringValue();
+    return _useFirmwareTranslations() ? FirmwareTextZH::option(label) : label;
+}
+
 QStringList Fact::enumStrings() const
 {
     if (_metaData) {
@@ -265,7 +291,13 @@ void Fact::setEnumInfo(const QStringList &strings, const QVariantList &values)
 QStringList Fact::bitmaskStrings() const
 {
     if (_metaData) {
-        return _metaData->bitmaskStrings();
+        QStringList labels = _metaData->bitmaskStrings();
+        if (_useFirmwareTranslations()) {
+            for (QString &label : labels) {
+                label = FirmwareTextZH::option(label);
+            }
+        }
+        return labels;
     } else {
         qCWarning(FactLog) << kMissingMetadata << name();
         return QStringList();
@@ -286,7 +318,7 @@ QStringList Fact::selectedBitmaskStrings() const
 {
     if (_metaData) {
         const auto values = _metaData->bitmaskValues();
-        const auto strings = _metaData->bitmaskStrings();
+        const auto strings = bitmaskStrings();
         if (values.size() != strings.size()) {
             qCWarning(FactLog) << "Size of bitmask value and string is different."  << name();
             return {};
@@ -407,7 +439,8 @@ QString Fact::cookedDefaultValueString() const
 QString Fact::shortDescription() const
 {
     if (_metaData) {
-        return _metaData->shortDescription();
+        const QString source = _metaData->shortDescription();
+        return _useFirmwareTranslations() ? FirmwareTextZH::description(source) : source;
     } else {
         qCWarning(FactLog) << kMissingMetadata << name();
         return QString();
@@ -417,7 +450,8 @@ QString Fact::shortDescription() const
 QString Fact::longDescription() const
 {
     if (_metaData) {
-        return _metaData->longDescription();
+        const QString source = _metaData->longDescription();
+        return _useFirmwareTranslations() ? FirmwareTextZH::description(source) : source;
     } else {
         qCWarning(FactLog) << kMissingMetadata << name();
         return QString();

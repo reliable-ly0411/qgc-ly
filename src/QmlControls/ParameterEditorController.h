@@ -148,6 +148,7 @@ public:
     explicit ParameterEditorController(QObject *parent = nullptr);
     ~ParameterEditorController();
 
+    Q_INVOKABLE QString groupLabel(const QString &source) const;
     Q_INVOKABLE void saveToFile                     (const QString& filename);
     Q_INVOKABLE bool buildDiffFromFile              (const QString& filename);
     Q_INVOKABLE void clearDiff                      (void);

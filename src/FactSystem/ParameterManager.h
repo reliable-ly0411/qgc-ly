@@ -108,6 +108,7 @@ private slots:
     void _factRawValueUpdated(const QVariant &rawValue);
 
 private:
+    void _attachParameterMetaData(Fact *fact);
     /// Called whenever a parameter is updated or first seen.
     void _handleParamValue(int componentId, const QString &parameterName, int parameterCount, int parameterIndex, MAV_PARAM_TYPE mavParamType, const QVariant &parameterValue);
      /// Writes the parameter update to mavlink, sets up for write wait

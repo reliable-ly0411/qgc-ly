@@ -1,0 +1,97 @@
+"""Offline QtCore test and source-field coverage. Run with QT_ROOT and optionally APM_XML_ROOT."""
+from collections import defaultdict
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
+
+root = Path(__file__).resolve().parents[2]
+qt = Path(os.environ["QT_ROOT"])
+ap = Path(os.getenv("APM_XML_ROOT", root / "src/FirmwarePlugin/APM/ArduPilot-Parameter-Repository"))
+fields = defaultdict(list)
+cases = set()
+
+
+def record(family, field, method, source, required=False):
+    if source:
+        key = method, source
+        fields[family, field].append(key)
+        if required:
+            cases.add(key)
+
+
+files = sorted(ap.glob("*/apm.pdef.xml"))
+assert files, f"No parameter XML under {ap}"
+for file in files:
+    for p in ET.parse(file).iter("param"):
+        name = p.get("name").split(":")[-1]
+        example = file.parent.name == "Copter-4.6"
+        for field in ("humanName", "documentation"):
+            record("AP", field, "description", p.get(field), example and name in ("FLTMODE1", "ARMING_CHECK"))
+        for v in p.iter("value"):
+            record("AP", "enum", "option", v.text, example and name == "FLTMODE1")
+        for mask in p.findall("field[@name='Bitmask']"):
+            for bit in (mask.text or "").split(","):
+                record("AP", "bit", "option", bit.partition(":")[2], example and name == "ARMING_CHECK")
+
+px = ET.parse(root / "src/FirmwarePlugin/PX4/PX4ParameterFactMetaData.xml")
+for group in px.iter("group"):
+    record("PX4", "group", "group", group.get("name"), group.get("name").startswith("Multicopter"))
+for p in px.iter("parameter"):
+    required = p.get("name") in ("BAT1_CAPACITY", "BAT1_SOURCE", "BAT1_N_CELLS")
+    for field in ("short_desc", "long_desc", "value", "bit"):
+        for v in p.iter(field):
+            if v.text:
+                desc = field.endswith("_desc")
+                record("PX4", field, "description" if desc else "option",
+                       v.text.replace("\n", " ") if desc else v.text, required)
+frames = ET.parse(root / "src/AutoPilotPlugins/PX4/AirframeFactMetaData.xml")
+for field in ("airframe_group", "airframe"):
+    for frame in frames.iter(field):
+        record("PX4", field, "airframe", frame.get("name"),
+               field == "airframe_group" or frame.get("name").startswith("Generic "))
+
+# Query the actual C++ lookup functions once per distinct input, including version drift.
+keys = sorted({key for values in fields.values() for key in values} | cases)
+assert {("option", "GPS lock"), ("description", "Flight Mode 1"), ("option", "4S Battery"),
+        ("airframe", "Generic Dodecarotor cox geometry")} <= cases
+changed = [(method, text + " vNEXT") for method, text in sorted(cases)]
+with tempfile.TemporaryDirectory() as tmp:
+    exe = Path(tmp) / "lookup"
+    subprocess.run(["c++", "-std=c++20", "-fPIC", "-I", root / "src/FactSystem",
+                    "-I", qt / "include", "-L", qt / "lib", "-x", "c++", "-", "-lQt6Core", "-o", exe],
+                   text=True, check=True, input=r"""
+#include "FirmwareTextZH.h"
+#include <QtCore/QJsonArray>
+#include <QtCore/QJsonDocument>
+#include <iostream>
+#include <iterator>
+int main() {
+    using namespace FirmwareTextZH;
+    const QHash<QString, QString(*)(const QString &)> lookup {
+        {"group", group}, {"description", description}, {"option", option}, {"airframe", airframe}
+    };
+    const std::string input(std::istreambuf_iterator<char>(std::cin), {});
+    QJsonArray out;
+    for (const auto entry : QJsonDocument::fromJson(QByteArray::fromStdString(input)).array()) {
+        const auto pair = entry.toArray();
+        out.append(lookup.value(pair.at(0).toString())(pair.at(1).toString()));
+    }
+    std::cout << QJsonDocument(out).toJson(QJsonDocument::Compact).constData();
+}
+""")
+    result = subprocess.check_output([exe], input=json.dumps(keys + changed), text=True)
+translations = dict(zip(keys + changed, json.loads(result), strict=True))
+for key, label in translations.items():
+    if label != key[1]:
+        assert label.endswith(" (" + key[1] + ")"), key
+        assert any("\u4e00" <= c <= "\u9fff" for c in label.split(" (")[0]), key
+for key in cases:
+    assert translations[key] != key[1], key
+for key in changed:
+    assert translations[key] == key[1], key
+print(f"{len(files)} AP XML files, {len(cases)} required cases and {len(changed)} drift checks passed")
+for (family, field), values in fields.items():
+    print(f"{family} {field}: {sum(translations[k] != k[1] for k in values)}/{len(values)} occurrences")

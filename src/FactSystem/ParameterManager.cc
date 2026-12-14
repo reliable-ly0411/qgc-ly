@@ -33,6 +33,13 @@ QGC_LOGGING_CATEGORY(ParameterManagerVerbose1Log, "qgc.factsystem.parametermanag
 QGC_LOGGING_CATEGORY(ParameterManagerVerbose2Log, "qgc.factsystem.parametermanager2:verbose")
 QGC_LOGGING_CATEGORY(ParameterManagerDebugCacheFailureLog, "qgc.factsystem.parametermanager.debugcachefailure") // Turn on to debug parameter cache crc misses
 
+void ParameterManager::_attachParameterMetaData(Fact *fact)
+{
+    const int componentId = fact->componentId();
+    fact->setFirmwareParameter(componentId == _vehicle->defaultComponentId() && !_vehicle->genericFirmware());
+    fact->setMetaData(_vehicle->compInfoManager()->compInfoParam(componentId)->factMetaDataForName(fact->name(), fact->type()));
+}
+
 ParameterManager::ParameterManager(Vehicle *vehicle)
     : QObject(vehicle)
     , _vehicle(vehicle)
@@ -327,8 +334,7 @@ void ParameterManager::_handleParamValue(int componentId, const QString &paramet
         qCDebug(ParameterManagerVerbose1Log) << _logVehiclePrefix(componentId) << "Adding new fact" << parameterName;
 
         fact = new Fact(componentId, parameterName, mavTypeToFactType(mavParamType), this);
-        FactMetaData *const factMetaData = _vehicle->compInfoManager()->compInfoParam(componentId)->factMetaDataForName(parameterName, fact->type());
-        fact->setMetaData(factMetaData);
+        _attachParameterMetaData(fact);
 
         _mapCompId2FactMap[componentId][parameterName] = fact;
 
@@ -1260,8 +1266,7 @@ void ParameterManager::_loadOfflineEditingParams()
 
         Fact *const fact = new Fact(defaultComponentId, paramName, mavTypeToFactType(paramType), this);
 
-        FactMetaData *const factMetaData = _vehicle->compInfoManager()->compInfoParam(defaultComponentId)->factMetaDataForName(paramName, fact->type());
-        fact->setMetaData(factMetaData);
+        _attachParameterMetaData(fact);
 
         _mapCompId2FactMap[defaultComponentId][paramName] = fact;
     }
@@ -1497,8 +1502,7 @@ bool ParameterManager::_parseParamFile(const QString& filename)
             qCDebug(ParameterManagerVerbose1Log) << _logVehiclePrefix(componentId) << "Adding new fact" << parameterName;
 
             fact = new Fact(componentId, parameterName, factType, this);
-            FactMetaData *const factMetaData = _vehicle->compInfoManager()->compInfoParam(componentId)->factMetaDataForName(parameterName, fact->type());
-            fact->setMetaData(factMetaData);
+            _attachParameterMetaData(fact);
 
             _mapCompId2FactMap[componentId][parameterName] = fact;
 

@@ -206,7 +206,7 @@ Item {
                         id:             categoryHeader
                         anchors.left:   parent.left
                         anchors.right:  parent.right
-                        text:           object.name
+                        text:           controller.groupLabel(object.name)
                         checked:        object == controller.currentCategory
 
                         onCheckedChanged: {
@@ -220,9 +220,19 @@ Item {
                         model: categoryHeader.checked ? object.groups : 0
 
                         QGCButton {
-                            width:          ScreenTools.defaultFontPixelWidth * 25
-                            text:           object.name
-                            height:         _rowHeight
+                            id:             groupButton
+                            width:          groupScroll.width
+                            text:           controller.groupLabel(object.name)
+                            height:         Math.max(_rowHeight, implicitContentHeight + topPadding + bottomPadding)
+                            heightFactor:   0.25
+                            contentItem: QGCLabel {
+                                text: groupButton.text
+                                color: groupButton._showHighlight ? groupPalette.buttonHighlightText : groupPalette.buttonText
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                                wrapMode: Text.Wrap
+                                QGCPalette { id: groupPalette; colorGroupEnabled: groupButton.enabled }
+                            }
                             checked:        object == controller.currentGroup
                             autoExclusive:  true
 

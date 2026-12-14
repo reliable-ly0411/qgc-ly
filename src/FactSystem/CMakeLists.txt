@@ -2,6 +2,7 @@ target_sources(${CMAKE_PROJECT_NAME}
     PRIVATE
         Fact.cc
         Fact.h
+        FirmwareTextZH.h
         FactGroup.cc
         FactGroup.h
         FactMetaData.cc
