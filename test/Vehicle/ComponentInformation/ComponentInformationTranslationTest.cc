@@ -11,7 +11,9 @@
 #include "ComponentInformationTranslationTest.h"
 #include "ComponentInformationTranslation.h"
 #include "CompInfoParam.h"
+#ifndef QGC_DISABLE_PX4_PLUGIN
 #include "PX4ParameterMetaData.h"
+#endif
 #include "QGCCachedFileDownload.h"
 
 #include <QtCore/QTemporaryFile>
@@ -93,6 +95,9 @@ void ComponentInformationTranslationTest::_indexedParameterMetadata()
 
 void ComponentInformationTranslationTest::_firstPX4Parameter()
 {
+#ifdef QGC_DISABLE_PX4_PLUGIN
+    QSKIP("PX4 parameter metadata is not built");
+#else
     QTemporaryFile file;
     QVERIFY(file.open());
     const QByteArray xml = R"(<parameters>
@@ -120,4 +125,5 @@ void ComponentInformationTranslationTest::_firstPX4Parameter()
     const auto *next = reader.getMetaDataForFact("NEXT", MAV_TYPE_GENERIC, FactMetaData::valueTypeInt32);
     QCOMPARE(next->shortDescription(), QStringLiteral("Next field"));
     QVERIFY(next->longDescription().isEmpty());
+#endif
 }
