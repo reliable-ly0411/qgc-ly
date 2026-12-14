@@ -4060,6 +4060,11 @@ Please place your vehicle in water, click the button, and wait. Note that the th
       <source>Rate</source>
       <translation>角速度</translation>
     </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMTuningComponentCopter.qml" line="581"/>
+      <source>deg/s</source>
+      <translation>度/秒</translation>
+    </message>
   </context>
   <context>
     <name>APMTuningComponentSub</name>
@@ -12779,9 +12784,13 @@ Is this really what you want?</source>
     <name>PX4TuningComponentPlaneAll</name>
     <message>
       <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAll.qml" line="22"/>
-      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAll.qml" line="26"/>
       <source>Rate Controller</source>
       <translation>角速度控制器</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneAll.qml" line="26"/>
+      <source>Attitude Controller</source>
+      <translation>姿态控制器</translation>
     </message>
   </context>
   <context>
@@ -12943,6 +12952,11 @@ Is this really what you want?</source>
     <message>
       <source>Rate</source>
       <translation>角速度</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/PX4/PX4TuningComponentPlaneRate.qml" line="163"/>
+      <source>deg/s</source>
+      <translation>度/秒</translation>
     </message>
   </context>
   <context>

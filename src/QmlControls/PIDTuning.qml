@@ -188,7 +188,7 @@ RowLayout {
 
         ChartView {
             id:                     chart
-            width:                  Math.max(_minChartWidth, availableWidth - rightPanel.width - parent.spacing)
+            width:                  Math.max(_minChartWidth, Math.floor(availableWidth - rightPanel.width - _margins))
             height:                 Math.max(_minChartHeight, availableHeight - leftPanelBottomColumn.height - parent.spacing)
             antialiasing:           true
             legend.alignment:       Qt.AlignBottom
@@ -202,7 +202,7 @@ RowLayout {
             margins.right:          _chartMargin
 
             property real _chartMargin: 0
-            property real _minChartWidth:   ScreenTools.defaultFontPixelWidth * 40
+            property real _minChartWidth:   ScreenTools.defaultFontPixelWidth * 32
             property real _minChartHeight:  ScreenTools.defaultFontPixelHeight * 15
 
             // enable mouse dragging
@@ -308,13 +308,13 @@ RowLayout {
             QGCRadioButton {
                 id:         useAutoTuningRadio
                 text:       qsTr("Use auto-tuning")
-                checked:    useAutoTuning
+                checked:    showAutoTuning && useAutoTuning
                 onClicked:  useAutoTuning = true
             }
             QGCRadioButton {
                 id:         useManualTuningRadio
                 text:       qsTr("Use manual tuning")
-                checked:    !useAutoTuning
+                checked:    showAutoTuning && !useAutoTuning
                 onClicked:  useAutoTuning = false
             }
         }

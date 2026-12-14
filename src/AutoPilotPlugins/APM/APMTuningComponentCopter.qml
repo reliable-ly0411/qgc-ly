@@ -27,8 +27,8 @@ SetupPage {
         id: tuningPageComponent
 
         Column {
-            width: availableWidth
-            height: availableHeight
+            width:  advanced ? Math.max(availableWidth, advancedLoader.implicitWidth) : availableWidth
+            height: advanced ? Math.max(availableHeight, advancedLoader.implicitHeight) : availableHeight
 
             FactPanelController { id: controller; }
 
@@ -450,8 +450,7 @@ SetupPage {
             }
 
             Loader {
-                anchors.left:       parent.left
-                anchors.right:      parent.right
+                id:                 advancedLoader
                 sourceComponent:    advanced ? advancePageComponent : undefined
             }
 
@@ -459,9 +458,8 @@ SetupPage {
                 id: advancePageComponent
 
                 PIDTuning {
-                    anchors.left:   parent.left
-                    anchors.right:  parent.right
-                    height: availableHeight
+                    availableWidth:  tuningPage.availableWidth
+                    availableHeight: tuningPage.availableHeight
 
                     property var roll: QtObject {
                         property string name: qsTr("Roll")
@@ -580,7 +578,7 @@ SetupPage {
                     }
                     title: qsTr("Rate")
                     tuningMode: Vehicle.ModeDisabled
-                    unit: "deg/s"
+                    unit: qsTr("deg/s")
                     axis: [ roll, pitch, yaw ]
                     chartDisplaySec: 3
                 }

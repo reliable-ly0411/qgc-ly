@@ -160,7 +160,7 @@ ColumnLayout {
         }
         title: qsTr("Rate")
         tuningMode: Vehicle.ModeRateAndAttitude
-        unit: "deg/s"
+        unit: qsTr("deg/s")
         axis: [ roll, pitch, yaw ]
         chartDisplaySec: 3
         showAutoModeChange: true
