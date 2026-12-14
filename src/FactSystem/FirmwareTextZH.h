@@ -118,6 +118,12 @@ inline QString group(const QString &source)
         {"VTOL Takeoff", "垂直起降机起飞"},
         {"Vertiq IO", "Vertiq输入输出"},
         {"Miscellaneous", "杂项"},
+        {"Cyphal", "Cyphal 总线"},
+        {"MAVLink", "MAVLink 通信"},
+        {"Roboclaw", "Roboclaw 串口"},
+        {"Septentrio", "Septentrio 接收机"},
+        {"UAVCAN", "UAVCAN 总线"},
+        {"Zenoh", "Zenoh 通信"},
     };
     return bilingual(source, translations);
 }
@@ -186,13 +192,75 @@ inline QString airframe(const QString &source)
         {"VTOL Tiltrotor", "倾转旋翼垂直起降机"},
         {"Generic Quadplane VTOL Tiltrotor", "通用四旋翼倾转复合翼"},
         {"Generic Tiltrotor VTOL", "通用倾转旋翼垂直起降机"},
+        {"BetaFPV Beta75X 2S Brushless Whoop", "BetaFPV Beta75X 2S 无刷微型穿越机"},
+        {"Advanced Technology Labs (ATL) Mantis EDU", "Advanced Technology Labs (ATL) Mantis 教育版"},
+        {"Aion Robotics R1 UGV", "Aion Robotics R1 无人地面车"},
     };
     return bilingual(source, translations);
 }
 
-inline QString description(const QString &source)
+// Expand only reviewed complete labels at initialization. No substring or
+// number parsing at lookup time (leading spaces in AP bit labels matter).
+using Lexicon = QHash<QString, QString>;
+
+inline void numbered(Lexicon &entries, const QString &english, const QString &chinese, int first, int last)
 {
-    static const QHash<QString, QString> translations {
+    for (int n = first; n <= last; ++n) {
+        entries.insert(english.arg(n), chinese.arg(n));
+    }
+}
+
+inline void outputChannels(Lexicon &entries, bool descriptions)
+{
+    enum Fields { All, NoDisarmed, FunctionOnly };
+    struct Channel {
+        QString english;
+        QString chinese;
+        int first;
+        int last;
+        Fields fields;
+    };
+    static const Channel channels[] {
+        {"PCA9685 Output Channel", "PCA9685 输出通道", 1, 16, All},
+        {"PWM Aux", "PWM 辅助通道", 1, 8, All},
+        {"PWM Capture", "PWM 捕获通道", 1, 3, All},
+        {"MAIN", "主输出通道", 1, 8, All},
+        {"Roboclaw Driver Channel", "Roboclaw 驱动通道", 1, 2, All},
+        {"SIM_GZ ESC", "SIM_GZ 电调", 1, 8, All},
+        {"SIM_GZ Servo", "SIM_GZ 舵机", 1, 8, All},
+        {"SIM_GZ Wheels", "SIM_GZ 车轮", 1, 4, All},
+        {"TAP ESC Output ESC", "TAP ESC 输出电调", 1, 8, FunctionOnly},
+        {"UAVCAN ESC", "UAVCAN 电调", 1, 8, NoDisarmed},
+        {"UAVCAN Servo", "UAVCAN 舵机", 1, 8, All},
+        {"UAVCANv1 ESC", "UAVCANv1 电调", 1, 16, NoDisarmed},
+        {"VOXL2 IO Output PWM Channel", "VOXL2 IO 输出 PWM 通道", 1, 4, FunctionOnly},
+        {"VOXL ESC Output ESC", "VOXL ESC 输出电调", 1, 4, FunctionOnly},
+        {"Vertiq IO CVI", "Vertiq IO CVI 通道", 0, 15, All},
+    };
+    for (const auto &channel : channels) {
+        const auto add = [&](const QString &suffix, const QString &label) {
+            numbered(entries, channel.english + " %1" + suffix, channel.chinese + " %1" + label,
+                     channel.first, channel.last);
+        };
+        if (!descriptions) {
+            add({}, {});
+            continue;
+        }
+        add(" Output Function", " 输出功能");
+        if (channel.fields == All) {
+            add(" Disarmed Value", " 上锁值");
+        }
+        if (channel.fields != FunctionOnly) {
+            add(" Minimum Value", " 最小值");
+            add(" Maximum Value", " 最大值");
+            add(" Failsafe Value", " 失效保护值");
+        }
+    }
+}
+
+inline Lexicon descriptionEntries()
+{
+    Lexicon entries {
         {"Flight Mode 1", "飞行模式 1"},
         {"Flight mode when pwm of Flightmode channel(FLTMODE_CH) is <= 1230", "飞行模式通道（FLTMODE_CH）的 PWM 满足 <= 1230 时使用的飞行模式"},
         {"Flight Mode 2", "飞行模式 2"},
@@ -235,13 +303,185 @@ inline QString description(const QString &source)
         {"The throttle failsafe allows you to configure a software failsafe activated by a setting on the throttle input channel", "可配置由油门输入通道的设定值触发的软件失效保护"},
         {"This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.", "选择电池数据源。选择电源模块（Power Module）时，测量值来自电源模块。选择外部（External）时，系统接收 MAVLink 电池状态消息。选择电调（ESCs）时，系统从 esc_status 消息获取电池信息，电调须同时提供电压和电流。"},
         {"Checks prior to arming motor. This is a bitmask of checks that will be performed before allowing arming. For most users it is recommended to leave this at the default of 1 (all checks enabled). You can select whatever checks you prefer by adding together the values of each check type to set this parameter. For example, to only allow arming when you have GPS lock and no RC failsafe you would set ARMING_CHECK to 72.", "电机解锁前执行的检查。此位掩码指定允许解锁前要执行的检查。建议大多数用户保留默认值 1（启用全部检查）。将各检查项的数值相加即可组合选择。例如，原文以 ARMING_CHECK 为 72 表示仅检查 GPS 定位和遥控失效保护状态。"},
+        {"Enable", "启用"},
+        {"Enable setting", "启用设置"},
+        {"X position", "X 坐标"},
+        {"Y position", "Y 坐标"},
+        {"Horizontal position on screen", "屏幕上的水平位置"},
+        {"Vertical position on screen", "屏幕上的垂直位置"},
+        {"Minimum PWM", "最小 PWM"},
+        {"Maximum PWM", "最大 PWM"},
+        {"Trim PWM", "微调 PWM"},
+        {"Servo reverse", "舵机反向"},
+        {"Servo output function", "舵机输出功能"},
+        {"RC min PWM", "遥控最小 PWM"},
+        {"RC trim PWM", "遥控中位 PWM"},
+        {"RC max PWM", "遥控最大 PWM"},
+        {"RC dead-zone", "遥控死区"},
+        {"RC reversed", "遥控通道反向"},
+        {"RC input option", "遥控输入选项"},
+        {"Reverse servo operation. Set to 0 for normal operation. Set to 1 to reverse this output channel.", "舵机方向。0 表示正常，1 表示此输出通道反向。"},
+        {"Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.", "输入通道方向。0 表示正常，1 表示此输入通道反向。"},
+        {"PWM dead zone in microseconds around trim or bottom", "中位或最低值附近的 PWM 死区，单位为微秒"},
+        {"Function assigned to this RC channel", "分配给此遥控通道的功能"},
+        {"Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function", "分配给此舵机的功能。禁用（0）时，此输出由自动任务或 MAVLink 舵机设置命令控制。其他值启用对应功能。"},
+        {"This is the 1st order temperature coefficient from a temperature calibration", "温度校准得到的 1 阶温度系数"},
+        {"This is the 2nd order temperature coefficient from a temperature calibration", "温度校准得到的 2 阶温度系数"},
+        {"This is the 3rd order temperature coefficient from a temperature calibration", "温度校准得到的 3 阶温度系数"},
+        {"Battery monitor I2C bus number", "电池监测器 I2C 总线编号"},
+        {" X position offset", "X 位置偏移"},
+        {"Y position offset", "Y 位置偏移"},
+        {"Z position offset", "Z 位置偏移"},
+        {"Battery Voltage sensing pin", "电池电压检测引脚"},
+        {"Battery Current sensing pin", "电池电流检测引脚"},
+        {"Voltage Multiplier", "电压倍率"},
+        {"Amps per volt", "每伏对应的安培数"},
+        {"AMP offset", "电流传感器偏移"},
+        {"Battery serial number", "电池序列号"},
+        {"Low voltage timeout", "低电压超时时间"},
+        {"Bus address of sensor", "传感器总线地址"},
+        {"Failsafe voltage source", "失效保护电压来源"},
+        {"Low battery voltage", "电池低电压阈值"},
+        {"Low battery capacity", "电池低电量阈值"},
+        {"Critical battery voltage", "电池严重低电压阈值"},
+        {"Battery critical capacity", "电池严重低电量阈值"},
+        {"Low battery failsafe action", "电池低电量保护动作"},
+        {"Critical battery failsafe action", "电池严重低电量保护动作"},
+        {"Required arming voltage", "解锁所需电压"},
+        {"Required arming remaining capacity", "解锁所需剩余容量"},
+        {"Battery monitor I2C address", "电池监测器 I2C 地址"},
+        {"Battery monitor options", "电池监测器选项"},
+        {"Battery Sum mask", "电池求和掩码"},
+        {"Scales reported power monitor current", "电源监测器上报电流的缩放比例"},
+        {"Maximum allowed power (Watts)", "最大允许功率（瓦）"},
+        {"Battery serial number, automatically filled in for SMBus batteries, otherwise will be -1. With DroneCan it is the battery_id.", "电池序列号。SMBus 电池会自动填入，其他情况为 -1。使用 DroneCan 时对应 battery_id。"},
+        {"Voltage type used for detection of low voltage event", "检测低电压事件所用的电压类型"},
+        {"What action the vehicle should perform if it hits a low battery failsafe", "触发电池低电量保护时执行的动作"},
+        {"What action the vehicle should perform if it hits a critical battery failsafe", "触发电池严重低电量保护时执行的动作"},
+        {"This sets options to change the behaviour of the battery monitor", "设置电池监测器的工作选项"},
+        {"Sets the analog input pin that should be used for voltage monitoring.", "设置用于电压监测的模拟输入引脚。"},
+        {"Sets the analog input pin that should be used for current monitoring.", "设置用于电流监测的模拟输入引脚。"},
+        {"This is the timeout in seconds before a low voltage event will be triggered. For aircraft with low C batteries it may be necessary to raise this in order to cope with low voltage on long takeoffs. A value of zero disables low voltage errors.", "触发低电压事件前的超时时间，单位为秒。使用低放电倍率电池时，可能需要延长此时间以适应长时间起飞期间的低电压。值为 0 时禁用低电压错误报告。"},
+        {"Parameter key", "参数键"},
+        {"Parameter index", "参数索引"},
+        {"Parameter group", "参数分组"},
+        {"Parameter minimum", "参数最小值"},
+        {"Parameter maximum", "参数最大值"},
+        {"Parameter increment", "参数步长"},
+        {"Parameter type", "参数类型"},
+        {"Rangefinder pin", "测距仪引脚"},
+        {"Rangefinder scaling", "测距仪缩放比例"},
+        {"rangefinder offset", "测距仪偏移"},
+        {"Rangefinder function", "测距仪转换函数"},
+        {"Rangefinder minimum distance", "测距仪最小距离"},
+        {"Rangefinder maximum distance", "测距仪最大距离"},
+        {"Rangefinder stop pin", "测距仪停止引脚"},
+        {"Ratiometric", "比例测量"},
+        {"Frequency", "频率"},
+        {"Moving Average Range", "滑动平均范围"},
+        {"Moving Median Filter", "滑动中值滤波"},
+        {"Multi-pulse averages", "多脉冲平均"},
+        {"Sensitivity threshold", "灵敏度阈值"},
+        {"Baud rate", "波特率"},
+        {"Rangefinder type", "测距仪类型"},
+        {"Powersave range", "节能范围"},
+        {"Distance (in cm) from the range finder to the ground", "测距仪到地面的距离（cm）"},
+        {"Rangefinder orientation", "测距仪朝向"},
+        {"Raw sensor stream rate", "原始传感器数据流速率"},
+        {"Maxmimum output value (when not disarmed).", "最大输出值（未上锁时）。"},
+        {"Minimum output value (when not disarmed).", "最小输出值（未上锁时）。"},
+        {"This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.", "未解锁时的输出值。设置 COM_PREARM_MODE 后，非电机输出可能在预解锁状态下就已激活。"},
+        {"Only the direction is considered (the vector is normalized).", "仅考虑方向（向量已归一化）。"},
+        {"The +- range of this value around the trim value will be considered as zero.", "以微调值为中心，在正负此数值的范围内均视为零。"},
+        {"Set to -1 to reverse channel.", "值为 -1 时通道反向。"},
+        {"Mid point value", "中点值"},
+        {"Maximum value for this channel.", "此通道的最大值。"},
+        {"Minimum value for this channel.", "此通道的最小值。"},
+        {"Sets the number of standard deviations used by the innovation consistency test.", "设置新息一致性检验使用的标准差倍数。"},
+        {"Forward axis with origin relative to vehicle centre of gravity", "前向轴，原点相对于载具重心确定"},
+        {"Allows to reverse the output range for each channel. Note: this is only useful for servos.", "允许逐通道反转输出范围。仅对舵机有用。"},
+        {"minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.", "最小 PWM 脉宽，单位为微秒。通常下限为 1000，中位为 1500，上限为 2000。"},
+        {"maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.", "最大 PWM 脉宽，单位为微秒。通常下限为 1000，中位为 1500，上限为 2000。"},
+        {"Trim PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.", "微调 PWM 脉宽，单位为微秒。通常下限为 1000，中位为 1500，上限为 2000。"},
+        {"RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.", "遥控最小 PWM 脉宽，单位为微秒。通常下限为 1000，中位为 1500，上限为 2000。"},
+        {"RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.", "遥控最大 PWM 脉宽，单位为微秒。通常下限为 1000，中位为 1500，上限为 2000。"},
+        {"RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.", "遥控中位 PWM 脉宽，单位为微秒。通常下限为 1000，中位为 1500，上限为 2000。"},
+        {"Key of the parameter to be displayed and modified", "待显示和修改的参数键"},
+        {"Index of the parameter to be displayed and modified", "待显示和修改的参数索引"},
+        {"Group of the parameter to be displayed and modified", "待显示和修改的参数分组"},
+        {"Minimum value of the parameter to be displayed and modified", "待显示和修改的参数最小值"},
+        {"Maximum of the parameter to be displayed and modified", "待显示和修改的参数最大值"},
+        {"Increment of the parameter to be displayed and modified", "待显示和修改的参数步长"},
+        {"Type of the parameter to be displayed and modified", "待显示和修改的参数类型"},
+        {"CAN receive ID", "CAN 接收标识符"},
+        {"Empty fuel level voltage", "油箱空时的液位电压"},
+        {"Fuel level voltage multiplier", "燃油液位电压倍率"},
+        {"Fuel level filter frequency", "燃油液位滤波频率"},
+        {"Fuel level analog pin number", "燃油液位模拟引脚编号"},
+        {"Function for button", "按钮功能"},
+        {"Function for button when the shift mode is toggled on", "启用 Shift 切换模式时的按钮功能"},
+        {"Voltage offset", "电压偏移"},
+        {"Maximum Battery Voltage", "最大电池电压"},
+        {"Enable screen", "启用屏幕"},
+        {"Transmitter switch screen minimum pwm", "遥控器切换屏幕的最小 PWM"},
+        {"Transmitter switch screen maximum pwm", "遥控器切换屏幕的最大 PWM"},
+        {"Extended status stream rate to ground station", "向地面站发送扩展状态的速率"},
+        {"RC Channel stream rate to ground station", "向地面站发送遥控通道数据的速率"},
+        {"Position stream rate to ground station", "向地面站发送位置数据的速率"},
+        {"Parameter stream rate to ground station", "向地面站发送参数的速率"},
+        {"IMU accelerometer X position", "IMU 加速度计 X 位置"},
+        {"IMU accelerometer Y position", "IMU 加速度计 Y 位置"},
+        {"IMU accelerometer Z position", "IMU 加速度计 Z 位置"},
+        {"Minimum distance in centimeters that rangefinder can reliably read", "测距仪能可靠测量的最小距离，单位为厘米"},
+        {"Maximum distance in centimeters that rangefinder can reliably read", "测距仪能可靠测量的最大距离，单位为厘米"},
+        {"Control over what function is used to calculate distance. For a linear function, the distance is (voltage-offset)*scaling. For a inverted function the distance is (offset-voltage)*scaling. For a hyperbolic function the distance is scaling/(voltage-offset). The functions return the distance in meters.", "选择距离计算函数。线性函数为 (voltage-offset)*scaling，反向函数为 (offset-voltage)*scaling，双曲函数为 scaling/(voltage-offset)。返回距离的单位为米。"},
+        {"This parameter sets whether an analog rangefinder is ratiometric. Most analog rangefinders are ratiometric, meaning that their output voltage is influenced by the supply voltage. Some analog rangefinders (such as the SF/02) have their own internal voltage regulators so they are not ratiometric.", "设置模拟测距仪是否采用比例测量。多数模拟测距仪采用比例测量，输出电压受供电电压影响。部分型号（如 SF/02）自带稳压器，不采用比例测量。"},
+        {"Voltage offset at zero current on current sensor for Analog Sensors. For Synthetic Current sensor, this offset is the zero throttle system current and is added to the calculated throttle base current.", "模拟传感器使用零电流时的电压偏移。对于合成电流传感器，此偏移为零油门时的系统电流，会加到根据油门计算的基础电流上。"},
+        {"Minimum time allowed for the motor input signal to pass through the full output range. A value x means that the motor signal can only go from 0 to 1 in minimum x seconds (in case of reversible motors, the range is -1 to 1). Zero means that slew rate limiting is disabled.", "电机输入信号跨越整个输出范围所需的最短时间。值为 x 时，从 0 到 1 至少需要 x 秒（可逆电机范围为 -1 到 1）。0 表示禁用变化率限制。"},
+        {"The thrust coefficient if defined as Thrust = CT * u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.", "推力系数定义为 Thrust = CT * u^2，其中 u 为发送至电机控制器的输出信号，取值在执行器最小值与最大值之间。"},
+        {"If not set to None, this motor is tilted by the configured tilt servo.", "未设为 None 时，此电机由配置的倾转舵机驱动倾转。"},
+        {"This parameter defines the rotation of the sensor relative to the platform.", "定义传感器相对于平台的旋转方向。"},
+        {"This parameter defines the rotation of the Mappydot sensor relative to the platform.", "定义 Mappydot 传感器相对于平台的旋转方向。"},
     };
+    outputChannels(entries, true);
+    numbered(entries, "Extra data type %1 stream rate to ground station", "向地面站发送类型 %1 附加数据的速率", 1, 3);
+    numbered(entries, "RC channel %1 dead zone", "遥控通道 %1 死区", 1, 18);
+    numbered(entries, "RC channel %1 maximum", "遥控通道 %1 最大值", 1, 18);
+    numbered(entries, "RC channel %1 minimum", "遥控通道 %1 最小值", 1, 18);
+    numbered(entries, "RC channel %1 reverse", "遥控通道 %1 反向", 1, 18);
+    numbered(entries, "RC channel %1 trim", "遥控通道 %1 微调值", 1, 18);
+    numbered(entries, "Battery %1 current per volt (A/V)", "电池 %1 每伏对应的电流（A/V）", 1, 2);
+    numbered(entries, "Battery %1 idle current overwrite", "电池 %1 空闲电流覆盖值", 1, 2);
+    numbered(entries, "Battery %1 voltage divider (V divider)", "电池 %1 分压比", 1, 2);
+    numbered(entries, "Motor %1 slew rate limit", "电机 %1 变化率限制", 0, 11);
+    numbered(entries, "Thrust coefficient of rotor %1", "旋翼 %1 推力系数", 0, 11);
+    numbered(entries, "Moment coefficient of rotor %1", "旋翼 %1 力矩系数", 0, 11);
+    numbered(entries, "Rotor %1 tilt assignment", "旋翼 %1 倾转分配", 0, 11);
+    for (const QString &axis : {QStringLiteral("X"), QStringLiteral("Y"), QStringLiteral("Z")}) {
+        numbered(entries, "Axis of rotor %1 thrust vector, " + axis + " body axis component",
+                 "旋翼 %1 推力方向在机体 " + axis + " 轴上的分量", 0, 11);
+        numbered(entries, "Position of rotor %1 along " + axis + " body axis relative to center of gravity",
+                 "旋翼 %1 相对重心沿机体 " + axis + " 轴的位置", 0, 11);
+        const auto addCoefficients = [&](const QString &sensor, const QString &label) {
+            numbered(entries, sensor + " offset temperature ^%1 polynomial coefficient - " + axis + " axis",
+                     label + "偏移温度多项式 %1 次项系数（" + axis + " 轴）", 0, 3);
+        };
+        addCoefficients("Accelerometer", "加速度计");
+        addCoefficients("Gyro rate", "陀螺仪角速度");
+        addCoefficients("Magnetometer", "磁力计");
+    }
+    return entries;
+}
+
+inline QString description(const QString &source)
+{
+    static const Lexicon translations = descriptionEntries();
     return bilingual(source, translations);
 }
 
-inline QString option(const QString &source)
+inline Lexicon optionEntries()
 {
-    static const QHash<QString, QString> translations {
+    Lexicon entries {
         {"All", "全部"},
         {"Barometer", "气压计"},
         {"Compass", "罗盘"},
@@ -350,7 +590,369 @@ inline QString option(const QString &source)
         {"14S Battery", "14 串电池"},
         {"15S Battery", "15 串电池"},
         {"16S Battery", "16 串电池"},
+        {"Reversed", "反向"},
+        {"Gripper", "夹爪"},
+        {"Parachute", "降落伞"},
+        {"Winch", "绞盘"},
+        {"Not Used", "未使用"},
+        {"RCPassThru", "遥控直通"},
+        {"ThrottleLeft", "左油门"},
+        {"ThrottleRight", "右油门"},
+        {"Flap", "襟翼"},
+        {"GPS", "全球定位系统"},
+        {"Throttle", "油门"},
+        {"LandingGear", "起落架"},
+        {"EngineRunEnable", "允许发动机运行"},
+        {"GroundSteering", "地面转向"},
+        {"Beacon", "信标"},
+        {"Disarm", "上锁"},
+        {"camera_trigger", "相机触发"},
+        {"Generator", "发电机"},
+        {"Terminate", "终止"},
+        {"PWM", "脉宽调制"},
+        {"Scripting", "脚本"},
+        {"Do Nothing", "不执行动作"},
+        {"Camera Trigger", "相机触发"},
+        {"CameraTrigger", "相机触发"},
+        {"Mount2Roll", "云台 2 横滚"},
+        {"SprayerPump", "喷洒泵"},
+        {"SprayerSpinner", "喷洒旋盘"},
+        {"CameraISO", "相机感光度"},
+        {"CameraAperture", "相机光圈"},
+        {"CameraFocus", "相机对焦"},
+        {"CameraShutterSpeed", "相机快门速度"},
+        {"SmartRTL", "智能返航"},
+        {"Ignition", "点火"},
+        {"Motor Emergency Stop", "电机紧急停止"},
+        {"HeliRSC", "直升机旋翼转速控制"},
+        {"RC Override Enable", "允许遥控覆盖"},
+        {"Clear Waypoints", "清除航点"},
+        {"Compass Learn", "罗盘学习"},
+        {"GPS Disable", "禁用 GPS"},
+        {"GPIO", "通用输入输出"},
+        {"Aileron", "副翼"},
+        {"Elevator", "升降舵"},
+        {"Rudder", "方向舵"},
+        {"HeliTailRSC", "直升机尾桨转速控制"},
+        {"InvertRX", "接收信号反相"},
+        {"InvertTX", "发送信号反相"},
+        {"HalfDuplex", "半双工"},
+        {"Ignore DroneCAN SoC", "忽略 DroneCAN 荷电状态"},
+        {"MPPT reports input voltage and current", "MPPT 上报输入电压和电流"},
+        {"MPPT Powered off when disarmed", "上锁时关闭 MPPT 电源"},
+        {"MPPT Powered on when armed", "解锁时开启 MPPT 电源"},
+        {"MPPT Powered off at boot", "启动时关闭 MPPT 电源"},
+        {"MPPT Powered on at boot", "启动时开启 MPPT 电源"},
+        {"Send resistance compensated voltage to GCS", "向地面站发送经内阻补偿的电压"},
+        {" RX_PullDown", "接收端下拉"},
+        {" RX_PullUp", "接收端上拉"},
+        {" TX_PullDown", "发送端下拉"},
+        {" TX_PullUp", "发送端上拉"},
+        {" RX_NoDMA", "接收不使用 DMA"},
+        {" TX_NoDMA", "发送不使用 DMA"},
+        {" Don't forward mavlink to/from", "不向此端口转发 MAVLink 消息，也不转发来自此端口的消息"},
+        {" DisableFIFO", "禁用先进先出缓冲区"},
+        {" Ignore Streamrate", "忽略数据流速率"},
+        {"Swap", "交换"},
+        {"Constant Min", "固定最小值"},
+        {"Constant Max", "固定最大值"},
+        {"Landing Gear", "起落架"},
+        {"RC Roll", "遥控横滚"},
+        {"RC Pitch", "遥控俯仰"},
+        {"RC Throttle", "遥控油门"},
+        {"RC Yaw", "遥控偏航"},
+        {"RC Flaps", "遥控襟翼"},
+        {"Gimbal Roll", "云台横滚"},
+        {"Gimbal Pitch", "云台俯仰"},
+        {"Gimbal Yaw", "云台偏航"},
+        {"Landing Gear Wheel", "起落架机轮"},
+        {"No rotation", "无旋转"},
+        {"Unassigned", "未分配"},
+        {"TELEM/SERIAL 4", "遥测/串口 4"},
+        {"GPS (with QZSS)", "GPS（含准天顶卫星系统）"},
+        {"NAVIC", "印度区域卫星导航系统"},
+        {"roll", "横滚"},
+        {"pitch", "俯仰"},
+        {"yaw", "偏航"},
+        {"Roll", "横滚"},
+        {"Pitch", "俯仰"},
+        {"Hold", "保持"},
+        {"Offboard", "外部控制"},
+        {"Altitude", "高度"},
+        {"Lon/lat", "经纬度"},
+        {"Dual antenna heading", "双天线航向"},
+        {"Gyro Bias", "陀螺仪零偏"},
+        {"Accel Bias", "加速度计零偏"},
+        {"Gravity vector fusion", "重力向量融合"},
+        {"Wait for WMM", "等待世界地磁模型"},
+        {"Sat count (EKF2_REQ_NSATS)", "卫星数量（EKF2_REQ_NSATS）"},
+        {"Speed accuracy (EKF2_REQ_SACC)", "速度精度（EKF2_REQ_SACC）"},
+        {"Horizontal position drift (EKF2_REQ_HDRIFT)", "水平位置漂移（EKF2_REQ_HDRIFT）"},
+        {"Vertical position drift (EKF2_REQ_VDRIFT)", "垂直位置漂移（EKF2_REQ_VDRIFT）"},
+        {"Horizontal speed offset (EKF2_REQ_HDRIFT)", "水平速度偏移（EKF2_REQ_HDRIFT）"},
+        {"Vertical speed offset (EKF2_REQ_VDRIFT)", "垂直速度偏移（EKF2_REQ_VDRIFT）"},
+        {"PDOP (EKF2_REQ_PDOP)", "位置精度因子（EKF2_REQ_PDOP）"},
+        {"EPH (EKF2_REQ_EPH)", "水平位置误差（EKF2_REQ_EPH）"},
+        {"EPV (EKF2_REQ_EPV)", "垂直位置误差（EKF2_REQ_EPV）"},
+        {"Spoofing", "信号欺骗"},
+        {"Strength (EKF2_MAG_CHK_STR)", "磁场强度（EKF2_MAG_CHK_STR）"},
+        {"Inclination (EKF2_MAG_CHK_INC)", "磁倾角（EKF2_MAG_CHK_INC）"},
+        {"use geo_lookup declination", "使用 geo_lookup 磁偏角"},
+        {"save EKF2_MAG_DECL on disarm", "上锁时保存 EKF2_MAG_DECL"},
+        {"fuse GPS, requires GPS for alt. init", "融合 GPS，初始化高度需要 GPS"},
+        {"fuse landing target", "融合着陆目标"},
+        {"fuse land detector", "融合着陆检测结果"},
+        {"pub agl as lpos down", "将离地高度发布为局部位置的向下分量"},
+        {"flow gyro compensation", "光流陀螺仪补偿"},
+        {"CRAFT_NAME", "载具名称"},
+        {"DISARMED", "已上锁"},
+        {"GPS_LAT", "GPS 纬度"},
+        {"GPS_LON", "GPS 经度"},
+        {"GPS_SATS", "GPS 卫星数"},
+        {"GPS_SPEED", "GPS 速度"},
+        {"HOME_DIST", "距返航点距离"},
+        {"HOME_DIR", "返航点方向"},
+        {"MAIN_BATT_VOLTAGE", "主电池电压"},
+        {"CURRENT_DRAW", "电流消耗"},
+        {"MAH_DRAWN", "已用电量（mAh）"},
+        {"RSSI_VALUE", "接收信号强度"},
+        {"ALTITUDE", "高度"},
+        {"NUMERICAL_VARIO", "数字升降率"},
+        {"(unused) FLYMODE", "飞行模式（未使用）"},
+        {"(unused) ESC_TMP", "电调温度（未使用）"},
+        {"(unused) PITCH_ANGLE", "俯仰角（未使用）"},
+        {"(unused) ROLL_ANGLE", "横滚角（未使用）"},
+        {"CROSSHAIRS", "十字线"},
+        {"AVG_CELL_VOLTAGE", "平均单体电压"},
+        {"(unused) HORIZON_SIDEBARS", "地平线侧栏（未使用）"},
+        {"POWER", "功率"},
+        {"Default set (general log analysis)", "默认集合（常规日志分析）"},
+        {"Estimator replay (EKF2)", "估计器回放（EKF2）"},
+        {"Thermal calibration", "温度校准"},
+        {"System identification", "系统辨识"},
+        {"High rate", "高频率"},
+        {"Debug", "调试"},
+        {"Sensor comparison", "传感器对比"},
+        {"Computer Vision and Avoidance", "计算机视觉与避障"},
+        {"Raw FIFO high-rate IMU (Gyro)", "高频 IMU 原始 FIFO 数据（陀螺仪）"},
+        {"Raw FIFO high-rate IMU (Accel)", "高频 IMU 原始 FIFO 数据（加速度计）"},
+        {"Mavlink tunnel message logging", "记录 MAVLink 隧道消息"},
+        {"ESC RPM", "电调转速"},
+        {"use speed accuracy", "使用速度精度"},
+        {"use hpos accuracy", "使用水平位置精度"},
+        {"use vpos accuracy", "使用垂直位置精度"},
+        {"Stuck", "卡滞"},
+        {"Only data missing check (triggers if more than 1s no data)", "仅检查数据缺失（超过 1 秒无数据时触发）"},
+        {"Data stuck (triggers if data is exactly constant for 2s in FW mode)", "数据停滞（固定翼模式下数据连续 2 秒完全不变时触发）"},
+        {"Innovation check (see ASPD_FS_INNOV)", "新息检查（见 ASPD_FS_INNOV）"},
+        {"Load factor check (triggers if measurement is below stall speed)", "载荷因数检查（测量值低于失速速度时触发）"},
+        {"First principle check (airspeed change vs. throttle and pitch)", "基本原理检查（对比空速变化与油门和俯仰）"},
+        {"Enable override during auto modes (except for in critical battery reaction)", "允许在自动模式下接管（严重低电量响应期间除外）"},
+        {"Enable override during offboard mode", "允许在外部控制模式下接管"},
+        {"Abort if terrain is not found (only applies to mission landings)", "未找到地形时中止（仅适用于任务着陆）"},
+        {"Abort if terrain times out (after a first successful measurement)", "地形数据超时时中止（首次测量成功后）"},
+        {"Alternative stick configuration (height rate on throttle stick, airspeed on pitch stick)", "备用摇杆配置（油门杆控制升降率，俯仰杆控制空速）"},
+        {"Enable airspeed setpoint via sticks in altitude and position flight mode", "允许在定高和定点模式下通过摇杆设置空速"},
+        {"UART 6", "串口 6"},
+        {"Mount1Yaw", "云台 1 偏航"},
+        {"Mount1Pitch", "云台 1 俯仰"},
+        {"Mount1Roll", "云台 1 横滚"},
+        {"Mount1Retract", "云台 1 收回"},
+        {"Mount2Yaw", "云台 2 偏航"},
+        {"Mount2Pitch", "云台 2 俯仰"},
+        {"Mount2Retract", "云台 2 收回"},
+        {"TiltMotorFrontLeft", "左前倾转电机"},
+        {"TiltMotorFrontRight", "右前倾转电机"},
+        {"BoostThrottle", "助推油门"},
+        {"RateRoll", "横滚角速度"},
+        {"RatePitch", "俯仰角速度"},
+        {"RateYaw", "偏航角速度"},
+        {"ProfiLEDClock", "ProfiLED 时钟"},
+        {"Winch Clutch", "绞盘离合器"},
+        {"SERVOn_MIN", "舵机最小值"},
+        {"SERVOn_TRIM", "舵机微调值"},
+        {"SERVOn_MAX", "舵机最大值"},
+        {"Alarm", "报警"},
+        {"Alarm Inverted", "报警信号反相"},
+        {"Enable I2C input protocol UBX", "启用 I2C 输入协议 UBX"},
+        {"Enable I2C input protocol NMEA", "启用 I2C 输入协议 NMEA"},
+        {"Enable I2C input protocol RTCM3X", "启用 I2C 输入协议 RTCM3X"},
+        {"Enable I2C output protocol UBX", "启用 I2C 输出协议 UBX"},
+        {"Enable I2C output protocol NMEA", "启用 I2C 输出协议 NMEA"},
+        {"Enable I2C output protocol RTCM3X", "启用 I2C 输出协议 RTCM3X"},
+        {"FirstIMU", "第 1 个惯性测量单元"},
+        {"FirstEKF", "第 1 个扩展卡尔曼滤波器"},
+        {"SecondIMU", "第 2 个惯性测量单元"},
+        {"SecondEKF", "第 2 个扩展卡尔曼滤波器"},
+        {"ThirdIMU", "第 3 个惯性测量单元"},
+        {"ThirdEKF", "第 3 个扩展卡尔曼滤波器"},
+        {"FourthIMU", "第 4 个惯性测量单元"},
+        {"FourthEKF", "第 4 个扩展卡尔曼滤波器"},
+        {"FifthIMU", "第 5 个惯性测量单元"},
+        {"FifthEKF", "第 5 个扩展卡尔曼滤波器"},
+        {"SixthIMU", "第 6 个惯性测量单元"},
+        {"SixthEKF", "第 6 个扩展卡尔曼滤波器"},
+        {"Starter", "起动机"},
+        {"Auto Mission Reset", "重置自动任务"},
+        {"ElevonLeft", "左升降副翼"},
+        {"ElevonRight", "右升降副翼"},
+        {"VTailLeft", "左 V 尾"},
+        {"VTailRight", "右 V 尾"},
+        {"Analog", "模拟"},
+        {"DifferentialSpoilerLeft1", "左差动扰流板 1"},
+        {"DifferentialSpoilerRight1", "右差动扰流板 1"},
+        {"DifferentialSpoilerLeft2", "左差动扰流板 2"},
+        {"DifferentialSpoilerRight2", "右差动扰流板 2"},
+        {"FlaperonLeft", "左襟副翼"},
+        {"FlaperonRight", "右襟副翼"},
+        {"OpticalFlow", "光流"},
+        {"Relay On/Off", "继电器开关"},
+        {"ESC Telemetry", "电调遥测"},
+        {"Camera Mode Toggle", "切换相机模式"},
+        {"Alexmos Gimbal Serial", "Alexmos 云台串口"},
+        {"FrSky SPort Passthrough (OpenTX)", "FrSky SPort 直通（OpenTX）"},
+        {"Lidar360", "360 度激光雷达"},
+        {"PX4 FMU Relay1", "PX4 FMU 继电器 1"},
+        {"PX4 FMU Relay2", "PX4 FMU 继电器 2"},
+        {"PX4IO Relay1", "PX4IO 继电器 1"},
+        {"PX4IO Relay2", "PX4IO 继电器 2"},
+        {"Volz servo out", "Volz 舵机输出"},
+        {"SBus servo out", "SBus 舵机输出"},
+        {"Devo Telemetry", "Devo 遥测"},
+        {"SITL", "软件在环仿真"},
+        {"RunCam Control", "RunCam 控制"},
+        {"RunCam OSD Control", "RunCam 屏显控制"},
+        {"GPS Disable Yaw", "禁用 GPS 偏航"},
+        {"Up", "向上"},
+        {"Down", "向下"},
+        {"Forward", "向前"},
+        {"Save WP", "保存航点"},
+        {"VTX Power", "图传发射功率"},
+        {"Right", "右"},
+        {"Left", "左"},
+        {"RobotisServo", "Robotis 舵机"},
+        {"Main Sail", "主帆"},
+        {"Raw Voltage", "原始电压"},
+        {"Sag Compensated Voltage", "压降补偿电压"},
+        {"Linear", "线性"},
+        {"Allow DroneCAN InfoAux to be from a different CAN node", "允许 DroneCAN InfoAux 来自其他 CAN 节点"},
+        {"SwapTXRX", "交换收发端"},
+        {"Beidou", "北斗"},
+        {"IMES", "室内消息系统"},
+        {"QZSS", "准天顶卫星系统"},
+        {"NSats", "卫星数"},
+        {"HDoP", "水平精度因子"},
+        {"speed error", "速度误差"},
+        {"yaw error", "偏航误差"},
+        {"pos drift", "位置漂移"},
+        {"vert speed", "垂直速度"},
+        {"horiz speed", "水平速度"},
+        {"position error", "位置误差"},
+        {"PWM Input", "PWM 输入"},
+        {"InvertInput", "输入反相"},
+        {"Correct when using Baro height", "使用气压高度时修正"},
+        {"Correct when using range finder height", "使用测距仪高度时修正"},
+        {"Apply corrections to local position", "对局部位置应用修正"},
+        {"IMU", "惯性测量单元"},
+        {"Battery is for internal autopilot use only", "电池仅供飞控内部使用"},
+        {"Sum monitor measures minimum voltage instead of average", "汇总监测器测量最低电压而非平均电压"},
+        {"Speed", "速度"},
+        {"Radio Controller", "遥控器"},
+        {"Wifi Port", "无线网络端口"},
+        {"Reverse", "反向"},
+        {"Uninitialized", "未初始化"},
+        {"Min", "最小"},
+        {"Low", "低"},
+        {"Medium (Default)", "中（默认）"},
+        {"High", "高"},
+        {"Max", "最大"},
+        {"Internal", "内部"},
+        {"Custom", "自定义"},
+        {"Camera Capture", "相机拍摄"},
+        {"PPS Input", "秒脉冲输入"},
+        {"Return", "返回"},
+        {"Land mode", "降落模式"},
+        {"(Not set)", "未设置"},
+        {"Left Aileron", "左副翼"},
+        {"Right Aileron", "右副翼"},
+        {"Left Elevon", "左升降副翼"},
+        {"Right Elevon", "右升降副翼"},
+        {"Left V-Tail", "左 V 尾"},
+        {"Right V-Tail", "右 V 尾"},
+        {"Left Flap", "左襟翼"},
+        {"Right Flap", "右襟翼"},
+        {"Airbrake", "减速板"},
+        {"Roll 180°", "横滚 180°"},
+        {"Roll 180°, Yaw 45°", "横滚 180°，偏航 45°"},
+        {"Roll 180°, Yaw 90°", "横滚 180°，偏航 90°"},
+        {"Roll 180°, Yaw 135°", "横滚 180°，偏航 135°"},
+        {"Pitch 180°", "俯仰 180°"},
+        {"Roll 180°, Yaw 225°", "横滚 180°，偏航 225°"},
+        {"Roll 180°, Yaw 270°", "横滚 180°，偏航 270°"},
+        {"Roll 180°, Yaw 315°", "横滚 180°，偏航 315°"},
+        {"Roll 90°", "横滚 90°"},
+        {"Roll 90°, Yaw 45°", "横滚 90°，偏航 45°"},
+        {"Roll 90°, Yaw 90°", "横滚 90°，偏航 90°"},
+        {"Roll 90°, Yaw 135°", "横滚 90°，偏航 135°"},
+        {"Roll 270°", "横滚 270°"},
+        {"Roll 270°, Yaw 45°", "横滚 270°，偏航 45°"},
+        {"Roll 270°, Yaw 90°", "横滚 270°，偏航 90°"},
+        {"Roll 270°, Yaw 135°", "横滚 270°，偏航 135°"},
+        {"Pitch 90°", "俯仰 90°"},
+        {"Pitch 270°", "俯仰 270°"},
+        {"Pitch 180°, Yaw 90°", "俯仰 180°，偏航 90°"},
+        {"Pitch 180°, Yaw 270°", "俯仰 180°，偏航 270°"},
+        {"Roll 90°, Pitch 90°", "横滚 90°，俯仰 90°"},
+        {"Roll 180°, Pitch 90°", "横滚 180°，俯仰 90°"},
+        {"Roll 270°, Pitch 90°", "横滚 270°，俯仰 90°"},
+        {"Roll 90°, Pitch 180°", "横滚 90°，俯仰 180°"},
+        {"Roll 270°, Pitch 180°", "横滚 270°，俯仰 180°"},
+        {"Roll 90°, Pitch 270°", "横滚 90°，俯仰 270°"},
+        {"Roll 180°, Pitch 270°", "横滚 180°，俯仰 270°"},
+        {"Roll 270°, Pitch 270°", "横滚 270°，俯仰 270°"},
+        {"Roll 90°, Pitch 180°, Yaw 90°", "横滚 90°，俯仰 180°，偏航 90°"},
+        {"Roll 90°, Yaw 270°", "横滚 90°，偏航 270°"},
+        {"Roll 90°, Pitch 68°, Yaw 293°", "横滚 90°，俯仰 68°，偏航 293°"},
+        {"Pitch 315°", "俯仰 315°"},
+        {"Roll 90°, Pitch 315°", "横滚 90°，俯仰 315°"},
     };
+    outputChannels(entries, false);
+    numbered(entries, "AUXOUT%1", "辅助输出 %1", 1, 6);
+    numbered(entries, "Scripting%1", "脚本 %1", 1, 8);
+    numbered(entries, "SERVO%1", "舵机 %1", 1, 12);
+    numbered(entries, "Channel %1", "通道 %1", 1, 18);
+    numbered(entries, " Channel %1", "通道 %1", 18, 32);
+    numbered(entries, "Tilt %1", "倾转 %1", 1, 4);
+    numbered(entries, "Motor%1", "电机 %1", 1, 12);
+    numbered(entries, "Motor %1", "电机 %1", 1, 12);
+    numbered(entries, "Servo %1", "舵机 %1", 1, 8);
+    numbered(entries, " Servo %1", "舵机 %1", 1, 32);
+    numbered(entries, " ESC %1", "电调 %1", 1, 32);
+    numbered(entries, "RCIN%1", "遥控输入 %1", 1, 16);
+    numbered(entries, "RCIN%1Scaled", "缩放后的遥控输入 %1", 1, 16);
+    numbered(entries, "Channel%1", "通道 %1", 1, 16);
+    numbered(entries, "monitor %1", "监测器 %1", 1, 9);
+    numbered(entries, "Script%1", "脚本 %1", 1, 16);
+    numbered(entries, "Relay%1 On/Off", "继电器 %1 开关", 2, 6);
+    numbered(entries, "AUX%1", "辅助通道 %1", 1, 6);
+    numbered(entries, "NeoPixel%1", "NeoPixel 灯带 %1", 1, 4);
+    numbered(entries, "ProfiLED%1", "ProfiLED 灯带 %1", 1, 3);
+    numbered(entries, "Peripheral via Actuator Set %1", "执行器组 %1 外设", 1, 6);
+    numbered(entries, "RC AUX %1", "遥控辅助通道 %1", 1, 6);
+    numbered(entries, "GPS %1", "GPS 接收机 %1", 1, 3);
+    numbered(entries, "TELEM %1", "遥测端口 %1", 1, 3);
+    numbered(entries, "Module ID %1", "模块编号 %1", 0, 62);
+    numbered(entries, "Mask Channel %1 as a mode button", "将通道 %1 标记为模式按钮", 1, 18);
+    numbered(entries, "Put CH%1 to Duty-Cycle mode", "将通道 %1 设为占空比模式", 1, 16);
+    for (int angle = 45; angle <= 315; angle += 45) {
+        entries.insert(QStringLiteral("Yaw %1°").arg(angle), QStringLiteral("偏航 %1°").arg(angle));
+    }
+    return entries;
+}
+
+inline QString option(const QString &source)
+{
+    static const Lexicon translations = optionEntries();
     return bilingual(source, translations);
 }
 

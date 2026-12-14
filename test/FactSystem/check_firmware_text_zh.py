@@ -38,7 +38,7 @@ for file in files:
 
 px = ET.parse(root / "src/FirmwarePlugin/PX4/PX4ParameterFactMetaData.xml")
 for group in px.iter("group"):
-    record("PX4", "group", "group", group.get("name"), group.get("name").startswith("Multicopter"))
+    record("PX4", "group", "group", group.get("name"), True)
 for p in px.iter("parameter"):
     required = p.get("name") in ("BAT1_CAPACITY", "BAT1_SOURCE", "BAT1_N_CELLS")
     for field in ("short_desc", "long_desc", "value", "bit"):
@@ -46,7 +46,7 @@ for p in px.iter("parameter"):
             if v.text:
                 desc = field.endswith("_desc")
                 record("PX4", field, "description" if desc else "option",
-                       v.text.replace("\n", " ") if desc else v.text, required)
+                       v.text.replace("\n", " ") if desc else v.text, required or field == "bit")
 frames = ET.parse(root / "src/AutoPilotPlugins/PX4/AirframeFactMetaData.xml")
 for field in ("airframe_group", "airframe"):
     for frame in frames.iter(field):
@@ -57,7 +57,38 @@ for field in ("airframe_group", "airframe"):
 keys = sorted({key for values in fields.values() for key in values} | cases)
 assert {("option", "GPS lock"), ("description", "Flight Mode 1"), ("option", "4S Battery"),
         ("airframe", "Generic Dodecarotor cox geometry")} <= cases
+expected = {
+    ("group", "Septentrio"): "Septentrio 接收机",
+    ("airframe", "Aion Robotics R1 UGV"): "Aion Robotics R1 无人地面车",
+    ("description", "Horizontal position on screen"): "屏幕上的水平位置",
+    ("description", "RC channel 18 dead zone"): "遥控通道 18 死区",
+    ("description", "Battery 2 current per volt (A/V)"): "电池 2 每伏对应的电流（A/V）",
+    ("description", "PCA9685 Output Channel 16 Maximum Value"): "PCA9685 输出通道 16 最大值",
+    ("description", "Vertiq IO CVI 0 Output Function"): "Vertiq IO CVI 通道 0 输出功能",
+    ("description", "Thrust coefficient of rotor 0"): "旋翼 0 推力系数",
+    ("option", " ESC 32"): "电调 32",
+    ("option", " Servo 32"): "舵机 32",
+    ("option", "RCIN16Scaled"): "缩放后的遥控输入 16",
+    ("option", "Module ID 62"): "模块编号 62",
+    ("option", "Roll 90°, Pitch 68°, Yaw 293°"): "横滚 90°，俯仰 68°，偏航 293°",
+    ("option", "Yaw 315°"): "偏航 315°",
+    ("option", "Motor 12"): "电机 12",
+}
+assert expected.keys() <= set(keys), expected.keys() - set(keys)
+cases.update(expected)
+for method, text in keys:
+    if method == "description" and text.endswith(" PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit."):
+        cases.add((method, text))
 changed = [(method, text + " vNEXT") for method, text in sorted(cases)]
+changed.extend([
+    ("option", " ESC 33"), ("option", " ESC 01"), ("option", "Motor 01"),
+    ("option", "Module ID 63"), ("option", "Yaw 360°"), ("option", "Roll 90°, Pitch 68°, Yaw 294°"), ("option", "Motor 1 "),
+    ("description", "RC channel 19 trim"), ("description", "RC channel 01 trim"),
+    ("description", "Battery 1 current per volt (mA/V)"),
+    ("description", "UAVCANv1 ESC 1 Disarmed Value"),
+    ("description", "PCA9685 Output Channel 17 Minimum Value"),
+    ("airframe", "Holybro S500"), ("airframe", "Crazyflie 2.1"),
+])
 with tempfile.TemporaryDirectory() as tmp:
     exe = Path(tmp) / "lookup"
     subprocess.run(["c++", "-std=c++20", "-fPIC", "-I", root / "src/FactSystem",
@@ -87,9 +118,15 @@ translations = dict(zip(keys + changed, json.loads(result), strict=True))
 for key, label in translations.items():
     if label != key[1]:
         assert label.endswith(" (" + key[1] + ")"), key
-        assert any("\u4e00" <= c <= "\u9fff" for c in label.split(" (")[0]), key
+        assert any("\u4e00" <= c <= "\u9fff" for c in label.removesuffix(" (" + key[1] + ")")), key
+for key, label in expected.items():
+    assert translations[key] == f"{label} ({key[1]})", key
+missing = [key for key in sorted(cases) if translations[key] == key[1]]
+assert not missing, missing
 for key in cases:
-    assert translations[key] != key[1], key
+    if "pulse width in microseconds" in key[1]:
+        chinese = translations[key].split(" (")[0]
+        assert all(value in chinese for value in ("微秒", "1000", "1500", "2000")), key
 for key in changed:
     assert translations[key] == key[1], key
 print(f"{len(files)} AP XML files, {len(cases)} required cases and {len(changed)} drift checks passed")
