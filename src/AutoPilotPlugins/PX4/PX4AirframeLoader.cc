@@ -27,6 +27,7 @@
 QGC_LOGGING_CATEGORY(PX4AirframeLoaderLog, "PX4AirframeLoaderLog")
 
 bool PX4AirframeLoader::_airframeMetaDataLoaded = false;
+bool PX4AirframeLoader::_supportsAirframeTranslation = false;
 
 PX4AirframeLoader::PX4AirframeLoader(AutoPilotPlugin* autopilot, QObject* parent)
 {
@@ -57,6 +58,7 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
         return;
     }
 
+    const QString bundledFile = QStringLiteral(":/AutoPilotPlugins/PX4/AirframeFactMetaData.xml");
     QString airframeFilename;
 
     // We want unit test builds to always use the resource based meta data to provide repeatable results
@@ -65,7 +67,7 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
         airframeFilename = aiframeMetaDataFile();
     }
     if (airframeFilename.isEmpty() || !QFile(airframeFilename).exists()) {
-        airframeFilename = ":/AutoPilotPlugins/PX4/AirframeFactMetaData.xml";
+        airframeFilename = bundledFile;
     }
 
     qCDebug(PX4AirframeLoaderLog) << "Loading meta data file:" << airframeFilename;
@@ -94,6 +96,13 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
     QString         image;
     int             xmlState = XmlStateNone;
 
+    // The map is loaded once. Keep the eligibility of this file even if a later
+    // firmware download replaces the cache while the application is running.
+    bool compatible = airframeFilename == bundledFile ||
+                      (airframeFilename == aiframeMetaDataFile() && !QFileInfo(airframeFilename).isSymLink());
+    bool seenMajor = false;
+    bool seenMinor = false;
+
     while (!xml.atEnd()) {
         if (xml.isStartElement()) {
             QString elementName = xml.name().toString();
@@ -119,16 +128,23 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
                     qCWarning(PX4AirframeLoaderLog) << "Badly formed XML";
                     return;
                 }
+                compatible = compatible && intVersion == 1;
                 if (intVersion < 1) {
                     // We can't read these old files
                     qDebug() << "Airframe version stamp too old, skipping load. Found:" << intVersion << "Want: 3 File:" << airframeFilename;
                     return;
                 }
 
-            } else if (elementName == "airframe_version_major") {
-                // Just skip over for now
-            } else if (elementName == "airframe_version_minor") {
-                // Just skip over for now
+            } else if (elementName == "airframe_version_major" || elementName == "airframe_version_minor") {
+                bool &seen = elementName == "airframe_version_major" ? seenMajor : seenMinor;
+                // The catalog covers the 1.1 header only. Keep loading other versions as before.
+                if (seen || xmlState != XmlStateFoundVersion || !airframeGroup.isNull()) {
+                    compatible = false;
+                } else {
+                    const QString value = xml.readElementText().trimmed();
+                    compatible = compatible && value == QStringLiteral("1");
+                }
+                seen = true;
 
             } else if (elementName == "airframe_group") {
                 if (xmlState != XmlStateFoundVersion) {
@@ -188,5 +204,6 @@ void PX4AirframeLoader::loadAirframeMetaData(void)
         xml.readNext();
     }
 
+    _supportsAirframeTranslation = compatible && seenMajor && seenMinor && !xml.hasError();
     _airframeMetaDataLoaded = true;
 }

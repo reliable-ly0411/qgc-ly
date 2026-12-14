@@ -9,6 +9,7 @@
 
 #include "AirframeComponentController.h"
 #include "AirframeComponentAirframes.h"
+#include "PX4AirframeLoader.h"
 #include "MultiVehicleManager.h"
 #include "QGCApplication.h"
 #include "FirmwareTextZH.h"
@@ -171,5 +172,6 @@ QString AirframeComponentController::airframeLabel(const QString &source) const
     if (auto *engine = qmlEngine(this)) {
         engine->markCurrentFunctionAsTranslationBinding();
     }
-    return qgcApp()->isEnhancedSimplifiedChinese() ? FirmwareTextZH::airframe(source) : source;
+    return qgcApp()->isEnhancedSimplifiedChinese() && PX4AirframeLoader::supportsAirframeTranslation()
+        ? FirmwareTextZH::airframe(source) : source;
 }

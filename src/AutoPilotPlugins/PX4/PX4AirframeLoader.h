@@ -35,6 +35,9 @@ public:
 
     static void loadAirframeMetaData(void);
 
+    /// Only metadata whose source and version match the display catalog is eligible.
+    static bool supportsAirframeTranslation() { return _supportsAirframeTranslation; }
+
     /// @return Location of PX4 airframe fact meta data file
     static QString aiframeMetaDataFile(void);
 
@@ -48,6 +51,7 @@ private:
         XmlStateDone
     };
 
+    static bool _supportsAirframeTranslation;
     static bool _airframeMetaDataLoaded;   ///< true: parameter meta data already loaded
     static QMap<QString, FactMetaData*> _mapParameterName2FactMetaData; ///< Maps from a parameter name to FactMetaData
 };
