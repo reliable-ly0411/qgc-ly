@@ -168,21 +168,53 @@ ApplicationWindow {
         simpleMessageDialogComponent.createObject(mainWindow, { title: dialogTitle, text: dialogText, buttons: buttons, acceptFunction: acceptFunction, closeFunction: closeFunction }).open()
     }
 
-    function _showMissingParameterDialog(dialogTitle, dialogText) {
+    property var _activeMissingParameterDialog: null
+
+    function _showMissingParameterDialog(dialogTitle, params) {
         const setting = QGroundControl.settingsManager.appSettings.showMissingParameterDialog
-        if (setting.rawValue) {
-            missingParameterDialog.createObject(mainWindow, {
-                title: dialogTitle, message: dialogText, showWarning: setting
-            }).open()
+        if (!setting.rawValue) {
+            return
         }
+
+        // Update in place so a newer warning stays on top and the checkbox keeps its state.
+        const active = _activeMissingParameterDialog
+        if (active && active.visible) {
+            const names = new Set(active.parameterNames)
+            for (const param of params) {
+                names.add(param)
+            }
+            if (names.size !== active.parameterNames.length) {
+                active.parameterNames = Array.from(names)
+            }
+            return
+        }
+
+        _activeMissingParameterDialog = missingParameterDialog.createObject(mainWindow, {
+            title: dialogTitle, parameterNames: Array.from(params), showWarning: setting
+        })
+        _activeMissingParameterDialog.open()
     }
 
     Component {
         id: missingParameterDialog
 
         QGCPopupDialog {
-            required property string message
+            id: warningDialog
+            required property var parameterNames
             required property var showWarning
+            readonly property string warningTemplate: qsTranslate("QGCApplication", "Parameters are missing from firmware. You may be running a version of firmware which is not fully supported or your firmware has a bug in it. Missing params: %1")
+            readonly property string message: warningTemplate.arg(parameterNames.join(", "))
+
+            onWarningTemplateChanged: {
+                if (opened) {
+                    setupDialogButtons(buttons)
+                }
+            }
+            onClosed: {
+                if (mainWindow._activeMissingParameterDialog === warningDialog) {
+                    mainWindow._activeMissingParameterDialog = null
+                }
+            }
 
             onAccepted: {
                 if (suppressWarning.checked) {

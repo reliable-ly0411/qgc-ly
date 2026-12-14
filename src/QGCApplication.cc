@@ -18,6 +18,8 @@
 
 #include "QGCApplication.h"
 
+#include <utility>
+
 #include <QtCore/QEvent>
 #include <QtCore/QFile>
 #include <QtCore/QMetaMethod>
@@ -439,7 +441,10 @@ void QGCApplication::reportMissingParameter(int componentId, const QString &name
     if (!_missingParams.contains(missingParam)) {
         _missingParams.append(missingParam);
     }
-    _missingParamsDelayedDisplayTimer.start();
+    // Bound the wait even when a view reports the same missing fact continuously.
+    if (!_missingParamsDelayedDisplayTimer.isActive()) {
+        _missingParamsDelayedDisplayTimer.start();
+    }
 }
 
 void QGCApplication::_missingParamsDisplay()
@@ -455,23 +460,16 @@ void QGCApplication::_missingParamsDisplay()
         return;
     }
 
-    QString params;
-    for (QPair<int, QString>& missingParam: _missingParams) {
-        const QString param = QStringLiteral("%1:%2").arg(missingParam.first).arg(missingParam.second);
-        if (params.isEmpty()) {
-            params += param;
-        } else {
-            params += QStringLiteral(", %1").arg(param);
-        }
-
+    QStringList params;
+    for (const auto &missingParam : std::as_const(_missingParams)) {
+        params.append(QStringLiteral("%1:%2").arg(missingParam.first).arg(missingParam.second));
     }
     _missingParams.clear();
 
-    qWarning().noquote() << "Missing firmware parameters:" << params;
+    qWarning().noquote() << "Missing firmware parameters:" << params.join(QStringLiteral(", "));
     if (root) {
-        const QString message = tr("Parameters are missing from firmware. You may be running a version of firmware which is not fully supported or your firmware has a bug in it. Missing params: %1").arg(params);
         QMetaObject::invokeMethod(root, "_showMissingParameterDialog",
-                                  Q_ARG(QVariant, applicationName()), Q_ARG(QVariant, message));
+                                  Q_ARG(QVariant, applicationName()), Q_ARG(QVariant, params));
     }
 }
 

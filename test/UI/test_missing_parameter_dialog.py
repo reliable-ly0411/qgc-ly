@@ -18,7 +18,7 @@ class MissingParameterDialogTest(unittest.TestCase):
 
         # Exercise the actual handler and component with lightweight QGC control stand-ins.
         window = (src / "UI/MainWindow.qml").read_text()
-        start = window.index("function _showMissingParameterDialog(")
+        start = window.index("property var _activeMissingParameterDialog:")
         end = window.index("}", window.index("function _showMessageDialog(", start)) + 1
         dialog = window[start:end].replace("QGroundControl.settingsManager.appSettings", "settings")
         dialog = dialog.replace("ScreenTools.isMobile", "false")
@@ -41,11 +41,14 @@ Item {
         id: settings
         property QtObject showMissingParameterDialog: QtObject { property bool rawValue: true }
     }
-    component QGCPopupDialog: Item {
+    component QGCPopupDialog: Popup {
         property string title
         property int headerMinWidth: 100
         signal accepted()
-        function open() { mainWindow.current = this }
+        property int buttons: Dialog.Ok
+        function setupDialogButtons(buttons) {}
+        onOpened: mainWindow.current = this
+        function confirm() { accepted(); close() }
     }
     component QGCLabel: Label {}
     component QGCCheckBox: CheckBox { objectName: "checkbox" }
@@ -54,26 +57,53 @@ Item {
 
     TestCase {
         name: "MissingParameterDialog"
+        when: windowShown
         function test_suppression() {
             const fact = settings.showMissingParameterDialog
-            mainWindow._showMissingParameterDialog("QGC", "1:TEST")
-            compare(current.message, "1:TEST")
-            current.accepted()
+            mainWindow._showMissingParameterDialog("QGC", ["1:TEST"])
+            tryVerify(() => current && current.opened)
+            const first = current
+            verify(first.message.endsWith("1:TEST"))
+            first.confirm()
             verify(fact.rawValue)
-            mainWindow._showMissingParameterDialog("QGC", "1:TEST2")
-            findChild(current, "checkbox").checked = true
+
+            mainWindow._showMissingParameterDialog("QGC", ["1:TEST2"])
+            tryVerify(() => current !== first && current.opened)
+            const pending = current
+            const box = findChild(pending.contentItem, "checkbox")
+            box.checked = true
+            mainWindow._showMessageDialog("QGC", "unrelated warning")
+            mainWindow._showMissingParameterDialog("QGC", ["1:TEST2", "2:TEST2"])
+            compare(current, pending)
+            compare(current.parameterNames, ["1:TEST2", "2:TEST2"])
+            verify(current.message.endsWith("1:TEST2, 2:TEST2"))
+            compare(otherMessage, "unrelated warning")
+            verify(box.checked)
             verify(fact.rawValue)
-            current.accepted()
+            pending.close()
+            tryCompare(mainWindow, "_activeMissingParameterDialog", null)
+            verify(fact.rawValue)
+
+            mainWindow._showMissingParameterDialog("QGC", ["1:TEST3"])
+            tryVerify(() => current !== pending && current.opened)
+            const nextBox = findChild(current.contentItem, "checkbox")
+            verify(!nextBox.checked)
+            nextBox.checked = true
+            mainWindow._showMissingParameterDialog("QGC", ["1:TEST4"])
+            verify(nextBox.checked)
+            current.confirm()
             verify(!fact.rawValue)
             current = null
-            mainWindow._showMissingParameterDialog("QGC", "1:TEST3")
+            mainWindow._showMissingParameterDialog("QGC", ["1:TEST5"])
             compare(current, null)
-            mainWindow._showMessageDialog("QGC", "unrelated warning")
-            compare(otherMessage, "unrelated warning")
+            mainWindow._showMessageDialog("QGC", "another warning")
+            compare(otherMessage, "another warning")
             fact.rawValue = true
-            mainWindow._showMissingParameterDialog("QGC", "1:TEST4")
-            compare(current.message, "1:TEST4")
-            verify(!findChild(current, "checkbox").checked)
+            mainWindow._showMissingParameterDialog("QGC", ["1:TEST6"])
+            tryVerify(() => current && current.opened)
+            verify(current.message.endsWith("1:TEST6"))
+            verify(!findChild(current.contentItem, "checkbox").checked)
+            current.close()
         }
     }
 }
