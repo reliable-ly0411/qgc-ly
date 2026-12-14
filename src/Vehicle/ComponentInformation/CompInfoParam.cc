@@ -11,6 +11,7 @@
 #include "JsonHelper.h"
 #include "FactMetaData.h"
 #include "FirmwarePlugin.h"
+#include "FirmwareTextZH.h"
 #include "FirmwarePluginManager.h"
 #include "QGCApplication.h"
 #include "QGCLoggingCategory.h"
@@ -44,6 +45,7 @@ void CompInfoParam::setJson(const QString& metadataJsonFileName)
     QJsonDocument   jsonDoc;
 
     _noJsonMetadata = false;
+    _matchingTranslations = false;
 
     if (!JsonHelper::isJsonFile(metadataJsonFileName, jsonDoc, errorString)) {
         qCWarning(CompInfoParamLog) << "Metadata json file open failed: compid:" << compId << errorString;
@@ -83,6 +85,8 @@ void CompInfoParam::setJson(const QString& metadataJsonFileName)
             _nameToMetaDataMap[newMetaData->name()] = newMetaData;
         }
     }
+    // Live schema 1 carries the firmware's own text. Only exact fields are translated.
+    _matchingTranslations = true;
 }
 
 FactMetaData* CompInfoParam::factMetaDataForName(const QString& name, FactMetaData::ValueType_t type)
@@ -119,7 +123,7 @@ FactMetaData* CompInfoParam::factMetaDataForName(const QString& name, FactMetaDa
                     QString shortDescription = factMetaData->shortDescription();
                     shortDescription.replace(_indexedNameTag, captured[1]);
                     factMetaData->setShortDescription(shortDescription);
-                    QString longDescription = factMetaData->shortDescription();
+                    QString longDescription = factMetaData->longDescription();
                     longDescription.replace(_indexedNameTag, captured[1]);
                     factMetaData->setLongDescription(longDescription);
                 }
@@ -313,8 +317,16 @@ QObject* CompInfoParam::_getOpaqueParameterMetaData(void)
 
     if (!_opaqueParameterMetaData && compId == MAV_COMP_ID_AUTOPILOT1) {
         // Load best parameter meta data set
-        int majorVersion, minorVersion;
-        QString metaDataFile = _parameterMetaDataFile(vehicle, vehicle->firmwareType(), majorVersion, minorVersion);
+        int majorVersion = -1, minorVersion = -1;
+        const QString metaDataFile = _parameterMetaDataFile(vehicle, vehicle->firmwareType(), majorVersion, minorVersion);
+        // QGC may choose older metadata for compatibility. Preserve that choice, but
+        // don't present additional translations as if they matched the connected version.
+        if (vehicle->firmwareType() == MAV_AUTOPILOT_ARDUPILOTMEGA) {
+            _matchingTranslations = FirmwareTextZH::matchesArduPilot(metaDataFile, vehicle->firmwareMajorVersion(),
+                                                                    vehicle->firmwareMinorVersion(), vehicle->isOfflineEditingVehicle());
+        } else if (vehicle->firmwareType() == MAV_AUTOPILOT_PX4) {
+            _matchingTranslations = FirmwareTextZH::matchesPX4Metadata(majorVersion, minorVersion);
+        }
         qCDebug(CompInfoParamLog) << "Loading meta data the old way file" << metaDataFile;
         _opaqueParameterMetaData = vehicle->firmwarePlugin()->_loadParameterMetaData(metaDataFile);
     }

@@ -38,6 +38,7 @@ for file in files:
                 record("AP", "bit", "option", bit.partition(":")[2], example and name == "ARMING_CHECK")
 
 px = ET.parse(root / "src/FirmwarePlugin/PX4/PX4ParameterFactMetaData.xml")
+assert (px.findtext("parameter_version_major"), px.findtext("parameter_version_minor")) == ("1", "15")
 for group in px.iter("group"):
     record("PX4", "group", "group", group.get("name"), True)
 for p in px.iter("parameter"):
@@ -111,6 +112,12 @@ with tempfile.TemporaryDirectory() as tmp:
 #include <iterator>
 int main() {
     using namespace FirmwareTextZH;
+    const QString ap = QStringLiteral(":/FirmwarePlugin/APM/APMParameterFactMetaData.Plane.3.10.xml");
+    if (!matchesArduPilot(ap, 3, 10, false) || matchesArduPilot(ap, 4, 10, false)
+        || matchesArduPilot(ap, 3, 1, false) || matchesArduPilot(ap, -1, -1, false)
+        || !matchesArduPilot(ap, -1, -1, true) || matchesArduPilot({}, -1, -1, true)
+        || !matchesPX4Metadata(1, 15) || matchesPX4Metadata(1, 16) || matchesPX4Metadata(2, 15))
+        return 2;
     const QHash<QString, QString(*)(const QString &)> lookup {
         {"group", group}, {"description", description}, {"option", option}, {"airframe", airframe}
     };

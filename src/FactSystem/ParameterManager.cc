@@ -36,8 +36,12 @@ QGC_LOGGING_CATEGORY(ParameterManagerDebugCacheFailureLog, "qgc.factsystem.param
 void ParameterManager::_attachParameterMetaData(Fact *fact)
 {
     const int componentId = fact->componentId();
-    fact->setFirmwareParameter(componentId == _vehicle->defaultComponentId() && !_vehicle->genericFirmware());
-    fact->setMetaData(_vehicle->compInfoManager()->compInfoParam(componentId)->factMetaDataForName(fact->name(), fact->type()));
+    CompInfoParam *const source = _vehicle->compInfoManager()->compInfoParam(componentId);
+    FactMetaData *const metadata = source->factMetaDataForName(fact->name(), fact->type());
+    fact->setFirmwareParameter(componentId == _vehicle->defaultComponentId()
+                               && (_vehicle->apmFirmware() || _vehicle->px4Firmware())
+                               && source->hasMatchingParameterTranslations());
+    fact->setMetaData(metadata);
 }
 
 ParameterManager::ParameterManager(Vehicle *vehicle)

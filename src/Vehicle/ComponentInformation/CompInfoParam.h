@@ -30,6 +30,9 @@ public:
 
     FactMetaData* factMetaDataForName(const QString& name, FactMetaData::ValueType_t type);
 
+    // Call after factMetaDataForName(), which resolves the legacy XML lazily.
+    bool hasMatchingParameterTranslations() const { return _matchingTranslations; }
+
     // Overrides from CompInfo
     void setJson(const QString& metadataJsonFileName) override;
 
@@ -43,6 +46,7 @@ private:
 
     typedef QPair<QString /* indexed name */, FactMetaData*> RegexFactMetaDataPair_t;
 
+    bool                                _matchingTranslations       = false;
     bool                                _noJsonMetadata             = true;
     FactMetaData::NameToMetaDataMap_t   _nameToMetaDataMap;
     QList<RegexFactMetaDataPair_t>      _indexedNameMetaDataList;

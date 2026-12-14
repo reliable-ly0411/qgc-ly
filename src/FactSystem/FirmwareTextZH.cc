@@ -32,6 +32,21 @@ QString bilingual(const QString &source, const QJsonObject &catalog)
 
 namespace FirmwareTextZH {
 
+bool matchesArduPilot(const QString &fileName, int major, int minor, bool offline)
+{
+    if (!fileName.startsWith(QStringLiteral(":/FirmwarePlugin/APM/APMParameterFactMetaData."))) {
+        return false;
+    }
+    // The offline editor has no connected firmware. It uses a bundled reference file.
+    return offline || (major >= 0 && minor >= 0 && fileName.endsWith(QStringLiteral(".%1.%2.xml").arg(major).arg(minor)));
+}
+
+bool matchesPX4Metadata(int major, int minor)
+{
+    // Parameter schema of the bundled PX4ParameterFactMetaData.xml, not the PX4 release.
+    return major == 1 && minor == 15;
+}
+
 QString group(const QString &source)
 {
     static const auto catalog = loadCatalog(QStringLiteral("Groups.json"));
