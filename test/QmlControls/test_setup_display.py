@@ -1,4 +1,4 @@
-"""Offline setup checks. Put Qt 6 lupdate and qmltestrunner on PATH."""
+"""Offline setup checks. Put Qt 6 lupdate, lrelease and qmltestrunner on PATH."""
 import os
 from pathlib import Path
 import re
@@ -42,6 +42,114 @@ class SetupDisplay(unittest.TestCase):
                         self.assertEqual(re.findall('href="([^"]+)"', key[1]),
                                          re.findall('href="([^"]+)"', labels[key]))
 
+    def test_geotag_scroll(self):
+        # Load the actual form and button layouts without a controller or filesystem dialogs.
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            modules = tmp / "QGroundControl"
+            for name in ["", "Controllers", "Controls", "Palette", "ScreenTools"]:
+                folder = modules / name
+                folder.mkdir(exist_ok=True)
+                uri = "QGroundControl" + ("." + name if name else "")
+                (folder / "qmldir").write_text(f"module {uri}\nPlaceholder 1.0 Placeholder.qml\n")
+                (folder / "Placeholder.qml").write_text("import QtQuick\nQtObject {}")
+            (modules / "ScreenTools/qmldir").write_text(
+                "module QGroundControl.ScreenTools\nsingleton ScreenTools 1.0 ScreenTools.qml\n")
+            (modules / "ScreenTools/ScreenTools.qml").write_text("""
+pragma Singleton
+import QtQuick
+QtObject {
+    property int defaultFontPixelWidth: 10
+    property int defaultFontPixelHeight: 22
+    property int defaultFontPointSize: 12
+    property int mediumFontPointSize: 15
+    property int largeFontPointSize: 18
+    property string normalFontFamily: "Open Sans"
+    property int implicitButtonHeight: 35
+    property int implicitButtonWidth: 50
+    property int buttonBorderRadius: 5
+    property bool isShortScreen: false
+    property bool isMobile: false
+}
+""")
+            (tmp / "QGCPalette.qml").write_text("""
+import QtQuick
+QtObject {
+    enum Theme { Light, Dark }
+    property int globalTheme: 1
+    property bool colorGroupEnabled
+    property color text: "white"
+    property color button: "gray"
+    property color buttonText: "white"
+    property color buttonHighlight: "blue"
+    property color buttonBorder: "white"
+}
+""")
+            (tmp / "QGCColoredImage.qml").write_text('import QtQuick\nItem { property color color; property url source; property size sourceSize; property int fillMode }')
+            (tmp / "QGCFileDialog.qml").write_text("""
+import QtQuick
+QtObject {
+    property string title
+    property var nameFilters
+    property string defaultSuffix
+    property bool selectFolder
+    signal acceptedForLoad(string file)
+}
+""")
+            for name in ("AnalyzePage", "QGCButton", "QGCLabel"):
+                filename = name + ".qml"
+                (tmp / filename).write_bytes((SRC / "QmlControls" / filename).read_bytes())
+            (tmp / "GeoTagPage.qml").write_bytes((SRC / "AnalyzeView/GeoTagPage.qml").read_bytes())
+            test = tmp / "tst_geo.qml"
+            test.write_text("""
+import QtQuick
+import QtQuick.Controls
+import QtTest
+Item {
+    width: 944
+    height: 566
+    QGCPalette { id: qgcPal }
+    property var geoController: ({progress: 0, errorMessage: "", logFile: "",
+                                  imageDirectory: "", saveDirectory: "", inProgress: false})
+    Item {
+        x: 186; y: 66; width: 758; height: 410
+        GeoTagPage { id: page; pageName: "地理标记图像" }
+    }
+    TestCase {
+        name: "GeoTagLayout"
+        when: windowShown
+        function find(item, predicate) {
+            if (predicate(item)) return item
+            for (const child of item.children) {
+                const match = find(child, predicate)
+                if (match) return match
+            }
+            return null
+        }
+        function test_reachButtons() {
+            const view = find(page, c => c instanceof ScrollView)
+            verify(view !== null)
+            const flick = view.contentItem
+            tryVerify(() => flick.contentHeight > flick.height)
+            for (const caption of ["选择图像目录", "（可选）选择保存目录", "开始标记"]) {
+                const button = find(page, c => c instanceof Button && c.text === caption)
+                verify(button !== null)
+                flick.contentY = Math.min(flick.contentHeight - flick.height,
+                                          button.mapToItem(flick.contentItem, 0, 0).y)
+                verify(button.mapToItem(flick, 0, 0).y >= -0.5)
+                verify(button.mapToItem(flick, 0, button.height).y <= flick.height + 0.5)
+            }
+        }
+    }
+}
+""")
+            qm = tmp / "source.qm"
+            subprocess.run(["lrelease", "-nounfinished", ROOT / "translations/qgc_source_enhanced_zh_CN.ts",
+                            "-qm", qm], check=True)
+            subprocess.run(["qmltestrunner", "-input", test, "-import", tmp, "-translation", qm], check=True,
+                           env=dict(os.environ, QT_QPA_PLATFORM="offscreen", QT_QUICK_BACKEND="software",
+                                    QT_QUICK_CONTROLS_STYLE="Basic"))
+
     def test_slider_and_heading(self):
         # Exercise the actual bindings without loading a parameter controller.
         panel = (SRC / "QmlControls/FactSliderPanel.qml").read_text()
@@ -80,16 +188,18 @@ Item {
                 _azimuth = NaN
                 _heading = 65.3
                 compare(_headingText, "65")
-                for (const w of [320, 160, 100]) {
+                for (const w of [320, 160, 100, leftValueLabel.width + rightValueLabel.width - 1]) {
                     panel.width = w
                     for (const v of [0.001, 0.002, 0.135, 0.49999, 0.5]) {
                         slider.value = v
                         const label = currentValueLabel
                         compare(label.visible, v !== slider.from && v !== slider.to)
+                        verify(rightValueLabel.x >= leftValueLabel.width || rightValueLabel.y >= leftValueLabel.height)
+                        verify(rightValueLabel.y + rightValueLabel.height <= rightValueLabel.parent.height)
                         if (!label.visible) continue
                         verify(label.x >= 0 && label.x + label.width <= w)
                         for (const edge of [leftValueLabel, rightValueLabel]) {
-                            verify(label.y >= edge.height || label.x >= edge.x + edge.width ||
+                            verify(label.y >= edge.y + edge.height || label.x >= edge.x + edge.width ||
                                    label.x + label.width <= edge.x)
                         }
                     }

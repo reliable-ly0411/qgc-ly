@@ -66,6 +66,8 @@ Column {
                     anchors.top:        sliderRect.top
 
                     QGCLabel {
+                        width:          parent.width
+                        wrapMode:       Text.Wrap
                         text:           title
                         font.bold:      true
                     }
@@ -124,8 +126,10 @@ Column {
 
                     Item {
                         width: parent.width
-                        height: Math.max(leftValueLabel.height, rightValueLabel.height, currentValueLabel.height)
-                                + (stackValue ? currentValueLabel.height : 0)
+                        height: endpointHeight + (stackValue ? currentValueLabel.height : 0)
+
+                        readonly property bool stackEndpoints: leftValueLabel.width + rightValueLabel.width + _margins / 2 > width
+                        readonly property real endpointHeight: Math.max(leftValueLabel.height, rightValueLabel.y + rightValueLabel.height)
 
                         readonly property real minX: leftValueLabel.width + _margins / 2
                         readonly property real maxX: width - rightValueLabel.width - _margins / 2 - currentValueLabel.width
@@ -137,15 +141,18 @@ Column {
                         }
                         QGCLabel {
                             id: currentValueLabel
+                            width: Math.min(implicitWidth, parent.width)
+                            fontSizeMode: Text.HorizontalFit
                             visible: slider.value !== slider.from && slider.value !== slider.to
                             text: Math.round(slider._fact.value * 100000) / 100000
                             x: parent.stackValue ? (parent.width - width) / 2
                                                  : Math.max(parent.minX, Math.min(parent.maxX, slider.visualPosition * parent.width - width / 2))
-                            y: parent.stackValue ? Math.max(leftValueLabel.height, rightValueLabel.height) : 0
+                            y: parent.stackValue ? parent.endpointHeight : 0
                         }
                         QGCLabel {
                             id: rightValueLabel
                             text: slider.to
+                            y: parent.stackEndpoints ? leftValueLabel.height : 0
                             anchors.right: parent.right
                         }
                     }
