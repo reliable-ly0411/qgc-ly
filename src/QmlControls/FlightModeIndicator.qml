@@ -76,8 +76,18 @@ RowLayout {
             contentComponent:    flightModeContentComponent
             expandedComponent:   flightModeExpandedComponent
 
+            // The drawer reuses its Flickable. Keep the first mode and edit switch in view.
+            function scrollToTop() {
+                if (drawer) {
+                    drawer.contentItem.contentY = drawer.contentItem.originY
+                }
+            }
+
+            onDrawerChanged: scrollToTop()
             onExpandedChanged: {
-                if (!expanded) {
+                if (expanded) {
+                    scrollToTop()
+                } else {
                     editMode = false
                 }
             }
