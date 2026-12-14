@@ -292,7 +292,9 @@ void AudioOutput::_speakEnglish(const QString &text)
     if (_muted) {
         return;
     }
-    if (!_engine->engineCapabilities().testFlag(QTextToSpeech::Capability::Speak)) {
+    // Qt may advertise Speak even when no engine initialized to handle say().
+    if ((_engine->state() == QTextToSpeech::Error && _engine->errorReason() == QTextToSpeech::ErrorReason::Initialization)
+        || !_engine->engineCapabilities().testFlag(QTextToSpeech::Capability::Speak)) {
         QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
         return;
     }

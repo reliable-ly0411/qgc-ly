@@ -66,3 +66,15 @@ void AudioOutputTest::_testSpeechTimeout()
     QTRY_VERIFY(!output._speechBusy());
     QVERIFY(output._texts.isEmpty());
 }
+
+void AudioOutputTest::_testUnavailableSpeechEngine()
+{
+    // Qt 6.8 can report Speak even when the "none" engine failed to initialize.
+    AudioOutput output;
+    output._texts.append(AudioOutput::Utterance{QStringLiteral("first"), {}, {}});
+    output._texts.append(AudioOutput::Utterance{QStringLiteral("second"), {}, {}});
+    output._resumeSpeech();
+    QVERIFY(!output._speechBusy());
+    QTRY_VERIFY(output._texts.isEmpty());
+    QVERIFY(!output._speechBusy());
+}
