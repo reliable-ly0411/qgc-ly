@@ -31,131 +31,149 @@ AnalyzePage {
 
     Component {
         id:  pageComponent
-        GridLayout {
-            columns:                2
-            columnSpacing:          _margin
-            rowSpacing:             ScreenTools.defaultFontPixelWidth * 2
-            width:                  availableWidth
-            BusyIndicator {
-                running:            geoController.progress > 0 && geoController.progress < 100 && geoController.errorMessage === ""
-                width:              progressBar.height
-                height:             progressBar.height
-                Layout.alignment:   Qt.AlignVCenter | Qt.AlignHCenter
-            }
-            //-----------------------------------------------------------------
-            ProgressBar {
-                id:                 progressBar
-                to:                 100
-                value:              geoController.progress
-                opacity:            geoController.progress > 0 ? 1 : 0.25
-                Layout.fillWidth:   true
-                Layout.alignment:   Qt.AlignVCenter
-            }
-            //-----------------------------------------------------------------
-            QGCLabel {
-                text:               geoController.errorMessage
-                color:              "red"
-                font.family:        ScreenTools.demiboldFontFamily
-                font.pointSize:     ScreenTools.mediumFontPointSize
-                horizontalAlignment:Text.AlignHCenter
-                Layout.alignment:   Qt.AlignHCenter
-                Layout.columnSpan:  2
-            }
-            //-----------------------------------------------------------------
-            //-- Log File
-            QGCButton {
-                text:               qsTr("Select log file")
-                onClicked:          openLogFile.open()
-                Layout.minimumWidth:_minWidth
-                Layout.maximumWidth:_maxWidth
-                Layout.fillWidth:   true
-                Layout.alignment:   Qt.AlignVCenter
-                FileDialog {
-                    id:             openLogFile
-                    title:          qsTr("Select log file")
-                    folder:         shortcuts.home
-                    nameFilters:    [qsTr("ULog file (*.ulg)"), qsTr("PX4 log file (*.px4log)"), qsTr("All Files (*)")]
-                    defaultSuffix:  "ulg"
-                    selectExisting: true
-                    onAccepted: {
-                        geoController.logFile = openLogFile.fileUrl
-                        close()
+        ScrollView {
+            id: formView
+            width: geoTagPage.availableWidth
+            height: geoTagPage.availableHeight
+            contentWidth: availableWidth
+            rightPadding: ScrollBar.vertical.implicitWidth
+            clip: true
+
+            GridLayout {
+                columns:                2
+                columnSpacing:          _margin
+                rowSpacing:             ScreenTools.defaultFontPixelWidth * 2
+                width:                  formView.availableWidth
+                BusyIndicator {
+                    running:            geoController.progress > 0 && geoController.progress < 100 && geoController.errorMessage === ""
+                    width:              progressBar.height
+                    height:             progressBar.height
+                    Layout.alignment:   Qt.AlignVCenter | Qt.AlignHCenter
+                }
+                //-----------------------------------------------------------------
+                ProgressBar {
+                    id:                 progressBar
+                    to:                 100
+                    value:              geoController.progress
+                    opacity:            geoController.progress > 0 ? 1 : 0.25
+                    Layout.fillWidth:   true
+                    Layout.alignment:   Qt.AlignVCenter
+                }
+                //-----------------------------------------------------------------
+                QGCLabel {
+                    Layout.fillWidth:   true
+                    Layout.minimumWidth: 0
+                    wrapMode:           Text.Wrap
+                    text:               geoController.errorMessage
+                    color:              "red"
+                    font.family:        ScreenTools.demiboldFontFamily
+                    font.pointSize:     ScreenTools.mediumFontPointSize
+                    horizontalAlignment:Text.AlignHCenter
+                    Layout.alignment:   Qt.AlignHCenter
+                    Layout.columnSpan:  2
+                }
+                //-----------------------------------------------------------------
+                //-- Log File
+                QGCButton {
+                    text:               qsTr("Select log file")
+                    onClicked:          openLogFile.open()
+                    Layout.minimumWidth:_minWidth
+                    Layout.maximumWidth:_maxWidth
+                    Layout.fillWidth:   true
+                    Layout.alignment:   Qt.AlignVCenter
+                    FileDialog {
+                        id:             openLogFile
+                        title:          qsTr("Select log file")
+                        folder:         shortcuts.home
+                        nameFilters:    [qsTr("ULog file (*.ulg)"), qsTr("PX4 log file (*.px4log)"), qsTr("All Files (*)")]
+                        defaultSuffix:  "ulg"
+                        selectExisting: true
+                        onAccepted: {
+                            geoController.logFile = openLogFile.fileUrl
+                            close()
+                        }
                     }
                 }
-            }
-            QGCLabel {
-                text:               geoController.logFile
-                elide:              Text.ElideLeft
-                Layout.fillWidth:   true
-                Layout.alignment:   Qt.AlignVCenter
-            }
-            //-----------------------------------------------------------------
-            //-- Image Directory
-            QGCButton {
-                text:               qsTr("Select image directory")
-                onClicked:          selectImageDir.open()
-                Layout.minimumWidth:_minWidth
-                Layout.maximumWidth:_maxWidth
-                Layout.fillWidth:   true
-                Layout.alignment:   Qt.AlignVCenter
-                FileDialog {
-                    id:             selectImageDir
-                    title:          qsTr("Select image directory")
-                    folder:         shortcuts.home
-                    selectFolder:   true
-                    selectExisting: true
-                    onAccepted: {
-                        geoController.imageDirectory = selectImageDir.folder
-                        close()
+                QGCLabel {
+                    text:               geoController.logFile
+                    Layout.minimumWidth: 0
+                    elide:              Text.ElideLeft
+                    Layout.fillWidth:   true
+                    Layout.alignment:   Qt.AlignVCenter
+                }
+                //-----------------------------------------------------------------
+                //-- Image Directory
+                QGCButton {
+                    text:               qsTr("Select image directory")
+                    onClicked:          selectImageDir.open()
+                    Layout.minimumWidth:_minWidth
+                    Layout.maximumWidth:_maxWidth
+                    Layout.fillWidth:   true
+                    Layout.alignment:   Qt.AlignVCenter
+                    FileDialog {
+                        id:             selectImageDir
+                        title:          qsTr("Select image directory")
+                        folder:         shortcuts.home
+                        selectFolder:   true
+                        selectExisting: true
+                        onAccepted: {
+                            geoController.imageDirectory = selectImageDir.folder
+                            close()
+                        }
                     }
                 }
-            }
-            QGCLabel {
-                text:               geoController.imageDirectory
-                elide:              Text.ElideLeft
-                Layout.fillWidth:   true
-                Layout.alignment:   Qt.AlignVCenter
-            }
-            //-----------------------------------------------------------------
-            //-- Save Directory
-            QGCButton {
-                text:               qsTr("(Optionally) Select save directory")
-                onClicked:          selectDestDir.open()
-                Layout.minimumWidth:_minWidth
-                Layout.maximumWidth:_maxWidth
-                Layout.fillWidth:   true
-                Layout.alignment:   Qt.AlignVCenter
-                FileDialog {
-                    id:             selectDestDir
-                    title:          qsTr("Select save directory")
-                    folder:         shortcuts.home
-                    selectFolder:   true
-                    selectExisting: true
-                    onAccepted: {
-                        geoController.saveDirectory = selectDestDir.folder
-                        close()
+                QGCLabel {
+                    text:               geoController.imageDirectory
+                    Layout.minimumWidth: 0
+                    elide:              Text.ElideLeft
+                    Layout.fillWidth:   true
+                    Layout.alignment:   Qt.AlignVCenter
+                }
+                //-----------------------------------------------------------------
+                //-- Save Directory
+                QGCButton {
+                    text:               qsTr("(Optionally) Select save directory")
+                    onClicked:          selectDestDir.open()
+                    Layout.minimumWidth:_minWidth
+                    Layout.maximumWidth:_maxWidth
+                    Layout.fillWidth:   true
+                    Layout.alignment:   Qt.AlignVCenter
+                    FileDialog {
+                        id:             selectDestDir
+                        title:          qsTr("Select save directory")
+                        folder:         shortcuts.home
+                        selectFolder:   true
+                        selectExisting: true
+                        onAccepted: {
+                            geoController.saveDirectory = selectDestDir.folder
+                            close()
+                        }
                     }
                 }
-            }
-            QGCLabel {
-                text:               geoController.saveDirectory === "" ? (geoController.imageDirectory === "" ? qsTr("/TAGGED folder in your image folder") : geoController.imageDirectory + qsTr("/TAGGED")) : geoController.saveDirectory
-                elide:              Text.ElideLeft
-                Layout.fillWidth:   true
-                Layout.alignment:   Qt.AlignVCenter
-            }
-            //-----------------------------------------------------------------
-            //-- Execute
-            QGCButton {
-                text:               geoController.inProgress ? qsTr("Cancel Tagging") : qsTr("Start Tagging")
-                width:              ScreenTools.defaultFontPixelWidth * 30
-                enabled:            (geoController.imageDirectory !== "" && geoController.logFile !== "") || geoController.inProgress
-                Layout.alignment:   Qt.AlignHCenter
-                Layout.columnSpan:  2
-                onClicked: {
-                    if (geoController.inProgress) {
-                        geoController.cancelTagging()
-                    } else {
-                        geoController.startTagging()
+                QGCLabel {
+                    readonly property bool hasPath: geoController.saveDirectory !== "" || geoController.imageDirectory !== ""
+                    wrapMode:           hasPath ? Text.NoWrap : Text.Wrap
+                    text:               geoController.saveDirectory === "" ? (geoController.imageDirectory === "" ? qsTr("/TAGGED folder in your image folder") : geoController.imageDirectory + qsTr("/TAGGED")) : geoController.saveDirectory
+                    Layout.minimumWidth: 0
+                    elide:              hasPath ? Text.ElideLeft : Text.ElideNone
+                    Layout.fillWidth:   true
+                    Layout.alignment:   Qt.AlignVCenter
+                }
+                //-----------------------------------------------------------------
+                //-- Execute
+                QGCButton {
+                    text:               geoController.inProgress ? qsTr("Cancel Tagging") : qsTr("Start Tagging")
+                    Layout.minimumWidth: _minWidth
+                    Layout.maximumWidth: _maxWidth
+                    enabled:            (geoController.imageDirectory !== "" && geoController.logFile !== "") || geoController.inProgress
+                    Layout.alignment:   Qt.AlignHCenter
+                    Layout.columnSpan:  2
+                    onClicked: {
+                        if (geoController.inProgress) {
+                            geoController.cancelTagging()
+                        } else {
+                            geoController.startTagging()
+                        }
                     }
                 }
             }

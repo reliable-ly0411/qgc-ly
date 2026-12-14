@@ -45,8 +45,8 @@ Rectangle {
     readonly property real  _margin:            ScreenTools.defaultFontPixelWidth / 2
     readonly property real  _innerMargin:       2
     readonly property real  _radius:            ScreenTools.defaultFontPixelWidth / 2
-    readonly property real  _hamburgerSize:     commandPicker.height * 0.75
-    readonly property real  _trashSize:         commandPicker.height * 0.75
+    readonly property real  _hamburgerSize:     ScreenTools.implicitComboBoxHeight * 0.75
+    readonly property real  _trashSize:         ScreenTools.implicitComboBoxHeight * 0.75
     readonly property bool  _waypointsOnlyMode: QGroundControl.corePlugin.options.missionWaypointsOnly
 
     QGCPalette {
@@ -78,6 +78,10 @@ Rectangle {
 
     Row {
         id:                 topRowLayout
+        anchors.right:      hamburger.visible ? hamburger.left : parent.right
+        readonly property real titleWidth: Math.max(0, width
+            - (notReadyForSaveIndicator.visible ? notReadyForSaveIndicator.width + spacing : 0)
+            - (deleteButton.visible ? deleteButton.width + spacing : 0))
         anchors.margins:    _margin
         anchors.left:       parent.left
         anchors.top:        parent.top
@@ -126,20 +130,27 @@ Rectangle {
         Item {
             id:                     commandPicker
             anchors.verticalCenter: parent.verticalCenter
-            height:                 ScreenTools.implicitComboBoxHeight
+            height:                 Math.max(ScreenTools.implicitComboBoxHeight, innerLayout.implicitHeight)
             width:                  innerLayout.width
             visible:                !commandLabel.visible
 
-            RowLayout {
+            Row {
                 id:                     innerLayout
                 anchors.verticalCenter: parent.verticalCenter
                 spacing:                _padding
 
                 property real _padding: ScreenTools.comboBoxPadding
 
-                QGCLabel { text: missionItem.commandName }
+                QGCLabel {
+                    width: Math.min(implicitWidth, Math.max(0, topRowLayout.titleWidth - innerLayout.spacing - commandArrow.width))
+                    anchors.verticalCenter: parent.verticalCenter
+                    wrapMode: Text.Wrap
+                    text: missionItem.commandName
+                }
 
                 QGCColoredImage {
+                    id:                 commandArrow
+                    anchors.verticalCenter: parent.verticalCenter
                     height:             ScreenTools.defaultFontPixelWidth
                     width:              height
                     fillMode:           Image.PreserveAspectFit
@@ -171,8 +182,9 @@ Rectangle {
         QGCLabel {
             id:                     commandLabel
             anchors.verticalCenter: parent.verticalCenter
-            width:                  commandPicker.width
-            height:                 commandPicker.height
+            width:                  topRowLayout.titleWidth
+            height:                 Math.max(ScreenTools.implicitComboBoxHeight, implicitHeight)
+            wrapMode:               Text.Wrap
             visible:                !missionItem.isCurrentItem || !missionItem.isSimpleItem || _waypointsOnlyMode || missionItem.isTakeoffItem
             verticalAlignment:      Text.AlignVCenter
             text:                   missionItem.commandName
