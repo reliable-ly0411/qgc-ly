@@ -99,9 +99,11 @@ QGCPopupDialog {
             visible:            text !== ""
         }
 
-        RowLayout {
+        GridLayout {
             Layout.fillWidth: true
-            spacing:    ScreenTools.defaultFontPixelWidth
+            // Leave the full row for wrapped enum labels at large font sizes.
+            columns: _showCombo && _allowDefaultReset && width < ScreenTools.defaultFontPixelWidth * 50 ? 1 : 3
+            columnSpacing: ScreenTools.defaultFontPixelWidth
 
             QGCTextField {
                 id:                 valueField

@@ -103,5 +103,16 @@ int main(int argc, char **argv)
     check("dialog.bitmaskValue() === 4");
     check("cancel()");
     assert(mask.rawValue() == (4 | 512) && writes == 0);
+    // A long enum needs the full editor width when the reset button would squeeze it.
+    labels[1] = QStringLiteral("Long option label ").repeated(18);
+    choice.setEnumInfo(labels, values);
+    choice.containerSetRawValue(16);
+    check("metrics = Object.assign({}, metrics, {defaultFontPixelWidth: 16, defaultFontPointSize: 20}); true");
+    check("edit(choice)");
+    check("dialog.combo.width >= width * 0.75 - 1 && dialog.combo.currentIndex === 1");
+    check("dialog.combo.popup.open(); true");
+    check("dialog.combo.popup.contentItem.currentItem.height <= dialog.combo.popup.height");
+    check("dialog.combo.popup.close(); cancel()");
+    assert(choice.rawValue() == 16 && writes == 0);
     qInfo() << "Fact control checks passed";
 }
