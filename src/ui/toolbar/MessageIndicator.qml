@@ -90,6 +90,12 @@ Item {
 
             function refreshHistory() {
                 messageText.text = _activeVehicle ? formatMessage(_activeVehicle.formattedMessages) : ""
+                Qt.callLater(scrollToEnd)
+            }
+
+            function scrollToEnd() {
+                messageFlick.cancelFlick()
+                messageFlick.contentY = Math.max(0, messageFlick.contentHeight - messageFlick.height)
             }
 
             Connections {
@@ -109,18 +115,15 @@ Item {
 
             Component.onCompleted: {
                 refreshHistory()
-                //-- Hack to scroll to last message
-                for (var i = 0; i < _activeVehicle.messageCount; i++)
-                    messageFlick.flick(0,-5000)
-                _activeVehicle.resetAllMessages()
+                if (_activeVehicle)
+                    _activeVehicle.resetAllMessages()
             }
 
             Connections {
                 target: _activeVehicle
-                onNewFormattedMessage :{
+                function onNewFormattedMessage(formattedMessage) {
                     messageText.append(formatMessage(formattedMessage))
-                    //-- Hack to scroll down
-                    messageFlick.flick(0,-500)
+                    Qt.callLater(scrollToEnd)
                 }
             }
 
@@ -132,6 +135,7 @@ Item {
 
             //-- Clear Messages
             QGCColoredImage {
+                id:                 clearButton
                 anchors.bottom:     parent.bottom
                 anchors.right:      parent.right
                 anchors.margins:    ScreenTools.defaultFontPixelHeight * 0.5
@@ -149,6 +153,7 @@ Item {
                     onClicked: {
                         if (_activeVehicle) {
                             _activeVehicle.clearMessages()
+                            refreshHistory()
                             mainWindow.hideIndicatorPopup()
                         }
                     }
@@ -162,13 +167,19 @@ Item {
             QGCFlickable {
                 id:                 messageFlick
                 anchors.margins:    ScreenTools.defaultFontPixelHeight
-                anchors.fill:       parent
+                anchors.left:       parent.left
+                anchors.right:      parent.right
+                anchors.top:        parent.top
+                anchors.bottom:     clearButton.top
+                anchors.bottomMargin: ScreenTools.defaultFontPixelHeight * 0.5
                 contentHeight:      messageText.height
                 contentWidth:       messageText.width
                 pixelAligned:       true
 
                 TextEdit {
                     id:                 messageText
+                    width:              messageFlick.width
+                    wrapMode:           TextEdit.Wrap
                     readOnly:           true
                     textFormat:         TextEdit.RichText
                     selectByMouse:      true
