@@ -59,7 +59,12 @@ Item {
         }
     }
 
+    on_ViewportMaxHeightChanged: _calcPositions()
+
     function _calcPositions() {
+        if (!panelLoader.item || !_dropEdgeTopPoint) {
+            return
+        }
         var panelComponentWidth  = panelLoader.item.width
         var panelComponentHeight = panelLoader.item.height
 
@@ -140,7 +145,12 @@ Item {
             }
         } // Canvas - arrowCanvas
 
-        QGCFlickable {
+        Flickable {
+            clip:               true
+            boundsBehavior:     Flickable.StopAtBounds
+            ScrollBar.vertical: ScrollBar {
+                policy: panelItemFlickable.contentHeight > panelItemFlickable.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+            }
             id:                 panelItemFlickable
             anchors.margins:    _dropMargin
             anchors.leftMargin: _dropMargin + _arrowPointWidth

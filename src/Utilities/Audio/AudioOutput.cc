@@ -51,7 +51,24 @@ AudioOutput::AudioOutput(QObject *parent)
     : QObject(parent)
     , _engine(new QTextToSpeech(QStringLiteral("none"), this))
 {
-    // qCDebug(AudioOutputLog) << this;
+    // Bound both asynchronous startup and playback. A broken backend may never return to Ready.
+    _speechTimer.setSingleShot(true);
+    (void) connect(_engine, &QTextToSpeech::stateChanged, this, [this](QTextToSpeech::State state) {
+        if (!_speechTimer.isActive()) {
+            return;
+        }
+        if (state == QTextToSpeech::Ready || state == QTextToSpeech::Error) {
+            _speechTimer.stop();
+            _resumeSpeech();
+        } else if (_speechTimeoutMs > 0) {
+            _speechTimer.start(std::exchange(_speechTimeoutMs, 0));
+        }
+    });
+    (void) connect(&_speechTimer, &QTimer::timeout, this, [this] {
+        qCWarning(AudioOutputLog) << "Speech timed out, advancing the queue";
+        _engine->stop();
+        _resumeSpeech();
+    });
 }
 
 AudioOutput::~AudioOutput()
@@ -83,15 +100,6 @@ void AudioOutput::init(Fact *mutedFact)
             _engine->setLocale(defaultLocale);
         }
     });
-
-    // Android may acknowledge say() asynchronously and an unsuccessful start may lack a state change.
-    _speechStartTimer.setSingleShot(true);
-    _speechStartTimer.setInterval(3000);
-    (void) connect(_engine, &QTextToSpeech::stateChanged, this, [this] {
-        _speechStartTimer.stop();
-        _resumeSpeech();
-    });
-    (void) connect(&_speechStartTimer, &QTimer::timeout, this, &AudioOutput::_resumeSpeech);
 
     (void) connect(mutedFact, &Fact::valueChanged, this, [this](QVariant value) {
         setMuted(value.toBool());
@@ -138,8 +146,8 @@ void AudioOutput::setMuted(bool muted)
                 _xiaoxiao->stop();
                 _speechFallback.clear();
             }
-            if (_speechStartTimer.isActive() || _engine->state() == QTextToSpeech::Speaking) {
-                _speechStartTimer.stop();
+            if (_speechTimer.isActive() || _engine->state() == QTextToSpeech::Speaking) {
+                _speechTimer.stop();
                 _engine->stop();
             }
         }
@@ -234,7 +242,7 @@ void AudioOutput::_queueSpeech(const QString &text, const QString &englishText, 
 
     if (_texts.size() >= kMaxTextQueueSize) {
         _texts.clear();
-        _speechStartTimer.stop();
+        _speechTimer.stop();
         if (_xiaoxiao) {
             _xiaoxiao->stop();
             _speechFallback.clear();
@@ -309,15 +317,16 @@ void AudioOutput::_speakEnglish(const QString &text)
             }
         }
     }
-    _speechStartTimer.start();
+    // Allow long messages to finish even at a slow speech rate.
+    _speechTimeoutMs = 15000 + 500 * static_cast<int>(qMin<qsizetype>(text.size(), 3600));
+    _speechTimer.start(3000);
     _engine->say(text);
 }
 
 bool AudioOutput::_speechBusy() const
 {
-    const auto state = _engine->state();
-    return _speechStartTimer.isActive() || (_xiaoxiao && _xiaoxiao->isActive())
-        || state == QTextToSpeech::Speaking || state == QTextToSpeech::Paused || state == QTextToSpeech::Synthesizing;
+    // Stale backend state after stop() must not block subsequent clips.
+    return _speechTimer.isActive() || (_xiaoxiao && _xiaoxiao->isActive());
 }
 
 void AudioOutput::_languageChanged()

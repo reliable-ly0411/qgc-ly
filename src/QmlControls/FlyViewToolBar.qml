@@ -120,6 +120,18 @@ Rectangle {
         property string _brandImageIndoor:      brandImageIndoor()
         property string _brandImageOutdoor:     brandImageOutdoor()
 
+        // APM supplies the same pale artwork for both themes. Leave custom branding alone.
+        Rectangle {
+            z: -1
+            anchors.centerIn: parent
+            width: parent.paintedWidth + ScreenTools.defaultFontPixelWidth
+            height: parent.paintedHeight + ScreenTools.defaultFontPixelHeight * 0.4
+            radius: ScreenTools.defaultFontPixelWidth * 0.4
+            color: "#263442"
+            visible: parent._outdoorPalette && !parent._corePluginBranding && !parent._userBrandingIndoor && !parent._userBrandingOutdoor
+                     && (parent._brandImageOutdoor === "/qmlimages/APM/BrandImage" || parent._brandImageOutdoor === "/qmlimages/APM/BrandImageSub")
+        }
+
         function brandImageIndoor() {
             if (_userBrandingIndoor) {
                 return _userBrandImageIndoor

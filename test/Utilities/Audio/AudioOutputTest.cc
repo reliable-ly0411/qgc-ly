@@ -9,6 +9,9 @@
 
 #include "AudioOutputTest.h"
 #include "AudioOutput.h"
+#include "XiaoxiaoAudio.h"
+
+#include <QTextToSpeech>
 
 #include <QtTest/QTest>
 
@@ -32,4 +35,34 @@ void AudioOutputTest::_testSpokenReplacements()
     QCOMPARE(result, QStringLiteral("1 second"));
     result = AudioOutput::_fixTextMessageForAudio(QStringLiteral("1001ms"));
     QCOMPARE(result, QStringLiteral("1 second and 1 millisecond"));
+}
+
+void AudioOutputTest::_testClipFailureAndCancellation()
+{
+    QList<bool> results;
+    XiaoxiaoAudio clip([&results](bool played) { results.append(played); }, nullptr);
+    clip.play(QUrl(), {});
+    QTRY_COMPARE(results.size(), 1);
+    QVERIFY(!results.first());
+    QVERIFY(!clip.isActive());
+
+    clip.play(QUrl(), {});
+    QVERIFY(clip.cancelIfLoading());
+    QCoreApplication::processEvents();
+    QCOMPARE(results.size(), 1);
+    QVERIFY(!clip.isActive());
+}
+
+void AudioOutputTest::_testSpeechTimeout()
+{
+    // Use the uninitialized "none" engine. Simulate a start with no subsequent Ready.
+    AudioOutput output;
+    output._speechTimeoutMs = 50;
+    output._speechTimer.start(3000);
+    output._engine->stateChanged(QTextToSpeech::Speaking);
+    QCOMPARE(output._speechTimer.interval(), 50);
+    QVERIFY(output._speechBusy());
+    output._texts.append(AudioOutput::Utterance{QStringLiteral("test"), {}, {}});
+    QTRY_VERIFY(!output._speechBusy());
+    QVERIFY(output._texts.isEmpty());
 }

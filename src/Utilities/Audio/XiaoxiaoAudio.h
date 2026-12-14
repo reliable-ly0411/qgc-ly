@@ -16,6 +16,7 @@
 #include <QStandardPaths>
 #include <QStringList>
 #include <QTemporaryFile>
+#include <QTimer>
 #include <QUrl>
 
 #include <functional>
@@ -30,6 +31,12 @@ public:
         : QObject(parent)
         , _finished(std::move(finished))
     {
+        _loadTimer.setSingleShot(true);
+        connect(&_loadTimer, &QTimer::timeout, this, [this] {
+            if (_state == State::Loading) {
+                _complete(false);
+            }
+        });
         connect(&_effect, &QSoundEffect::statusChanged, this, [this] { _startWhenReady(); }, Qt::QueuedConnection);
         connect(&_effect, &QSoundEffect::playingChanged, this, [this] {
             if (_state == State::Playing && !_effect.isPlaying()) {
@@ -147,6 +154,7 @@ public:
         _discardComposedClip();
         _composedClip = std::move(composedClip);
         _state = State::Loading;
+        _loadTimer.start(3000);
         _effect.setSource(source);
         // A repeated file can already be loaded, so a status change is not guaranteed.
         QMetaObject::invokeMethod(this, [this] { _startWhenReady(); }, Qt::QueuedConnection);
@@ -165,6 +173,7 @@ public:
 
     void stop()
     {
+        _loadTimer.stop();
         _state = State::Idle;
         _effect.stop();
         _discardComposedClip();
@@ -220,18 +229,20 @@ private:
             return;
         }
         if (_effect.status() == QSoundEffect::Ready) {
+            _loadTimer.stop();
             _state = State::Playing;
             _effect.play();
             if (!_effect.isPlaying()) {
                 _complete(false);
             }
-        } else if (_effect.status() == QSoundEffect::Error) {
+        } else if (_effect.status() == QSoundEffect::Null || _effect.status() == QSoundEffect::Error) {
             _complete(false);
         }
     }
 
     void _complete(bool played)
     {
+        _loadTimer.stop();
         _state = State::Idle;
         _discardComposedClip();
         _finished(played);
@@ -240,6 +251,7 @@ private:
     // Destroy the effect before removing a file it may still be reading.
     std::unique_ptr<QTemporaryFile> _composedClip;
     QSoundEffect _effect;
+    QTimer _loadTimer;
     std::function<void(bool)> _finished;
     State _state = State::Idle;
 };

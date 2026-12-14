@@ -1018,6 +1018,9 @@ Item {
                             id:                 planCreatorImage
                             anchors.left:       parent.left
                             anchors.right:      parent.right
+                            // Keep both rows of plan templates compact above the file actions.
+                            height:             toolStrip.maxHeight < ScreenTools.defaultFontPixelHeight * 32
+                                                    ? ScreenTools.defaultFontPixelHeight * 1.8 : implicitHeight
                             source:             object.imageResource
                             sourceSize.width:   width
                             fillMode:           Image.PreserveAspectFit
