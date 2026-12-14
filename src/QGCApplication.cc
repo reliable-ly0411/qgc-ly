@@ -214,6 +214,20 @@ QGCApplication::QGCApplication(int &argc, char* argv[], bool unitTesting)
                 QString line = permFile.readLine();
                 if (line.contains("dialout") && !line.contains(getenv("USER"))) {
                     permFile.close();
+
+                    // This exit precedes setLanguage(). Read only the current user preference,
+                    // without invoking the legacy settings migration or changing app defaults.
+                    QString settingsAppName = QGC_APPLICATION_NAME;
+#ifdef DAILY_BUILD
+                    settingsAppName += QStringLiteral(" Daily");
+#endif
+                    QSettings preferences(QSettings::IniFormat, QSettings::UserScope, QGC_ORG_NAME, settingsAppName);
+                    preferences.setFallbacksEnabled(false);
+                    if (preferences.value(AppSettings::qLocaleLanguageName).toInt() == AppSettings::EnhancedSimplifiedChinese &&
+                        _qgcTranslatorSourceCode.load(QStringLiteral(":/i18n/qgc_source_enhanced_zh_CN.qm"))) {
+                        installTranslator(&_qgcTranslatorSourceCode);
+                    }
+
                     _exitWithError(QString(
                         tr("The current user does not have the correct permissions to access serial devices. "
                            "You should also remove modemmanager since it also interferes.<br/><br/>"
