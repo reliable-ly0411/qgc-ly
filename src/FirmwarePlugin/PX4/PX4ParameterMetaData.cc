@@ -113,7 +113,7 @@ void PX4ParameterMetaData::loadParameterFactMetaDataFile(const QString& metaData
     QString         errorString;
     FactMetaData*   metaData = nullptr;
     int             xmlState = XmlStateNone;
-    bool            badMetaData = true;
+    bool            badMetaData = false;
     
     while (!xml.atEnd()) {
         if (xml.isStartElement()) {
