@@ -10513,6 +10513,10 @@ Click Ok to start the auto-tuning process.
   <context>
     <name>MapLayerNames</name>
     <message>
+      <source>Custom</source>
+      <translation>自定义</translation>
+    </message>
+    <message>
       <location filename="../src/UI/AppSettings/MapSettings.qml" line="85"/>
       <source>Anaglyph</source>
       <translation>立体图</translation>

@@ -54,7 +54,7 @@ FlightMap {
     // Keep provider names, custom URLs and the raw map model intact.
     function mapTypeLabel(name) {
         const split = name.indexOf(" ")
-        if (split < 0 || name.startsWith("CustomURL ")) {
+        if (split < 0 || (name.startsWith("CustomURL ") && name !== "CustomURL Custom")) {
             return name
         }
         return name.slice(0, split + 1) + qsTranslate("MapLayerNames", name.slice(split + 1))
@@ -522,10 +522,24 @@ FlightMap {
                                 id:                     setName
                                 anchors.left:           parent.left
                                 anchors.right:          parent.right
-                                Component.onCompleted:  text = QGroundControl.mapEngineManager.getUniqueName()
+                                property bool nameEdited: false
+                                onTextEdited: nameEdited = true
+
+                                function refreshSuggestedName() {
+                                    if (!nameEdited) {
+                                        text = QGroundControl.mapEngineManager.getUniqueName()
+                                    }
+                                }
+
+                                Component.onCompleted: refreshSuggestedName()
                                 Connections {
-                                    target:             QGroundControl.mapEngineManager
-                                    onTileSetsChanged:  setName.text = QGroundControl.mapEngineManager.getUniqueName()
+                                    target: QGroundControl.mapEngineManager
+                                    function onTileSetsChanged() { setName.refreshSuggestedName() }
+                                }
+                                Connections {
+                                    target: _appSettings.qLocaleLanguage
+                                    // Wait for the new translators to be installed before requesting the name.
+                                    function onRawValueChanged() { Qt.callLater(setName.refreshSuggestedName) }
                                 }
                             }
                         }

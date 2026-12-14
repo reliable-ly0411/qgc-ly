@@ -24,6 +24,7 @@ class EnhancedChineseTest(unittest.TestCase):
             ("AppSettings", "System"), ("FileDialog", "File name"),
             ("OfflineMapInfo", "Default Tile Set"), ("OfflineMapInfo", " (%1 tiles)"),
             ("QGCMapEngineManager", "Tile Set %1"), ("MapLayerNames", "Hybrid"),
+            ("MapLayerNames", "Custom"),
             ("PlanToolBarIndicators", "%1 days %2"), ("PlanView", "Pattern"),
             ("SurveyComplexItem", "Survey"), ("CorridorScanComplexItem", "Corridor Scan"),
             ("StructureScanComplexItem", "Structure Scan"),

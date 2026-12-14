@@ -78,7 +78,7 @@ Item {
                 label: qsTr("Type")
                 model: _mapEngineManager.mapTypeList(_mapProviderFact.rawValue)
                 displayLabels: {
-                    if (!model || _mapProviderFact.rawValue === "CustomURL") {
+                    if (!model) {
                         return []
                     }
                     var names = {
@@ -86,6 +86,7 @@ Item {
                         "Basemap": qsTranslate("MapLayerNames", "Basemap"),
                         "Bright": qsTranslate("MapLayerNames", "Bright"),
                         "Contour": qsTranslate("MapLayerNames", "Contour"),
+                        "Custom": qsTranslate("MapLayerNames", "Custom"),
                         "Dark": qsTranslate("MapLayerNames", "Dark"),
                         "Hybrid": qsTranslate("MapLayerNames", "Hybrid"),
                         "Labels": qsTranslate("MapLayerNames", "Labels"),
@@ -110,7 +111,7 @@ Item {
                     var labels = []
                     for (var i = 0; i < model.length; i++) {
                         var layer = model[i]
-                        var label = names[layer]
+                        var label = _mapProviderFact.rawValue === "CustomURL" && layer !== "Custom" ? layer : names[layer]
                         labels.push(typeof label === "string" ? label : layer)
                     }
                     return labels
