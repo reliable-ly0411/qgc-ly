@@ -467,7 +467,7 @@ void QGCApplication::_missingParamsDisplay()
     }
     _missingParams.clear();
 
-    qCWarning(QGCApplicationLog).noquote() << "Missing firmware parameters:" << params;
+    qWarning().noquote() << "Missing firmware parameters:" << params;
     if (root) {
         const QString message = tr("Parameters are missing from firmware. You may be running a version of firmware which is not fully supported or your firmware has a bug in it. Missing params: %1").arg(params);
         QMetaObject::invokeMethod(root, "_showMissingParameterDialog",
