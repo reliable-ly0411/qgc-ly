@@ -14,7 +14,7 @@
  *   @author Gus Grubba <gus@auterion.com>
  */
 
-import QtQuick              2.3
+import QtQuick              2.11
 import QtGraphicalEffects   1.0
 
 import QGroundControl              1.0
@@ -81,7 +81,9 @@ Item {
     Item {
         id:             instrument
         anchors.fill:   parent
-        visible:        false
+        // Qt Quick's software renderer cannot draw the OpacityMask shader.
+        visible:        GraphicsInfo.api === GraphicsInfo.Software
+        clip:           visible
 
 
         Image {
@@ -195,6 +197,7 @@ Item {
     }
 
     OpacityMask {
+        visible:        GraphicsInfo.api !== GraphicsInfo.Software
         anchors.fill:   instrument
         source:         instrument
         maskSource:     mask

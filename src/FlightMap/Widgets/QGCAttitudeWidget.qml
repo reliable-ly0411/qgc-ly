@@ -14,7 +14,7 @@
  *   @author Gus Grubba <gus@auterion.com>
  */
 
-import QtQuick              2.3
+import QtQuick              2.11
 import QtGraphicalEffects   1.0
 
 import QGroundControl               1.0
@@ -41,7 +41,9 @@ Item {
     Item {
         id:             instrument
         anchors.fill:   parent
-        visible:        false
+        // Qt Quick's software renderer cannot draw the OpacityMask shader.
+        visible:        GraphicsInfo.api === GraphicsInfo.Software
+        clip:           visible
 
         //----------------------------------------------------
         //-- Artificial Horizon
@@ -108,6 +110,7 @@ Item {
     }
 
     OpacityMask {
+        visible:        GraphicsInfo.api !== GraphicsInfo.Software
         anchors.fill: instrument
         source: instrument
         maskSource: mask
@@ -116,7 +119,7 @@ Item {
     Rectangle {
         id:             borderRect
         anchors.fill:   parent
-        radius:         width / 2
+        radius:         GraphicsInfo.api === GraphicsInfo.Software ? 0 : width / 2
         color:          Qt.rgba(0,0,0,0)
         border.color:   qgcPal.text
         border.width:   1
