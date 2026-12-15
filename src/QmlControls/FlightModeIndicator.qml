@@ -153,6 +153,7 @@ RowLayout {
 
                     QGCButton {
                         id:                 modeButton
+                        checked:            !control.editMode && !!activeVehicle && activeVehicle.flightMode === modelData
                         text:               control._flightModeLabel(activeVehicle, modelData)
                         Layout.fillWidth:   true
 

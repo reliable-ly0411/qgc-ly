@@ -25,7 +25,7 @@ QGCComboBox {
     model:                  _flightModes
     displayLabels:          _activeVehicle ? _flightModes.map(key => _activeVehicle.flightModeDisplayLabel(key, _flightModeLabelFormat, false)) : []
     font.pointSize:         ScreenTools.mediumFontPointSize
-    currentIndex:           -1
+    currentIndex:           _reportedModeIndex()
     sizeToContents:         true
     // Re-measure after the popup metrics have received the new toolbar font.
     onFontChanged: Qt.callLater(_calcPopupWidth)
@@ -37,8 +37,13 @@ QGCComboBox {
     property var _activeVehicle:    QGroundControl.multiVehicleManager.activeVehicle
     property var _flightModes:      _activeVehicle ? _activeVehicle.flightModes : [ ]
 
+    function _reportedModeIndex() {
+        return _activeVehicle ? _flightModes.indexOf(_activeVehicle.flightMode) : -1
+    }
+
     onActivated: (index) => {
         _activeVehicle.flightMode = _flightModes[index]
-        currentIndex = -1
+        // Selection is a request. Keep highlighting the reported mode until it changes.
+        currentIndex = Qt.binding(_reportedModeIndex)
     }
 }
