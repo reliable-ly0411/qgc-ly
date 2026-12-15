@@ -11,6 +11,8 @@ Item {
 
     FactPanelController { id: controller; }
 
+    readonly property string _noData: qsTr("No data")
+
     property Fact _copterFenceAction:       controller.getParameterFact(-1, "FENCE_ACTION", false /* reportMissing */)
     property Fact _copterFenceEnable:       controller.getParameterFact(-1, "FENCE_ENABLE", false /* reportMissing */)
     property Fact _copterFenceType:         controller.getParameterFact(-1, "FENCE_TYPE", false /* reportMissing */)
@@ -18,8 +20,8 @@ Item {
     property Fact _batt1Monitor:            controller.getParameterFact(-1, "BATT_MONITOR")
     property Fact _batt2Monitor:            controller.getParameterFact(-1, "BATT2_MONITOR", false /* reportMissing */)
     property bool _batt2MonitorAvailable:   controller.parameterExists(-1, "BATT2_MONITOR")
-    property bool _batt1MonitorEnabled:     _batt1Monitor.rawValue !== 0
-    property bool _batt2MonitorEnabled:     _batt2MonitorAvailable && _batt2Monitor.rawValue !== 0
+    property bool _batt1MonitorEnabled:     !!_batt1Monitor && _batt1Monitor.rawValue !== 0
+    property bool _batt2MonitorEnabled:     _batt2MonitorAvailable && !!_batt2Monitor && _batt2Monitor.rawValue !== 0
 
     property Fact _batt1FSLowAct:           controller.getParameterFact(-1, "r.BATT_FS_LOW_ACT", false /* reportMissing */)
     property Fact _batt1FSCritAct:          controller.getParameterFact(-1, "BATT_FS_CRT_ACT", false /* reportMissing */)
@@ -82,25 +84,25 @@ Item {
 
         VehicleSummaryRow {
             labelText:  qsTr("Batt1 low failsafe:")
-            valueText:  _batt1MonitorEnabled ? _batt1FSLowAct.enumStringValue : ""
+            valueText:  _batt1MonitorEnabled ? (_batt1FSLowAct?.enumStringValue ?? _noData) : ""
             visible:    _batt1MonitorEnabled
         }
 
         VehicleSummaryRow {
             labelText:  qsTr("Batt1 critical failsafe:")
-            valueText:  _batt1FSCritActAvailable ? _batt1FSCritAct.enumStringValue : ""
+            valueText:  _batt1FSCritActAvailable ? (_batt1FSCritAct?.enumStringValue ?? _noData) : ""
             visible:    _batt1FSCritActAvailable
         }
 
         VehicleSummaryRow {
             labelText:  qsTr("Batt2 low failsafe:")
-            valueText:  _batt2MonitorEnabled ? _batt2FSLowAct.enumStringValue : ""
+            valueText:  _batt2MonitorEnabled ? (_batt2FSLowAct?.enumStringValue ?? _noData) : ""
             visible:    _batt2MonitorEnabled
         }
 
         VehicleSummaryRow {
             labelText:  qsTr("Batt2 critical failsafe:")
-            valueText:  _batt2MonitorEnabled ? _batt2FSCritAct.enumStringValue : ""
+            valueText:  _batt2MonitorEnabled ? (_batt2FSCritAct?.enumStringValue ?? _noData) : ""
             visible:    _batt2MonitorEnabled
         }
 
@@ -127,10 +129,10 @@ Item {
 
         VehicleSummaryRow {
             labelText: qsTr("GeoFence:")
-            valueText: _copterFenceAction.value == 0 ?
+            valueText: !_copterFenceAction ? _noData : _copterFenceAction.value == 0 ?
                            qsTr("Report only") :
                            (_copterFenceAction.value == 1 ? qsTr("RTL or Land") : qsTr("Unknown"))
-            visible: controller.vehicle.multiRotor && _copterFenceEnable.value !== 0
+            visible: controller.vehicle.multiRotor && !!_copterFenceEnable && _copterFenceEnable.value !== 0
         }
 
         VehicleSummaryRow {

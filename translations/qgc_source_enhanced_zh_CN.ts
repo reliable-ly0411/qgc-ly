@@ -2807,6 +2807,11 @@
       <source>current</source>
       <translation>当前高度</translation>
     </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummary.qml" line="14"/>
+      <source>No data</source>
+      <translation>暂无数据</translation>
+    </message>
   </context>
   <context>
     <name>APMSafetyComponentSummaryCopter</name>
@@ -3054,6 +3059,11 @@
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="83"/>
       <source>Int. Pressure failsafe:</source>
       <translation>内部压力故障保护：</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentSummarySub.qml" line="17"/>
+      <source>No data</source>
+      <translation>暂无数据</translation>
     </message>
   </context>
   <context>
@@ -3726,6 +3736,11 @@ Click Ok to start calibration.</source>
       <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponentSummary.qml" line="54"/>
       <source>Git Revision</source>
       <translation>Git 修订版</translation>
+    </message>
+    <message>
+      <location filename="../src/AutoPilotPlugins/APM/APMSubFrameComponentSummary.qml" line="34"/>
+      <source>Custom</source>
+      <translation>自定义</translation>
     </message>
   </context>
   <context>
