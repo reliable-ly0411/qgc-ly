@@ -42,6 +42,59 @@ class SetupDisplay(unittest.TestCase):
                         self.assertEqual(re.findall('href="([^"]+)"', key[1]),
                                          re.findall('href="([^"]+)"', labels[key]))
 
+    def test_fence_summary(self):
+        # Isolate the type row's live binding, without loading a controller or firmware data.
+        page = (SRC / "AutoPilotPlugins/APM/APMSafetyComponentSummary.qml").read_text()
+        start = page.index("valueText:", page.index('qsTr("GeoFence:")'))
+        binding = page[start:page.index("visible:", start)]
+        with tempfile.TemporaryDirectory() as directory:
+            test = Path(directory) / "tst_fence.qml"
+            test.write_text("""
+import QtQuick
+import QtTest
+TestCase {
+    name: "FenceSummary"
+    property var _copterFenceEnable: ({value: 1})
+    property QtObject _copterFenceType: QtObject {
+        property int rawValue: 3
+        readonly property int value: rawValue
+        property var bitmaskValues: [4, 1]
+        property var bitmaskStrings: ["Polygon", "Altitude"]
+    }
+    property string BINDING
+    function test_labels() {
+        compare(valueText, "Altitude,Circle")
+        const fact = _copterFenceType
+        fact.rawValue = 5
+        compare(valueText, "Polygon, Altitude")
+        fact.bitmaskStrings = ["多边形", "最高高度"]
+        compare(valueText, "多边形, 最高高度")
+        fact.rawValue = 13
+        compare(valueText, "13") // Missing bit must not produce a partial list.
+        fact.rawValue = 5
+        fact.bitmaskStrings = ["Polygon", " "]
+        compare(valueText, "5")
+        fact.bitmaskValues = [4, 1, 4]
+        fact.bitmaskStrings = ["A", "B", "C"]
+        compare(valueText, "5")
+        fact.bitmaskStrings = ["Polygon"]
+        compare(valueText, "5")
+        fact.bitmaskValues = [5]
+        compare(valueText, "5") // Composite metadata entry is not a single bit.
+        fact.rawValue = 0
+        compare(valueText, "Disabled")
+        fact.rawValue = 1
+        compare(valueText, "Altitude")
+        _copterFenceEnable = {value: 0}
+        compare(valueText, "Disabled")
+        _copterFenceType = null
+        compare(valueText, "")
+    }
+}
+""".replace("BINDING", binding))
+            subprocess.run(["qmltestrunner", "-input", test], check=True, timeout=15,
+                           env=dict(os.environ, QT_QPA_PLATFORM="offscreen", QT_QUICK_BACKEND="software"))
+
     def test_position_mode_options(self):
         # Exercise both real header layouts with current and legacy PX4 enum names.
         with tempfile.TemporaryDirectory() as directory:
