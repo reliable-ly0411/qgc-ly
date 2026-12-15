@@ -224,7 +224,11 @@ Rectangle {
                 Repeater {
                     model: missionItem.textFieldFacts
 
-                    QGCLabel { text: object.name }
+                    QGCLabel {
+                        Layout.maximumWidth: Math.max(parent.width * 0.45, parent.width - ScreenTools.defaultFontPixelWidth * 10)
+                        wrapMode:            Text.Wrap
+                        text:                object.name
+                    }
                 }
 
                 Repeater {
