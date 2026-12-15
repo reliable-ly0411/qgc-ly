@@ -1,13 +1,44 @@
 """Exercise PX4 airframe display with isolated Qt settings, one loader lifetime per case."""
+import json
 import os
 from pathlib import Path
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[2]
 px4 = root / "src/AutoPilotPlugins/PX4"
 qt = Path(os.environ["QT_ROOT"])
 fact = root / "src/FactSystem"
+
+
+# Product names without descriptive words retain their exact spelling.
+model_names = {
+    "ThunderFly Auto-G2", "ThunderFly TF-G2", "UVify Draco-R", "Holybro S500",
+    "NXP HoverGames", "Holybro X500 V2", "HolyBro QAV250", "Holybro Kopis 2",
+    "UVify IFO", "COEX Clover 4", "Droneblocks DEXI 5", "Crazyflie 2.1",
+    "Applied Aeronautics Albatross", "Axial SCX10 2 Trail Honcho",
+}
+
+
+def expected_rows():
+    labels = json.loads((root / "translations/firmware/zh_CN/Airframes.json").read_text())
+    groups = {}
+    for group in ET.parse(px4 / "AirframeFactMetaData.xml").findall("airframe_group"):
+        groups.setdefault(group.attrib["name"], []).extend(group.findall("airframe"))
+
+    def display(name):
+        return f"{labels[name]} ({name})"
+
+    # The loader merges repeated groups in a QMap. Keep duplicate models with different IDs.
+    for enhanced in (False, True, False):
+        for name, frames in sorted(groups.items()):
+            yield [name, display(name) if enhanced else name]
+            for frame in frames:
+                model = frame.attrib["name"]
+                label = display(model) if enhanced and model not in model_names else model
+                yield [frame.attrib["id"], model, label]
+
 
 with tempfile.TemporaryDirectory() as directory:
     tmp = Path(directory)
@@ -45,6 +76,7 @@ inline Application *qgcApp() { static Application app; return &app; }
 #include <QtCore/QFile>
 #include <QtCore/QResource>
 #include <QtCore/QSettings>
+#include <QtCore/QTextStream>
 #include <QtQml/QQmlEngine>
 class AirframeComponentController : public QObject {
 public:
@@ -73,8 +105,18 @@ int main(int argc, char **argv) {
     if (!bundled && !QFile::remove(PX4AirframeLoader::aiframeMetaDataFile())) return 8;
     PX4AirframeLoader::loadAirframeMetaData();
     if (AirframeComponentAirframes::get().value(key) != group) return 5;
+    QTextStream rows(stdout);
     for (bool enhanced : {false, true, false}) {
         qgcApp()->enhanced = enhanced;
+        if (bundled) {
+            for (const auto *type : AirframeComponentAirframes::get()) {
+                rows << type->name << '\t' << controller.airframeLabel(type->name) << '\n';
+                for (const auto *frame : type->rgAirframeInfo) {
+                    rows << frame->autostartId << '\t' << frame->name << '\t'
+                         << controller.airframeLabel(frame->name) << '\n';
+                }
+            }
+        }
         const bool show = translate && enhanced;
         if (controller.airframeLabel(key) != (show ? "飞艇 (Airship)" : key)
             || controller.airframeLabel(first->name) != (show ? "云飞艇 (Cloudship)" : "Cloudship")
@@ -112,6 +154,13 @@ int main(int argc, char **argv) {
         if case == "unit":
             env["TEST_RESOURCE_ONLY"] = "1"
         print(case, flush=True)
-        subprocess.run([tmp / "probe", "resource" if case in ("unit", "bundled") else "cache",
-                        "yes" if translate else "no"], cwd=tmp, env=env, check=True)
+        result = subprocess.run([tmp / "probe", "resource" if case in ("unit", "bundled") else "cache",
+                                 "yes" if translate else "no"], cwd=tmp, env=env, check=True,
+                                stdout=subprocess.PIPE, encoding="utf-8")
+        if case == "bundled":
+            actual = [row.split("\t") for row in result.stdout.splitlines()]
+            expected = list(expected_rows())
+            assert len(actual) == len(expected), (len(actual), len(expected))
+            for row, reference in zip(actual, expected):
+                assert row == reference, (row, reference)
     print("PX4 airframe labels passed")
