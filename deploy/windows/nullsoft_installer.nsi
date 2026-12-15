@@ -158,5 +158,12 @@ Section "create Start Menu Shortcuts"
   !insertmacro DemoteShortCut "$SMPROGRAMS\$StartMenuFolder\${APPNAME} (GPU Compatibility Mode).lnk"
   CreateShortCut "$SMPROGRAMS\$StartMenuFolder\${APPNAME} (GPU Safe Mode).lnk" "$INSTDIR\${EXENAME}.exe" "-swrast" "$INSTDIR\${EXENAME}.exe" 0
   !insertmacro DemoteShortCut "$SMPROGRAMS\$StartMenuFolder\${APPNAME} (GPU Safe Mode).lnk"
+  ; On virtual displays even software OpenGL can stall. Offer the CPU scene graph separately.
+  !if "${EXENAME}" == "QGroundControl"
+    SetOutPath "$INSTDIR"
+    File "${__FILEDIR__}\QGC-Software.cmd"
+    CreateShortCut "$SMPROGRAMS\$StartMenuFolder\${APPNAME} (Software Rendering).lnk" "$INSTDIR\QGC-Software.cmd" "" "$INSTDIR\${EXENAME}.exe" 0
+    !insertmacro DemoteShortCut "$SMPROGRAMS\$StartMenuFolder\${APPNAME} (Software Rendering).lnk"
+  !endif
 SectionEnd
 
