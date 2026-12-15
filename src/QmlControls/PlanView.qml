@@ -1009,10 +1009,10 @@ Item {
                     model: _planMasterController.planCreators
 
                     Rectangle {
-                        id:     button
-                        width:  ScreenTools.defaultFontPixelHeight * 7
-                        height: planCreatorNameLabel.y + planCreatorNameLabel.height
-                        color:  button.pressed || button.highlighted ? qgcPal.buttonHighlight : qgcPal.button
+                        id:             button
+                        implicitWidth:  ScreenTools.defaultFontPixelHeight * 7
+                        implicitHeight: planCreatorImage.height + planCreatorNameLabel.implicitHeight
+                        color:          button.pressed || button.highlighted ? qgcPal.buttonHighlight : qgcPal.button
 
                         property bool highlighted: mouseArea.containsMouse
                         property bool pressed:     mouseArea.pressed

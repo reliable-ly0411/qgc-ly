@@ -15,6 +15,10 @@ Item {
     width: missionStats.width + _margins
 
     property var    planMasterController
+    property real   availableWidth: 0
+
+    // Measure the viewport, not the content whose spacing changes below.
+    readonly property bool _compact: availableWidth > 0 && availableWidth < ScreenTools.defaultFontPixelWidth * 96
 
     property var    _planMasterController:      planMasterController
     property var    _currentMissionItem:        _planMasterController.missionController.currentPlanViewItem ///< Mission item to display status for
@@ -35,11 +39,11 @@ Item {
     property bool   _currentItemIsVTOLTakeoff:  _currentMissionItemValid && _currentMissionItem.command == 84
     property bool   _missionValid:              missionItems !== undefined
 
-    property real   _dataFontSize:              ScreenTools.defaultFontPointSize
-    property real   _largeValueWidth:           ScreenTools.defaultFontPixelWidth * 8
-    property real   _mediumValueWidth:          ScreenTools.defaultFontPixelWidth * 4
-    property real   _smallValueWidth:           ScreenTools.defaultFontPixelWidth * 3
-    property real   _labelToValueSpacing:       ScreenTools.defaultFontPixelWidth
+    property real   _dataFontSize:              ScreenTools.defaultFontPointSize * (_compact ? 0.9 : 1)
+    property real   _largeValueWidth:           _compact ? 0 : ScreenTools.defaultFontPixelWidth * 8
+    property real   _mediumValueWidth:          _compact ? 0 : ScreenTools.defaultFontPixelWidth * 4
+    property real   _smallValueWidth:           _compact ? 0 : ScreenTools.defaultFontPixelWidth * 3
+    property real   _labelToValueSpacing:       _compact ? 2 : ScreenTools.defaultFontPixelWidth
     property real   _rowSpacing:                ScreenTools.isMobile ? 1 : 0
     property real   _distance:                  _currentMissionItemValid ? _currentMissionItem.distance : NaN
     property real   _altDifference:             _currentMissionItemValid ? _currentMissionItem.altDifference : NaN
@@ -88,7 +92,7 @@ Item {
         anchors.bottom:         parent.bottom
         anchors.leftMargin:     _margins
         anchors.left:           parent.left
-        spacing:                ScreenTools.defaultFontPixelWidth * 2
+        spacing:                ScreenTools.defaultFontPixelWidth * (_compact ? 1 : 2)
 
         QGCButton {
             id:          uploadButton

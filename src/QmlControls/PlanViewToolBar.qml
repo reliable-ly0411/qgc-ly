@@ -80,6 +80,7 @@ Rectangle {
             id:                     toolIndicators
             anchors.top:            parent.top
             anchors.bottom:         parent.bottom
+            availableWidth:         toolsFlickable.width
             planMasterController:   _root.planMasterController
         }
     }
