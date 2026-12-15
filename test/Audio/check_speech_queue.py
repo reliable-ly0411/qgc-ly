@@ -22,7 +22,7 @@ def main(tmp):
     (tmp / "AudioOutput.h").write_text(header)
     shutil.copy(SRC / "AudioOutput.cc", tmp)
     shutil.copy(HERE / "speech_queue.cpp", tmp)
-    for name in ("QApplication", "QTextToSpeech", "QVoice", "QGCToolbox.h", "QGCApplication.h",
+    for name in ("QAudioDeviceInfo", "QApplication", "QTextToSpeech", "QVoice", "QGCToolbox.h", "QGCApplication.h",
                  "Fact.h", "SettingsManager.h", "QGC.h", "XiaoxiaoAudio.h"):
         (tmp / name).touch()
     moc = Path(query("QT_INSTALL_BINS")) / "moc"

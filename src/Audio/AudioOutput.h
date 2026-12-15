@@ -55,6 +55,7 @@ private:
         QVoice voice;
     };
 
+    void _initSpeech();
     void _queueSpeech(const QString& text, const QString& englishText, QStringList clipParts = {});
     void _speak(const Utterance& utterance);
     void _languageChanged();

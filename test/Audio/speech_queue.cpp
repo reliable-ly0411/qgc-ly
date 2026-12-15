@@ -3,11 +3,18 @@
 #include <memory>
 
 static QStringList events;
+struct QAudioDeviceInfo {
+    inline static bool available = true;
+    static QAudioDeviceInfo defaultOutputDevice() { return {}; }
+    bool isNull() const { return !available; }
+};
 struct QVoice { QString name() const { return {}; } };
 struct QTextToSpeech : QObject {
     Q_OBJECT
 public:
     using QObject::QObject;
+    inline static QString engine = "speechd";
+    static QStringList availableEngines() { return {engine}; }
     enum State { Ready, Speaking, Paused, BackendError };
     State current = Ready;
     State state() const { return current; }
@@ -62,7 +69,8 @@ signals:
 struct QGCApplication : QObject {
     Q_OBJECT
 public:
-    bool runningUnitTests() const { return false; }
+    bool testing = false;
+    bool runningUnitTests() const { return testing; }
     bool isEnhancedSimplifiedChinese() const { return true; }
 signals:
     void languageChanged();
@@ -99,6 +107,41 @@ int main(int argc, char **argv)
         qInfo() << name << (ok ? "PASS" : "FAIL");
         if (!ok) ++failures;
     };
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    {
+        QGCToolbox box;
+        qgcApp()->testing = true;
+        AudioOutput out(qgcApp(), &box);
+        out.setToolbox(&box);
+        out.say("unit test");
+        check(!out._tts && events.isEmpty(), "unit tests never initialize speech");
+        qgcApp()->testing = false;
+    }
+    QAudioDeviceInfo::available = false;
+    {
+        QGCToolbox box;
+        QTextToSpeech::engine = "other";
+        AudioOutput out(qgcApp(), &box);
+        check(out._tts, "other engines unaffected");
+        QTextToSpeech::engine = "speechd";
+    }
+    {
+        QGCToolbox box;
+        AudioOutput out(qgcApp(), &box);
+        out.setToolbox(&box);
+        out.say("offline");
+        check(!out._tts && events.isEmpty() && out._texts.isEmpty(), "no output skips speechd");
+        box.fact.mute();
+        QAudioDeviceInfo::available = true;
+        out.say("muted");
+        check(!out._tts && events.isEmpty(), "mute prevents retry");
+        box.fact.muted = false;
+        out.say("fresh");
+        check(out._tts && events == QStringList{"fresh"}, "speech resumes without stale alerts");
+        box.fact.mute();
+        check(out._tts && out._tts->stops == 1, "mute after recovery");
+    }
+#endif
     for (auto state : {QTextToSpeech::Ready, QTextToSpeech::BackendError}) {
         QGCToolbox box;
         AudioOutput out(qgcApp(), &box);

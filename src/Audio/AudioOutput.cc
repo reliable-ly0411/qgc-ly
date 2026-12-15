@@ -8,6 +8,9 @@
  ****************************************************************************/
 
 #include <QApplication>
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+#include <QAudioDeviceInfo>
+#endif
 #include <QDebug>
 #include <QRegularExpression>
 
@@ -31,6 +34,19 @@ AudioOutput::AudioOutput(QGCApplication* app, QGCToolbox* toolbox)
         return;
     }
 
+    _initSpeech();
+}
+
+void AudioOutput::_initSpeech()
+{
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    // speechd can block synchronously in its constructor without an audio sink.
+    // ALSA may still enumerate virtual devices when Qt has no default output.
+    if (QTextToSpeech::availableEngines() == QStringList{QStringLiteral("speechd")}
+            && QAudioDeviceInfo::defaultOutputDevice().isNull()) {
+        return;
+    }
+#endif
     _tts = new QTextToSpeech(this);
 
     //-- Force TTS engine to English as all incoming messages from the autopilot
@@ -61,7 +77,7 @@ AudioOutput::AudioOutput(QGCApplication* app, QGCToolbox* toolbox)
 void AudioOutput::setToolbox(QGCToolbox* toolbox)
 {
     QGCTool::setToolbox(toolbox);
-    if (!_tts) {
+    if (qgcApp()->runningUnitTests()) {
         return;
     }
     connect(qgcApp(), &QGCApplication::languageChanged, this, &AudioOutput::_languageChanged);
@@ -139,12 +155,20 @@ void AudioOutput::sayArduPilotStatusText(const QString& text)
 
 void AudioOutput::_queueSpeech(const QString& text, const QString& englishText, QStringList clipParts)
 {
-    if (!_tts) {
+    if (!_toolbox || qgcApp()->runningUnitTests()) {
         qDebug() << "say" << text;
         return;
     }
     if (_isMuted()) {
         return;
+    }
+
+    // Retry on a fresh, unmuted alert if output was missing at startup.
+    if (!_tts) {
+        _initSpeech();
+        if (!_tts) {
+            return;
+        }
     }
 
     const bool enhanced = qgcApp()->isEnhancedSimplifiedChinese();
