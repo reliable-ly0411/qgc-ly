@@ -15,7 +15,7 @@ Item {
     property Fact frameFact: controller.getParameterFact(-1, "FRAME_CONFIG")
 
     function frameName() {
-        switch(frameFact.value) {
+        switch(frameFact ? frameFact.value : null) {
         case 0:
             return "BlueROV1"
         case 1:
@@ -31,9 +31,9 @@ Item {
         case 6:
             return "SimpleROV-5"
         case 7:
-            return "Custom"
+            return qsTr("Custom")
         default:
-            return "Unknown"
+            return qsTr("Unknown")
         }
     }
 

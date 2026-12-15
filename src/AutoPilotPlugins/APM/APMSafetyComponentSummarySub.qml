@@ -14,6 +14,12 @@ Item {
 
     FactPanelController { id: controller; }
 
+    readonly property string _noData: qsTr("No data")
+
+    function _actionText(fact) {
+        return fact ? fact.enumOrValueString : _noData
+    }
+
     // Enable/Action parameters
     property Fact _failsafeBatteryEnable:     controller.getParameterFact(-1, "r.BATT_FS_LOW_ACT", false)
     property Fact _failsafeEKFEnable:         controller.getParameterFact(-1, "FS_EKF_ACTION")
@@ -40,48 +46,38 @@ Item {
 
         VehicleSummaryRow {
             labelText: qsTr("Arming Checks:")
-            valueText:  _armingCheck.value & 1 ? qsTr("Enabled") : qsTr("Some disabled")
+            valueText:  _armingCheck ? (_armingCheck.value & 1 ? qsTr("Enabled") : qsTr("Some disabled")) : _noData
         }
         VehicleSummaryRow {
             labelText: qsTr("GCS failsafe:")
-            valueText: _failsafeGCSEnable.enumOrValueString
+            valueText: _actionText(_failsafeGCSEnable)
         }
         VehicleSummaryRow {
             labelText: qsTr("Leak failsafe:")
-            valueText:  _failsafeLeakEnable.enumOrValueString
+            valueText:  _actionText(_failsafeLeakEnable)
         }
         VehicleSummaryRow {
             visible: !_firmware34
             labelText: qsTr("Battery failsafe:")
-            valueText: {
-                if(_firmware34) {
-                    return "Firmware not supported"
-                }
-
-                if (!_failsafeBatteryEnable) {
-                    return "Disabled"
-                }
-
-                return _failsafeBatteryEnable.enumOrValueString
-            }
+            valueText: _firmware34 ? "" : _actionText(_failsafeBatteryEnable)
         }
         VehicleSummaryRow {
             visible: !_firmware34
             labelText: qsTr("EKF failsafe:")
-            valueText: _firmware34 ? "" : _failsafeEKFEnable.enumOrValueString
+            valueText: _firmware34 ? "" : _actionText(_failsafeEKFEnable)
         }
         VehicleSummaryRow {
             visible: !_firmware34
             labelText: qsTr("Pilot Input failsafe:")
-            valueText: _firmware34 ? "" : _failsafePilotEnable.enumOrValueString
+            valueText: _firmware34 ? "" : _actionText(_failsafePilotEnable)
         }
         VehicleSummaryRow {
             labelText: qsTr("Int. Temperature failsafe:")
-            valueText:  _failsafeTemperatureEnable.enumOrValueString
+            valueText:  _actionText(_failsafeTemperatureEnable)
         }
         VehicleSummaryRow {
             labelText: qsTr("Int. Pressure failsafe:")
-            valueText:  _failsafePressureEnable.enumOrValueString
+            valueText:  _actionText(_failsafePressureEnable)
         }
     }
 }
