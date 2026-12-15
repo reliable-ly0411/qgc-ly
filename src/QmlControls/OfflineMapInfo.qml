@@ -23,21 +23,25 @@ RowLayout {
 
     signal clicked
 
-    property int _tileCount: tileSet.totalTileCount
-
     QGCLabel {
         Layout.fillWidth:   true
+        Layout.minimumWidth: 0
+        wrapMode:           Text.Wrap
         text:               tileSet.defaultSet ? qsTr("Default Tile Set") : tileSet.name
     }
 
     QGCLabel {
         id:     sizeLabel
-        text:   tileSet.downloadStatus + (_tileCount > 0 ? qsTr(" (%1 tiles)").arg(_tileCount) : "")
+        Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        horizontalAlignment: Text.AlignRight
+        wrapMode: Text.Wrap
+        text: tileSet.downloadStatus + (tileSet.totalTileCount > 0 ? qsTr(" (%1 tiles)").arg(tileSet.totalTileCountStr) : "")
     }
 
     Rectangle {
-        width:   sizeLabel.height * 0.5
-        height:  sizeLabel.height * 0.5
+        width:   ScreenTools.defaultFontPixelHeight * 0.5
+        height:  ScreenTools.defaultFontPixelHeight * 0.5
         radius:  width / 2
         color:   tileSet.complete ? "#31f55b" : "#fc5656"
         opacity: sizeLabel.text.length > 0 ? 1 : 0

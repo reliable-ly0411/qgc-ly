@@ -229,7 +229,8 @@ FlightMap {
             }
 
             property real       _labelWidth:    ScreenTools.defaultFontPixelWidth * 10
-            property real       _valueWidth:    ScreenTools.defaultFontPixelWidth * 14
+            readonly property real _valueWidth: Math.max(ScreenTools.defaultFontPixelWidth * 14,
+                                                         totalValue.implicitWidth, uniqueValue.implicitWidth, savedValue.implicitWidth)
             Column {
                 id:                 tileInfoColumn
                 anchors.margins:    ScreenTools.defaultFontPixelHeight * 0.5
@@ -279,14 +280,14 @@ FlightMap {
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible:    !_defaultSet
                     QGCLabel {  text: qsTr("Total:"); width: infoView._labelWidth; }
-                    QGCLabel {  text: (tileSet ? tileSet.totalTileCountStr : "") + " (" + (tileSet ? tileSet.totalTilesSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
+                    QGCLabel {  id: totalValue; text: (tileSet ? tileSet.totalTileCountStr : "") + " (" + (tileSet ? tileSet.totalTilesSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
                 }
                 Row {
                     spacing:    ScreenTools.defaultFontPixelWidth
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible:    tileSet && !_defaultSet && tileSet.uniqueTileCount > 0
                     QGCLabel {  text: qsTr("Unique:"); width: infoView._labelWidth; }
-                    QGCLabel {  text: (tileSet ? tileSet.uniqueTileCountStr : "") + " (" + (tileSet ? tileSet.uniqueTileSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
+                    QGCLabel {  id: uniqueValue; text: (tileSet ? tileSet.uniqueTileCountStr : "") + " (" + (tileSet ? tileSet.uniqueTileSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
                 }
 
                 Row {
@@ -294,7 +295,7 @@ FlightMap {
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible:    tileSet && !_defaultSet && !tileSet.complete
                     QGCLabel {  text: qsTr("Downloaded:"); width: infoView._labelWidth; }
-                    QGCLabel {  text: (tileSet ? tileSet.savedTileCountStr : "") + " (" + (tileSet ? tileSet.savedTileSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
+                    QGCLabel {  id: savedValue; text: (tileSet ? tileSet.savedTileCountStr : "") + " (" + (tileSet ? tileSet.savedTileSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
                 }
                 Row {
                     spacing:    ScreenTools.defaultFontPixelWidth
@@ -556,6 +557,11 @@ FlightMap {
                                 id:             mapCombo
                                 anchors.left:   parent.left
                                 anchors.right:  parent.right
+                                Binding {
+                                    target: mapCombo.contentItem
+                                    property: "wrapMode"
+                                    value: Text.Wrap
+                                }
                                 model:          QGroundControl.mapEngineManager.mapList
                                 displayLabels: {
                                     const labels = []
