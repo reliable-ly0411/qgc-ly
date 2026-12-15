@@ -90,7 +90,7 @@ Item {
         fillMode:           Image.PreserveAspectFit
         sourceSize.height:  height
         opacity:            1
-        color:              QGroundControl.gpsRtk.active.value ? qgcPal.colorRed : qgcPal.buttonText
+        color:              _root.showIndicator && QGroundControl.gpsRtk.active.value ? qgcPal.colorRed : qgcPal.buttonText
     }
 
     Column {
@@ -102,11 +102,12 @@ Item {
         QGCLabel {
             anchors.horizontalCenter:   parent.horizontalCenter
             color:                      qgcPal.buttonText
-            text:                       QGroundControl.gpsRtk.numSatellites.value
+            text:                       _root.showIndicator ? QGroundControl.gpsRtk.numSatellites.value : ""
         }
     }
 
     MouseArea {
+        enabled: _root.showIndicator
         anchors.fill:   parent
         onClicked: {
             mainWindow.showIndicatorPopup(_root, gpsInfo)
