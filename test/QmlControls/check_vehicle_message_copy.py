@@ -19,9 +19,12 @@ with tempfile.TemporaryDirectory() as tmp:
         "FactPanelController": "QtObject {}",
         "ParameterEditorDialog": "Item { property string title; property var fact; property bool destroyOnClose }",
         "QGCColoredImage": 'Image { property color color; onSourceChanged: source = "" }',
-        "QGCMouseArea": "MouseArea { property Item fillItem; anchors.fill: fillItem }",
     }.items():
         (folder / (name + ".qml")).write_text("import QtQuick\n" + body)
+
+    area = re.sub(r"^import QGroundControl.*", "", (controls / "QGCMouseArea.qml").read_text(), flags=re.M)
+    (folder / "QGCMouseArea.qml").write_text(area.replace("ScreenTools.", "metrics.").replace(
+        "QGroundControl.corePlugin.showTouchAreas", "false"))
 
     fixture = r"""
 import QtQuick
@@ -36,6 +39,8 @@ Item {
         property int defaultFontPixelWidth: 8
         property int defaultFontPixelHeight: 20
         property real defaultFontPointSize: 11
+        property bool isMobile: false
+        property real minTouchPixels: 80
     }
     QtObject {
         id: qgcPal
@@ -76,7 +81,22 @@ Item {
                 compare(pasted.text, original)
                 qgcPal.paletteChanged()
             }
+            // On mobile the clear target extends left of the visible icon.
+            metrics.defaultFontPointSize = 12
+            metrics.isMobile = true
+            history.saved = '<font style="<#N>">[12:34:56.789 ] 通知: EKF3 IMU0 is using GPS<br/></font>'
+            qgcPal.paletteChanged()
+            const icon = messages.childAt(messages.width - 12, 12)
+            const target = icon.childAt(icon.width / 2, icon.height / 2)
+            const left = target.mapToItem(messages, 0, 0).x
+            verify(left < icon.x)
+            verify(messages.width - messages.rightPadding <= left)
+            const end = messages.positionToRectangle(messages.getText(0, messages.length).indexOf("using") + 5)
+            mouseClick(messages, end.x - 2, end.y + end.height / 2)
+            compare(closed, 0)
+            verify(!messages.noMessages)
             mouseClick(messages, messages.width - 12, 12)
+            compare(closed, 1)
             compare(history.saved, "")
             verify(messages.noMessages)
             qgcPal.paletteChanged()

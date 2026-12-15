@@ -28,7 +28,8 @@ TextArea {
     placeholderText:        qsTr("No Messages")
     placeholderTextColor:   qgcPal.text
     padding:                0
-    rightPadding:           clearButton.visible ? clearButton.width + ScreenTools.defaultFontPixelWidth : 0
+    // On touch screens the clear target extends beyond the icon into the text area.
+    rightPadding:           clearButton.visible ? clearButton.width - clearArea.x + ScreenTools.defaultFontPixelWidth : 0
     wrapMode:               TextEdit.Wrap
 
     property bool noMessages: messageText.length === 0
@@ -116,6 +117,7 @@ TextArea {
         }
 
         QGCMouseArea {
+            id: clearArea
             fillItem: parent
             onClicked: {
                 _activeVehicle.clearMessages()
