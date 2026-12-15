@@ -16,6 +16,10 @@
 #include <QtCore/QRegularExpression>
 #include <QtCore/qapplicationstatic.h>
 #include <QtTextToSpeech/QTextToSpeech>
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+#include <QtMultimedia/QAudioDevice>
+#include <QtMultimedia/QMediaDevices>
+#endif
 
 #include <algorithm>
 #include <utility>
@@ -90,8 +94,33 @@ void AudioOutput::init(Fact *mutedFact)
         return;
     }
 
-    if (!QTextToSpeech::availableEngines().isEmpty() && !_engine->setEngine(QString())) {
-        qCWarning(AudioOutputLog) << "Failed to set the TTS engine.";
+    const auto engines = QTextToSpeech::availableEngines();
+    const auto startEngine = [this] {
+        if (!_engine->setEngine(QString())) {
+            qCWarning(AudioOutputLog) << "Failed to set the TTS engine.";
+        }
+    };
+    if (!engines.isEmpty()) {
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+        // With no audio sink, Speech Dispatcher can block synchronously in
+        // spd_open or say(). The queue timer cannot run while the GUI is blocked.
+        if (engines.contains(QStringLiteral("speechd")) && QMediaDevices::audioOutputs().isEmpty()) {
+            qCInfo(AudioOutputLog) << "Deferring speech synthesis until audio output is available";
+            auto *devices = new QMediaDevices(this);
+            connect(devices, &QMediaDevices::audioOutputsChanged, this, [this, devices, startEngine] {
+                if (QMediaDevices::audioOutputs().isEmpty()) {
+                    return;
+                }
+                devices->disconnect(this);
+                devices->deleteLater();
+                startEngine();
+                _engine->setVolume(_muted ? 0.0 : 1.0);
+            });
+        } else
+#endif
+        {
+            startEngine();
+        }
     }
 
     (void) connect(_engine, &QTextToSpeech::engineChanged, this, [this](const QString &engine) {
