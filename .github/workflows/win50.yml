@@ -16,7 +16,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 85
     env:
-      SOURCE_SHA: d331ab9d755bd9bbf4c6943f226f1e55900fd72d
+      SOURCE_SHA: 8fed8e9f8c753c2dbdeda23a0ff6c880b89681c2
       QT_VERSION: 6.8.3
       LIBEVENTS_SHA: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
       QT_MODULES: qtcharts qtlocation qtpositioning qtspeech qt5compat qtmultimedia qtserialport qtimageformats qtshadertools qtconnectivity qtquick3d qtsensors
@@ -29,7 +29,7 @@ jobs:
     - name: Checkout exact public source and recursive submodules
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
-        ref: d331ab9d755bd9bbf4c6943f226f1e55900fd72d
+        ref: 8fed8e9f8c753c2dbdeda23a0ff6c880b89681c2
         fetch-depth: 1
         submodules: recursive
         persist-credentials: false

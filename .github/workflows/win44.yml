@@ -16,8 +16,8 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 85
     env:
-      SOURCE_SHA: b2c1afb7126d9fdf41c2d99e0863b5782639a724
-      QGC_SHA: b2c1afb7126d9fdf41c2d99e0863b5782639a724
+      SOURCE_SHA: f931088923b92fd88cb5bd845531e6a467d89e5a
+      QGC_SHA: f931088923b92fd88cb5bd845531e6a467d89e5a
       BASE: 4.4.5
       DERIVATIVE: 1.0.0-alpha.24
       ARTIFACT_PREFIX: QGroundControl-4.4.5-zh-CN-1.0.0-alpha.24
@@ -26,7 +26,7 @@ jobs:
     steps:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
-        ref: b2c1afb7126d9fdf41c2d99e0863b5782639a724
+        ref: f931088923b92fd88cb5bd845531e6a467d89e5a
         fetch-depth: 1
         submodules: recursive
         persist-credentials: false
