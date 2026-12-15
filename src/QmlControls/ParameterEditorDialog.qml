@@ -101,8 +101,8 @@ QGCPopupDialog {
 
         GridLayout {
             Layout.fillWidth: true
-            // Leave the full row for wrapped enum labels at large font sizes.
-            columns: _showCombo && _allowDefaultReset && width < ScreenTools.defaultFontPixelWidth * 50 ? 1 : 3
+            // Stack the reset button below the value field or enum on narrow dialogs.
+            columns: _allowDefaultReset && parent.width < ScreenTools.defaultFontPixelWidth * 50 ? 1 : 3
             columnSpacing: ScreenTools.defaultFontPixelWidth
 
             QGCTextField {
@@ -216,7 +216,9 @@ QGCPopupDialog {
             text:               fact.longDescription
         }
 
-        Row {
+        Flow {
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
             spacing: ScreenTools.defaultFontPixelWidth
 
             QGCLabel {
@@ -237,11 +239,15 @@ QGCPopupDialog {
         }
 
         QGCLabel {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
             visible:    fact.vehicleRebootRequired
             text:       qsTr("Vehicle reboot required after change")
         }
 
         QGCLabel {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
             visible:    fact.qgcRebootRequired
             text:       qsTr("Application restart required after change")
         }

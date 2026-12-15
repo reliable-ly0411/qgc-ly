@@ -270,9 +270,20 @@ Item {
         }
 
         onTopRowChanged: forceLayoutTimer.start()
-        onModelChanged: {
-            positionViewAtRow(0, TableView.AlignLeft | TableView.AlignTop)
+        function showFirstParameter() {
+            forceLayout()
+            if (rows && columns)
+                positionViewAtCell(Qt.point(0, 0), TableView.AlignLeft | TableView.AlignTop)
             forceLayoutTimer.start()
+        }
+
+        onModelChanged: Qt.callLater(tableView.showFirstParameter)
+
+        // Subsequent searches reuse the same model, even when scrolled into a long description.
+        Connections {
+            target: tableView.model
+            enabled: _searchFilter
+            function onModelReset() { Qt.callLater(tableView.showFirstParameter) }
         }
 
         delegate: Item {
