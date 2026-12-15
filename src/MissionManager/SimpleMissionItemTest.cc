@@ -13,6 +13,10 @@
 #include "SettingsManager.h"
 #include "PlanMasterController.h"
 
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+
 static const ItemInfo_t _rgItemInfo[] = {
     { MAV_CMD_NAV_WAYPOINT,     MAV_FRAME_GLOBAL_RELATIVE_ALT },
     { MAV_CMD_NAV_LOITER_UNLIM, MAV_FRAME_GLOBAL },
@@ -379,6 +383,48 @@ void SimpleMissionItemTest::_testSpeedSection(void)
     QCOMPARE(_simpleItem->specifiedFlightSpeed(), flightSpeed);
     QCOMPARE(_spyVisualItem->checkSignalsByMask(specifiedFlightSpeedChangedMask), true);
     QCOMPARE(_simpleItem->dirty(), true);
+}
+
+void SimpleMissionItemTest::_testAltitudeJsonRoundTrip_data()
+{
+    QTest::addColumn<QJsonValue>("terrainAltitude");
+    QTest::newRow("distinct") << QJsonValue(117.25);
+    QTest::newRow("null") << QJsonValue(QJsonValue::Null);
+}
+
+void SimpleMissionItemTest::_testAltitudeJsonRoundTrip()
+{
+    QFETCH(QJsonValue, terrainAltitude);
+    const QJsonObject input {
+        {"type", "SimpleItem"},
+        {"command", MAV_CMD_NAV_WAYPOINT},
+        {"frame", MAV_FRAME_GLOBAL_RELATIVE_ALT},
+        {"autoContinue", true},
+        {"doJumpId", 2},
+        {"params", QJsonArray{0, 0, 0, QJsonValue::Null, 34.30714386, 12.3046875, 50}},
+        {"AltitudeMode", QGroundControlQmlGlobal::AltitudeModeRelative},
+        {"Altitude", 50},
+        {"AMSLAltAboveTerrain", terrainAltitude},
+    };
+
+    SimpleMissionItem item(_masterController, false /* flyView */, true /* forLoad */);
+    QString error;
+    QVERIFY2(item.load(input, 2, error), qPrintable(error));
+    QCOMPARE(item.altitude()->rawValue().toDouble(), 50.0);
+    const double loaded = item.amslAltAboveTerrain()->rawValue().toDouble();
+    if (terrainAltitude.isNull()) {
+        QVERIFY(qIsNaN(loaded));
+    } else {
+        QCOMPARE(loaded, terrainAltitude.toDouble());
+    }
+
+    QJsonArray items;
+    item.save(items);
+    QCOMPARE(items.size(), 1);
+    // The plan writer serializes a NaN altitude as JSON null.
+    const QJsonObject saved = QJsonDocument::fromJson(QJsonDocument(items).toJson()).array().first().toObject();
+    QCOMPARE(saved.value("Altitude"), input.value("Altitude"));
+    QCOMPARE(saved.value("AMSLAltAboveTerrain"), terrainAltitude);
 }
 
 void SimpleMissionItemTest::_testAltitudePropogation(void)
