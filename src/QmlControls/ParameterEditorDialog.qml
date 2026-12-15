@@ -233,7 +233,9 @@ QGCPopupDialog {
             text:               fact.longDescription
         }
 
-        Row {
+        Flow {
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
             spacing: ScreenTools.defaultFontPixelWidth
 
             QGCLabel {
@@ -254,16 +256,22 @@ QGCPopupDialog {
         }
 
         QGCLabel {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
             text:       qsTr("Parameter name: ") + fact.name
             visible:    fact.componentId > 0 // > 0 means it's a parameter fact
         }
 
         QGCLabel {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
             visible:    fact.vehicleRebootRequired
             text:       qsTr("Vehicle reboot required after change")
         }
 
         QGCLabel {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
             visible:    fact.qgcRebootRequired
             text:       qsTr("Application restart required after change")
         }
