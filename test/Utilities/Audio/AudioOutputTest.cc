@@ -78,3 +78,24 @@ void AudioOutputTest::_testUnavailableSpeechEngine()
     QTRY_VERIFY(output._texts.isEmpty());
     QVERIFY(!output._speechBusy());
 }
+
+void AudioOutputTest::_testDeferredSpeech()
+{
+    for (const auto state : {QTextToSpeech::Ready, QTextToSpeech::Error}) {
+        AudioOutput output;
+        // Keep the "none" engine. Simulate completion on the backend's say() stack.
+        output._initialized = true;
+        output._speechTimer.start(3000);
+        output.say(QStringLiteral("pending"));
+        output._engine->stateChanged(state);
+        QVERIFY(!output._speechTimer.isActive());
+        QCOMPARE(output._texts.size(), 1);
+
+        // A new arrival before the queued resume must not bypass the pending item.
+        output.say(QStringLiteral("later"));
+        QCOMPARE(output._texts.size(), 2);
+        QCOMPARE(output._texts.first().text, QStringLiteral("pending"));
+        QCOMPARE(output._texts.last().text, QStringLiteral("later"));
+        QTRY_VERIFY(output._texts.isEmpty());
+    }
+}

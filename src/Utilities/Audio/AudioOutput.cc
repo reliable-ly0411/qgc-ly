@@ -59,7 +59,8 @@ AudioOutput::AudioOutput(QObject *parent)
         }
         if (state == QTextToSpeech::Ready || state == QTextToSpeech::Error) {
             _speechTimer.stop();
-            _resumeSpeech();
+            // A backend can signal completion synchronously inside say().
+            QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
         } else if (_speechTimeoutMs > 0) {
             _speechTimer.start(std::exchange(_speechTimeoutMs, 0));
         }
@@ -250,7 +251,7 @@ void AudioOutput::_queueSpeech(const QString &text, const QString &englishText, 
         _engine->stop();
         qCWarning(AudioOutputLog) << "Text queue exceeded maximum size. Stopped current speech.";
     }
-    if (!_speechBusy()) {
+    if (!_speechBusy() && _texts.isEmpty()) {
         _speak(utterance);
     } else {
         _texts.append(utterance);

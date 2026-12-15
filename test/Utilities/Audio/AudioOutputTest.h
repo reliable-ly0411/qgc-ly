@@ -19,5 +19,6 @@ private slots:
     void _testSpokenReplacements();
     void _testClipFailureAndCancellation();
     void _testSpeechTimeout();
+    void _testDeferredSpeech();
     void _testUnavailableSpeechEngine();
 };
