@@ -499,7 +499,8 @@ Item {
                 }
 
                 property real       _labelWidth:    ScreenTools.defaultFontPixelWidth * 10
-                property real       _valueWidth:    ScreenTools.defaultFontPixelWidth * 14
+                readonly property real _valueWidth: Math.max(ScreenTools.defaultFontPixelWidth * 14,
+                                                             totalValue.implicitWidth, uniqueValue.implicitWidth, savedValue.implicitWidth)
                 Column {
                     id:                 tileInfoColumn
                     anchors.margins:    ScreenTools.defaultFontPixelHeight * 0.5
@@ -524,7 +525,7 @@ Item {
                     QGCLabel {
                         anchors.left:   parent.left
                         anchors.right:  parent.right
-                        wrapMode:       Text.WordWrap
+                        wrapMode:       Text.Wrap
                         text: {
                             if(offlineMapView._currentSelection) {
                                 if(offlineMapView._currentSelection.defaultSet)
@@ -549,14 +550,14 @@ Item {
                         anchors.horizontalCenter: parent.horizontalCenter
                         visible:    !_defaultSet
                         QGCLabel {  text: qsTr("Total:"); width: infoView._labelWidth; }
-                        QGCLabel {  text: (offlineMapView._currentSelection ? offlineMapView._currentSelection.totalTileCountStr : "") + " (" + (offlineMapView._currentSelection ? offlineMapView._currentSelection.totalTilesSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
+                        QGCLabel {  id: totalValue; text: (offlineMapView._currentSelection ? offlineMapView._currentSelection.totalTileCountStr : "") + " (" + (offlineMapView._currentSelection ? offlineMapView._currentSelection.totalTilesSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
                     }
                     Row {
                         spacing:    ScreenTools.defaultFontPixelWidth
                         anchors.horizontalCenter: parent.horizontalCenter
                         visible:    offlineMapView && offlineMapView._currentSelection && !_defaultSet && offlineMapView._currentSelection.uniqueTileCount > 0
                         QGCLabel {  text: qsTr("Unique:"); width: infoView._labelWidth; }
-                        QGCLabel {  text: (offlineMapView._currentSelection ? offlineMapView._currentSelection.uniqueTileCountStr : "") + " (" + (offlineMapView._currentSelection ? offlineMapView._currentSelection.uniqueTileSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
+                        QGCLabel {  id: uniqueValue; text: (offlineMapView._currentSelection ? offlineMapView._currentSelection.uniqueTileCountStr : "") + " (" + (offlineMapView._currentSelection ? offlineMapView._currentSelection.uniqueTileSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
                     }
 
                     Row {
@@ -564,7 +565,7 @@ Item {
                         anchors.horizontalCenter: parent.horizontalCenter
                         visible:    offlineMapView && offlineMapView._currentSelection && !_defaultSet && !offlineMapView._currentSelection.complete
                         QGCLabel {  text: qsTr("Downloaded:"); width: infoView._labelWidth; }
-                        QGCLabel {  text: (offlineMapView._currentSelection ? offlineMapView._currentSelection.savedTileCountStr : "") + " (" + (offlineMapView._currentSelection ? offlineMapView._currentSelection.savedTileSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
+                        QGCLabel {  id: savedValue; text: (offlineMapView._currentSelection ? offlineMapView._currentSelection.savedTileCountStr : "") + " (" + (offlineMapView._currentSelection ? offlineMapView._currentSelection.savedTileSizeStr : "") + ")"; horizontalAlignment: Text.AlignRight; width: infoView._valueWidth; }
                     }
                     Row {
                         spacing:    ScreenTools.defaultFontPixelWidth
@@ -849,6 +850,15 @@ Item {
                             anchors.left:   parent.left
                             anchors.right:  parent.right
                             model:          QGroundControl.mapEngineManager.mapList
+                            contentItem: QGCLabel {
+                                id: selectedMapLabel
+                                text: mapCombo.displayLabels[mapCombo.currentIndex] || ""
+                                font: mapCombo.font
+                                verticalAlignment: Text.AlignVCenter
+                                wrapMode: Text.Wrap
+                            }
+                            height: Math.max(implicitHeight, selectedMapLabel.paintedHeight + topPadding + bottomPadding)
+                            baselineOffset: topPadding + selectedMapLabel.baselineOffset
                             displayLabels: {
                                 const labels = []
                                 for (let i = 0; i < model.length; ++i) {
