@@ -120,8 +120,27 @@ Item {
                 case 1: return qsTr("Altitude")
                 case 2: return qsTr("Circle")
                 case 3: return qsTr("Altitude,Circle")
-                default: return String(mask) // Preserve other bits instead of implying only altitude and circle.
                 }
+
+                // Firmware versions expose different fence bits. Never display a partial match.
+                const masks = _copterFenceType.bitmaskValues
+                const labels = _copterFenceType.bitmaskStrings
+                if (masks.length !== labels.length) {
+                    return String(mask)
+                }
+                const selected = []
+                let covered = 0
+                for (let i = 0; i < masks.length; ++i) {
+                    const bit = masks[i]
+                    if (mask & bit) {
+                        if (bit <= 0 || bit !== (bit | 0) || (bit & (bit - 1)) || (covered & bit) || !labels[i].trim()) {
+                            return String(mask)
+                        }
+                        selected.push(labels[i])
+                        covered |= bit
+                    }
+                }
+                return covered === mask ? selected.join(", ") : String(mask)
             }
             visible: controller.vehicle.multiRotor
         }
