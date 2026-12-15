@@ -58,6 +58,15 @@ class ChineseJsonEnums(unittest.TestCase):
         self.assertNotIn("", items, text)
         return items
 
+    def test_distinct_command_descriptions(self):
+        path = ROOT / "src/MissionManager/MavCmdInfoCommon.json"
+        commands = {item["id"]: item for item in json.loads(path.read_text(encoding="utf-8"))["mavCmdInfo"]}
+        for suffix in ("zh_CN", "enhanced_zh_CN"):
+            translations = catalog(ROOT / f"translations/qgc_json_{suffix}.ts")
+            with self.subTest(catalog=suffix):
+                self.assertIn("围栏", translations[path.name, commands[207]["description"]])
+                self.assertIn("降落伞", translations[path.name, commands[208]["description"]])
+
     def test_language_names(self):
         path = ROOT / "src/Settings/App.SettingsGroup.json"
         facts = json.loads(path.read_text(encoding="utf-8"))["QGC.MetaData.Facts"]

@@ -1360,7 +1360,7 @@
       <translation>启用地理围栏</translation>
     </message>
     <message>
-      <extracomment>.mavCmdInfo[MAV_CMD_DO_FENCE_ENABLE].description, .mavCmdInfo[MAV_CMD_DO_PARACHUTE].description, </extracomment>
+      <extracomment>.mavCmdInfo[MAV_CMD_DO_FENCE_ENABLE].description, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Enable/Disable geofence.</source>
       <translation>启用/禁用地理围栏。</translation>
@@ -1382,6 +1382,12 @@
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Trigger parachute</source>
       <translation>触发降落伞</translation>
+    </message>
+    <message>
+      <extracomment>.mavCmdInfo[MAV_CMD_DO_PARACHUTE].description, </extracomment>
+      <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
+      <source>Enable/Disable auto-release or Release a parachute</source>
+      <translation>启用或禁用自动开伞，或释放降落伞</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_PARACHUTE].param1.enumStrings, </extracomment>
