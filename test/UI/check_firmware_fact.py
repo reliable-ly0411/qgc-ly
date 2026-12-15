@@ -1,5 +1,6 @@
 """Qt 5 offline display regression. Run with Qt5 moc on PATH and Qt5 pkg-config or QT5_INCLUDE_DIR/QT5_LIB_DIR."""
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -44,6 +45,26 @@ T.ComboBox {
     }
 }
 """)
+    # Keep the card's actual display bindings and index selection, without the vehicle controller.
+    page = (src / "AutoPilotPlugins/APM/APMAirframeComponent.qml").read_text()
+    helper = re.search(r"function frameLabel\(.*?\n            }", page, re.S)[0]
+    title = re.search(r"id:\s+title\s+(.*?)\n                        }", page, re.S)[1]
+    combo = re.search(r"QGCComboBox \{.*?\n                                }", page, re.S)[0]
+    (out / "Card.qml").write_text("""import QtQuick 2.12
+import QtQuick.Layouts 1.2
+Item {
+    id: mainColumn
+    width: 142
+    property var _frameClass: frameClassFact
+    property var _frameType: frameTypeFact
+    property bool _frameTypeAvailable: !!_frameType
+    property var airframeCheckBox: ({checked: true})
+    property var object: ({name:"Quad", frameClass:1, frameTypeSupported:!!_frameType,
+                           frameTypeEnumStrings:["X", "Plus", "Vendor"], frameTypeEnumValues:[1, 0, 3]})
+    property string result: [title.text, combo.currentText, combo.currentIndex,
+                             combo.displayLabels.join("|")].join(";")
+    function removeType() { _frameType = null }
+""" + helper + "\n    Text { id: title; " + title + "\n    }\n" + combo + "\n}")
     shutil.copy(here / "firmware_fact_probe.cpp", out)
 
 

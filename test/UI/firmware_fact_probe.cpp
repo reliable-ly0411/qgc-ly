@@ -27,7 +27,13 @@ class FactValueSliderListModel : public QObject {
 #include "moc_Fact.cpp"
 #include "moc_FactMetaData.cpp"
 
-QString FirmwareTextZH::option(const QString &s) { return s == "Compass" ? "罗盘 (Compass)" : s; }
+QString FirmwareTextZH::option(const QString &s) {
+    if (s == "Quad") return "四旋翼 (Quad)";
+    if (s == "X") return "X 形 (X)";
+    if (s == "H") return "H 形 (H)";
+    if (s == "Plus") return "十字形 (Plus)";
+    return s == "Compass" ? "罗盘 (Compass)" : s;
+}
 QString FirmwareTextZH::description(const QString &s) { return s == "Battery" ? "电池 (Battery)" : s; }
 
 #include <cassert>
@@ -55,6 +61,39 @@ int main(int argc, char **argv) {
     QObject::connect(&f, &Fact::rawValueChanged, [&] { raw++; });
     QQmlEngine engine;
     engine.addImportPath(QDir::currentPath());
+
+    // The card excludes Y6B and lists X before Plus, unlike the parameter.
+    Fact frameClass, frameType;
+    frameClass.setEnumInfo({"Undefined", "Quad"}, {0, 1});
+    frameType.setEnumInfo({"Plus", "Y6B", "X", "H"}, {0, 10, 1, 3});
+    frameClass._containerSetRawValue(1);
+    frameType._containerSetRawValue(0);
+    int frameWrites = 0;
+    for (auto fact : {&frameClass, &frameType}) {
+        fact->setFirmwareParameter(true);
+        QObject::connect(fact, &Fact::_containerRawValueChanged, [&] { ++frameWrites; });
+    }
+    engine.rootContext()->setContextProperty("frameClassFact", &frameClass);
+    engine.rootContext()->setContextProperty("frameTypeFact", &frameType);
+    QQmlComponent card(&engine, QUrl::fromLocalFile(QDir::current().absoluteFilePath("Card.qml")));
+    if (card.isError()) qFatal("%s", qPrintable(card.errorString()));
+    QScopedPointer<QObject> item(card.create());
+    for (bool enhanced : {false, true, false}) {
+        app.enhanced = enhanced;
+        emit app.languageChanged(QLocale::Chinese);
+        app.processEvents();
+        assert(item->property("result").toString() == (enhanced ?
+            "四旋翼 (Quad);Plus;1;X 形 (X)|十字形 (Plus)|Vendor" : "Quad;Plus;1;X|Plus|Vendor"));
+    }
+    app.enhanced = true;
+    emit app.languageChanged(QLocale::Chinese);
+    QMetaObject::invokeMethod(item.data(), "removeType");
+    assert(item->property("result").toString() == "四旋翼 (Quad);Plus;1;X|Plus|Vendor");
+    assert(frameWrites == 0);
+    item.reset();
+    app.enhanced = false;
+    emit app.languageChanged(QLocale::Chinese);
+
     engine.rootContext()->setContextProperty("sample", &f);
     QQmlComponent c(&engine);
     c.setData(R"qml(import QtQuick 2.12

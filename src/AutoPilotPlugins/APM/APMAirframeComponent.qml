@@ -44,6 +44,13 @@ SetupPage {
             onWidthChanged:         computeDimensions()
             Component.onCompleted:  computeDimensions()
 
+            // Card models filter and reorder the Fact enums. Match both value and original name.
+            function frameLabel(fact, value, original) {
+                if (!fact) return original
+                const index = fact.enumValues.indexOf(value)
+                return index >= 0 && fact.rawEnumStrings[index] === original ? fact.enumStrings[index] : original
+            }
+
             function computeDimensions() {
                 var sw  = 0
                 var rw  = 0
@@ -118,8 +125,10 @@ SetupPage {
                         }
 
                         QGCLabel {
-                            id:     title
-                            text:   object.name
+                            id:         title
+                            width:      parent.width
+                            wrapMode:   Text.Wrap
+                            text:       mainColumn.frameLabel(_frameClass, object.frameClass, object.name)
                         }
 
                         Rectangle {
@@ -173,6 +182,8 @@ SetupPage {
                                     id:                 combo
                                     Layout.fillWidth:   true
                                     model:              object.frameTypeEnumStrings
+                                    displayLabels:      object.frameTypeEnumStrings.map((name, i) =>
+                                                            mainColumn.frameLabel(_frameType, object.frameTypeEnumValues[i], name))
                                     visible:            airframeCheckBox.checked && object.frameTypeSupported
                                     onActivated:        _frameType.rawValue = object.frameTypeEnumValues[index]
 
