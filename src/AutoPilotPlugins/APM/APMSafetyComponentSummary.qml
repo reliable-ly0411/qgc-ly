@@ -109,20 +109,19 @@ Item {
         VehicleSummaryRow {
             labelText: qsTr("GeoFence:")
             valueText: {
-                if(_copterFenceEnable && _copterFenceType) {
-                    if(_copterFenceEnable.value == 0 || _copterFenceType == 0) {
-                        return qsTr("Disabled")
-                    } else {
-                        if(_copterFenceType.value == 1) {
-                            return qsTr("Altitude")
-                        }
-                        if(_copterFenceType.value == 2) {
-                            return qsTr("Circle")
-                        }
-                        return qsTr("Altitude,Circle")
-                    }
+                if (!_copterFenceEnable || !_copterFenceType) {
+                    return ""
                 }
-                return ""
+                const mask = _copterFenceType.rawValue
+                if (_copterFenceEnable.value == 0 || mask === 0) {
+                    return qsTr("Disabled")
+                }
+                switch (mask) {
+                case 1: return qsTr("Altitude")
+                case 2: return qsTr("Circle")
+                case 3: return qsTr("Altitude,Circle")
+                default: return String(mask) // Preserve other bits instead of implying only altitude and circle.
+                }
             }
             visible: controller.vehicle.multiRotor
         }
