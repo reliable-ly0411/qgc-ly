@@ -61,6 +61,16 @@ WindowsBuild {
 
     DEPLOY_TARGET = $$shell_quote($$shell_path($$DESTDIR\\$${TARGET}.exe))
     QMAKE_POST_LINK += $$escape_expand(\\n) $$QT_BIN_DIR\\windeployqt --qmldir=$${SOURCE_DIR}\\src $${DEPLOY_TARGET}
+
+    # Qt 5.15.2 can ship a standalone catalog that windeployqt skips when
+    # merging module translations. Keep any catalog it already deployed.
+    QT_ZH_CN_QM = $$[QT_INSTALL_TRANSLATIONS]/qt_zh_CN.qm
+    exists("$$QT_ZH_CN_QM"):!exists("$$[QT_INSTALL_TRANSLATIONS]/qtbase_zh_CN.qm") {
+        QT_ZH_CN_DIR = \"$$shell_path($$DESTDIR/translations)\"
+        QT_ZH_CN_DEST = \"$$shell_path($$DESTDIR/translations/qt_zh_CN.qm)\"
+        QMAKE_POST_LINK += $$escape_expand(\\n) if not exist $$QT_ZH_CN_DIR mkdir $$QT_ZH_CN_DIR
+        QMAKE_POST_LINK += $$escape_expand(\\n) if not exist $$QT_ZH_CN_DEST $$QMAKE_COPY \"$$shell_path($$QT_ZH_CN_QM)\" $$QT_ZH_CN_DEST
+    }
 }
 
 LinuxBuild {
