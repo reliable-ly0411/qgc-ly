@@ -204,7 +204,18 @@ Rectangle {
                         }
 
                         FactComboBox {
+                            id:                 choice
                             Layout.fillWidth:   true
+                            Layout.minimumWidth: 0
+                            Layout.preferredHeight: Math.max(implicitHeight, selectedLabel.paintedHeight + topPadding + bottomPadding)
+                            baselineOffset: topPadding + selectedLabel.baselineOffset
+                            contentItem: QGCLabel {
+                                id: selectedLabel
+                                text: choice._itemLabel(choice.currentIndex, choice.currentText)
+                                font: choice.font
+                                verticalAlignment: Text.AlignVCenter
+                                wrapMode: Text.Wrap
+                            }
                             indexModel:         false
                             model:              object.enumStrings
                             fact:               object
@@ -225,7 +236,12 @@ Rectangle {
                 Repeater {
                     model: missionItem.textFieldFacts
 
-                    QGCLabel { text: object.name }
+                    QGCLabel {
+                        text: object.name
+                        wrapMode: Text.Wrap
+                        // Leave room for the value, units and help button in narrow cards.
+                        Layout.maximumWidth: Math.max(0, parent.width - parent.columnSpacing - ScreenTools.defaultFontPixelWidth * 10)
+                    }
                 }
 
                 Repeater {
