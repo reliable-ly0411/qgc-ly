@@ -56,6 +56,35 @@ class EnhancedChineseTest(unittest.TestCase):
         self.assertIn("开关状态", translations[common, commands[181]["description"]])
         self.assertIn("U-blox", translations["RTK.SettingsGroup.json", "Survey in accuracy (U-blox only)"])
 
+    def test_mission_label_meanings(self):
+        # Resolve the text actually used by each command, including enum value order.
+        translations = catalog("json")
+        path = ROOT / "src/MissionManager/MavCmdInfoCommon.json"
+        commands = {item["id"]: item for item in json.loads(path.read_text(encoding="utf-8"))["mavCmdInfo"]}
+
+        def label(source):
+            return translations[path.name, source]
+
+        for command, expected in [(18, "盘旋（圈数）"), (19, "盘旋（时间）"), (191, "复飞"),
+                                  (400, "解锁/上锁"), (410, "获取返航点")]:
+            with self.subTest(command=command):
+                self.assertEqual(label(commands[command]["friendlyName"]), expected)
+        self.assertEqual(label(commands[18]["param1"]["label"]), "盘旋圈数")
+        self.assertEqual(label(commands[81]["param4"]["label"]), "目标航向")
+        self.assertIn("水平", label(commands[222]["param4"]["label"]))
+
+        for command, field, expected in [
+            (206, "param3", {"0": "不触发", "1": "立即触发一次"}),
+            (210, "param1", {"0": "正常飞行", "1": "倒飞"}),
+            (4501, "param2", {"0": "否", "1": "是"}),
+        ]:
+            with self.subTest(command=command, field=field):
+                param = commands[command][field]
+                values = param["enumValues"].split(",")
+                labels = label(param["enumStrings"]).split(",")
+                self.assertEqual(len(labels), len(values))
+                self.assertEqual(dict(zip(values, labels)), expected)
+
 
 if __name__ == "__main__":
     unittest.main()
