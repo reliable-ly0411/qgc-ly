@@ -138,6 +138,13 @@ expected = {
     ("description", "Thrust coefficient of rotor 0"): "旋翼 0 推力系数",
     ("option", " ESC 32"): "电调 32",
     ("option", " Servo 32"): "舵机 32",
+    ("option", "Pixhawk2_PM2"): "Pixhawk2 的 PM2 电源接口",
+    ("option", "PX4IO ACC1"): "PX4IO 的 ACC1 引脚",
+    ("option", "Pixhawk ADC6/Pixhawk2 ADC"): "Pixhawk 模拟输入 ADC6 / Pixhawk2 模拟输入 ADC",
+    ("option", " Pixhawk ADC6"): "Pixhawk 模拟输入 ADC6",
+    ("option", "GPS+GLONASS+SBAS"): "GPS 和 GLONASS（使用 SBAS 增强）",
+    ("option", "PX4 AUX5"): "PX4 辅助引脚 5",
+    ("option", "RPM2"): "转速传感器 2",
     ("option", "RCIN16Scaled"): "缩放后的遥控输入 16",
     ("option", "Module ID 62"): "模块编号 62",
     ("option", "Roll 90°, Pitch 68°, Yaw 293°"): "横滚 90°，俯仰 68°，偏航 293°",
@@ -167,6 +174,9 @@ changed.extend([
     ("description", "PCA9685 Output Channel 17 Minimum Value"),
     ("airframe", "Holybro S500"), ("airframe", "Crazyflie 2.1"),
     ("description", "Zenoh"), ("description", "SAVE_X"),
+    ("description", "SAVE_Y"),
+    ("option", "Pixhawk2_PM3"), ("option", "PX4IO ACC3"), ("option", "Pixhawk ADC6 "),
+    ("option", "  Pixhawk ADC6"), ("option", "GPS+GLONASS"), ("option", "RPM3"),
     ("option", "CubeOrange"), ("option", "HMC5883"), ("option", "115200"),
 ])
 with tempfile.TemporaryDirectory() as tmp:
