@@ -22,6 +22,8 @@ class EnhancedChineseTest(unittest.TestCase):
         translations = catalog("source")
         for context, source in [
             ("AppSettings", "System"), ("FileDialog", "File name"),
+            ("FileDialog", "Filter"), ("PlanView", "Save Plan"),
+            ("PlanView", "Create complex pattern:"),
             ("OfflineMapInfo", "Default Tile Set"), ("OfflineMapInfo", " (%1 tiles)"),
             ("QGCMapEngineManager", "Tile Set %1"), ("MapLayerNames", "Hybrid"),
             ("MapLayerNames", "Custom"),
@@ -34,6 +36,15 @@ class EnhancedChineseTest(unittest.TestCase):
             self.assertEqual(sorted(re.findall(r"%\d+", source)), sorted(re.findall(r"%\d+", text)))
         for name in ("Airship", "Fixed Wing", "Rover-Boat", "Sub", "Multi-Rotor", "VTOL", "Generic", "Unknown"):
             self.assertRegex(translations["Vehicle Class", name], r"[\u4e00-\u9fff]")
+
+    def test_plan_files(self):
+        translations = catalog("source")
+        self.assertIn("(*.%1)", translations["PlanMasterController", "Plan Files (*.%1)"])
+        # JsonHelper reports plan validation errors through QObject::tr.
+        missing = translations["QObject", "The following required keys are missing: %1"]
+        self.assertIn("%1", missing)
+        self.assertRegex(missing, "字段|键")
+        self.assertNotIn("密钥", missing)
 
     def test_serial_prompt(self):
         [(source, text)] = [(s, t) for (c, s), t in catalog("source").items()
