@@ -223,14 +223,24 @@ ApplicationWindow {
             }
 
             ColumnLayout {
+                // The popup reserves four margins around the panel and two inside it.
+                readonly property real maxTextWidth: Math.max(1, mainWindow.width - 6 * warningDialog._contentMargin)
+
                 QGCLabel {
+                    Layout.maximumWidth: parent.maxTextWidth
                     Layout.preferredWidth: Math.max(mainWindow.width / (ScreenTools.isMobile ? 2 : 3), headerMinWidth)
-                    wrapMode: Text.WordWrap
+                    wrapMode: Text.Wrap
                     text: message
                 }
 
                 QGCCheckBox {
                     id: suppressWarning
+                    Layout.maximumWidth: parent.maxTextWidth
+                    Binding {
+                        target: suppressWarning.contentItem
+                        property: "wrapMode"
+                        value: Text.Wrap
+                    }
                     text: qsTr("Don't show this warning again")
                 }
             }

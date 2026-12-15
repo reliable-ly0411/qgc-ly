@@ -44,13 +44,14 @@ Item {
     component QGCPopupDialog: Popup {
         property string title
         property int headerMinWidth: 100
+        property int _contentMargin: 15
         signal accepted()
         property int buttons: Dialog.Ok
         function setupDialogButtons(buttons) {}
         onOpened: mainWindow.current = this
         function confirm() { accepted(); close() }
     }
-    component QGCLabel: Label {}
+    component QGCLabel: Label { objectName: "body" }
     component QGCCheckBox: CheckBox { objectName: "checkbox" }
 
     %DIALOG%
@@ -58,6 +59,25 @@ Item {
     TestCase {
         name: "MissingParameterDialog"
         when: windowShown
+        function test_narrowWarning() {
+            mainWindow.width = 375
+            mainWindow._showMissingParameterDialog("QGroundControl", ["1:TEST"])
+            tryVerify(() => current && current.opened)
+            const box = findChild(current.contentItem, "checkbox")
+            const body = findChild(current.contentItem, "body")
+            current.headerMinWidth = 390
+            box.font.pointSize = 18
+            box.checked = true
+            mainWindow._showMissingParameterDialog("QGroundControl", ["123:TEST_LONG_ID_101"])
+            tryVerify(() => body.width > 0 && body.width <= 285 && box.width <= 285)
+            compare(body.wrapMode, Text.Wrap)
+            compare(box.contentItem.wrapMode, Text.Wrap)
+            verify(box.checked)
+            current.close()
+            tryCompare(mainWindow, "_activeMissingParameterDialog", null)
+            verify(settings.showMissingParameterDialog.rawValue)
+            mainWindow.width = 944
+        }
         function test_suppression() {
             const fact = settings.showMissingParameterDialog
             mainWindow._showMissingParameterDialog("QGC", ["1:TEST"])
