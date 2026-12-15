@@ -1,8 +1,12 @@
 // Built by check_uas_messages.py with no vehicle, settings store or link backend.
+#include <QClipboard>
 #include <QDebug>
+#include <QQmlComponent>
+#include <QQmlEngine>
 #include <QGuiApplication>
 #include <QJSEngine>
 #include <QFile>
+#include <QDir>
 #include <QTextCursor>
 #include <QTextDocument>
 #include <QTranslator>
@@ -115,5 +119,38 @@ int main(int argc, char **argv)
     CHECK(handler.getErrorCount() == 1 && handler.getWarningCount() == 1 && handler.getNormalCount() == 4);
     handler.clearMessages();
     CHECK(handler.messages().isEmpty());
+    // Exercise actual rich text copying, including the HTML prepared for the popup.
+    CHECK(app.platformName() == "offscreen");
+    QQmlEngine engine;
+    QQmlComponent component(&engine, QUrl::fromLocalFile(QDir::current().absoluteFilePath("CopyProbe.qml")));
+    if (component.isError()) qWarning() << component.errors();
+    QScopedPointer<QObject> editor(component.create());
+    CHECK(editor);
+    auto *mixed = add("first\r\n  second\n\nthird  & <x>", MAV_SEVERITY_INFO, 1,
+                      "detail\r\n<a href=\"param://TEST\">TEST</a>");
+    const QString stored = mixed->getText();
+    CHECK(stored.contains("first\r<br/>  second") && stored.contains("detail\r<br/>"));
+    auto *last = add("last");
+    const auto firstHtml = format.call({mixed->getFormatedText()}).toString();
+    const auto lastHtml = format.call({last->getFormatedText()}).toString();
+    auto copyHistory = [&]() {
+        app.clipboard()->clear();
+        QMetaObject::invokeMethod(editor.data(), "copyHistory");
+        return app.clipboard()->text();
+    };
+    CHECK(editor->setProperty("text", firstHtml + lastHtml));
+    const QString history = copyHistory();
+    CHECK(editor->setProperty("text", QString()));
+    for (const auto *message : {mixed, last}) {
+        CHECK(QMetaObject::invokeMethod(editor.data(), "onNewFormattedMessage",
+                                        Q_ARG(QVariant, message->getFormatedText())));
+    }
+    const QString live = copyHistory();
+    if (live != history) qWarning() << "history" << history << "live" << live;
+    CHECK(history.contains("first\n  second\n\nthird  & <x>\ndetail\nTEST\n["));
+    CHECK(history.endsWith("last\n"));
+    CHECK(live == history);
+    CHECK(mixed->getText() == stored);
+    handler.clearMessages();
     qInfo() << qVersion() << "UAS message regression passed";
 }

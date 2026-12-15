@@ -1,5 +1,5 @@
 """Offline Qt 5.15 message regression. Needs moc, lrelease and Qt5Qml/Gui via
-pkg-config or QT5_INCLUDE_DIR and QT5_LIB_DIR. No application build required.
+pkg-config or QT5_INCLUDE_DIR and QT5_LIB_DIR. Requires the QtQuick 2.12 QML module.
 """
 import os
 from pathlib import Path
@@ -35,6 +35,22 @@ def check(tmp):
     start = qml.index("function formatMessage(")
     end = qml.index("\n            }", start)
     (tmp / "format.js").write_text(qml[start:end] + "\n}", encoding="utf-8")
+
+    # Use the popup's actual insertion logic, including Qt's choice of line breaks.
+    live = qml.index("function onNewFormattedMessage(")
+    stop = qml.index("\n                }", live)
+    (tmp / "CopyProbe.qml").write_text("""
+import QtQuick 2.12
+TextEdit {
+    id: messageText
+    readOnly: true
+    textFormat: TextEdit.RichText
+    property var qgcPal: ({ text: "black", warningText: "red" })
+    property var metrics: ({ defaultFontPointSize: 12 })
+    function scrollToEnd() {}
+    function copyHistory() { selectAll(); copy(); deselect() }
+""" + qml[start:end].replace("ScreenTools.", "metrics.") + "\n}\n" + qml[live:stop] + "\n}\n}\n",
+        encoding="utf-8")
 
     if "QT5_INCLUDE_DIR" in os.environ:
         inc = Path(os.environ["QT5_INCLUDE_DIR"])

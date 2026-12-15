@@ -107,6 +107,8 @@ Item {
             }
 
             function formatMessage(message) {
+                // The handler already converted LF to <br/>. Avoid a second break for CRLF under pre-wrap.
+                message = message.replace(/\r<br\/>/g, "<br/>");
                 message = message.replace(new RegExp("<#E>", "g"), "color: " + qgcPal.warningText + "; font: " + (ScreenTools.defaultFontPointSize.toFixed(0) - 1) + "pt monospace; white-space: pre-wrap;");
                 message = message.replace(new RegExp("<#I>", "g"), "color: " + qgcPal.warningText + "; font: " + (ScreenTools.defaultFontPointSize.toFixed(0) - 1) + "pt monospace; white-space: pre-wrap;");
                 message = message.replace(new RegExp("<#N>", "g"), "color: " + qgcPal.text + "; font: " + (ScreenTools.defaultFontPointSize.toFixed(0) - 1) + "pt monospace; white-space: pre-wrap;");
@@ -122,7 +124,8 @@ Item {
             Connections {
                 target: _activeVehicle
                 function onNewFormattedMessage(formattedMessage) {
-                    messageText.append(formatMessage(formattedMessage))
+                    // Each formatted message already ends in a line break.
+                    messageText.insert(messageText.length, formatMessage(formattedMessage))
                     Qt.callLater(scrollToEnd)
                 }
             }
