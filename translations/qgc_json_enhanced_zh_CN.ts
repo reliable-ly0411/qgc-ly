@@ -534,6 +534,12 @@
       <source>AirLink Password</source>
       <translation>AirLink 密码</translation>
     </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[showMissingParameterDialog].shortDesc, </extracomment>
+      <location filename="../src/Settings/App.SettingsGroup.json"/>
+      <source>Show missing firmware parameter warnings</source>
+      <translation>显示固件缺少参数的警告弹窗</translation>
+    </message>
   </context>
   <context>
     <name>MavlinkActions.SettingsGroup.json</name>

@@ -85,6 +85,12 @@ class EnhancedChineseTest(unittest.TestCase):
                 self.assertEqual(len(labels), len(values))
                 self.assertEqual(dict(zip(values, labels)), expected)
 
+    def test_missing_parameter_setting(self):
+        path = ROOT / "src/Settings/App.SettingsGroup.json"
+        settings = json.loads(path.read_text(encoding="utf-8"))["QGC.MetaData.Facts"]
+        warning = next(f for f in settings if f["name"] == "showMissingParameterDialog")
+        self.assertIn("缺少参数", catalog("json")[path.name, warning["shortDesc"]])
+
 
 if __name__ == "__main__":
     unittest.main()
