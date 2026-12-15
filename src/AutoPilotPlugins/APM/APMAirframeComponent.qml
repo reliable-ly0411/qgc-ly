@@ -187,6 +187,18 @@ SetupPage {
                                     visible:            airframeCheckBox.checked && object.frameTypeSupported
                                     onActivated:        _frameType.rawValue = object.frameTypeEnumValues[index]
 
+                                    // Keep the filtered model intact and wrap only the selected label.
+                                    implicitHeight:     Math.max(background ? background.implicitHeight : 0,
+                                                                 typeLabel.implicitHeight + 2 * padding)
+                                    baselineOffset:     typeLabel.y + typeLabel.baselineOffset
+                                    contentItem:        QGCLabel {
+                                        id:                 typeLabel
+                                        text:               combo._itemLabel(combo.currentIndex, combo.currentText)
+                                        font:               combo.font
+                                        wrapMode:           Text.Wrap
+                                        verticalAlignment:  Text.AlignVCenter
+                                    }
+
                                     property bool valid: true
 
                                     function checkFrameType(value) {

@@ -50,6 +50,7 @@ T.ComboBox {
     helper = re.search(r"function frameLabel\(.*?\n            }", page, re.S)[0]
     title = re.search(r"id:\s+title\s+(.*?)\n                        }", page, re.S)[1]
     combo = re.search(r"QGCComboBox \{.*?\n                                }", page, re.S)[0]
+    (out / "QGCLabel.qml").write_text("import QtQuick 2.12\nText {}\n")
     (out / "Card.qml").write_text("""import QtQuick 2.12
 import QtQuick.Layouts 1.2
 Item {
@@ -63,6 +64,9 @@ Item {
                            frameTypeEnumStrings:["X", "Plus", "Vendor"], frameTypeEnumValues:[1, 0, 3]})
     property string result: [title.text, combo.currentText, combo.currentIndex,
                              combo.displayLabels.join("|")].join(";")
+    property bool wrapped: combo.contentItem.lineCount > 1 && !combo.contentItem.truncated
+                           && combo.contentItem.paintedHeight <= combo.contentItem.height + 1
+    Component.onCompleted: combo.width = 42
     function removeType() { _frameType = null }
 """ + helper + "\n    Text { id: title; " + title + "\n    }\n" + combo + "\n}")
     shutil.copy(here / "firmware_fact_probe.cpp", out)

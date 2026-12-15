@@ -82,6 +82,7 @@ int main(int argc, char **argv) {
         app.enhanced = enhanced;
         emit app.languageChanged(QLocale::Chinese);
         app.processEvents();
+        if (enhanced) assert(item->property("wrapped").toBool());
         assert(item->property("result").toString() == (enhanced ?
             "四旋翼 (Quad);Plus;1;X 形 (X)|十字形 (Plus)|Vendor" : "Quad;Plus;1;X|Plus|Vendor"));
     }
