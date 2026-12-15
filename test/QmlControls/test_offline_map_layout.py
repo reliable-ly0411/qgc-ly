@@ -93,6 +93,15 @@ Item {
         when: windowShown
         function test_estimates() {
             const grid = zoomBox.children[0]
+            const narrow = Math.ceil(grid.children[1].implicitWidth) + metrics.defaultFontPixelWidth + 4
+            for (const width of [narrow, 380, narrow]) {
+                zoomBox.width = width
+                tryCompare(grid, "columns", width === narrow ? 1 : 2)
+                waitForRendering(grid)
+                compare(grid.children[1].lineCount, 1)
+                compare(grid.children[3].lineCount, 1)
+                verify(grid.children[3].y + grid.children[3].height <= grid.height + 1)
+            }
             compare(grid.children[1].text, manager.tileCountStr)
             compare(grid.children[3].text, manager.tileSizeStr)
             for (let field of grid.children) {

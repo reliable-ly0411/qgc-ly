@@ -705,13 +705,17 @@ FlightMap {
                                 GridLayout {
                                     width:      parent.width - ScreenTools.defaultFontPixelWidth
                                     anchors.horizontalCenter: parent.horizontalCenter
-                                    columns:    2
+                                    readonly property real labelWidth: Math.ceil(Math.max(countLabel.implicitWidth, sizeLabel.implicitWidth))
+                                    readonly property real valueWidth: Math.ceil(Math.max(countValue.implicitWidth, sizeValue.implicitWidth))
+                                    columns:    width >= labelWidth + columnSpacing + valueWidth ? 2 : 1
                                     rowSpacing: ScreenTools.isTinyScreen ? 0 : ScreenTools.defaultFontPixelHeight * 0.5
                                     QGCLabel {
+                                        id:             countLabel
                                         text:           qsTr("Tile Count:")
                                         font.pointSize: _adjustableFontPointSize
                                     }
                                     QGCLabel {
+                                        id:             countValue
                                         text:            QGroundControl.mapEngineManager.tileCountStr
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
@@ -721,10 +725,12 @@ FlightMap {
                                     }
 
                                     QGCLabel {
+                                        id:             sizeLabel
                                         text:           qsTr("Est Size:")
                                         font.pointSize: _adjustableFontPointSize
                                     }
                                     QGCLabel {
+                                        id:             sizeValue
                                         text:           QGroundControl.mapEngineManager.tileSizeStr
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0

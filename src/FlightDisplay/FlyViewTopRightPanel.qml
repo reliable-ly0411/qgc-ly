@@ -41,7 +41,8 @@ Rectangle {
                                                 maximumHeight,
                                                 topRightPanelColumnLayout.implicitHeight + topRightPanelColumnLayout.spacing * ( topRightPanelColumnLayout.children.length - 1)
                                             )
-    property real  minimumHeight:           selectedVehiclesLabel.height + swipeViewContainer.height
+    // Layout-assigned heights depend on this panel and would feed back into height.
+    property real  minimumHeight:           selectedVehiclesLabel.implicitHeight + swipeViewContainer.implicitHeight
     property real  maximumHeight
 
     QGCPalette { id: qgcPal }
@@ -54,7 +55,11 @@ Rectangle {
         id:                 topRightPanelColumnLayout
         anchors.fill:       parent
         anchors.margins:    ScreenTools.defaultFontPixelHeight / 2
-        spacing:            ScreenTools.defaultFontPixelHeight / 2
+        // Let the two vertical margins and two gaps share the space above the minimum.
+        anchors.topMargin:    spacing
+        anchors.bottomMargin: spacing
+        spacing:              Math.min(ScreenTools.defaultFontPixelHeight / 2,
+                                       Math.max(0, Math.floor((topRightPanel.maximumHeight - topRightPanel.minimumHeight) / 4)))
 
         QGCLabel {
             id: selectedVehiclesLabel
