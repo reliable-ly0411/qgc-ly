@@ -38,14 +38,24 @@ AudioOutput::AudioOutput(QGCApplication* app, QGCToolbox* toolbox)
 #ifdef Q_OS_LINUX
     _tts->setLocale(QLocale("en_US"));
 #endif
-    connect(_tts, &QTextToSpeech::stateChanged, this, [this] {
-        _speechStartTimer.stop();
+    // Bound both asynchronous startup and playback, even if stop() leaves a stale state.
+    _speechTimer.setSingleShot(true);
+    connect(_tts, &QTextToSpeech::stateChanged, this, [this](QTextToSpeech::State state) {
+        if (!_speechTimer.isActive()) {
+            return;
+        }
+        if (state == QTextToSpeech::Ready || state == QTextToSpeech::BackendError) {
+            _speechTimer.stop();
+            // Some backends emit Ready synchronously inside say().
+            QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
+        } else if (_speechTimeoutMs > 0) {
+            _speechTimer.start(std::exchange(_speechTimeoutMs, 0));
+        }
+    });
+    connect(&_speechTimer, &QTimer::timeout, this, [this] {
+        _tts->stop();
         _resumeSpeech();
     });
-    // Some Qt 5 backends acknowledge say() asynchronously and may never signal a failed start.
-    _speechStartTimer.setSingleShot(true);
-    _speechStartTimer.setInterval(3000);
-    connect(&_speechStartTimer, &QTimer::timeout, this, &AudioOutput::_resumeSpeech);
 }
 
 void AudioOutput::setToolbox(QGCToolbox* toolbox)
@@ -65,8 +75,8 @@ void AudioOutput::setToolbox(QGCToolbox* toolbox)
             _xiaoxiao->stop();
             _speechFallback.clear();
         }
-        if (_speechStartTimer.isActive() || _tts->state() == QTextToSpeech::Speaking) {
-            _speechStartTimer.stop();
+        if (_speechTimer.isActive()) {
+            _speechTimer.stop();
             _tts->stop();
         }
     });
@@ -150,7 +160,7 @@ void AudioOutput::_queueSpeech(const QString& text, const QString& englishText, 
     if (utterance.text.trimmed().isEmpty()) {
         return;
     }
-    if (_speechBusy()) {
+    if (_speechBusy() || !_texts.isEmpty()) {
         const auto duplicate = std::find_if(_texts.cbegin(), _texts.cend(), [&utterance](const Utterance& pending) {
             return pending.text == utterance.text && pending.englishText == utterance.englishText;
         });
@@ -224,7 +234,9 @@ void AudioOutput::_speakEnglish(const QString &text)
             }
         }
     }
-    _speechStartTimer.start();
+    // Allow long messages to finish even at a slow speech rate.
+    _speechTimeoutMs = 15000 + 500 * qMin(text.size(), 3600);
+    _speechTimer.start(3000);
     _tts->say(text);
 }
 
@@ -235,9 +247,7 @@ bool AudioOutput::_isMuted() const
 
 bool AudioOutput::_speechBusy() const
 {
-    const auto state = _tts->state();
-    return _speechStartTimer.isActive() || (_xiaoxiao && _xiaoxiao->isActive())
-        || state == QTextToSpeech::Speaking || state == QTextToSpeech::Paused;
+    return _speechTimer.isActive() || (_xiaoxiao && _xiaoxiao->isActive());
 }
 
 void AudioOutput::_languageChanged()

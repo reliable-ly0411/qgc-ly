@@ -67,7 +67,8 @@ private:
 
     QTextToSpeech*  _tts;
     QList<Utterance> _texts;
-    QTimer _speechStartTimer;
+    QTimer _speechTimer;
+    int _speechTimeoutMs = 0;
     XiaoxiaoAudio *_xiaoxiao = nullptr;
     QString _speechFallback;
     std::optional<NativeVoice> _originalNativeVoice;
