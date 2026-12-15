@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 
-import QGroundControl.Palette
+import QtQuick.Controls.impl as Impl
 
 Item {
     property color color: "white"   // Image color
@@ -35,7 +35,26 @@ Item {
         sourceSize.height:  height
     }
 
+    // The software scene graph cannot draw the shader used by ColorOverlay.
+    readonly property bool _softwareRenderer: GraphicsInfo.api === GraphicsInfo.Software
+
+    Impl.IconImage {
+        anchors.fill:        image
+        visible:             parent._softwareRenderer
+        source:              parent._softwareRenderer ? image.source : ""
+        sourceSize:          image.sourceSize
+        color:               parent.color
+        fillMode:            image.fillMode
+        mirror:              image.mirror
+        horizontalAlignment: image.horizontalAlignment
+        verticalAlignment:   image.verticalAlignment
+        asynchronous:        image.asynchronous
+        cache:               image.cache
+        smooth:              image.smooth
+    }
+
     ColorOverlay {
+        visible:            !parent._softwareRenderer
         anchors.fill:       image
         source:             image
         color:              parent.color
