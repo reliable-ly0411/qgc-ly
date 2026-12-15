@@ -36,7 +36,7 @@ Item {
 """ + clicked + "\n}")
     dialog += "\n" + switch.replace("{", "{ id: recovery;", 1)
     dialog = dialog.replace("QGroundControl.settingsManager.appSettings", "settings")
-    dialog = dialog.replace("ScreenTools.isMobile", "false")
+    dialog = dialog.replace("ScreenTools.", "metrics.")
     dialog = dialog.replace("StandardButton.Ok", "1").replace("StandardButton.Cancel", "2")
     (tmp / "MainRootWindow.qml").write_text("""
 import QtQuick 2.15
@@ -44,6 +44,7 @@ import QtQuick.Layouts 1.15
 Item {
     id: mainWindow
     width: 944; height: 566
+    property var metrics: ({isMobile: false, defaultFontPixelWidth: 12, checkBoxIndicatorSize: 33})
     property var current
     property var box
     property var label
@@ -56,6 +57,8 @@ Item {
 import QtQuick 2.15
 Item {
     visible: false
+    property real _maxContentWidth: mainWindow.width - 64
+    property real _contentMargin: 16
     property string title
     property var buttons
     property bool opened: visible
@@ -68,7 +71,7 @@ Item {
 }
 """)
     (tmp / "QGCLabel.qml").write_text(
-        "import QtQuick 2.15\nText { Component.onCompleted: mainWindow.label = this }")
+        "import QtQuick 2.15\nText { Component.onCompleted: if (textFormat === Text.PlainText) mainWindow.label = this }")
     (tmp / "QGCCheckBox.qml").write_text(
         "import QtQuick 2.15\nItem { property bool checked: false; property string text; "
         "Component.onCompleted: mainWindow.box = this }")

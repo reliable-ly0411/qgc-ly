@@ -200,7 +200,7 @@ ApplicationWindow {
         }
 
         _activeMissingParameterDialog = missingParameterDialog.createObject(mainWindow, {
-            title: dialogTitle, parameterNames: names, showWarning: setting
+            applicationTitle: dialogTitle, parameterNames: names, showWarning: setting
         })
         _activeMissingParameterDialog.open()
     }
@@ -211,6 +211,11 @@ ApplicationWindow {
         QGCPopupDialog {
             id: warningDialog
             buttons: StandardButton.Ok | StandardButton.Cancel
+
+            // The Qt 5 popup header cannot wrap its title beside the two buttons.
+            property string applicationTitle
+            readonly property bool compact: _maxContentWidth < 32 * ScreenTools.defaultFontPixelWidth
+            title: compact ? "" : applicationTitle
 
             property var parameterNames: []
             property var showWarning
@@ -234,16 +239,33 @@ ApplicationWindow {
             }
 
             ColumnLayout {
+                width: Math.max(1, Math.min(warningDialog._maxContentWidth - 2 * warningDialog._contentMargin,
+                                            Math.max(mainWindow.width / (ScreenTools.isMobile ? 2 : 3),
+                                                     28 * ScreenTools.defaultFontPixelWidth)))
                 QGCLabel {
-                    Layout.preferredWidth: mainWindow.width / (ScreenTools.isMobile ? 2 : 3)
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
-                    text: warningDialog.message
+                    text: (warningDialog.compact ? warningDialog.applicationTitle + "\n" : "") + warningDialog.message
                 }
 
                 QGCCheckBox {
                     id: suppressWarning
-                    text: qsTr("Don't show this warning again")
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    Layout.preferredHeight: Math.max(implicitHeight, warningLabel.implicitHeight)
+                    Accessible.name: warningLabel.text
+
+                    QGCLabel {
+                        id: warningLabel
+                        anchors.left: parent.left
+                        anchors.leftMargin: ScreenTools.checkBoxIndicatorSize + ScreenTools.defaultFontPixelWidth / 2
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        wrapMode: Text.Wrap
+                        text: qsTr("Don't show this warning again")
+                    }
                 }
             }
         }

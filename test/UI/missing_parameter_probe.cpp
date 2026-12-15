@@ -71,6 +71,9 @@ int main(int argc, char **argv)
         batch.reportMissingParameter(2, "TEST_B");
         report("TEST_B");
         check("openedCount === 2 && box.checked && label.text.endsWith('1:TEST_B, 2:TEST_B')");
+        check("width = 375; current.title === '' && label.text.startsWith('QGC\\n')");
+        check("box.parent.width + 2 * current._contentMargin <= current._maxContentWidth");
+        check("width = 944; current.title === 'QGC' && box.checked && preference.rawValue");
         check("current.close(); preference.rawValue");
         report("TEST_C");
         check("openedCount === 3 && !box.checked && label.text.endsWith('1:TEST_C')");
