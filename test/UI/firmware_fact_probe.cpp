@@ -36,6 +36,13 @@ int main(int argc, char **argv) {
     qmlRegisterType<Fact>("QGroundControl.FactSystem", 1, 0, "Fact");
     qmlRegisterModule("QGroundControl.Palette", 1, 0);
     qmlRegisterModule("QGroundControl.Controls", 1, 0);
+    Fact fence(1, "FENCE_TYPE", FactMetaData::valueTypeInt32);
+    fence.metaData()->setBitmaskInfo({"Circle", "VendorBit"}, {2, 128});
+    fence._containerSetRawValue(2);
+    fence.setFirmwareParameter(true);
+    int fenceWrites = 0;
+    QObject::connect(&fence, &Fact::_containerRawValueChanged, [&] { ++fenceWrites; });
+    assert(fence.bitmaskStrings().first() == "Circle");
     Fact f;
     f.metaData()->setShortDescription("Battery");
     f.metaData()->setLongDescription("Battery");
@@ -75,6 +82,10 @@ FactComboBox {
     app.enhanced = true;
     emit app.languageChanged(QLocale::Chinese);
     check(1, "Compass");
+    assert(fence.selectedBitmaskStrings() == QStringList{"圆形围栏 (Circle)"});
+    assert(fence.bitmaskStrings().last() == "VendorBit");
+    assert(fence.metaData()->bitmaskStrings().first() == "Circle");
+    assert(fence.rawValue().toInt() == 2 && fenceWrites == 0);
     f.setFirmwareParameter(true);
     check(1, "罗盘 (Compass)");
     assert(box->property("result").toString() ==
@@ -84,6 +95,7 @@ FactComboBox {
            f.metaData()->bitmaskStrings().first() == "Compass");
     app.enhanced = false;
     emit app.languageChanged(QLocale::Chinese);
+    assert(fence.selectedBitmaskStrings() == QStringList{"Circle"});
     check(1, "Compass");
     assert(box->property("result").toString() == "Battery|Battery|Compass|Compass|Compass|Compass");
     app.enhanced = true;

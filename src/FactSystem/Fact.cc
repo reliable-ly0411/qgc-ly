@@ -354,7 +354,7 @@ QStringList Fact::bitmaskStrings(void) const
         QStringList labels = _metaData->bitmaskStrings();
         if (_useFirmwareTranslations()) {
             for (QString &label : labels) {
-                label = FirmwareTextZH::option(label);
+                label = FirmwareTextZH::bitmaskOption(_name, label);
             }
         }
         return labels;

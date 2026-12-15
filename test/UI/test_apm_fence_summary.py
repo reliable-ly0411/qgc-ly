@@ -27,6 +27,7 @@ class FenceSummary(unittest.TestCase):
                          "QmlControls/VehicleSummaryRow.qml", "QmlControls/QGCLabel.qml"):
                 source = re.sub(r"(?m)^import QGroundControl.*$", "", (ROOT / "src" / path).read_text())
                 source = source.replace("ScreenTools.defaultFontPointSize", "12")
+                source = source.replace("ScreenTools.isMobile", "false")
                 (tmp / Path(path).name).write_text(source.replace("ScreenTools.normalFontFamily", '"Sans"'))
             (tmp / "QGCPalette.qml").write_text('import QtQuick 2.15\nQtObject {property bool colorGroupEnabled; property color text:"black"}')
             (tmp / "Fact.qml").write_text("""
