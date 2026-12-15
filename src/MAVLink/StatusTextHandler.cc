@@ -306,9 +306,13 @@ QString StatusTextHandler::_formatMessage(const StatusText &message) const
 {
     const QString text = message.getText();
     const QString description = message.description();
-    QString htmlText(text);
-
-    (void) htmlText.replace("\n", "<br/>");
+    // With pre-wrap a leftover CR before <br/> creates a second line break.
+    const auto withLineBreaks = [](QString html) {
+        html.replace("\r\n", "\n");
+        html.replace("\n", "<br/>");
+        return html;
+    };
+    QString htmlText = withLineBreaks(text);
 
     if (m_enhancedSimplifiedChinese) {
         const QString note = chineseStatusNote(text);
@@ -319,10 +323,8 @@ QString StatusTextHandler::_formatMessage(const StatusText &message) const
 
     // TODO: handle text + description separately in the UI
     if (!description.isEmpty()) {
-        QString htmlDescription(description);
-        (void) htmlDescription.replace("\n", "<br/>");
         (void) htmlText.append(QStringLiteral("<br/><small><small>"));
-        (void) htmlText.append(htmlDescription);
+        (void) htmlText.append(withLineBreaks(description));
         (void) htmlText.append(QStringLiteral("</small></small>"));
     }
 
