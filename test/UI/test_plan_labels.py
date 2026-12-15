@@ -30,6 +30,8 @@ class PlanLabelsTest(unittest.TestCase):
             tmp = Path(directory)
             (tmp / "PlanToolBarIndicators.qml").write_text(
                 "import QtQml 2.12\nQtObject {\n property real _missionTime: 0\n"
+                " property real _azimuth: 0\n property real _heading: NaN\n"
+                + re.search(r"property string _headingText:.*", toolbar)[0] + "\n"
                 + function(toolbar, "getMissionTime") + "\n}")
             (tmp / "PlanView.qml").write_text("""
 import QtQml 2.12
@@ -41,8 +43,16 @@ QtObject {
     property var bar: PlanToolBarIndicators {}
     property var durations: []
     property var labels: []
+    property var headings: []
     LABEL_FUNCTION
     Component.onCompleted: {
+        headings.push(bar._headingText)
+        bar._azimuth = NaN
+        bar._heading = 42.6
+        headings.push(bar._headingText)
+        bar._azimuth = 5
+        bar._heading = 360
+        headings.push(bar._headingText)
         for (let t of [0, -1, NaN, Infinity, 1, 59.9, 60, 86399, 86400, 2678400, 2764800, 5184003, 8643661]) {
             bar._missionTime = t
             durations.push(bar.getMissionTime())
@@ -70,7 +80,7 @@ int main(int argc, char **argv) {
     QScopedPointer<QObject> obj(component.create());
     QTextStream out(stdout);
     out.setCodec("UTF-8");
-    for (auto key : {"durations", "labels"}) {
+    for (auto key : {"durations", "labels", "headings"}) {
         for (auto value : obj->property(key).value<QJSValue>().toVariant().toList())
             out << value.toString() << "\n";
     }
@@ -96,7 +106,7 @@ int main(int argc, char **argv) {
                 labels = ["勘测", "走廊扫描", "建筑扫描"] if language == 10000 else ["Survey", "Corridor Scan", "Structure Scan"]
                 expected = ["00:00:00"] * 4 + ["00:00:01", "00:00:59", "00:01:00", "23:59:59",
                             f"01 {day} 00:00:00", f"31 {day} 00:00:00", f"32 {day} 00:00:00",
-                            f"60 {day} 00:00:03", f"100 {day} 01:01:01"] + labels + ["Custom"]
+                            f"60 {day} 00:00:03", f"100 {day} 01:01:01"] + labels + ["Custom", "-.-", "43", "0"]
                 result = subprocess.run(args, cwd=tmp, check=True, capture_output=True, text=True)
                 self.assertEqual(result.stdout.splitlines(), expected)
 

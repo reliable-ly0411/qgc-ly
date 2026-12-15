@@ -18,6 +18,22 @@ def catalog(kind):
 
 
 class EnhancedCatalog(unittest.TestCase):
+    def test_radio_and_gripper_labels(self):
+        labels = catalog("source")
+        for path, source, expected in [
+            ("AutoPilotPlugins/Common/RadioComponent", "Yaw", "偏航"),
+            ("FlightDisplay/GuidedActionGripper", "Gripper", "夹爪"),
+            ("FlightDisplay/GripperMenu", "Select one action", "选择操作"),
+            ("FlightDisplay/GripperMenu", "Grab", "抓取"),
+            ("FlightDisplay/GripperMenu", "Release", "释放"),
+            ("FlightDisplay/GuidedActionsController", "Gripper Function", "夹爪功能"),
+            ("FlightDisplay/GuidedActionsController", "Grab or Release the cargo", "抓取或释放货物"),
+        ]:
+            with self.subTest(path=path, source=source):
+                qml = ROOT / "src" / (path + ".qml")
+                self.assertIn(f'qsTr("{source}")', qml.read_text())
+                self.assertEqual(labels[qml.stem, source], expected)
+
     def test_serial_help(self):
         entries = [(s, t) for (ctx, s), t in catalog("source").items()
                    if ctx == "QGCApplication" and "dialout" in s]

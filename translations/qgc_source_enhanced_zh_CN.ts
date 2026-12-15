@@ -8616,6 +8616,28 @@ Click Ok to start the auto-tuning process.
     </message>
   </context>
   <context>
+    <name>GripperMenu</name>
+    <message>
+      <source>Select one action</source>
+      <translation>选择操作</translation>
+    </message>
+    <message>
+      <source>Grab</source>
+      <translation>抓取</translation>
+    </message>
+    <message>
+      <source>Release</source>
+      <translation>释放</translation>
+    </message>
+  </context>
+  <context>
+    <name>GuidedActionGripper</name>
+    <message>
+      <source>Gripper</source>
+      <translation>夹爪</translation>
+    </message>
+  </context>
+  <context>
     <name>GuidedActionList</name>
     <message>
       <location filename="../src/FlightDisplay/GuidedActionList.qml" line="81"/>
@@ -8625,6 +8647,14 @@ Click Ok to start the auto-tuning process.
   </context>
   <context>
     <name>GuidedActionsController</name>
+    <message>
+      <source>Gripper Function</source>
+      <translation>夹爪功能</translation>
+    </message>
+    <message>
+      <source>Grab or Release the cargo</source>
+      <translation>抓取或释放货物</translation>
+    </message>
     <message>
       <location filename="../src/FlightDisplay/GuidedActionsController.qml" line="36"/>
       <source>EMERGENCY STOP</source>
@@ -16363,7 +16393,7 @@ Click &apos;Ok&apos; to upload the Plan anyway.</source>
     <message>
       <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="275"/>
       <source>Yaw</source>
-      <translation>水平</translation>
+      <translation>偏航</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/Common/RadioComponent.qml" line="304"/>
