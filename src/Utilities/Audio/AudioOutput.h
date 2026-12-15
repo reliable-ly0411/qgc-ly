@@ -92,6 +92,12 @@ private:
     void _resumeSpeech();
     void _speakEnglish(const QString &text);
 
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    void _initSpeechDispatcher();
+    bool _probingSpeech = false;
+    QString _pendingEnglish;
+#endif
+
     QTextToSpeech *_engine = nullptr;
     QList<Utterance> _texts;
     QTimer _speechTimer;

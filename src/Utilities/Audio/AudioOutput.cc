@@ -17,6 +17,9 @@
 #include <QtCore/qapplicationstatic.h>
 #include <QtTextToSpeech/QTextToSpeech>
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+#include <QtCore/QCoreApplication>
+#include <QtCore/QProcess>
+#include <QtCore/QStandardPaths>
 #include <QtMultimedia/QAudioDevice>
 #include <QtMultimedia/QMediaDevices>
 #endif
@@ -86,6 +89,73 @@ AudioOutput *AudioOutput::instance()
     return _audioOutput();
 }
 
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+// spd_open can wait for daemon startup even after a sink appears. Let the
+// system client complete that handshake without blocking the GUI event loop.
+void AudioOutput::_initSpeechDispatcher()
+{
+    auto *devices = new QMediaDevices(this);
+    const auto start = [this, devices] {
+        devices->blockSignals(true);
+        devices->deleteLater();
+        if (!_engine->setEngine(QString())) {
+            qCWarning(AudioOutputLog) << "Failed to set the TTS engine.";
+        } else {
+            _engine->setVolume(_muted ? 0.0 : 1.0);
+        }
+    };
+    const auto check = [this, devices, start] {
+        if (QMediaDevices::audioOutputs().isEmpty() || _probingSpeech) {
+            return;
+        }
+        const auto client = QStandardPaths::findExecutable(QStringLiteral("spd-say"));
+        if (client.isEmpty()) {
+            start(); // Some distributions ship the Qt plugin without the CLI.
+            return;
+        }
+        _probingSpeech = true;
+        auto *probe = new QProcess(devices);
+        const auto complete = [this, start, probe](bool ready) {
+            probe->deleteLater();
+            _probingSpeech = false;
+            if (ready && !QMediaDevices::audioOutputs().isEmpty()) {
+                start();
+            } else {
+                qCWarning(AudioOutputLog) << "Speech Dispatcher unavailable";
+            }
+            const QString pending = std::exchange(_pendingEnglish, QString());
+            if (!pending.isEmpty()) {
+                _speakEnglish(pending);
+            }
+        };
+        connect(probe, &QProcess::finished, this, [complete, probe](int code, QProcess::ExitStatus status) {
+            complete(status == QProcess::NormalExit && code == 0 && !probe->readAllStandardOutput().trimmed().isEmpty());
+        });
+        connect(probe, &QProcess::errorOccurred, this, [complete](QProcess::ProcessError error) {
+            if (error == QProcess::FailedToStart) {
+                complete(false);
+            }
+        });
+        connect(qApp, &QCoreApplication::aboutToQuit, probe, [probe] {
+            if (probe->state() != QProcess::NotRunning) {
+                probe->blockSignals(true);
+                probe->kill();
+                probe->waitForFinished(250);
+            }
+        });
+        QTimer::singleShot(3000, probe, &QProcess::kill);
+        probe->setStandardErrorFile(QProcess::nullDevice());
+        probe->start(client, {QStringLiteral("--list-output-modules")});
+    };
+    connect(devices, &QMediaDevices::audioOutputsChanged, devices, check);
+    if (QMediaDevices::audioOutputs().isEmpty()) {
+        qCInfo(AudioOutputLog) << "Deferring speech synthesis until audio output is available";
+    } else {
+        check();
+    }
+}
+#endif
+
 void AudioOutput::init(Fact *mutedFact)
 {
     Q_CHECK_PTR(mutedFact);
@@ -102,20 +172,8 @@ void AudioOutput::init(Fact *mutedFact)
     };
     if (!engines.isEmpty()) {
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
-        // With no audio sink, Speech Dispatcher can block synchronously in
-        // spd_open or say(). The queue timer cannot run while the GUI is blocked.
-        if (engines.contains(QStringLiteral("speechd")) && QMediaDevices::audioOutputs().isEmpty()) {
-            qCInfo(AudioOutputLog) << "Deferring speech synthesis until audio output is available";
-            auto *devices = new QMediaDevices(this);
-            connect(devices, &QMediaDevices::audioOutputsChanged, this, [this, devices, startEngine] {
-                if (QMediaDevices::audioOutputs().isEmpty()) {
-                    return;
-                }
-                devices->disconnect(this);
-                devices->deleteLater();
-                startEngine();
-                _engine->setVolume(_muted ? 0.0 : 1.0);
-            });
+        if (engines.contains(QStringLiteral("speechd"))) {
+            _initSpeechDispatcher();
         } else
 #endif
         {
@@ -172,6 +230,9 @@ void AudioOutput::setMuted(bool muted)
         _engine->setVolume(muted ? 0.0 : 1.0);
         if (muted) {
             _texts.clear();
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+            _pendingEnglish.clear();
+#endif
             if (_xiaoxiao) {
                 _xiaoxiao->stop();
                 _speechFallback.clear();
@@ -272,6 +333,9 @@ void AudioOutput::_queueSpeech(const QString &text, const QString &englishText, 
 
     if (_texts.size() >= kMaxTextQueueSize) {
         _texts.clear();
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+        _pendingEnglish.clear();
+#endif
         _speechTimer.stop();
         if (_xiaoxiao) {
             _xiaoxiao->stop();
@@ -322,6 +386,14 @@ void AudioOutput::_speakEnglish(const QString &text)
     if (_muted) {
         return;
     }
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    // Preserve the first native alert until the probe completes. Recorded
+    // clips continue to use their normal path without waiting on speechd.
+    if (_probingSpeech) {
+        _pendingEnglish = text;
+        return;
+    }
+#endif
     // Qt may advertise Speak even when no engine initialized to handle say().
     if ((_engine->state() == QTextToSpeech::Error && _engine->errorReason() == QTextToSpeech::ErrorReason::Initialization)
         || !_engine->engineCapabilities().testFlag(QTextToSpeech::Capability::Speak)) {
@@ -357,6 +429,11 @@ void AudioOutput::_speakEnglish(const QString &text)
 
 bool AudioOutput::_speechBusy() const
 {
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    if (!_pendingEnglish.isEmpty()) {
+        return true;
+    }
+#endif
     // Stale backend state after stop() must not block subsequent clips.
     return _speechTimer.isActive() || (_xiaoxiao && _xiaoxiao->isActive());
 }
