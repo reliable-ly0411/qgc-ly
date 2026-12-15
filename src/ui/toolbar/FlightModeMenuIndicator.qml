@@ -86,6 +86,7 @@ Item {
                                 verticalAlignment: Text.AlignVCenter
                                 wrapMode: Text.Wrap
                             }
+                            _showHighlight: pressed || hovered || (!!activeVehicle && activeVehicle.flightMode === modelData)
                             text: _flightModeLabel(activeVehicle, modelData)
                             Layout.fillWidth: true
                             onClicked: {

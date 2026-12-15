@@ -25,7 +25,7 @@ QGCComboBox {
     model:                  _flightModes
     displayLabels:          _flightModes.map(_flightModeLabel)
     font.pointSize:         ScreenTools.mediumFontPointSize
-    currentIndex:           -1
+    currentIndex:           _reportedModeIndex()
     sizeToContents:         true
 
     property bool showIndicator: true
@@ -41,8 +41,13 @@ QGCComboBox {
         return name === modeName ? modeName : format.arg(name).arg(modeName)
     }
 
+    function _reportedModeIndex() {
+        return _activeVehicle ? _flightModes.indexOf(_activeVehicle.flightMode) : -1
+    }
+
     onActivated: {
         _activeVehicle.flightMode = _flightModes[index]
-        currentIndex = -1
+        // Selection is a request. Keep highlighting the reported mode until it changes.
+        currentIndex = Qt.binding(_reportedModeIndex)
     }
 }
