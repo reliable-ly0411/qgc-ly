@@ -1199,6 +1199,7 @@
     "Cutoff frequency for angular acceleration (D-Term filter)": "角加速度截止频率（D 项滤波器）",
     "Cutoff frequency for low pass filter applied to each face in the proximity boundary": "应用于接近感知边界各个面的低通滤波器截止频率。",
     "Cyclic Pitch Angle Max": "最大周期变距角",
+    "Cyphal": "Cyphal 总线",
     "Cyphal ESC publication port ID": "Cyphal 电调（ESC）发布端口 ID",
     "Cyphal GPS publication port ID": "Cyphal GPS 发布端口 ID",
     "Cyphal Node ID": "Cyphal 节点 ID",

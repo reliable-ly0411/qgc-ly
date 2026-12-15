@@ -102,6 +102,8 @@ def fields():
     px = ET.parse(PLUGIN / "PX4/PX4ParameterFactMetaData.xml")
     assert (px.findtext("parameter_version_major"), px.findtext("parameter_version_minor")) == ("1", "15")
     for g in px.iter("group"):
+        if g.get("name") == "MODAL IO":
+            assert all(p.findtext("short_desc", "").startswith("UART ESC ") for p in g.findall("parameter"))
         yield "PX4.group", "group", g.get("name"), ""
     for p in px.iter("parameter"):
         name = p.get("name")
@@ -190,7 +192,10 @@ int main(int argc, char **argv)
 def main():
     check_ap_groups()
     counts = defaultdict(Counter)
-    for field, method, text, _ in fields():
+    battery_pins = {"A0", "A1", "A2", "A5", "A10", "A11", "A12", "A13"}
+    for field, method, text, name in fields():
+        if method == "option" and text in battery_pins:
+            assert field == "AP.enum" and re.fullmatch(r"BATT2?_(VOLT|CURR)_PIN", name), (text, name)
         if text:
             counts[field][method, text] += 1
     keys = sorted({key for values in counts.values() for key in values})
@@ -208,8 +213,16 @@ def main():
                 ("description", "Flight Mode 1"), ("option", "GPS lock"), ("option", " ESC 10"),
                 ("airframe", "Generic Flying Wing")]:
         assert key in samples, key
+    assert samples["option", " Pixhawk ADC6"] == samples["option", "Pixhawk ADC6"] == "Pixhawk 模拟输入 ADC6"
+    assert samples["description", "Cyphal"] == "Cyphal 总线"
+    assert samples["group", "MODAL IO"] == "MODAL 串口电调"
+    # Only the battery pin selectors use bare A-number labels in the pinned XML.
+    for pin in battery_pins:
+        assert samples["option", pin] == f"模拟引脚 {pin}"
     drift = [(method, text + " vNEXT") for method, text in samples]
     drift += [("group", "NAVL1"), ("group", "MSP "), ("group", "TRQD2"),
+              ("option", "Pixhawk ADC6 "), ("option", "A3"), ("option", "CubeOrange"),
+              ("option", "115200 8N1"), ("option", "PWM 100 Hz"), ("option", "EXT2"),
               ("option", "Motor 1 "), ("option", "115200"), ("airframe", "Crazyflie 2"),
               ("description", "Battery 1 current per volt (mA/V)")]
     assert samples.keys().isdisjoint(drift)
