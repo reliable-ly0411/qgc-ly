@@ -109,20 +109,38 @@ Item {
         VehicleSummaryRow {
             labelText: qsTr("GeoFence:")
             valueText: {
-                if(_copterFenceEnable && _copterFenceType) {
-                    if(_copterFenceEnable.value == 0 || _copterFenceType == 0) {
-                        return qsTr("Disabled")
-                    } else {
-                        if(_copterFenceType.value == 1) {
-                            return qsTr("Altitude")
+                if (!_copterFenceEnable || !_copterFenceType) {
+                    return ""
+                }
+                const type = _copterFenceType.rawValue
+                if (_copterFenceEnable.value === 0 || type === 0) {
+                    return qsTr("Disabled")
+                }
+                switch (type) {
+                case 1: return qsTr("Altitude")
+                case 2: return qsTr("Circle")
+                case 3: return qsTr("Altitude,Circle")
+                }
+
+                // Fence bits vary by firmware. Never show a partial list for an unknown mask.
+                const masks = _copterFenceType.bitmaskValues
+                const labels = _copterFenceType.bitmaskStrings
+                if (masks.length !== labels.length) {
+                    return String(type)
+                }
+                const selected = []
+                let covered = 0
+                for (let i = 0; i < masks.length; ++i) {
+                    const bit = masks[i]
+                    if (type & bit) {
+                        if (bit <= 0 || (bit & (bit - 1)) || (covered & bit) || !labels[i].trim()) {
+                            return String(type)
                         }
-                        if(_copterFenceType.value == 2) {
-                            return qsTr("Circle")
-                        }
-                        return qsTr("Altitude,Circle")
+                        selected.push(labels[i])
+                        covered |= bit
                     }
                 }
-                return ""
+                return covered === type ? selected.join(", ") : String(type)
             }
             visible: controller.vehicle.multiRotor
         }
