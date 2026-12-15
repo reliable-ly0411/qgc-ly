@@ -1000,13 +1000,17 @@ Item {
 
                             GridLayout {
                                 width:      parent.width
-                                columns:    2
+                                readonly property real labelWidth: Math.ceil(Math.max(countLabel.implicitWidth, sizeLabel.implicitWidth))
+                                readonly property real valueWidth: Math.ceil(Math.max(countValue.implicitWidth, sizeValue.implicitWidth))
+                                columns:    width >= labelWidth + columnSpacing + valueWidth ? 2 : 1
                                 rowSpacing: ScreenTools.isTinyScreen ? 0 : ScreenTools.defaultFontPixelHeight * 0.5
                                 QGCLabel {
+                                    id:             countLabel
                                     text:           qsTr("Tile Count:")
                                     font.pointSize: _adjustableFontPointSize
                                 }
                                 QGCLabel {
+                                    id:             countValue
                                     Layout.fillWidth: true
                                     horizontalAlignment: Text.AlignRight
                                     wrapMode: Text.WrapAnywhere
@@ -1015,10 +1019,12 @@ Item {
                                 }
 
                                 QGCLabel {
+                                    id:             sizeLabel
                                     text:           qsTr("Est Size:")
                                     font.pointSize: _adjustableFontPointSize
                                 }
                                 QGCLabel {
+                                    id:             sizeValue
                                     Layout.fillWidth: true
                                     horizontalAlignment: Text.AlignRight
                                     wrapMode: Text.WrapAnywhere

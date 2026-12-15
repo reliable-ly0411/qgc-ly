@@ -22,6 +22,8 @@ class OfflineMapLayout(unittest.TestCase):
         combo = page[page.index("QGCComboBox {", page.index('qsTr("Map type:")')):]
         helpers = page[page.index("readonly property bool _enhancedChinese:"):page.index("QGCPalette {")]
         qml = QML.replace("INFO", info).replace("COMBO", combo[:combo.index("QGCCheckBox {")])
+        zoom = page[page.index("GridLayout {", page.index("zoomColumn")):page.index("} // Column - Zoom info")]
+        qml = qml.replace("ZOOM", zoom)
         qml = qml.replace("HELPERS", helpers).replace("QGroundControl.", "stub.")
         qml = qml.replace("QGCButton {", "Button {").replace("QGCTextField {", "TextField {")
         with tempfile.TemporaryDirectory() as directory:
@@ -74,6 +76,7 @@ int main(int argc, char **argv) {
 QML = """
 import QtQuick 2.12
 import QtQuick.Window 2.12
+import QtQuick.Layouts 1.11
 import QtQuick.Controls 2.4
 Window {
     id: offlineMapView
@@ -85,7 +88,8 @@ Window {
     property bool _defaultSet: false
     property bool _saveRealEstate: true
     property var _appSettings: ({qLocaleLanguage:{rawValue:10000}})
-    property var stub: ({elevationProviderName:"Elevation", mapEngineManager:{mapList:[mapType]}})
+    property var stub: ({elevationProviderName:"Elevation", mapEngineManager:{mapList:[mapType],
+        tileCountStr:"129,051,910,575",tileSizeStr:"43.9TB"}})
     property string mapType: "CustomURL " + "LongLayer".repeat(5)
     property var _currentSelection: ({
         name:"Local survey ".repeat(5), defaultSet:false, complete:false, downloading:false,
@@ -104,12 +108,23 @@ Window {
         size: tileSet.downloadStatus
         tiles: tileSet.totalTileCount
     }
+    property real _adjustableFontPointSize: 12
+    Item {
+        id: zoomBox
+        width: rowWidth === 320 ? Math.ceil(children[0].children[1].implicitWidth) + 4 : 380
+        ZOOM
+    }
     Item { y:250; width:234; COMBO }
     Component.onCompleted: infoView.visible = true
     Timer {
         interval: 150; running: true
         onTriggered: {
             let errors = []
+            const grid = zoomBox.children[0]
+            if (grid.children[1].text !== stub.mapEngineManager.tileCountStr) errors.push("wrong count")
+            if (grid.columns !== (rowWidth === 320 ? 1 : 2)) errors.push("estimate columns")
+            if (grid.children[1].lineCount !== 1 || grid.children[3].lineCount !== 1) errors.push("split estimate")
+            if (grid.children[3].y + grid.children[3].height > grid.height + 1) errors.push("estimate overflow")
             const name = row.contentItem.children[0]
             const size = row.contentItem.children[1]
             const current = mapCombo.contentItem.text !== undefined ? mapCombo.contentItem : mapCombo.contentItem.children[0]
