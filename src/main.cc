@@ -269,6 +269,16 @@ int main(int argc, char *argv[])
         qputenv("QT_LOGGING_TO_CONSOLE", "1");
 #endif
 
+#ifdef Q_OS_ANDROID
+    // Android 10+ may provide incomplete style data for Qt Quick Controls 1.
+    // Keep explicit styles and leave Qt Quick Controls 2 unchanged.
+    if (QtAndroid::androidSdkVersion() >= 29 &&
+        !qEnvironmentVariableIsSet("QT_QUICK_CONTROLS_1_STYLE") &&
+        !qEnvironmentVariableIsSet("QT_QUICK_CONTROLS_STYLE")) {
+        qputenv("QT_QUICK_CONTROLS_1_STYLE", "Base");
+    }
+#endif
+
     // install the message handler
     AppMessages::installHandler();
 
