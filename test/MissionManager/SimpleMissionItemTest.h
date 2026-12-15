@@ -54,6 +54,8 @@ private slots:
     void _testSpeedSectionDirty     (void);
     void _testCameraSection         (void);
     void _testSpeedSection          (void);
+    void _testAltitudeJsonRoundTrip_data(void);
+    void _testAltitudeJsonRoundTrip (void);
     void _testAltitudePropogation   (void);
 
 private:
