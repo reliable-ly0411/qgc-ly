@@ -1,4 +1,5 @@
 """Offline setup checks. Put Qt 6 lupdate, lrelease and qmltestrunner on PATH."""
+import json
 import os
 from pathlib import Path
 import re
@@ -13,15 +14,22 @@ SRC = ROOT / "src"
 
 class SetupDisplay(unittest.TestCase):
     def test_catalog(self):
-        catalog = ET.parse(ROOT / "translations/qgc_source_enhanced_zh_CN.ts")
+        source_ts = ROOT / "translations/qgc_source_enhanced_zh_CN.ts"
+        catalog = ET.parse(source_ts)
         labels = {(c.findtext("name"), m.findtext("source")): m.findtext("translation")
                   for c in catalog.findall("context") for m in c.findall("message")
                   if m.find("translation").get("type") != "unfinished"}
         for context in ("APMRadioComponentSummary", "PX4RadioComponentSummary",
-                        "APMTuningComponentCopter", "RadioComponent"):
+                        "APMTuningComponentCopter", "RadioComponent", "JoystickConfigGeneral",
+                        "PX4TuningComponentCopterRate", "PX4TuningComponentCopterAttitude",
+                        "PX4TuningComponentPlaneRate"):
             self.assertEqual(labels[context, "Yaw"], "偏航")
         self.assertEqual(labels["GeoTagPage", "Select image directory"], "选择图像目录")
         self.assertEqual(labels["QGCCorePlugin", "MAVLink Console"], "MAVLink 控制台")
+        self.assertEqual(labels["QGCCorePlugin", "MAVLink Inspector"], "MAVLink 检测")
+        self.assertEqual(labels["PIDTuning", "Response"], "响应")
+        self.assertEqual(labels["PIDTuning", "Setpoint"], "设定值")
+        self.assertEqual(labels["APMSensorsComponent", "None"], "无旋转")
         for text in labels.values():
             self.assertNotIn("电机电机", text or "")
             self.assertNotIn("返回返航", text or "")
@@ -34,13 +42,81 @@ class SetupDisplay(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             extracted = Path(directory) / "setup.ts"
             subprocess.run(["lupdate", *files, "-ts", extracted], check=True)
+            keys = set()
+            legend_pages = {}
             for context in ET.parse(extracted).findall("context"):
                 for message in context.findall("message"):
                     key = context.findtext("name"), message.findtext("source")
+                    keys.add(key)
+                    if key[0] == "PIDTuning" and key[1] in ("Response", "Setpoint"):
+                        legend_pages[key[1]] = {Path(loc.get("filename")).stem for loc in message.findall("location")}
                     self.assertTrue(labels.get(key), key)
                     if "href=" in key[1]:
                         self.assertEqual(re.findall('href="([^"]+)"', key[1]),
                                          re.findall('href="([^"]+)"', labels[key]))
+
+            # A hard-coded caption disappears from lupdate even if its old TS entry remains.
+            required = {
+                "APMSensorsComponent": ("Simple Accelerometer Calibration", "CompassMot", "None"),
+                "PowerComponentSummary": ("Battery Source", "N/A"),
+                "APMSubMotorComponent": ("Auto-Detect Directions",),
+                "APMTuningComponentCopter": ("Rate", "Yaw"),
+                "PIDTuning": ("Response", "Setpoint"),
+                "PX4TuningComponentCopterRate": ("Rate", "Disabled"),
+                "PX4TuningComponentCopterAttitude": ("Attitude",),
+                "PX4TuningComponentCopterPosition": ("Position",),
+                "PX4TuningComponentCopterVelocity": ("Velocity",),
+                "PX4TuningComponentPlaneAttitude": ("Attitude",),
+                "PX4TuningComponentPlaneRate": ("Rate",),
+                "GripperMenu": ("Select one action",),
+                "AirLinkSettings": ("Forgot Your AirLink Password?",),
+                "ESP8266ComponentSummary": ("WiFi AP SSID", "WiFi AP Password"),
+                "JoystickConfig": ("Joystick", "Button Assigment"),
+                "RallyPointEditorHeader": ("Rally Points",
+                                           "Rally Points provide alternate landing points when performing a Return to Launch (RTL)."),
+                "SetupView": ("Click Firmware on the left to upgrade your vehicle.",),
+            }
+            for context, sources in required.items():
+                for source in sources:
+                    self.assertIn((context, source), keys, (context, source))
+                    self.assertNotEqual(labels[context, source], source)
+            for page in required:
+                if "TuningComponent" in page:
+                    for legend in ("Response", "Setpoint"):
+                        self.assertIn(page, legend_pages[legend], (page, legend))
+            rate = "PX4TuningComponentCopterRate"
+            for prefix in ("Airmode (disable during tuning)", "Thrust curve"):
+                self.assertTrue(any(c == rate and s.startswith(prefix) for c, s in keys), prefix)
+            # These legacy strings are in commented QML. Check the resource, not UI visibility.
+            extra = {
+                ("JoystickConfig", "Joystick Setup is used to configure and calibrate joysticks."),
+                ("ESP8266ComponentSummary", "WiFi STA SSID"),
+                ("ESP8266ComponentSummary", "WiFi STA Password"),
+                ("RallyPointEditorHeader", "Click in the map to add new rally points."),
+                ("RallyPointEditorHeader", "This vehicle does not support Rally Points."),
+            }
+            extra.update(("QGCCorePlugin", name) for name in ("MAVLink Inspector", "MAVLink Console", "GeoTag Images"))
+            extra.update((context, "Yaw") for context in ("APMRadioComponentSummary", "PX4RadioComponentSummary",
+                                                         "RadioComponent", "JoystickConfigGeneral"))
+            extra.update({("MainWindow", "Analyze Tools"), ("GeoTagPage", "Select image directory")})
+            for key in extra:
+                self.assertNotEqual(labels[key], key[1], key)
+            qm = Path(directory) / "setup.qm"
+            subprocess.run(["lrelease", "-silent", "-nounfinished", source_ts, "-qm", qm], check=True)
+            test = Path(directory) / "tst_catalog.qml"
+            rows = [(c, s, labels[c, s]) for c, s in sorted(keys | extra)]
+            test.write_text("""
+import QtTest
+TestCase {
+    name: "SetupCatalog"
+    function test_compiled() {
+        for (const [context, source, expected] of ROWS)
+            compare(qsTranslate(context, source), expected, context + ": " + source)
+    }
+}
+""".replace("ROWS", json.dumps(rows)))
+            subprocess.run(["qmltestrunner", "-input", test, "-translation", qm], check=True, timeout=20,
+                           env=dict(os.environ, QT_QPA_PLATFORM="offscreen", QT_QUICK_BACKEND="software"))
 
     def test_fence_summary(self):
         # Isolate the type row's live binding, without loading a controller or firmware data.
