@@ -108,6 +108,10 @@ int main(int argc, char **argv)
         if (!ok) ++failures;
     };
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    // Never invoke the host speech client, including in the no-CLI fallback tests.
+    QTemporaryDir bin;
+    if (!bin.isValid()) return 1;
+    qputenv("PATH", bin.path().toLocal8Bit());
     {
         QGCToolbox box;
         qgcApp()->testing = true;
@@ -206,5 +210,52 @@ int main(int argc, char **argv)
         out.sayLocalized("测试", "test");
         check(events.size() == 2 && events.last() == "clip", "fresh clip after mute");
     }
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    QFile client(bin.filePath("spd-say"));
+    if (!client.open(QIODevice::WriteOnly)) return 1;
+    client.write("#!/bin/sh\n[ \"$1\" = --list-output-modules ] || exit 2\n"
+                 "if [ -n \"$STALL\" ]; then exec /bin/sleep 10; fi\necho module\n");
+    client.close();
+    if (!client.setPermissions(QFile::ReadOwner | QFile::ExeOwner)) return 1;
+    for (const bool stall : {false, true}) {
+        qputenv("STALL", stall ? "1" : "");
+        QGCToolbox box;
+        AudioOutput out(qgcApp(), &box);
+        out.setToolbox(&box);
+        events.clear();
+        out.sayLocalized("测试", "test");
+        out.say("first");
+        out.sayLocalized("测试", "test");
+        check(out._probingSpeech && !out._tts && events == QStringList{"clip"},
+              "clip available during one asynchronous probe");
+        QElapsedTimer timer;
+        timer.start();
+        while (out._probingSpeech && timer.elapsed() < 4500) wait(20);
+        wait();
+        if (stall) {
+            check(!out._probingSpeech && !out._tts && events == QStringList({"clip", "clip"}),
+                  "probe timeout releases queued clip");
+        } else {
+            check(out._tts && events == QStringList({"clip", "first"}), "speech after probe");
+            if (out._tts) out._tts->update(QTextToSpeech::Ready);
+            wait();
+            check(events == QStringList({"clip", "first", "clip"}), "probe preserves order");
+        }
+    }
+    {
+        qputenv("STALL", "");
+        QGCToolbox box;
+        AudioOutput out(qgcApp(), &box);
+        out.setToolbox(&box);
+        events.clear();
+        out.say("pending");
+        box.fact.mute();
+        box.fact.muted = false;
+        QElapsedTimer timer;
+        timer.start();
+        while (out._probingSpeech && timer.elapsed() < 1000) wait(20);
+        check(out._tts && events.isEmpty(), "mute discards pending native speech");
+    }
+#endif
     return failures;
 }

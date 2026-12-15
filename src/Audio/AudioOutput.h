@@ -56,6 +56,7 @@ private:
     };
 
     void _initSpeech();
+    void _createSpeechEngine();
     void _queueSpeech(const QString& text, const QString& englishText, QStringList clipParts = {});
     void _speak(const Utterance& utterance);
     void _languageChanged();
@@ -73,5 +74,9 @@ private:
     XiaoxiaoAudio *_xiaoxiao = nullptr;
     QString _speechFallback;
     std::optional<NativeVoice> _originalNativeVoice;
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    bool _probingSpeech = false;
+    QString _pendingEnglish;
+#endif
 };
 

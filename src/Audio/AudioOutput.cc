@@ -10,6 +10,8 @@
 #include <QApplication>
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
 #include <QAudioDeviceInfo>
+#include <QProcess>
+#include <QStandardPaths>
 #endif
 #include <QDebug>
 #include <QRegularExpression>
@@ -40,13 +42,50 @@ AudioOutput::AudioOutput(QGCApplication* app, QGCToolbox* toolbox)
 void AudioOutput::_initSpeech()
 {
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
-    // speechd can block synchronously in its constructor without an audio sink.
-    // ALSA may still enumerate virtual devices when Qt has no default output.
-    if (QTextToSpeech::availableEngines() == QStringList{QStringLiteral("speechd")}
-            && QAudioDeviceInfo::defaultOutputDevice().isNull()) {
-        return;
+    if (QTextToSpeech::availableEngines().contains(QStringLiteral("speechd"))) {
+        // Virtual ALSA devices can exist even without a default output.
+        if (_probingSpeech || QAudioDeviceInfo::defaultOutputDevice().isNull()) {
+            return;
+        }
+        // spd_open can block the GUI even with a valid sink. Probe asynchronously
+        // where the system client is installed. Recorded clips need no handshake.
+        const auto client = QStandardPaths::findExecutable(QStringLiteral("spd-say"));
+        if (!client.isEmpty()) {
+            _probingSpeech = true;
+            auto* probe = new QProcess(this);
+            const auto complete = [this, probe](bool ready) {
+                probe->deleteLater();
+                _probingSpeech = false;
+                if (ready && !QAudioDeviceInfo::defaultOutputDevice().isNull()) {
+                    _createSpeechEngine();
+                }
+                const auto pending = std::exchange(_pendingEnglish, QString());
+                if (!pending.isEmpty()) {
+                    _speakEnglish(pending);
+                }
+            };
+            connect(probe, &QProcess::errorOccurred, this, [complete](QProcess::ProcessError error) {
+                if (error == QProcess::FailedToStart) {
+                    complete(false);
+                }
+            });
+            connect(probe, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this,
+                    [complete, probe](int code, QProcess::ExitStatus status) {
+                complete(status == QProcess::NormalExit && code == 0 && !probe->readAllStandardOutput().trimmed().isEmpty());
+            });
+            connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, probe, &QProcess::kill);
+            QTimer::singleShot(3000, probe, &QProcess::kill);
+            probe->setStandardErrorFile(QProcess::nullDevice());
+            probe->start(client, {QStringLiteral("--list-output-modules")});
+            return;
+        }
     }
 #endif
+    _createSpeechEngine();
+}
+
+void AudioOutput::_createSpeechEngine()
+{
     _tts = new QTextToSpeech(this);
 
     //-- Force TTS engine to English as all incoming messages from the autopilot
@@ -87,6 +126,9 @@ void AudioOutput::setToolbox(QGCToolbox* toolbox)
             return;
         }
         _texts.clear();
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+        _pendingEnglish.clear();
+#endif
         if (_xiaoxiao) {
             _xiaoxiao->stop();
             _speechFallback.clear();
@@ -166,9 +208,11 @@ void AudioOutput::_queueSpeech(const QString& text, const QString& englishText, 
     // Retry on a fresh, unmuted alert if output was missing at startup.
     if (!_tts) {
         _initSpeech();
-        if (!_tts) {
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+        if (!_tts && !_probingSpeech) {
             return;
         }
+#endif
     }
 
     const bool enhanced = qgcApp()->isEnhancedSimplifiedChinese();
@@ -235,7 +279,13 @@ void AudioOutput::_speakEnglish(const QString &text)
     if (_isMuted()) {
         return;
     }
-    if (_tts->state() == QTextToSpeech::BackendError) {
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    if (_probingSpeech) {
+        _pendingEnglish = text;
+        return;
+    }
+#endif
+    if (!_tts || _tts->state() == QTextToSpeech::BackendError) {
         QTimer::singleShot(0, this, &AudioOutput::_resumeSpeech);
         return;
     }
@@ -271,6 +321,11 @@ bool AudioOutput::_isMuted() const
 
 bool AudioOutput::_speechBusy() const
 {
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+    if (!_pendingEnglish.isEmpty()) {
+        return true;
+    }
+#endif
     return _speechTimer.isActive() || (_xiaoxiao && _xiaoxiao->isActive());
 }
 
