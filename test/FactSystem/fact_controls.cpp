@@ -17,8 +17,14 @@ int main(int argc, char **argv)
     Fact choice(1, "TEST_CHOICE", FactMetaData::valueTypeInt32);
     Fact mask(1, "TEST_MASK", FactMetaData::valueTypeInt32);
     Fact unknown(1, "TEST_UNKNOWN", FactMetaData::valueTypeInt32);
+    Fact frameClass(1, "FRAME_CLASS", FactMetaData::valueTypeInt32);
+    Fact frameType(1, "FRAME_TYPE", FactMetaData::valueTypeInt32);
+    frameClass.setEnumInfo({"Quad", "Hexa"}, {1, 2});
+    frameType.setEnumInfo({"Plus", "X", "V", "H"}, {0, 1, 2, 3});
+    frameClass.containerSetRawValue(1);
+    frameType.containerSetRawValue(0);
     int writes = 0;
-    for (Fact *fact : {&choice, &mask, &unknown}) {
+    for (Fact *fact : {&choice, &mask, &unknown, &frameClass, &frameType}) {
         fact->setFirmwareParameter(true);
         fact->metaData()->setRawDefaultValue(0);
         QObject::connect(fact, &Fact::containerRawValueChanged, [&writes]() { ++writes; });
@@ -36,6 +42,8 @@ int main(int argc, char **argv)
     unknown.setEnumInfo(labels, values);
     unknown.containerSetRawValue(98);
     auto *ctx = app.engine.rootContext();
+    ctx->setContextProperty("frameClassFact", &frameClass);
+    ctx->setContextProperty("frameTypeFact", &frameType);
     ctx->setContextProperty("unknownChoice", &unknown);
     ctx->setContextProperty("choice", &choice);
     ctx->setContextProperty("mask", &mask);
@@ -52,6 +60,23 @@ int main(int argc, char **argv)
         events.exec();
         assert(writes == 0);
     };
+    // Filtered type order differs from the Fact. Neither a mismatched name
+    // at a known value nor a known name at an unknown value may be translated.
+    for (bool enhanced : {true, false, true}) {
+        app.enhanced = enhanced;
+        app.engine.retranslate();
+        check(enhanced ? "mainColumn.titleText === '四旋翼 (Quad)' && combo.contentItem.text === '十字形 (Plus)'"
+                       : "mainColumn.titleText === 'Quad' && combo.contentItem.text === 'Plus'");
+        check("combo.currentIndex === 1 && combo.currentText === 'Plus' && combo.textAt(0) === 'X'");
+        check("combo.displayLabels[2] === 'Vendor' && combo.displayLabels[3] === 'H'");
+        assert(frameClass.rawValue() == 1 && frameType.rawValue() == 0);
+    }
+    frameType.containerSetRawValue(1);
+    check("combo.currentIndex === 0 && combo.contentItem.text === 'X 形 (X)'");
+    check("mainColumn._frameType = null; !combo.visible && combo.displayLabels[0] === 'X'");
+    assert(frameType.rawValue() == 1 && writes == 0);
+    app.enhanced = false;
+    app.engine.retranslate();
     check("true");
     check("direct.currentIndex === 1");
     choice.containerSetRawValue(42);
