@@ -70,6 +70,14 @@ Item {
     property var qgcPal: ({text: "black", warningText: "red", textFieldText: "black", textField: "white",
         buttonBorder: "gray", buttonText: "black", button: "white", buttonHighlightText: "white",
         buttonHighlight: "blue", window: "white", globalTheme: 0})
+    QtObject {
+        id: choice
+        readonly property string name: "退出盘旋的航向"
+        property int enumIndex: 3
+        readonly property var enumValues: [0, 1, 2, 3]
+        readonly property var enumStrings: ["禁用", "启用", "启用并重置", "启用并仅重置路线"]
+        readonly property int value: enumValues[enumIndex]
+    }
     property var missionItem: ({
         sequenceNumber: 2, commandName: "将兴趣点指向下一航点", isCurrentItem: current, isSimpleItem: true,
         isTakeoffItem: false, speedSection: {available:false, specifyFlightSpeed:false, flightSpeed:null},
@@ -77,8 +85,7 @@ Item {
                          {name:"最小高度", units:"m", valueString:"25.00", readOnly:false},
                          {name:"最大高度", units:"m", valueString:"100.00", readOnly:false},
                          {name:"水平移动距离上限", units:"m", valueString:"25.00", readOnly:false}],
-        nanFacts: [], comboboxFacts: [{name:"退出盘旋的航向", enumIndex:3, enumValues:[0,1,2,3],
-            enumStrings:["禁用","启用","启用并重置","启用并仅重置路线"]}]})
+        nanFacts: [], comboboxFacts: [choice]})
     property bool current: true
     Item {
         id: _root
@@ -119,7 +126,16 @@ Item {
             const caption = fields.children[0].children[0].children[0]
             compare(caption.text, "退出盘旋的航向")
             verify(caption.paintedWidth <= fields.width + 1)
-            compare(combo.contentItem.text,"启用并仅重置路线")
+            const selected = combo.contentItem
+            compare(combo.currentIndex, 3)
+            compare(selected.text, "启用并仅重置路线")
+            verify(!selected.truncated, "collapsed selection is elided")
+            verify(selected.paintedWidth <= selected.width + 1)
+            verify(selected.paintedHeight <= selected.height + 1)
+            verify(combo.mapToItem(fields, 0, combo.height).y <= grid.y + 1)
+            const longHeight = combo.height
+            console.log("selected", selected.width, selected.paintedWidth, selected.lineCount, longHeight)
+            if (data.w === 720) verify(selected.lineCount > 1)
             verify(combo.width <= fields.width + 1)
             combo.popup.open()
             tryCompare(combo.popup,"opened",true)
@@ -133,6 +149,21 @@ Item {
             verify(item.contentItem.paintedWidth <= item.contentItem.width + 1)
             verify(item.contentItem.paintedHeight <= item.contentItem.height + 1)
             combo.popup.close()
+            tryCompare(combo.popup, "visible", false)
+            compare(combo.currentIndex, 3)
+            compare(choice.value, 3)
+            choice.enumIndex = 0
+            wait(40)
+            compare(combo.currentIndex, 0)
+            compare(selected.text, "禁用")
+            compare(selected.lineCount, 1)
+            verify(!selected.truncated)
+            if (data.w === 720) verify(combo.height < longHeight)
+            choice.enumIndex = 3
+            wait(40)
+            compare(combo.currentIndex, 3)
+            compare(combo.height, longHeight)
+            verify(!selected.truncated)
             verify(remaining >= -1, "title overlaps menu")
             for (const f of grid.children.filter(c => c.visible && c.fact)) {
                 verify(f.width - f.leftPadding - f.rightPadding >= f.contentWidth - 1, "value clipped: " + f.text)
