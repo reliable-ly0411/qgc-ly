@@ -2,13 +2,13 @@ name: Windows Qt 6 build with literal SemVer arguments
 'on':
   push:
     branches:
-    - ci/zh-desktop-20261213
+    - ci/qgc-windows-20261216
     paths:
     - .github/workflows/win50.yml
 permissions:
   contents: read
 concurrency:
-  group: ci/zh-desktop-20261213-win50
+  group: ci/qgc-windows-20261216-win50
   cancel-in-progress: false
 jobs:
   qgc50-windows:
@@ -16,12 +16,12 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 85
     env:
-      SOURCE_SHA: df35a02cb4a00b49e1e034c1699415da7fd109c3
+      SOURCE_SHA: d331ab9d755bd9bbf4c6943f226f1e55900fd72d
       QT_VERSION: 6.8.3
       LIBEVENTS_SHA: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
       QT_MODULES: qtcharts qtlocation qtpositioning qtspeech qt5compat qtmultimedia qtserialport qtimageformats qtshadertools qtconnectivity qtquick3d qtsensors
       BASE: 5.0.8
-      DERIVATIVE: 1.0.0-alpha.19
+      DERIVATIVE: 1.0.0-alpha.20
       QGC_OUT: qgc-out
       CMAKE_BUILD_PARALLEL_LEVEL: '3'
       TARGET: qgc50-windows
@@ -29,7 +29,7 @@ jobs:
     - name: Checkout exact public source and recursive submodules
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
-        ref: df35a02cb4a00b49e1e034c1699415da7fd109c3
+        ref: d331ab9d755bd9bbf4c6943f226f1e55900fd72d
         fetch-depth: 1
         submodules: recursive
         persist-credentials: false
@@ -105,7 +105,7 @@ jobs:
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
         cmake --install $build --config Release
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
-        Copy-Item "$build\QGroundControl-installer.exe" "$out\QGroundControl-5.0.8-zh-CN-1.0.0-alpha.19-Windows-x64.exe"
+        Copy-Item "$build\QGroundControl-installer.exe" "$out\QGroundControl-5.0.8-zh-CN-1.0.0-alpha.20-Windows-x64.exe"
         "smoke=executable simple boot passed; Authenticode not supplied" >> "$out\build-info.txt"
     - name: Protect candidate for local validation pending voice rights review
       shell: bash
@@ -121,29 +121,29 @@ jobs:
         assert package.stat().st_size>1000000
         recipient=out.parent/"recipient.pem"
         recipient.write_text('''-----BEGIN CERTIFICATE-----
-        MIIEJzCCAo+gAwIBAgIUf67jBy/r+L4PoCW5ZYNa/J+eEEwwDQYJKoZIhvcNAQEL
-        BQAwIzEhMB8GA1UEAwwYUUdDLWxvY2FsLWJ1aWxkLXRyYW5zZmVyMB4XDTI2MTIx
-        MzAyMjk1NFoXDTI2MTIxODAyMjk1NFowIzEhMB8GA1UEAwwYUUdDLWxvY2FsLWJ1
-        aWxkLXRyYW5zZmVyMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArQLg
-        Rr5IV/jf/woEdMeOnENKJZwgDWcDgZtFrjbHdCkFkl3sK5FDGXgN1CDwExjZFLHV
-        rtb48DKbI25X/rsP3XJKih8Sh41lXnLy36c0gaRGj3mjIuc4aj63mWh1tDkPtvn6
-        BiB6N6P4hlLaik63SNGx1j7OzjIjPcYqfUiRiR8zWBrdKGb/hilzVYNq9jpTbeJZ
-        /8vuaIqscCAJXm05S5ZI3EABO07J/F3KLsUVJcc7Wh/s6G/soM3wKsB5NDMotFMg
-        SB8ZV//Ef0LV9ThPTeIoshFT4EHg6ucpx7nbsolEWGON4vjaM8Y7JSm3VJLYyVpe
-        RDi/Lt8Pxy8v0XprI0hFxLyjqVpN7GNPVa5PmnERpBPWOzU8ZKp/WO1zrl4EBX/h
-        ZatbA7pgGa2IOQR1wqj7OD800B6eJG1KyO26aDejOb96NQe/Ap2ghfhM57fDKDe3
-        XgofAZDUKTz38idPZPi7ZUtg1gjgakSqooMoPEivg5By+Bu4gURSB7XSduQlAgMB
-        AAGjUzBRMB0GA1UdDgQWBBTL9WSgSC7T2nA0YR/sPZMgmw8ItTAfBgNVHSMEGDAW
-        gBTL9WSgSC7T2nA0YR/sPZMgmw8ItTAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
-        DQEBCwUAA4IBgQBAie9y9BLHImWNSkk0LApmRJLk1C7lvABBowZKAiaPb8pNQJgy
-        FlvJ+PtZs/5shsliPtREq/r/82PjoBT+zgHTiIegUTGl/mAAOHGY/7Y7+dsRmZOc
-        wH99z4axfdRnFFRoJOBL2oPWZcRta5mOKgWFMh+kmVWSpCx+Zo3MHRLoZ9aVoJfC
-        U3z8dWpHhwhj9Z+gVcuvoy+FGhGcdiMiwvP/olCQC/IT4uuFxaY1YjyQ33b0X9ee
-        S2Kv2VDG+ReNErLp0pzsfHUPrJ5CZ/2X/yr7sNNyobvHgZvBKHvYPJL4dQ2rmp9P
-        cEobQb/LF2SQM/4Ukrfx2u6HI86lmtodXFFAdvVDNJXwY+dN00PmMvFb8v3DCv2O
-        N73FGXrbs0tntrWTKa0cq/OjZizMQ43L1BU2k0tTjRq2fXdGwPXz+ZqeHPr5ucMM
-        8jlAWijTgSAaizZwMCZ8sGgpqmh2W7Z0J0XJvqMeMtyPVbPYLQ4rmq6AcBk6OiRR
-        mfdxDh4j0SFAVQ0=
+        MIIELzCCApegAwIBAgIUUtF5a8Imh7wNLgnvY4ZrQHGG2KgwDQYJKoZIhvcNAQEL
+        BQAwJzElMCMGA1UEAwwcUUdDIGxvY2FsIHBhY2thZ2UgdmFsaWRhdGlvbjAeFw0y
+        NjEyMTUxNzI0MDNaFw0yNjEyMjIxNzI0MDNaMCcxJTAjBgNVBAMMHFFHQyBsb2Nh
+        bCBwYWNrYWdlIHZhbGlkYXRpb24wggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGK
+        AoIBgQDNWTTuOkfEvTDiEcLxKHKH4+Q6nA4CrqvvNypOEQUcXay0tpUOs66NTZgv
+        2m9b2eQI7jDYerFzueZl06BCYKJxF8CWeVVwNGsLde/c36S1BDVj+bF+W2BrIGuW
+        7RIGhNb9FnrF47k8QfKsXXZW5LR3+NGupDqsW/u9z2S272PeAoAKxfmWPxQFM4cM
+        DRctsIeqeM8dMrKh2G4G8CmdJ7SbEl9n//kaEjMj+08Ob1qVWIMYqkBIkONVpzGw
+        +B9wsSJ6hhRWYUjabInh78yE7uMLLCUd3e5z/Ltm94oEHVrFhEao5QHF+AhQbBcd
+        NNeHJaBcMCJ5Cldacv0LnIxmWUw9oVtpw7kJ9ea4Pp1jErMy1+6lYqrZodOEPfkD
+        1+OmU+cXmdeIiLU9DrOGPCsh7IIggtObi9+Xiv8s3WClnh1g/xVnHZld5JwcC32a
+        1RnGELRznX22OFJpGNA3qp7TCYbtZsTGrEKwL0hzB5MvTLZsiLkJd5dpIcDm70AM
+        SrZNlHMCAwEAAaNTMFEwHQYDVR0OBBYEFIRKZKqBuuj/mxIisUzL+0stjl/qMB8G
+        A1UdIwQYMBaAFIRKZKqBuuj/mxIisUzL+0stjl/qMA8GA1UdEwEB/wQFMAMBAf8w
+        DQYJKoZIhvcNAQELBQADggGBAExePQzCwWHlWv8M7USXUDWs8YbAPcX7JpD5K46l
+        hD+eccAxiIYPzq0QjkrHZerLf+asPo04VJ8fhRJt0rGnanyY8vXbFmMcbrp+PV5Y
+        UYmkKrk/mjYqqIV5TxokQ+4duXwnANdZLgsDWRwQKJ96uGNmeUdfdWBdQV9o56xU
+        GsevehWWbcfHRtz5uzCVGZf6ez+saqjmAnUBVHBbHQAytgr4+mzG2cNEGvZqYRMF
+        x1SCAuCZpk5a2JnSpGT8iqfMQNZ7n67ipdCHdUkL+lC1BQHftNXMVlzV+rwNLHH5
+        up5Yq1gbdG/u7hdza1fsQqbIfN8FN1E/ck5wOViFLcGjUw37RLiWlOSvZTOxm9Tx
+        9OrWuNmkUhndVepzmgVZo6MWp+C4A5WFJ2+zPC5aJZa/j459ZdPLdDO5858S40qJ
+        ZT1TduNNa3976ysb0qXij2+fIQfhqAmVoVycb6blwZAOSSoIbyXkCM1Hf3NzVtp4
+        S/G4Dl4SaKwPUXYwhghsej5HeA==
         -----END CERTIFICATE-----
         ''')
         sealed=out/(package.name+'.cms')
