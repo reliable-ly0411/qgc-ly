@@ -22,9 +22,13 @@ int main(int argc, char **argv)
     testApp = &app;
     Fact mode(1, "FLTMODE1", FactMetaData::valueTypeInt32);
     Fact mask(1, "MASK", FactMetaData::valueTypeInt32);
+    Fact fence(1, "FENCE_TYPE", FactMetaData::valueTypeInt32);
+    fence.metaData()->setBitmaskInfo({"Circle", "VendorBit"}, {2, 128});
+    fence.containerSetRawValue(2);
+    fence.setFirmwareParameter(true);
     Fact local;
     int writes = 0;
-    for (Fact *fact : {&mode, &mask, &local}) {
+    for (Fact *fact : {&mode, &mask, &fence, &local}) {
         QObject::connect(fact, &Fact::containerRawValueChanged, [&writes]() { ++writes; });
     }
     mode.setFirmwareParameter(true);
@@ -74,6 +78,12 @@ int main(int argc, char **argv)
         assert(matches(&mode, "FLTMODE 自稳") == enhanced);
         assert(matches(&mode, "^自稳$") == enhanced);
         assert(matches(&mode, "标准 电池校准") == enhanced);
+        assert(fence.selectedBitmaskStrings().first() == (enhanced ? "圆形围栏 (Circle)" : "Circle"));
+        assert(fence.bitmaskStrings().last() == "VendorBit");
+        assert(fence.metaData()->bitmaskStrings().first() == "Circle");
+        assert(fence.rawValue().toInt() == 2);
+        assert(matches(&fence, "圆形围栏") == enhanced);
+        assert(!matches(&fence, "绕圈"));
         assert(matches(&mask, "罗盘") == enhanced); // Not currently selected.
         assert(matches(&mask, "^气压计$") == enhanced);
         assert(matches(&mask, "气压计(") == false);
