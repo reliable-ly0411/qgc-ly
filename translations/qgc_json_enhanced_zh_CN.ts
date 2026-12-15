@@ -495,6 +495,12 @@
       <source>Ardupilot Support server to forward mavlink to. i.e: support.ardupilot.org:xxxx</source>
       <translation>接收 MAVLink 转发的 ArduPilot 支持服务器地址，例如 support.ardupilot.org:xxxx。</translation>
     </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[showMissingParameterDialog].shortDesc, </extracomment>
+      <location filename="../src/Settings/App.SettingsGroup.json"/>
+      <source>Show missing firmware parameter warnings</source>
+      <translation>显示固件缺少参数的警告弹窗</translation>
+    </message>
   </context>
   <context>
     <name>FirmwareUpgrade.SettingsGroup.json</name>
@@ -3929,6 +3935,12 @@
       <source>Show Azimuth Acquire/release buttons in the gimbal buttons panel</source>
       <translation>在云台按钮面板显示获取和释放控制权按钮</translation>
     </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[ControlType].enumStrings, </extracomment>
+      <location filename="../src/Settings/GimbalController.SettingsGroup.json"/>
+      <source>Click to point, click and drag</source>
+      <translation>点击指向,点击并拖动</translation>
+    </message>
   </context>
   <context>
     <name>GimbalFact.json</name>
@@ -4453,6 +4465,60 @@
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>Class of the UAS in the EU region</source>
       <translation>无人驾驶航空器系统在欧盟地区的等级</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[operatorIDType].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>CAA</source>
+      <translation>CAA</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[selfIDType].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>Free Text,Emergency,Extended Status</source>
+      <translation>自由文本,紧急情况,扩展状态</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[basicIDType].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>None, SerialNumber(ANSI/CTA-2063), CAA, UTM(RFC4122), Specific</source>
+      <translation>无,序列号（ANSI/CTA-2063）,CAA,UTM（RFC4122）,特定标识</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[basicIDUaType].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>Undefined,Airplane/FixedWing,Helicopter/Multirrotor, Gyroplane, VTOL, Ornithopter, Glider, Kite, Free Ballon, Captive Ballon, Airship, Parachute, Rocket, Tethered powered aircraft, Ground Obstacle, Other</source>
+      <translation>未定义,飞机或固定翼,直升机或多旋翼,自转旋翼机,垂直起降飞行器,扑翼机,滑翔机,风筝,自由气球,系留气球,飞艇,降落伞,火箭,系留动力航空器,地面障碍物,其他</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[region].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>FAA,EU</source>
+      <translation>FAA,欧盟</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[locationType].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>Takeoff(Not Supported),Live GNNS, Fixed</source>
+      <translation>起飞点（不支持）,实时 GNSS,固定位置</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[classificationType].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>Undefined,EU</source>
+      <translation>未定义,欧盟</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[categoryEU].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>Undeclared,Open, Specific, Certified</source>
+      <translation>未申报,开放类,特定类,审定类</translation>
+    </message>
+    <message>
+      <extracomment>.QGC.MetaData.Facts[classEU].enumStrings, </extracomment>
+      <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
+      <source>Undeclared,Class 0, Class 1, Class 2, Class 3, Class 4, Class 5, Class 6</source>
+      <translation>未申报,0 类,1 类,2 类,3 类,4 类,5 类,6 类</translation>
     </message>
   </context>
   <context>

@@ -93,6 +93,24 @@ class EnhancedCatalog(unittest.TestCase):
                 self.assertEqual(len(labels), len(values))
                 self.assertEqual(dict(zip(values, labels)), expected)
 
+    def test_settings_metadata(self):
+        labels = catalog("json")
+        folder = ROOT / "src/Settings"
+        app = folder / "App.SettingsGroup.json"
+        settings = json.loads(app.read_text(encoding="utf-8"))["QGC.MetaData.Facts"]
+        warning = next(f for f in settings if f["name"] == "showMissingParameterDialog")
+        self.assertIn("缺少参数", labels[app.name, warning["shortDesc"]])
+        for name in ("GimbalController.SettingsGroup.json", "RemoteID.SettingsGroup.json"):
+            group = json.loads((folder / name).read_text(encoding="utf-8"))
+            for fact in group["QGC.MetaData.Facts"]:
+                if "enumStrings" not in fact:
+                    continue
+                with self.subTest(file=name, fact=fact["name"]):
+                    text = labels[name, fact["enumStrings"]]
+                    self.assertEqual(len(text.split(",")), len(fact["enumValues"].split(",")))
+                    if fact["enumStrings"] != "CAA":
+                        self.assertRegex(text, r"[\u4e00-\u9fff]")
+
 
 if __name__ == "__main__":
     unittest.main()
