@@ -43,7 +43,7 @@ Item {
     property var globals: ({defaultTextHeight: 22})
     property var qgcPal: ({warningText:"red", buttonHighlightText:"white", buttonText:"black",
                           buttonHighlight:"blue", button:"white", globalTheme:0, window:"white", text:"black", buttonBorder:"black"})
-    property string sample: "长双语参数说明 (Long bilingual parameter label) ".repeat(7) + "(Raw)"
+    property string sample: "Raw (" + "长双语参数说明".repeat(21) + ")"
     property int labelSize: 16
     property bool showRCToParam: false
     property int mask: 3
@@ -156,7 +156,7 @@ Item {
             for (const viewport of [360, 944]) {
                 mainWindow.width = viewport
                 waitForPolish(tableView)
-                mainWindow.choice = "自定义长枚举选项 (Custom" + "LongChoice".repeat(6) + ")"
+                mainWindow.choice = "Custom" + "LongChoice".repeat(6) + " (自定义长枚举选项)"
                 const cell = tableView.itemAtCell(Qt.point(1, 0))
                 const label = cell.children[0]
                 tryCompare(label, "text", mainWindow.choice)

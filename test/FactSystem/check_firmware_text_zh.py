@@ -165,11 +165,11 @@ for pin in battery_pins:
 assert samples["option", "RateThrust"] == "推力输出"
 for option in ("H3_120", "H3_140", "H3_140 CCPM", "H4_45", "H4_90"):
     assert "倾斜盘" in samples["option", option]
-# The display helper appends the original once. A displayed label must also fall back unchanged.
+# The display helper keeps the original first. A displayed label must also fall back unchanged.
 for (method, raw), label in samples.items():
     if method == "option":
         assert not label.endswith((f"（{raw}）", f"({raw})")), raw
-        assert ("option", f"{label} ({raw})") not in samples, raw
+        assert ("option", f"{raw} ({label})") not in samples, raw
 assert expected.keys() <= set(keys), expected.keys() - set(keys)
 cases.update(expected)
 for method, text in keys:
@@ -178,7 +178,7 @@ for method, text in keys:
 # Every shipped key is an exact match. A newer or extended field must fall back to English.
 changed = [(method, text + " vNEXT") for method, text in sorted(cases | samples.keys())]
 changed.extend([
-    ("option", "H3_130"), ("option", "A3"), ("option", "全向三轮车 (Omni3)"),
+    ("option", "H3_130"), ("option", "A3"), ("option", "Omni3 (全向三轮车)"),
     ("group", "ATC"), ("group", "GND"), ("group", "SERVO10"), ("group", "SERVO "),
     ("group", "Advanced "), ("group", "Advanced   "), ("group", "BATTH"),
     ("option", " ESC 33"), ("option", " ESC 01"), ("option", "Motor 01"),
@@ -229,12 +229,17 @@ int main() {
 translations = dict(zip(keys + changed, json.loads(result), strict=True))
 for key, label in translations.items():
     if label != key[1]:
-        assert label.endswith(" (" + key[1] + ")"), key
-        assert any("\u4e00" <= c <= "\u9fff" for c in label.removesuffix(" (" + key[1] + ")")), key
-for key, label in samples.items():
-    assert translations[key] == f"{label} ({key[1]})", key
-for key, label in expected.items():
-    assert translations[key] == f"{label} ({key[1]})", key
+        if key[0] == "option":
+            assert label.startswith(key[1] + " (") and label.endswith(")"), key
+            chinese = label[len(key[1]) + 2:-1]
+        else:
+            assert label.endswith(" (" + key[1] + ")"), key
+            chinese = label.removesuffix(" (" + key[1] + ")")
+        assert any("一" <= c <= "鿿" for c in chinese), key
+for table in (samples, expected):
+    for key, label in table.items():
+        display = f"{key[1]} ({label})" if key[0] == "option" else f"{label} ({key[1]})"
+        assert translations[key] == display, key
 missing = [key for key in sorted(cases) if translations[key] == key[1]]
 assert not missing, missing
 for key in cases:

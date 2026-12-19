@@ -62,12 +62,12 @@ int main(int argc, char **argv)
     for (bool enhanced : {false, true, false, true}) {
         app.enhanced = enhanced;
         app.engine.retranslate();
-        const QString label = enhanced ? "自稳 (Stabilize)" : "Stabilize";
+        const QString label = enhanced ? "Stabilize (自稳)" : "Stabilize";
         assert(view->property("label") == label && view->property("summary") == label);
         assert(view->property("option") == label && view->property("raw") == keys[0]);
         assert(view->property("description").toString().contains("飞行模式") == enhanced);
         assert(view->property("details").toString().contains("飞行模式") == enhanced);
-        assert(view->property("bits") == (enhanced ? "气压计 (Barometer),自定义 (Custom),VendorBit" : "Barometer,Custom,VendorBit"));
+        assert(view->property("bits") == (enhanced ? "Barometer (气压计),Custom (自定义),VendorBit" : "Barometer,Custom,VendorBit"));
         assert(mode.enumStrings() == keys && mode.enumValues() == values);
         assert(mode.enumStringValue() == keys[0] && mode.enumOrValueString() == keys[0]);
         assert(local.property("enumStrings").toStringList() == keys);
@@ -78,7 +78,7 @@ int main(int argc, char **argv)
         assert(matches(&mode, "FLTMODE 自稳") == enhanced);
         assert(matches(&mode, "^自稳$") == enhanced);
         assert(matches(&mode, "标准 电池校准") == enhanced);
-        assert(fence.selectedBitmaskStrings().first() == (enhanced ? "圆形围栏 (Circle)" : "Circle"));
+        assert(fence.selectedBitmaskStrings().first() == (enhanced ? "Circle (圆形围栏)" : "Circle"));
         assert(fence.bitmaskStrings().last() == "VendorBit");
         assert(fence.metaData()->bitmaskStrings().first() == "Circle");
         assert(fence.rawValue().toInt() == 2);

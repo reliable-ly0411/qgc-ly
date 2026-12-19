@@ -55,6 +55,16 @@ Item {
                            text: "black", buttonBorder: "black"})
     property bool enhanced: true
     onEnhancedChanged: QGroundControl.language = enhanced ? 10000 : 25
+    // Fixed-width plan panels must allow all of the selected vehicle name to be read.
+    QGCComboBox {
+        id: vehicle
+        width: 128
+        visible: false
+        model: ["VTOL (垂直起降)", "Mavlink Generic (通用 MAVLink)"]
+        currentIndex: 1
+        displayLabels: model
+        wrapSelection: _bilingual
+    }
     QGCComboBox {
         id: channels
         width: 90
@@ -71,14 +81,14 @@ Item {
         id: translated
         y: 210
         width: 128
-        model: ["短", "启用并仅重置路线 (Enable+reset route (only))"]
+        model: ["短", "Enable+reset route (only) (启用并仅重置路线)"]
         displayLabels: model
     }
     QGCComboBox {
         id: scan
         y: 270
         width: 128
-        model: ["从底部开始扫描 (Start Scan From Bottom)", "从顶部开始扫描 (Start Scan From Top)"]
+        model: ["Start Scan From Bottom (从底部开始扫描)", "Start Scan From Top (从顶部开始扫描)"]
     }
     QGCComboBox {
         id: box
@@ -89,7 +99,7 @@ Item {
         model: Array.from({ length: 34 }, (_, i) => i === 29 ? "Yaw293Pitch68Roll180" : "Entry " + i)
         currentIndex: 29
         displayLabels: model.map((s, i) => i === 29 && root.enhanced
-                                 ? "偏航 293°，俯仰 68°，横滚 180° (Yaw293Pitch68Roll180)" : s)
+                                 ? "Yaw293Pitch68Roll180 (偏航 293°，俯仰 68°，横滚 180°)" : s)
     }
 
     QGCComboBox {
@@ -140,8 +150,15 @@ Item {
             verify(autoBox.width <= root.width)
             compare(custom.popup.width, custom.width)
             console.log("right", box.width, box.popup.width, box.implicitWidth)
+            const selected = vehicle.contentItem
+            verify(!selected.truncated && selected.lineCount > 1)
+            compare(vehicle.baselineOffset, selected.y + selected.baselineOffset)
+            compare(autoBox.baselineOffset, autoBox.contentItem.y + autoBox.contentItem.baselineOffset)
+            verify(selected.paintedWidth <= vehicle.availableWidth + 1)
+            verify(selected.paintedHeight <= vehicle.availableHeight + 1)
+            compare(selected.text, vehicle.model[1])
             verify(channels.popup.width > channels.width)
-            compare(channels.displayLabels[1], "通道 12 (Channel 12)")
+            compare(channels.displayLabels[1], "Channel 12 (通道 12)")
             compare(channels.currentText, "通道 12")
             compare(channels.model.get(channels.currentIndex).value, 12)
             verify(scan.popup.width > scan.width)

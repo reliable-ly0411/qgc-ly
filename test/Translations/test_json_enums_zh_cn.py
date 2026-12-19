@@ -64,16 +64,16 @@ class ChineseJsonEnums(unittest.TestCase):
                 self.assertEqual(len(translated), len(self.split_items(values)))
                 for raw, display in zip(self.split_items(source), translated):
                     if re.search("[一-龥]", display):
-                        suffix = f" ({raw})"
-                        self.assertTrue(display.endswith(suffix), display)
-                        self.assertEqual(display.count(suffix), 1, display)
+                        prefix = f"{raw} ("
+                        self.assertTrue(display.startswith(prefix) and display.endswith(")"), display)
+                        self.assertEqual(display.count(prefix), 1, display)
 
         ui = catalog(ROOT / "translations/qgc_source_enhanced_zh_CN.ts")
         units = (ROOT / "src/Settings/UnitsSettings.cc").read_text(encoding="utf-8")
         for unit in re.findall(r'<< UnitsSettings::tr\("([^"]+)"\)', units):
-            self.assertTrue(ui["UnitsSettings", unit].endswith(f" ({unit})"))
-        self.assertEqual(ui["VideoSettings", "RTSP Video Stream"], "RTSP 视频流 (RTSP Video Stream)")
-        self.assertEqual(ui["StructureScanEditor", "Start Scan From Top"], "从顶部开始扫描 (Start Scan From Top)")
+            self.assertTrue(ui["UnitsSettings", unit].startswith(f"{unit} ("))
+        self.assertEqual(ui["VideoSettings", "RTSP Video Stream"], "RTSP Video Stream (RTSP 视频流)")
+        self.assertEqual(ui["StructureScanEditor", "Start Scan From Top"], "Start Scan From Top (从顶部开始扫描)")
 
     def test_enum_alignment(self):
         enums = list(metadata_enums())
@@ -91,11 +91,11 @@ class ChineseJsonEnums(unittest.TestCase):
             with self.subTest(catalog=suffix):
                 enhanced = suffix == "enhanced_zh_CN"
                 self.assertEqual(self.split_items(translations["APM-MavCmdInfoCommon.json", "Enable,Disable"]),
-                                 ["启用 (Enable)", "禁用 (Disable)"] if enhanced else ["启用", "禁用"])
+                                 ["Enable (启用)", "Disable (禁用)"] if enhanced else ["启用", "禁用"])
                 firmware = ("FirmwareUpgrade.SettingsGroup.json", "Multi-Rotor,Helicopter,Plane,Rover,Sub")
                 self.assertEqual(self.split_items(translations[firmware]),
-                                 ["多旋翼 (Multi-Rotor)", "直升机 (Helicopter)", "固定翼 (Plane)",
-                                  "无人车 (Rover)", "潜航器 (Sub)"] if enhanced else
+                                 ["Multi-Rotor (多旋翼)", "Helicopter (直升机)", "Plane (固定翼)",
+                                  "Rover (无人车)", "Sub (潜航器)"] if enhanced else
                                  ["多旋翼", "直升机", "固定翼", "无人车", "潜航器"])
 
 

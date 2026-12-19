@@ -65,14 +65,14 @@ int main(int argc, char **argv)
     for (bool enhanced : {true, false, true}) {
         app.enhanced = enhanced;
         app.engine.retranslate();
-        check(enhanced ? "mainColumn.titleText === '四旋翼 (Quad)' && combo.contentItem.text === '十字形 (Plus)'"
+        check(enhanced ? "mainColumn.titleText === 'Quad (四旋翼)' && combo.contentItem.text === 'Plus (十字形)'"
                        : "mainColumn.titleText === 'Quad' && combo.contentItem.text === 'Plus'");
         check("combo.currentIndex === 1 && combo.currentText === 'Plus' && combo.textAt(0) === 'X'");
         check("combo.displayLabels[2] === 'Vendor' && combo.displayLabels[3] === 'H'");
         assert(frameClass.rawValue() == 1 && frameType.rawValue() == 0);
     }
     frameType.containerSetRawValue(1);
-    check("combo.currentIndex === 0 && combo.contentItem.text === 'X 形 (X)'");
+    check("combo.currentIndex === 0 && combo.contentItem.text === 'X (X 形)'");
     check("mainColumn._frameType = null; !combo.visible && combo.displayLabels[0] === 'X'");
     assert(frameType.rawValue() == 1 && writes == 0);
     app.enhanced = false;
@@ -99,9 +99,9 @@ int main(int argc, char **argv)
         app.engine.retranslate();
         choice.containerSetRawValue(16);
         check("dialog.combo.currentIndex === 2 && dialog.combo.textAt(2) === 'Custom'");
-        check(enhanced ? "dialog.combo.contentItem.text === '自定义 (Custom)'"
+        check(enhanced ? "dialog.combo.contentItem.text === 'Custom (自定义)'"
                        : "dialog.combo.contentItem.text === 'Custom'");
-        check(enhanced ? "direct.contentItem.text === '定点 (PosHold)'"
+        check(enhanced ? "direct.contentItem.text === 'PosHold (定点)'"
                        : "direct.contentItem.text === 'PosHold'");
         check("cancel()");
         assert(choice.rawValue() == 16);
@@ -115,7 +115,7 @@ int main(int argc, char **argv)
         mask.containerSetRawValue(2 | 128 | 512);
         check("dialog.bitmaskValue() === 134");
         check(enhanced ? "dialog.bits.itemAt(0).text === 'Barometer'"
-                       : "dialog.bits.itemAt(0).text === '气压计 (Barometer)'");
+                       : "dialog.bits.itemAt(0).text === 'Barometer (气压计)'");
         check("cancel()");
         assert(mask.rawValue() == (2 | 128 | 512));
     }
@@ -135,7 +135,7 @@ int main(int argc, char **argv)
     choice.setEnumInfo(labels, values);
     check("width = 360; edit(choice)");
     check("dialog.combo.currentText === 'Analog Voltage and Current'");
-    check("dialog.combo.contentItem.text === '模拟电压和电流 (Analog Voltage and Current)'");
+    check("dialog.combo.contentItem.text === 'Analog Voltage and Current (模拟电压和电流)'");
     check("dialog.combo.popup.open(); true");
     check("Math.abs(dialog.combo.popup.contentItem.currentItem.width - dialog.combo.popup.availableWidth) <= 1");
     check("dialog.combo.popup.close(); cancel()");

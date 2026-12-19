@@ -76,7 +76,7 @@ Item {
         property int enumIndex: 3
         readonly property var enumValues: [0, 1, 2, 3]
         readonly property var rawEnumStrings: enumStrings
-        readonly property var enumStrings: ["禁用 (Disable)", "启用 (Enable)", "启用并重置 (Enable+reset)", "启用并仅重置路线 (Enable+reset route only)"]
+        readonly property var enumStrings: ["Disable (禁用)", "Enable (启用)", "Enable+reset (启用并重置)", "Enable+reset route only (启用并仅重置路线)"]
         readonly property int value: enumValues[enumIndex]
     }
     property var missionItem: ({
@@ -129,7 +129,7 @@ Item {
             verify(caption.paintedWidth <= fields.width + 1)
             const selected = combo.contentItem
             compare(combo.currentIndex, 3)
-            compare(selected.text, "启用并仅重置路线 (Enable+reset route only)")
+            compare(selected.text, "Enable+reset route only (启用并仅重置路线)")
             verify(!selected.truncated, "collapsed selection is elided")
             verify(selected.paintedWidth <= selected.width + 1)
             verify(selected.paintedHeight <= selected.height + 1)
@@ -156,7 +156,7 @@ Item {
             choice.enumIndex = 0
             wait(40)
             compare(combo.currentIndex, 0)
-            compare(selected.text, "禁用 (Disable)")
+            compare(selected.text, "Disable (禁用)")
             compare(selected.lineCount, 1)
             verify(!selected.truncated)
             if (data.w === 720) verify(combo.height < longHeight)
