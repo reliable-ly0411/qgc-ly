@@ -52,6 +52,29 @@ class ChineseJsonEnums(unittest.TestCase):
         self.assertNotIn("", items, text)
         return items
 
+    def test_enhanced_dropdown_labels(self):
+        # Editable metadata only. Telemetry, language names and device identifiers
+        # are deliberately left intact. Pair each translation with its own key.
+        labels = catalog(ROOT / "translations/qgc_json_enhanced_zh_CN.ts")
+        for context, source, values, *active in metadata_enums():
+            if (active and not active[0]) or context.endswith("Fact.json") or source.startswith("System,"):
+                continue
+            with self.subTest(context=context, source=source):
+                translated = self.split_items(labels.get((context, source), source))
+                self.assertEqual(len(translated), len(self.split_items(values)))
+                for raw, display in zip(self.split_items(source), translated):
+                    if re.search("[一-龥]", display):
+                        suffix = f" ({raw})"
+                        self.assertTrue(display.endswith(suffix), display)
+                        self.assertEqual(display.count(suffix), 1, display)
+
+        ui = catalog(ROOT / "translations/qgc_source_enhanced_zh_CN.ts")
+        units = (ROOT / "src/Settings/UnitsSettings.cc").read_text(encoding="utf-8")
+        for unit in re.findall(r'<< UnitsSettings::tr\("([^"]+)"\)', units):
+            self.assertTrue(ui["UnitsSettings", unit].endswith(f" ({unit})"))
+        self.assertEqual(ui["VideoSettings", "RTSP Video Stream"], "RTSP 视频流 (RTSP Video Stream)")
+        self.assertEqual(ui["StructureScanEditor", "Start Scan From Top"], "从顶部开始扫描 (Start Scan From Top)")
+
     def test_enum_alignment(self):
         enums = list(metadata_enums())
         self.assertTrue(enums)
@@ -66,10 +89,13 @@ class ChineseJsonEnums(unittest.TestCase):
 
             # Guard the two reported regressions against fallback and reordering.
             with self.subTest(catalog=suffix):
+                enhanced = suffix == "enhanced_zh_CN"
                 self.assertEqual(self.split_items(translations["APM-MavCmdInfoCommon.json", "Enable,Disable"]),
-                                 ["启用", "禁用"])
+                                 ["启用 (Enable)", "禁用 (Disable)"] if enhanced else ["启用", "禁用"])
                 firmware = ("FirmwareUpgrade.SettingsGroup.json", "Multi-Rotor,Helicopter,Plane,Rover,Sub")
                 self.assertEqual(self.split_items(translations[firmware]),
+                                 ["多旋翼 (Multi-Rotor)", "直升机 (Helicopter)", "固定翼 (Plane)",
+                                  "无人车 (Rover)", "潜航器 (Sub)"] if enhanced else
                                  ["多旋翼", "直升机", "固定翼", "无人车", "潜航器"])
 
 

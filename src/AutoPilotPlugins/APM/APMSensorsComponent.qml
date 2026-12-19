@@ -76,10 +76,16 @@ SetupPage {
             readonly property int _buttonWidth: Math.max(ScreenTools.defaultFontPixelWidth * 15,
                                                          Math.ceil(compassMotButton.implicitWidth))
 
-            function rotationLabels(fact) {
-                if (!fact) return []
-                const keys = fact.rawEnumStrings
-                return fact.enumStrings.map((label, index) => keys[index] === "None" ? qsTr("None") : label)
+            function rotationLabels(rotationFact) {
+                if (!rotationFact) return []
+                const keys = rotationFact.rawEnumStrings
+                const none = qsTr("None")
+                const enhanced = QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue === 10000
+                return rotationFact.enumStrings.map((label, index) => {
+                    if (keys[index] !== "None") return label
+                    if (!enhanced) return none
+                    return none === "None" ? label : none.endsWith("(None)") ? none : none + " (None)"
+                })
             }
 
             property bool   _orientationsDialogShowCompass: true
@@ -372,6 +378,7 @@ SetupPage {
 
                             QGCComboBox {
                                 model:      [ qsTr("Priority 1"), qsTr("Priority 2"), qsTr("Priority 3"), qsTr("Not Set") ]
+                                displayLabels:       bilingualOptions(["Priority 1", "Priority 2", "Priority 3", "Not Set"])
                                 visible:    _singleCompassSettingsComponentShowPriority && sensorParams.compassPrioFactsAvailable && useCompassCheckBox.visible && useCompassCheckBox.checked
 
                                 property int _compassIndex: index

@@ -356,6 +356,7 @@ SetupPage {
                                         id:             autoTuneChannelCombo
                                         width:          ScreenTools.defaultFontPixelWidth * 14
                                         model:          [qsTr("None"), qsTr("Channel 7"), qsTr("Channel 8"), qsTr("Channel 9"), qsTr("Channel 10"), qsTr("Channel 11"), qsTr("Channel 12") ]
+                                        displayLabels:       bilingualOptions(["None", "Channel 7", "Channel 8", "Channel 9", "Channel 10", "Channel 11", "Channel 12"])
                                         currentIndex:   _autoTuneSwitchChannelIndex
 
                                         onActivated: (index) => {

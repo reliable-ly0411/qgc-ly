@@ -36,12 +36,20 @@ ColumnLayout {
         FactComboBox {
             fact:               _airmode
             displayLabels:      fact ? fact.enumStrings.map((label, index) => {
-                switch (fact.rawEnumStrings[index]) {
-                case "Disabled": return qsTr("Disabled")
-                case "Roll/Pitch": return qsTr("Roll/Pitch")
-                case "Roll/Pitch/Yaw": return qsTr("Roll/Pitch/Yaw")
-                default: return label
+                const key = fact.rawEnumStrings[index]
+                function translatedLabel() {
+                    switch (key) {
+                    case "Disabled": return qsTr("Disabled")
+                    case "Roll/Pitch": return qsTr("Roll/Pitch")
+                    case "Roll/Pitch/Yaw": return qsTr("Roll/Pitch/Yaw")
+                    default: return label
+                    }
                 }
+                const localized = translatedLabel()
+                if (localized === label) return label
+                if (QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue !== 10000) return localized
+                if (localized === key) return label
+                return localized.endsWith("(" + key + ")") ? localized : localized + " (" + key + ")"
             }) : []
             sizeToContents:     true
             indexModel:         false

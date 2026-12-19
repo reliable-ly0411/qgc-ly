@@ -88,6 +88,7 @@ SetupPage {
                                 model:          [ qsTr("Not assigned"), qsTr("Channel 1"), qsTr("Channel 2"),
                                     qsTr("Channel 3"),    qsTr("Channel 4"), qsTr("Channel 5"),
                                     qsTr("Channel 6"),    qsTr("Channel 7"), qsTr("Channel 8") ]
+                                displayLabels:       bilingualOptions(["Not assigned", "Channel 1", "Channel 2", "Channel 3", "Channel 4", "Channel 5", "Channel 6", "Channel 7", "Channel 8"])
 
                                 currentIndex:   _fltmodeCh.value
                                 onActivated: (index) => { _fltmodeCh.value = index }
@@ -169,6 +170,7 @@ SetupPage {
 
                             QGCComboBox {
                                 model:          controller.simpleModeNames
+                                displayLabels:       bilingualOptions(["Off", "Simple", "Super-Simple", "Custom"], "APMFlightModesComponentController")
                                 currentIndex:   controller.simpleMode
                                 onActivated: (index) => { controller.simpleMode = index }
                             }

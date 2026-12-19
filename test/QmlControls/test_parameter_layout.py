@@ -1,6 +1,7 @@
 """Offline layout regression using Qt Quick Controls and the editor's actual rows."""
 
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -18,9 +19,8 @@ class ParameterLayout(unittest.TestCase):
                 implicitWidth: metrics.defaultFontPixelWidth * 13
                 property string unitsLabel
                 property bool showUnits""")
-        rows = rows.replace("QGCComboBox {", """ComboBox {
-                property var displayLabels
-                contentItem: Label { text: fact.enumStrings[0] }""")
+        # This immutable fixture has no rawValueChanged signal.
+        rows = rows.replace("target: fact\n", "target: null\n")
         rows = rows.replace("ScreenTools.", "metrics.")
         qml = """
 import QtQuick
@@ -29,6 +29,7 @@ import QtQuick.Layouts
 import QtTest
 Item {
     id: mainWindow
+    property var appStub: ({settingsManager:{appSettings:{qLocaleLanguage:{rawValue:10000}}}})
     component TestLabel: Label { font.pixelSize: mainWindow.labelSize }
     component TestButton: Button {
         font.pixelSize: mainWindow.labelSize
@@ -37,11 +38,12 @@ Item {
     }
     width: 944
     height: 566
-    property var metrics: ({defaultFontPixelWidth: Math.round(labelSize * 0.6), defaultFontPixelHeight: 22, isiOS: false})
+    property var metrics: ({defaultFontPixelWidth: Math.round(labelSize * 0.6), defaultFontPixelHeight: 22, isiOS: false,
+                           defaultFontPointSize: 12, normalFontFamily: "Sans", comboBoxPadding: 6, buttonBorderRadius: 2})
     property var globals: ({defaultTextHeight: 22})
     property var qgcPal: ({warningText:"red", buttonHighlightText:"white", buttonText:"black",
-                          buttonHighlight:"blue", button:"white"})
-    property string sample: "长双语参数说明 (Long bilingual parameter label) ".repeat(7)
+                          buttonHighlight:"blue", button:"white", globalTheme:0, window:"white", text:"black", buttonBorder:"black"})
+    property string sample: "长双语参数说明 (Long bilingual parameter label) ".repeat(7) + "(Raw)"
     property int labelSize: 16
     property bool showRCToParam: false
     property int mask: 3
@@ -75,7 +77,9 @@ Item {
             factCombo.popup.open()
             tryVerify(() => factCombo.popup.contentItem.currentItem !== null)
             const option = factCombo.popup.contentItem.currentItem
-            verify(option.width <= column.width)
+            verify(option.width <= mainWindow.width)
+            verify(option.width > factCombo.width)
+            compare(option.contentItem.text, sample)
             verify(option.contentItem.lineCount > 1)
             compare(factCombo.textAt(0), "Raw")
             factCombo.popup.close()
@@ -133,7 +137,9 @@ Item {
     property var metrics: ({defaultFontPixelWidth: 10, defaultFontPixelHeight: 22})
     property var qgcPal: ({text: "black"})
     property var controller: ({parameters: results})
-    property var fact: Object.freeze({enumStrings: [], valueString: "6", units: ""})
+    property string choice: ""
+    property var fact: ({rawEnumStrings: choice ? ["Custom"] : [], enumStrings: choice ? [choice] : [],
+                         bitmaskStrings: [], valueString: "6", units: "", enumStringValue: choice})
     TableModel {
         id: results
         TableModelColumn { display: "name" }
@@ -150,6 +156,16 @@ Item {
             for (const viewport of [360, 944]) {
                 mainWindow.width = viewport
                 waitForPolish(tableView)
+                mainWindow.choice = "自定义长枚举选项 (Custom" + "LongChoice".repeat(6) + ")"
+                const cell = tableView.itemAtCell(Qt.point(1, 0))
+                const label = cell.children[0]
+                tryCompare(label, "text", mainWindow.choice)
+                tryVerify(() => !label.truncated && label.lineCount > 1 && cell.height >= label.contentHeight)
+                verify(cell.width <= tableView.width)
+                mainWindow.choice = "Unknown: 98"
+                tryCompare(label, "text", "Unknown: 98")
+                tryCompare(label, "lineCount", 1)
+                mainWindow.choice = ""
                 tableView.contentX = 580
                 tryCompare(tableView, "leftColumn", 2)
                 results.rows = [{name: "MASK_" + viewport, value: "6", desc: "说明 (Details) ".repeat(40)}]
@@ -167,6 +183,16 @@ Item {
 
     def run_qml(self, qml):
         with tempfile.TemporaryDirectory() as tmp:
+            if "QGCComboBox {" in qml:
+                controls = Path(__file__).resolve().parents[2] / "src/QmlControls"
+                for name in ("QGCComboBox.qml", "QGCLabel.qml"):
+                    source = (controls / name).read_text(encoding="utf-8")
+                    source = re.sub(r"(?m)^import QGroundControl.*$", "", source)
+                    source = re.sub(r"QGCPalette \{[^}]*\}", "", source)
+                    source = source.replace("QGroundControl", "appStub")
+                    source = source.replace("ScreenTools.", "metrics.").replace("QGCPalette.Light", "0")
+                    source = source.replace("QGCColoredImage {", "Rectangle { property string source")
+                    (Path(tmp) / name).write_text(source, encoding="utf-8")
             test = Path(tmp) / "tst_layout.qml"
             test.write_text(qml, encoding="utf-8")
             subprocess.run(["qmltestrunner", "-input", str(test)], check=True, timeout=30,

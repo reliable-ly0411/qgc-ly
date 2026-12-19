@@ -179,7 +179,7 @@ Item {
     /// Group buttons
     QGCFlickable {
         id :                groupScroll
-        width:              ScreenTools.defaultFontPixelWidth * 25
+        width:              Math.min(ScreenTools.defaultFontPixelWidth * 25, parent.width * 0.4)
         anchors.top:        header.bottom
         anchors.bottom:     parent.bottom
         clip:               true
@@ -287,25 +287,19 @@ Item {
         }
 
         delegate: Item {
-            implicitWidth:  label.contentWidth
-            implicitHeight: label.contentHeight
-            clip:           true
+            // Let translated values use spare space, then wrap within the viewport.
+            implicitWidth: column === 1
+                           ? Math.ceil(Math.min(label.implicitWidth, tableView.width * 0.45, ScreenTools.defaultFontPixelWidth * 36))
+                           : label.implicitWidth
+            implicitHeight: label.implicitHeight
+            clip: true
 
             QGCLabel {
-                id:                 label
-                width:              column == 1 ? ScreenTools.defaultFontPixelWidth * 15 : contentWidth
-                text:               column == 1 ? col1String() : display
-                color:              column == 1 ? col1Color() : qgcPal.text
-                maximumLineCount:   1
-                elide:              column == 1 ? Text.ElideRight : Text.ElideNone
-
-                Component.onCompleted: {
-                    return
-                    if (tableView.columnWidth(column) < width) {
-                        console.log("setColumnWidth", column, width)
-                        tableView.setColumnWidth(column, width)
-                    }
-                }
+                id:         label
+                width:      parent.width
+                text:       column === 1 ? col1String() : display
+                color:      column === 1 ? col1Color() : qgcPal.text
+                wrapMode:   column === 1 ? Text.Wrap : Text.NoWrap
 
                 function col1String() {
                     if (fact.enumStrings.length === 0) {

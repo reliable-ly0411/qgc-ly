@@ -128,6 +128,7 @@ SetupPage {
                         anchors.top:        throttlePWMField.bottom
                         width:              throttlePWMField.width
                         model:              [qsTr("Disabled"), qsTr("Hold"), qsTr("Hold and Disarm")]
+                        displayLabels:       bilingualOptions(["Disabled", "Hold", "Hold and Disarm"])
                         currentIndex:       _failsafeCrashCheck.value
 
                         onActivated: (index) => { _failsafeCrashCheck.value = index }

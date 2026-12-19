@@ -276,6 +276,7 @@ SetupPage {
                             anchors.left:       gimbalOutLabel.right
                             width:              mountAngMinField.width
                             model:              gimbalOutModel
+                            displayLabels:       bilingualOptions(row => row.value === 0 ? "Disabled" : "Channel " + row.value)
                             textRole:           "text"
                             currentIndex:       gimbalOutIndex
 

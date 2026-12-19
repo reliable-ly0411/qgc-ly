@@ -50,7 +50,7 @@ int main(int argc, char **argv)
     app.engine.load(QUrl::fromLocalFile(argv[1]));
     assert(!app.engine.rootObjects().isEmpty());
     auto *window = app.engine.rootObjects().first();
-    auto check = [&](const QString &script) {
+    auto check = [&](const QString &script, int expectedWrites = 0) {
         QQmlExpression expression(qmlContext(window), window, script);
         const QVariant result = expression.evaluate();
         if (expression.hasError() || !result.toBool())
@@ -58,7 +58,7 @@ int main(int argc, char **argv)
         QEventLoop events;
         QTimer::singleShot(25, &events, &QEventLoop::quit);
         events.exec();
-        assert(writes == 0);
+        assert(writes == expectedWrites);
     };
     // Filtered type order differs from the Fact. Neither a mismatched name
     // at a known value nor a known name at an unknown value may be translated.
@@ -128,6 +128,18 @@ int main(int argc, char **argv)
     check("dialog.bitmaskValue() === 4");
     check("cancel()");
     assert(mask.rawValue() == (4 | 512) && writes == 0);
+    // The highlighted row must fill the popup even when it expands past the editor.
+    app.enhanced = true;
+    app.engine.retranslate();
+    labels[1] = QStringLiteral("Analog Voltage and Current");
+    choice.setEnumInfo(labels, values);
+    check("width = 360; edit(choice)");
+    check("dialog.combo.currentText === 'Analog Voltage and Current'");
+    check("dialog.combo.contentItem.text === '模拟电压和电流 (Analog Voltage and Current)'");
+    check("dialog.combo.popup.open(); true");
+    check("Math.abs(dialog.combo.popup.contentItem.currentItem.width - dialog.combo.popup.availableWidth) <= 1");
+    check("dialog.combo.popup.close(); cancel()");
+    check("width = 944; true");
     // A long enum needs the full editor width when the reset button would squeeze it.
     labels[1] = QStringLiteral("Long option label ").repeated(18);
     choice.setEnumInfo(labels, values);
@@ -139,5 +151,17 @@ int main(int argc, char **argv)
     check("dialog.combo.popup.contentItem.currentItem.height <= dialog.combo.popup.height");
     check("dialog.combo.popup.close(); cancel()");
     assert(choice.rawValue() == 16 && writes == 0);
+    // Refreshing an open dialog must track the raw value, even when the model
+    // is reordered. Only accepting an explicit selection may write a new code.
+    check("edit(choice)");
+    choice.containerSetRawValue(42);
+    check("dialog.combo.currentIndex === 2 && dialog.combo.currentText === 'Custom'");
+    choice.setEnumInfo({"Custom", "Stabilize", "PosHold"}, {42, 0, 16});
+    check("true");
+    check("dialog.combo.currentIndex === 0 && dialog.combo.currentText === 'Custom'");
+    check("dialog.combo.currentIndex = 2; dialog.combo.activated(2); true");
+    assert(choice.rawValue() == 42 && writes == 0);
+    check("dialog.accept(); dialog.destroy(); true", 1);
+    assert(choice.rawValue() == 16 && writes == 1);
     qInfo() << "Fact control checks passed";
 }

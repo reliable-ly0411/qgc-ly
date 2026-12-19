@@ -74,6 +74,7 @@ files = [ap / Path(f.text).relative_to("ArduPilot-Parameter-Repository")
          for f in resources.findall("qresource[@prefix='/FirmwarePlugin/APM']/file")
          if f.text.endswith("/apm.pdef.xml")]
 assert files, "No AP XML resources"
+battery_pins = {"A0", "A1", "A2", "A5", "A10", "A11", "A12", "A13"}
 for file in files:
     document = ET.parse(file).getroot()
     for category, group in ap_groups(document):
@@ -86,6 +87,8 @@ for file in files:
         for field in ("humanName", "documentation"):
             record("AP", field, "description", p.get(field), example and name in ("FLTMODE1", "ARMING_CHECK"))
         for v in p.iter("value"):
+            if v.text in battery_pins:
+                assert re.fullmatch(r"BATT2?_(VOLT|CURR)_PIN", name), (v.text, name)
             record("AP", "enum", "option", v.text, example and name == "FLTMODE1")
         for mask in p.findall("field[@name='Bitmask']"):
             for bit in (mask.text or "").split(","):
@@ -156,6 +159,17 @@ expected = {
     ("description", "Landing slope re-calc threshold"): "重新计算着陆下滑道的高度修正阈值",
     ("description", "Speed controller bandwidth"): "转速控制器带宽",
 }
+for pin in battery_pins:
+    assert ("option", pin) in fields["AP", "enum"]
+    expected["option", pin] = f"模拟引脚 {pin}"
+assert samples["option", "RateThrust"] == "推力输出"
+for option in ("H3_120", "H3_140", "H3_140 CCPM", "H4_45", "H4_90"):
+    assert "倾斜盘" in samples["option", option]
+# The display helper appends the original once. A displayed label must also fall back unchanged.
+for (method, raw), label in samples.items():
+    if method == "option":
+        assert not label.endswith((f"（{raw}）", f"({raw})")), raw
+        assert ("option", f"{label} ({raw})") not in samples, raw
 assert expected.keys() <= set(keys), expected.keys() - set(keys)
 cases.update(expected)
 for method, text in keys:
@@ -164,6 +178,7 @@ for method, text in keys:
 # Every shipped key is an exact match. A newer or extended field must fall back to English.
 changed = [(method, text + " vNEXT") for method, text in sorted(cases | samples.keys())]
 changed.extend([
+    ("option", "H3_130"), ("option", "A3"), ("option", "全向三轮车 (Omni3)"),
     ("group", "ATC"), ("group", "GND"), ("group", "SERVO10"), ("group", "SERVO "),
     ("group", "Advanced "), ("group", "Advanced   "), ("group", "BATTH"),
     ("option", " ESC 33"), ("option", " ESC 01"), ("option", "Motor 01"),

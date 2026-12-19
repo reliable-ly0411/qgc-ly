@@ -412,6 +412,7 @@ SetupPage {
                     id:                     sensorCombo
                     Layout.minimumWidth:    _fieldWidth
                     model:                  sensorModel
+                    displayLabels:       bilingualOptions(["Power Module 90A", "Power Module HV", "3DR Iris", "Blue Robotics Power Sense Module", "Navigator w/ Blue Robotics Power Sense Module", "Other"])
                     textRole:               "text"
 
                     onActivated: (index) => {

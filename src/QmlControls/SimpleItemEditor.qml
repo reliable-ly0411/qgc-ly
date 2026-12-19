@@ -207,7 +207,6 @@ Rectangle {
                             Layout.fillWidth:   true
                             Layout.minimumWidth: 0
                             indexModel:         false
-                            model:              object.enumStrings
                             fact:               object
 
                             Binding {

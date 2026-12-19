@@ -193,6 +193,7 @@ SetupPage {
                             anchors.left:       lightsStepLabel.right
                             width:              ScreenTools.defaultFontPixelWidth * 15
                             model:              lightsOutModel
+                            displayLabels:       bilingualOptions(row => row.value === 0 ? "Disabled" : "Channel " + row.value)
                             textRole:           "text"
                             currentIndex:       lights1OutIndex
 
@@ -214,6 +215,7 @@ SetupPage {
                             anchors.left:       lightsStepLabel.right
                             width:              lights1Combo.width
                             model:              lightsOutModel
+                            displayLabels: lights1Combo.displayLabels
                             textRole:           "text"
                             currentIndex:       lights2OutIndex
 

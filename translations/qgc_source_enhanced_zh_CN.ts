@@ -2417,7 +2417,7 @@
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="253"/>
       <source>Disabled</source>
-      <translation>失效</translation>
+      <translation>禁用</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="253"/>
@@ -2588,7 +2588,7 @@
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="130"/>
       <source>Disabled</source>
-      <translation>失效</translation>
+      <translation>禁用</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="130"/>
@@ -3233,17 +3233,17 @@
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="366"/>
       <source>Priority 1</source>
-      <translation>優先級別 1</translation>
+      <translation>优先级 1</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="366"/>
       <source>Priority 2</source>
-      <translation>優先級別 2</translation>
+      <translation>优先级 2</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="366"/>
       <source>Priority 3</source>
-      <translation>優先級別 3</translation>
+      <translation>优先级 3</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="366"/>
@@ -5766,6 +5766,14 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.h" line="23"/>
       <source>The ESP8266 WiFi Bridge Component is used to setup the WiFi link.</source>
       <translation>ESP8266 WiFi 桥接组件用于设置 WiFi 链接。</translation>
+    </message>
+    <message>
+      <source>Access Point Mode</source>
+      <translation>接入点模式</translation>
+    </message>
+    <message>
+      <source>Station Mode</source>
+      <translation>客户端模式</translation>
     </message>
   </context>
   <context>
@@ -17504,12 +17512,12 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="130"/>
       <source>Start Scan From Bottom</source>
-      <translation>从底部开始扫描</translation>
+      <translation>从底部开始扫描 (Start Scan From Bottom)</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="130"/>
       <source>Start Scan From Top</source>
-      <translation>从顶部开始扫描</translation>
+      <translation>从顶部开始扫描 (Start Scan From Top)</translation>
     </message>
     <message>
       <location filename="../src/QmlControls/StructureScanEditor.qml" line="136"/>
@@ -18585,13 +18593,13 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
       <location filename="../src/Settings/UnitsSettings.cc" line="25"/>
       <location filename="../src/Settings/UnitsSettings.cc" line="56"/>
       <source>Feet</source>
-      <translation>英尺</translation>
+      <translation>英尺 (Feet)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="25"/>
       <location filename="../src/Settings/UnitsSettings.cc" line="56"/>
       <source>Meters</source>
-      <translation>米</translation>
+      <translation>米 (Meters)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="30"/>
@@ -18606,32 +18614,32 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
       <source>SquareFeet</source>
-      <translation>平方英尺</translation>
+      <translation>平方英尺 (SquareFeet)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
       <source>SquareMeters</source>
-      <translation>平方米</translation>
+      <translation>平方米 (SquareMeters)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
       <source>SquareKilometers</source>
-      <translation>平方千米</translation>
+      <translation>平方千米 (SquareKilometers)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
       <source>Hectares</source>
-      <translation>公顷</translation>
+      <translation>公顷 (Hectares)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
       <source>Acres</source>
-      <translation>英亩</translation>
+      <translation>英亩 (Acres)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="86"/>
       <source>SquareMiles</source>
-      <translation>平方英里</translation>
+      <translation>平方英里 (SquareMiles)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="96"/>
@@ -18641,27 +18649,27 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="122"/>
       <source>Feet/second</source>
-      <translation>英尺/秒</translation>
+      <translation>英尺/秒 (Feet/second)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="123"/>
       <source>Meters/second</source>
-      <translation>米/秒</translation>
+      <translation>米/秒 (Meters/second)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="124"/>
       <source>Miles/hour</source>
-      <translation>英里/小时</translation>
+      <translation>英里/小时 (Miles/hour)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="125"/>
       <source>Kilometers/hour</source>
-      <translation>千米/小时</translation>
+      <translation>千米/小时 (Kilometers/hour)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="126"/>
       <source>Knots</source>
-      <translation>节</translation>
+      <translation>节 (Knots)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="135"/>
@@ -18671,12 +18679,12 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="157"/>
       <source>Celsius</source>
-      <translation>摄氏度</translation>
+      <translation>摄氏度 (Celsius)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="157"/>
       <source>Fahrenheit</source>
-      <translation>华氏度</translation>
+      <translation>华氏度 (Fahrenheit)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="161"/>
@@ -18686,22 +18694,22 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="187"/>
       <source>Grams</source>
-      <translation>克</translation>
+      <translation>克 (Grams)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="187"/>
       <source>Kilograms</source>
-      <translation>千克</translation>
+      <translation>千克 (Kilograms)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="187"/>
       <source>Ounces</source>
-      <translation>盎司</translation>
+      <translation>盎司 (Ounces)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="187"/>
       <source>Pounds</source>
-      <translation>磅</translation>
+      <translation>磅 (Pounds)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="195"/>
@@ -19304,42 +19312,42 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="55"/>
       <source>No Video Available</source>
-      <translation>无可用视频</translation>
+      <translation>无可用视频 (No Video Available)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="56"/>
       <source>Video Stream Disabled</source>
-      <translation>视频流已停用</translation>
+      <translation>视频流已停用 (Video Stream Disabled)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="57"/>
       <source>RTSP Video Stream</source>
-      <translation>RTSP 视频流</translation>
+      <translation>RTSP 视频流 (RTSP Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="58"/>
       <source>UDP h.264 Video Stream</source>
-      <translation>UDP H.264 视频流</translation>
+      <translation>UDP H.264 视频流 (UDP h.264 Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="59"/>
       <source>UDP h.265 Video Stream</source>
-      <translation>UDP H.265 视频流</translation>
+      <translation>UDP H.265 视频流 (UDP h.265 Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="60"/>
       <source>TCP-MPEG2 Video Stream</source>
-      <translation>TCP-MPEG2 视频流</translation>
+      <translation>TCP-MPEG2 视频流 (TCP-MPEG2 Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="61"/>
       <source>MPEG-TS Video Stream</source>
-      <translation>MPEG-TS 视频流</translation>
+      <translation>MPEG-TS 视频流 (MPEG-TS Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="62"/>
       <source>3DR Solo (requires restart)</source>
-      <translation>3DR Solo（需重启）</translation>
+      <translation>3DR Solo（需重启） (3DR Solo (requires restart))</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="63"/>
@@ -19354,12 +19362,12 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="65"/>
       <source>Herelink AirUnit</source>
-      <translation>Herelink 天空端</translation>
+      <translation>Herelink 天空端 (Herelink AirUnit)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.h" line="66"/>
       <source>Herelink Hotspot</source>
-      <translation>Herelink 热点</translation>
+      <translation>Herelink 热点 (Herelink Hotspot)</translation>
     </message>
     <message>
       <location filename="../src/UI/AppSettings/VideoSettings.qml" line="40"/>

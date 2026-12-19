@@ -166,6 +166,7 @@ SetupPage {
                             }
                             QGCComboBox {
                                 model:              [qsTr("Disabled"), qsTr("Enabled")]
+                                displayLabels:       bilingualOptions(["Disabled", "Enabled"])
                                 enabled:            _collisionPrevention
                                 Layout.minimumWidth:_editFieldWidth
                                 Layout.fillWidth:   true
@@ -185,6 +186,7 @@ SetupPage {
                             }
                             QGCComboBox {
                                 model:              [qsTr("Disabled"), qsTr("Enabled")]
+                                displayLabels:       bilingualOptions(["Disabled", "Enabled"])
                                 enabled:            _objectAvoidance && _collisionPrevention.rawValue > 0
                                 Layout.minimumWidth:_editFieldWidth
                                 Layout.fillWidth:   true
@@ -606,6 +608,7 @@ SetupPage {
                             }
                             QGCComboBox {
                                 model:              [qsTr("Disabled"), qsTr("Enabled")]
+                                displayLabels:       bilingualOptions(["Disabled", "Enabled"])
                                 enabled:            _enableLogging
                                 Layout.minimumWidth:_editFieldWidth
                                 Layout.fillWidth:   true

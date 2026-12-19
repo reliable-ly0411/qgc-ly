@@ -10,7 +10,17 @@ QGCComboBox {
     property bool indexModel: fact ? fact.enumValues.length === 0 : true // true: Fact values are indices, false: Fact values are FactMetadata.enumValues
 
     model: fact ? fact.rawEnumStrings : null
-    displayLabels: fact ? fact.enumStrings : []
+    displayLabels: {
+        // Some pages supply their own model (e.g. structure scan direction).
+        if (!fact || !model || model.length !== fact.rawEnumStrings.length)
+            return []
+        const raw = fact.rawEnumStrings
+        for (let i = 0; i < raw.length; ++i) {
+            if (model[i] !== raw[i])
+                return []
+        }
+        return fact.enumStrings
+    }
 
     function _factIndex() {
         return fact ? (indexModel ? fact.value : fact.enumIndex) : 0

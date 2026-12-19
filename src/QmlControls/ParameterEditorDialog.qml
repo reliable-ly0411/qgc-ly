@@ -37,7 +37,7 @@ QGCPopupDialog {
     property bool   _editingParameter:          fact.componentId != 0
     property bool   _allowForceSave:            QGroundControl.corePlugin.showAdvancedUI && _editingParameter
     property bool   _allowDefaultReset:         fact.defaultValueAvailable
-    property bool   _showCombo:                 fact.enumStrings.length !== 0 && fact.bitmaskStrings.length === 0 && !validate
+    property bool   _showCombo:                 fact.rawEnumStrings.length !== 0 && fact.bitmaskStrings.length === 0 && !validate
 
     ParameterEditorController { id: controller; }
 
@@ -48,6 +48,10 @@ QGCPopupDialog {
             fact.value = bitmaskValue();
             fact.valueChanged(fact.value)
         } else if (factCombo.visible && !manualEntry.checked) {
+            if (factCombo.currentIndex < 0 || factCombo.currentIndex >= fact.enumValues.length) {
+                preventClose = true
+                return
+            }
             fact.enumIndex = factCombo.currentIndex
         } else {
             var errorString = fact.validate(valueField.text, forceSave.checked)
@@ -128,33 +132,25 @@ QGCPopupDialog {
                     property: "wrapMode"
                     value: Text.Wrap
                 }
-                delegate: ItemDelegate {
-                    required property int index
-                    width: factCombo.width
-                    highlighted: factCombo.highlightedIndex === index
-                    contentItem: QGCLabel {
-                        text: factCombo.displayLabels[index] ?? ""
-                        font: factCombo.font
-                        wrapMode: Text.Wrap
-                        color: factCombo.currentIndex === index ? qgcPal.buttonHighlightText : qgcPal.buttonText
-                    }
-                    background: Rectangle {
-                        color: factCombo.currentIndex === index ? qgcPal.buttonHighlight : qgcPal.button
-                    }
-                }
                 visible:        _showCombo
                 focus:          setFocus && visible
 
-                Component.onCompleted: {
-                    // We can't bind directly to fact.enumIndex since that would add an unknown value
-                    // if there are no enum strings.
-                    if (_showCombo) {
+                // Only a raw model or value change should reset an uncommitted choice.
+                // Reading enumIndex can append an unknown value to the model.
+                function syncIndex() {
+                    if (_showCombo && fact) {
                         currentIndex = fact.enumIndex
                     }
                 }
+                Component.onCompleted: syncIndex()
+                onModelChanged: Qt.callLater(syncIndex)
+                Connections {
+                    target: fact
+                    function onRawValueChanged() { factCombo.syncIndex() }
+                }
 
                 onCurrentIndexChanged: {
-                    if (currentIndex >=0 && currentIndex < model.length) {
+                    if (currentIndex >= 0 && currentIndex < fact.enumValues.length) {
                         valueField.text = fact.enumValues[currentIndex]
                     }
                 }
