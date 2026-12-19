@@ -39,6 +39,7 @@ T.ComboBox {
     leftPadding:    padding + (!control.mirrored || !indicator || !indicator.visible ? 0 : indicator.width + spacing)
     rightPadding:   padding + (control.mirrored || !indicator || !indicator.visible ? 0 : indicator.width)
 
+    property bool   wrapSelection: false
     property bool   centeredLabel:  false
     property bool   sizeToContents: false
     property string alternateText:  ""
@@ -108,7 +109,7 @@ T.ComboBox {
         const options = labels.length ? labels : items
         const count = labels.length || (items && items.length ? items.length : 0)
         const limit = (labels.length || sizeToContents) ? count : Math.min(count, 64)
-        if (_enhancedComboLanguage && delegate === _defaultDelegate && options && (labels.length || !textRole)) {
+        if (_enhancedComboLanguage && delegate === defaultItemDelegate && options && (labels.length || !textRole)) {
             const optionCount = Math.min(limit, options.length)
             for (let i = 0; i < optionCount; ++i) {
                 const option = options[i]
@@ -144,37 +145,40 @@ T.ComboBox {
     }
 
     // The items in the popup
-    delegate: _defaultDelegate
-    readonly property Component _defaultDelegate: ItemDelegate {
-        width:  _popupWidth
-        // Preserve single-line spacing while allowing a wrapped option to grow.
-        topPadding: Math.round(popupItemMetrics.height * 0.375)
-        bottomPadding: topPadding
-        height: contentItem.implicitHeight + topPadding + bottomPadding
+    delegate: defaultItemDelegate
+    Component {
+        id: defaultItemDelegate
+        ItemDelegate {
+            width:  _popupWidth
+            // Preserve single-line spacing while allowing a wrapped option to grow.
+            topPadding: Math.round(popupItemMetrics.height * 0.375)
+            bottomPadding: topPadding
+            height: contentItem.implicitHeight + topPadding + bottomPadding
 
-        property string _text: control._itemLabel(index, control.textRole
-                                                  ? (Array.isArray(control.model) ? modelData[control.textRole] : model[control.textRole])
-                                                  : modelData)
+            property string _text: control._itemLabel(index, control.textRole
+                                                      ? (Array.isArray(control.model) ? modelData[control.textRole] : model[control.textRole])
+                                                      : modelData)
 
-        TextMetrics {
-            id:             popupItemMetrics
-            font:           control.font
-            text:           _text
+            TextMetrics {
+                id:             popupItemMetrics
+                font:           control.font
+                text:           _text
+            }
+
+            contentItem: Text {
+                wrapMode:               Text.Wrap
+                text:                   _text
+                font:                   control.font
+                color:                  control.currentIndex === index ? _qgcPal.buttonHighlightText : _qgcPal.buttonText
+                verticalAlignment:      Text.AlignVCenter
+            }
+
+            background: Rectangle {
+                color:                  control.currentIndex === index ? _qgcPal.buttonHighlight : _qgcPal.button
+            }
+
+            highlighted:                control.highlightedIndex === index
         }
-
-        contentItem: Text {
-            wrapMode:               Text.Wrap
-            text:                   _text
-            font:                   control.font
-            color:                  control.currentIndex === index ? _qgcPal.buttonHighlightText : _qgcPal.buttonText
-            verticalAlignment:      Text.AlignVCenter
-        }
-
-        background: Rectangle {
-            color:                  control.currentIndex === index ? _qgcPal.buttonHighlight : _qgcPal.button
-        }
-
-        highlighted:                control.highlightedIndex === index
     }
 
     indicator: QGCColoredImage {
@@ -196,7 +200,8 @@ T.ComboBox {
             id:                         selectedLabel
             anchors.verticalCenter:     parent.verticalCenter
             width:                      parent.width
-            elide:                      Text.ElideRight
+            wrapMode:                   control.wrapSelection ? Text.Wrap : Text.NoWrap
+            elide:                      control.wrapSelection ? Text.ElideNone : Text.ElideRight
             horizontalAlignment:        control.centeredLabel ? Text.AlignHCenter : Text.AlignLeft
             ToolTip.visible:            control.hovered && truncated && !control.popup.visible
             ToolTip.text:               selectedLabel.text

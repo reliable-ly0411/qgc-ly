@@ -25,7 +25,15 @@ FirstRunPrompt {
     property var    _appSettings:           QGroundControl.settingsManager.appSettings
     property bool   _multipleFirmware:      !QGroundControl.singleFirmwareSupport
     property bool   _multipleVehicleTypes:  !QGroundControl.singleVehicleSupport
-    property real   _fieldWidth:            ScreenTools.defaultFontPixelWidth * 16
+    // Keep a common width for both rows and leave room for the label and dialog margins.
+    readonly property real _fieldWidth: {
+        const preferred = Math.max(ScreenTools.defaultFontPixelWidth * 16,
+                                   _multipleFirmware ? firmwareChoice.implicitWidth : 0,
+                                   _multipleVehicleTypes ? vehicleChoice.implicitWidth : 0)
+        const caption = Math.max(firmwareCaption.implicitWidth, vehicleCaption.implicitWidth)
+        const available = mainWindow.width - 6 * _contentMargin - 2 * _margins - valueGrid.columnSpacing - caption
+        return Math.max(0, Math.min(preferred, available))
+    }
 
     ColumnLayout {
         spacing: ScreenTools.defaultFontPixelHeight
@@ -52,11 +60,14 @@ FirstRunPrompt {
                 columns:            2
 
                 QGCLabel {
+                    id:                 firmwareCaption
                     Layout.fillWidth:   true
                     text:               qsTr("Firmware")
                     visible:            _multipleFirmware
                 }
                 FactComboBox {
+                    id:                     firmwareChoice
+                    wrapSelection:          _bilingual
                     Layout.preferredWidth:  _fieldWidth
                     fact:                   QGroundControl.settingsManager.appSettings.offlineEditingFirmwareClass
                     indexModel:             false
@@ -64,11 +75,14 @@ FirstRunPrompt {
                 }
 
                 QGCLabel {
+                    id:                 vehicleCaption
                     Layout.fillWidth:   true
                     text:               qsTr("Vehicle")
                     visible:            _multipleVehicleTypes
                 }
                 FactComboBox {
+                    id:                     vehicleChoice
+                    wrapSelection:          _bilingual
                     Layout.preferredWidth:  _fieldWidth
                     fact:                   QGroundControl.settingsManager.appSettings.offlineEditingVehicleClass
                     indexModel:             false
