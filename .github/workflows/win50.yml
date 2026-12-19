@@ -16,12 +16,12 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 85
     env:
-      SOURCE_SHA: 8fed8e9f8c753c2dbdeda23a0ff6c880b89681c2
+      SOURCE_SHA: 46b62ec887a6e8b2c74f0cc6e5291ce52ce94dd0
       QT_VERSION: 6.8.3
       LIBEVENTS_SHA: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
       QT_MODULES: qtcharts qtlocation qtpositioning qtspeech qt5compat qtmultimedia qtserialport qtimageformats qtshadertools qtconnectivity qtquick3d qtsensors
       BASE: 5.0.8
-      DERIVATIVE: 1.0.0-alpha.20
+      DERIVATIVE: 1.0.0-alpha.21
       QGC_OUT: qgc-out
       CMAKE_BUILD_PARALLEL_LEVEL: '3'
       TARGET: qgc50-windows
@@ -29,7 +29,7 @@ jobs:
     - name: Checkout exact public source and recursive submodules
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
-        ref: 8fed8e9f8c753c2dbdeda23a0ff6c880b89681c2
+        ref: 46b62ec887a6e8b2c74f0cc6e5291ce52ce94dd0
         fetch-depth: 1
         submodules: recursive
         persist-credentials: false
@@ -105,7 +105,7 @@ jobs:
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
         cmake --install $build --config Release
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
-        Copy-Item "$build\QGroundControl-installer.exe" "$out\QGroundControl-5.0.8-zh-CN-1.0.0-alpha.20-Windows-x64.exe"
+        Copy-Item "$build\QGroundControl-installer.exe" "$out\QGroundControl-5.0.8-zh-CN-1.0.0-alpha.21-Windows-x64.exe"
         "smoke=executable simple boot passed; Authenticode not supplied" >> "$out\build-info.txt"
     - name: Protect candidate for local validation pending voice rights review
       shell: bash
@@ -121,29 +121,29 @@ jobs:
         assert package.stat().st_size>1000000
         recipient=out.parent/"recipient.pem"
         recipient.write_text('''-----BEGIN CERTIFICATE-----
-        MIIELzCCApegAwIBAgIUUtF5a8Imh7wNLgnvY4ZrQHGG2KgwDQYJKoZIhvcNAQEL
-        BQAwJzElMCMGA1UEAwwcUUdDIGxvY2FsIHBhY2thZ2UgdmFsaWRhdGlvbjAeFw0y
-        NjEyMTUxNzI0MDNaFw0yNjEyMjIxNzI0MDNaMCcxJTAjBgNVBAMMHFFHQyBsb2Nh
-        bCBwYWNrYWdlIHZhbGlkYXRpb24wggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGK
-        AoIBgQDNWTTuOkfEvTDiEcLxKHKH4+Q6nA4CrqvvNypOEQUcXay0tpUOs66NTZgv
-        2m9b2eQI7jDYerFzueZl06BCYKJxF8CWeVVwNGsLde/c36S1BDVj+bF+W2BrIGuW
-        7RIGhNb9FnrF47k8QfKsXXZW5LR3+NGupDqsW/u9z2S272PeAoAKxfmWPxQFM4cM
-        DRctsIeqeM8dMrKh2G4G8CmdJ7SbEl9n//kaEjMj+08Ob1qVWIMYqkBIkONVpzGw
-        +B9wsSJ6hhRWYUjabInh78yE7uMLLCUd3e5z/Ltm94oEHVrFhEao5QHF+AhQbBcd
-        NNeHJaBcMCJ5Cldacv0LnIxmWUw9oVtpw7kJ9ea4Pp1jErMy1+6lYqrZodOEPfkD
-        1+OmU+cXmdeIiLU9DrOGPCsh7IIggtObi9+Xiv8s3WClnh1g/xVnHZld5JwcC32a
-        1RnGELRznX22OFJpGNA3qp7TCYbtZsTGrEKwL0hzB5MvTLZsiLkJd5dpIcDm70AM
-        SrZNlHMCAwEAAaNTMFEwHQYDVR0OBBYEFIRKZKqBuuj/mxIisUzL+0stjl/qMB8G
-        A1UdIwQYMBaAFIRKZKqBuuj/mxIisUzL+0stjl/qMA8GA1UdEwEB/wQFMAMBAf8w
-        DQYJKoZIhvcNAQELBQADggGBAExePQzCwWHlWv8M7USXUDWs8YbAPcX7JpD5K46l
-        hD+eccAxiIYPzq0QjkrHZerLf+asPo04VJ8fhRJt0rGnanyY8vXbFmMcbrp+PV5Y
-        UYmkKrk/mjYqqIV5TxokQ+4duXwnANdZLgsDWRwQKJ96uGNmeUdfdWBdQV9o56xU
-        GsevehWWbcfHRtz5uzCVGZf6ez+saqjmAnUBVHBbHQAytgr4+mzG2cNEGvZqYRMF
-        x1SCAuCZpk5a2JnSpGT8iqfMQNZ7n67ipdCHdUkL+lC1BQHftNXMVlzV+rwNLHH5
-        up5Yq1gbdG/u7hdza1fsQqbIfN8FN1E/ck5wOViFLcGjUw37RLiWlOSvZTOxm9Tx
-        9OrWuNmkUhndVepzmgVZo6MWp+C4A5WFJ2+zPC5aJZa/j459ZdPLdDO5858S40qJ
-        ZT1TduNNa3976ysb0qXij2+fIQfhqAmVoVycb6blwZAOSSoIbyXkCM1Hf3NzVtp4
-        S/G4Dl4SaKwPUXYwhghsej5HeA==
+        MIIEMTCCApmgAwIBAgIUFcPIAYAfywnazBUdG5d4VOU1ryAwDQYJKoZIhvcNAQEL
+        BQAwKDEmMCQGA1UEAwwdUUdDIGNhbmRpZGF0ZSB2YWxpZGF0aW9uIG9ubHkwHhcN
+        MjYxMjE5MDQxNzQyWhcNMjYxMjI2MDQxNzQyWjAoMSYwJAYDVQQDDB1RR0MgY2Fu
+        ZGlkYXRlIHZhbGlkYXRpb24gb25seTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
+        AYoCggGBAKnQgZDQ6vnhWRSnUi3SD53RM5I796PzFUqSclgu1+SPHQXG5g2oHwvc
+        cpo2GzvZiUCSL9ItckSEZymBTToR9/3/Zcnz1PnpXBBdjP4tcc2Umbtkvebhf213
+        9LwQ8x6E3tJLyMtF1bxhtZO/VBv8xlovA3B/DG4YN9ubQgb8L0fC6XzwGdoKYhTS
+        Q1sVUt3hcG0xYWNcGYUH8Eq1WhPB/ZRx1V/5GJr6cXZTobUsVyhubP2cwHdnQlZf
+        4XTdeqQzKL3I3OH79VOffTxPV/NBuHlRIJk3W1Uc9u6VTNltPTD2LxJ/bNK1QR9Y
+        2laokf/5Gzl1JXJwfxfXdskbINaG6E4ZsnyHMOb3AcKsgRmCDA/B6thkNaAcdfuE
+        C8RCC5uWICP0BX8olqYZl93iMbxx4juIpex7Z+rsP5reQ9FB9Yu6xgRZr2yXYgrl
+        lwhxoMW/rSH5GjuRqa4bXt4Q7HDmUS9jKEYmyUnMyeiVV7X4KXWOmRbcnBDD0Esm
+        3sVjwtloFwIDAQABo1MwUTAdBgNVHQ4EFgQUFx97z3E87b0SAPr8TTF1XvIubMsw
+        HwYDVR0jBBgwFoAUFx97z3E87b0SAPr8TTF1XvIubMswDwYDVR0TAQH/BAUwAwEB
+        /zANBgkqhkiG9w0BAQsFAAOCAYEAMAEP/byFbvdwtjl0EF6O7Xgc2GUAc/heSH/v
+        WUgM9DTcTpkdYiYcI+V11NSPxV41jlZnHHv7qJOQxEY74DLePsiFhvvfItu3pPhW
+        uw9Fe6ZT+pwIKgiOqlM/KN1VZczTq+FvwzGFyh06qfJB1GQbXoMlidm3zL728Huu
+        fz5a3HmbZbLzcExheeJdGj/uLfT/C3KH6aA7VLUxwXfKeOyMnr9t+mQsT5RKAX+6
+        9CmeFrigcjx+xGZp+GuuZbuINCYCz/Agb3tRP6/bP1AipqVPuX3rIXsB96revMSU
+        57a1Pzp+am6t9GnejMIod2hTVBZ5DgcvUWkm8Sct2L7eYVamozL0DY/NIL6l/kyg
+        SU31EICBg8ZUDZNLorF+mZHicciCY+g3avAfb8LAAq/nfiUmWLx5sFzuTWPUp6Nk
+        rp0EJNXF+yKCLEJs4B0wdjMZEWvharuZTspM7Fb4Ffv8l1mIPkFOwsfqtTqx8JuO
+        Kqq/geN7RInLI8ERpbqc6rm2ZE2r
         -----END CERTIFICATE-----
         ''')
         sealed=out/(package.name+'.cms')
