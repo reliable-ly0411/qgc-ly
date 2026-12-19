@@ -28,11 +28,11 @@ class FactValueSliderListModel : public QObject {
 #include "moc_FactMetaData.cpp"
 
 QString FirmwareTextZH::option(const QString &s) {
-    if (s == "Quad") return "四旋翼 (Quad)";
-    if (s == "X") return "X 形 (X)";
-    if (s == "H") return "H 形 (H)";
-    if (s == "Plus") return "十字形 (Plus)";
-    return s == "Compass" ? "罗盘 (Compass)" : s;
+    if (s == "Quad") return "Quad (四旋翼)";
+    if (s == "X") return "X (X 形)";
+    if (s == "H") return "H (H 形)";
+    if (s == "Plus") return "Plus (十字形)";
+    return s == "Compass" ? "Compass (罗盘)" : s;
 }
 QString FirmwareTextZH::description(const QString &s) { return s == "Battery" ? "电池 (Battery)" : s; }
 
@@ -84,12 +84,12 @@ int main(int argc, char **argv) {
         app.processEvents();
         if (enhanced) assert(item->property("wrapped").toBool());
         assert(item->property("result").toString() == (enhanced ?
-            "四旋翼 (Quad);Plus;1;X 形 (X)|十字形 (Plus)|Vendor" : "Quad;Plus;1;X|Plus|Vendor"));
+            "Quad (四旋翼);Plus;1;X (X 形)|Plus (十字形)|Vendor" : "Quad;Plus;1;X|Plus|Vendor"));
     }
     app.enhanced = true;
     emit app.languageChanged(QLocale::Chinese);
     QMetaObject::invokeMethod(item.data(), "removeType");
-    assert(item->property("result").toString() == "四旋翼 (Quad);Plus;1;X|Plus|Vendor");
+    assert(item->property("result").toString() == "Quad (四旋翼);Plus;1;X|Plus|Vendor");
     assert(frameWrites == 0);
     item.reset();
     app.enhanced = false;
@@ -122,14 +122,14 @@ FactComboBox {
     app.enhanced = true;
     emit app.languageChanged(QLocale::Chinese);
     check(1, "Compass");
-    assert(fence.selectedBitmaskStrings() == QStringList{"圆形围栏 (Circle)"});
+    assert(fence.selectedBitmaskStrings() == QStringList{"Circle (圆形围栏)"});
     assert(fence.bitmaskStrings().last() == "VendorBit");
     assert(fence.metaData()->bitmaskStrings().first() == "Circle");
     assert(fence.rawValue().toInt() == 2 && fenceWrites == 0);
     f.setFirmwareParameter(true);
-    check(1, "罗盘 (Compass)");
+    check(1, "Compass (罗盘)");
     assert(box->property("result").toString() ==
-           "电池 (Battery)|电池 (Battery)|罗盘 (Compass)|罗盘 (Compass)|罗盘 (Compass)|罗盘 (Compass)");
+           "电池 (Battery)|电池 (Battery)|Compass (罗盘)|Compass (罗盘)|Compass (罗盘)|Compass (罗盘)");
     assert(f.enumStringValue() == "Compass" && f.enumOrValueString() == "Compass" &&
            f.valueIndex("Compass") == 1 && f.enumStrings() == f.property("rawEnumStrings").toStringList() &&
            f.metaData()->bitmaskStrings().first() == "Compass");
@@ -140,13 +140,13 @@ FactComboBox {
     assert(box->property("result").toString() == "Battery|Battery|Compass|Compass|Compass|Compass");
     app.enhanced = true;
     emit app.languageChanged(QLocale::Chinese);
-    check(1, "罗盘 (Compass)");
+    check(1, "Compass (罗盘)");
     f.setFirmwareParameter(false);
     check(1, "Compass");
     f.setFirmwareParameter(true);
-    check(1, "罗盘 (Compass)");
+    check(1, "Compass (罗盘)");
     f.setEnumInfo({"Compass", "Other"}, {2, 1});
-    check(0, "罗盘 (Compass)");
+    check(0, "Compass (罗盘)");
     assert(!writes && !values && !raw);
     f._containerSetRawValue(1);
     check(1, "Other");
@@ -156,13 +156,13 @@ FactComboBox {
     check(1, "Other");
     assert(!writes);
     QMetaObject::invokeMethod(box.data(), "selectFirst");
-    check(0, "罗盘 (Compass)");
+    check(0, "Compass (罗盘)");
     assert(writes == 1 && f.rawValue().toInt() == 2);
     f.setEnumStringValue("Other");
     check(1, "Other");
-    f.setEnumStringValue("罗盘 (Compass)");
-    check(0, "罗盘 (Compass)");
-    assert(f.valueIndex("罗盘 (Compass)") == -1);
+    f.setEnumStringValue("Compass (罗盘)");
+    check(0, "Compass (罗盘)");
+    assert(f.valueIndex("Compass (罗盘)") == -1);
     f.setEnumInfo({"Compass", "Other"}, {2, 1});
     QMetaObject::invokeMethod(box.data(), "custom");
     check(0, "Own");
@@ -170,9 +170,9 @@ FactComboBox {
 
     // Duplicate display text cannot be used to pick an arbitrary index.
     f.setEnumInfo({"Compass", "Compass"}, {1, 2});
-    f.setEnumStringValue("罗盘 (Compass)");
+    f.setEnumStringValue("Compass (罗盘)");
     assert(writes == 3 && f.rawValue().toInt() == 2);
-    f.setEnumInfo({"罗盘 (Compass)", "Compass"}, {1, 2});
-    f.setEnumStringValue("罗盘 (Compass)");
+    f.setEnumInfo({"Compass (罗盘)", "Compass"}, {1, 2});
+    f.setEnumStringValue("Compass (罗盘)");
     assert(writes == 4 && f.rawValue().toInt() == 1);
 }

@@ -222,13 +222,13 @@ def main():
     assert samples["option", "RateThrust"] == "推力输出"
     for option in ("H3_120", "H3_140", "H3_140 CCPM", "H4_45", "H4_90"):
         assert "倾斜盘" in samples["option", option]
-    # The display helper appends the original once. A displayed label must also fall back unchanged.
+    # The display helper keeps the original first. A displayed label must also fall back unchanged.
     for (method, raw), label in samples.items():
         if method == "option":
             assert not label.endswith((f"（{raw}）", f"({raw})")), raw
-            assert ("option", f"{label} ({raw})") not in samples, raw
+            assert ("option", f"{raw} ({label})") not in samples, raw
     drift = [(method, text + " vNEXT") for method, text in samples]
-    drift += [("option", "H3_130"), ("option", "全向三轮车 (Omni3)"),
+    drift += [("option", "H3_130"), ("option", "Omni3 (全向三轮车)"),
               ("group", "NAVL1"), ("group", "MSP "), ("group", "TRQD2"),
               ("option", "Pixhawk ADC6 "), ("option", "A3"), ("option", "CubeOrange"),
               ("option", "115200 8N1"), ("option", "PWM 100 Hz"), ("option", "EXT2"),
@@ -239,7 +239,9 @@ def main():
     results = lookup(queries)
     assert len(results) == len(queries)
     for key, actual in zip(queries, results):
-        expected = f"{samples[key]} ({key[1]})" if key in samples else key[1]
+        expected = key[1]
+        if key in samples:
+            expected = f"{key[1]} ({samples[key]})" if key[0] == "option" else f"{samples[key]} ({key[1]})"
         assert actual == expected, key
     print(f"Qt 5.15: {len(samples)}/{len(keys)} distinct field keys, {len(drift)} fallback checks")
     for field, values in sorted(counts.items()):

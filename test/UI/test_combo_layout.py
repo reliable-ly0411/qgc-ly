@@ -77,6 +77,16 @@ Window {
                            buttonHighlightText:"white", buttonText:"black", text:"black"})
     property bool enhanced: true
     onEnhancedChanged: QGroundControl.language = enhanced ? 10000 : 25
+    // Fixed-width plan panels must allow all of the selected vehicle name to be read.
+    QGCComboBox {
+        id: vehicle
+        width: 128
+        visible: false
+        model: ["VTOL (垂直起降)", "Mavlink Generic (通用 MAVLink)"]
+        currentIndex: 1
+        displayLabels: model
+        wrapSelection: _bilingual
+    }
     QGCComboBox {
         id: channels
         width: 90
@@ -93,21 +103,21 @@ Window {
         id: translated
         y: 210
         width: 128
-        model: ["短", "启用并仅重置路线 (Enable+reset route (only))"]
+        model: ["短", "Enable+reset route (only) (启用并仅重置路线)"]
         displayLabels: model
     }
     QGCComboBox {
         id: scan
         y: 270
         width: 128
-        model: ["从底部开始扫描 (Start Scan From Bottom)", "从顶部开始扫描 (Start Scan From Top)"]
+        model: ["Start Scan From Bottom (从底部开始扫描)", "Start Scan From Top (从顶部开始扫描)"]
     }
     property int writes: 0
     QGCComboBox {
         id: box
         x: parent.width - width - 2; y: 16; width: 185
         model: ["Off", "Yaw293Pitch68Roll180", "Unknown"]
-        displayLabels: enhanced ? ["关闭 (Off)", "偏航 293°，俯仰 68°，横滚 180° (Yaw293Pitch68Roll180)", "Unknown"] : model
+        displayLabels: enhanced ? ["Off (关闭)", "Yaw293Pitch68Roll180 (偏航 293°，俯仰 68°，横滚 180°)", "Unknown"] : model
         currentIndex: 1
         onActivated: root.writes++
     }
@@ -143,8 +153,12 @@ Window {
                 if (box.popup.width <= box.width) return Qt.exit(4)
                 if (autoBox.contentItem.children[0].truncated || autoBox.width > root.width ||
                     custom.popup.width !== custom.width) return Qt.exit(10)
+                const selected = vehicle.contentItem.children[0]
+                if (selected.truncated || selected.lineCount < 2 || selected.paintedWidth > vehicle.availableWidth + 1 ||
+                    selected.paintedHeight > vehicle.availableHeight + 1 || selected.text !== vehicle.model[1])
+                    return Qt.exit(13)
                 if (channels.popup.width <= channels.width || channels.currentText !== "通道 12" ||
-                    channels.displayLabels[1] !== "通道 12 (Channel 12)" || channels.model.get(channels.currentIndex).value !== 12)
+                    channels.displayLabels[1] !== "Channel 12 (通道 12)" || channels.model.get(channels.currentIndex).value !== 12)
                     return Qt.exit(12)
                 if (translated.popup.width <= translated.width || scan.popup.width <= scan.width)
                     return Qt.exit(11)

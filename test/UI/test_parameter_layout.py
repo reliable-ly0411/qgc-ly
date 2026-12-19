@@ -52,7 +52,7 @@ Item {
         readonly property var rawEnumStrings: []
         readonly property var enumStrings: []
         readonly property var bitmaskValues: [1, 2]
-        readonly property var bitmaskStrings: ["气压计 (Barometer)", "硬件安全开关 (Hardware safety switch)"]
+        readonly property var bitmaskStrings: ["Barometer (气压计)", "Hardware safety switch (硬件安全开关)"]
         readonly property string shortDescription: "短说明"
         readonly property string longDescription: "长说明 (Long description) ".repeat(8)
         readonly property bool minIsDefaultForType: false

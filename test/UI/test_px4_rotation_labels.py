@@ -26,7 +26,7 @@ class RotationLabels(unittest.TestCase):
         for row in sorted(rows, key=lambda v: int(v.get("code"))):
             key = "ROTATION_" + ("NONE" if row.text == "No rotation" else "_".join(re.findall("[A-Z0-9]+", row.text.upper())))
             self.assertEqual(keys[int(row.get("code"))], key)
-            expected.append(f"{catalog[row.text]} ({key})")
+            expected.append(f"{key} ({catalog[row.text]})")
         qml = fields.replace("QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue", "language")
         with tempfile.TemporaryDirectory() as directory:
             tmp = Path(directory)

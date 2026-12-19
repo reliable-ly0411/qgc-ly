@@ -98,9 +98,9 @@ class EnhancedCatalog(unittest.TestCase):
         self.assertIn("水平", label(commands[222]["param4"]["label"]))
 
         for command, field, expected in [
-            (206, "param3", {"0": "不触发 (No Trigger)", "1": "立即触发一次 (Once Immediately)"}),
-            (210, "param1", {"0": "正常飞行 (Normal)", "1": "倒飞 (Inverted)"}),
-            (4501, "param2", {"0": "否 (False)", "1": "是 (True)"}),
+            (206, "param3", {"0": "No Trigger (不触发)", "1": "Once Immediately (立即触发一次)"}),
+            (210, "param1", {"0": "Normal (正常飞行)", "1": "Inverted (倒飞)"}),
+            (4501, "param2", {"0": "False (否)", "1": "True (是)"}),
         ]:
             with self.subTest(command=command, field=field):
                 param = commands[command][field]
