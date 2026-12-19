@@ -154,7 +154,7 @@ Item {
     /// Group buttons
     QGCFlickable {
         id :                groupScroll
-        width:              ScreenTools.defaultFontPixelWidth * 25
+        width:              Math.min(ScreenTools.defaultFontPixelWidth * 25, parent.width * 0.4)
         anchors.top:        header.bottom
         anchors.bottom:     parent.bottom
         clip:               true
@@ -240,8 +240,11 @@ Item {
             width:  editorListView.width
             color:  Qt.rgba(0,0,0,0)
 
-            Row {
+            Grid {
                 id:     factRow
+                columns: editorListView.width < ScreenTools.defaultFontPixelWidth * 28 ? 1 : 3
+                readonly property real fieldWidth: columns === 1 ? editorListView.width
+                                                                : Math.min(ScreenTools.defaultFontPixelWidth * 20, editorListView.width * 0.3)
                 spacing: Math.ceil(ScreenTools.defaultFontPixelWidth * 0.5)
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -250,7 +253,7 @@ Item {
 
                 QGCLabel {
                     id:     nameLabel
-                    width:  Math.min(ScreenTools.defaultFontPixelWidth * 20, editorListView.width * 0.3)
+                    width:  factRow.fieldWidth
                     wrapMode: Text.Wrap
                     text:   factRow.modelFact.name
                     clip:   true
@@ -258,7 +261,7 @@ Item {
 
                 QGCLabel {
                     id:     valueLabel
-                    width:  Math.min(ScreenTools.defaultFontPixelWidth * 20, editorListView.width * 0.3)
+                    width:  factRow.fieldWidth
                     wrapMode: Text.Wrap
                     color:  factRow.modelFact.defaultValueAvailable ? (factRow.modelFact.valueEqualsDefault ? qgcPal.text : qgcPal.warningText) : qgcPal.text
                     // Reading an unknown enum can extend its model and emit displayValueChanged.
@@ -284,7 +287,8 @@ Item {
                 }
 
                 QGCLabel {
-                    width: Math.max(0, editorListView.width - nameLabel.width - valueLabel.width - factRow.spacing * 3)
+                    width: factRow.columns === 1 ? editorListView.width
+                                                 : Math.max(0, editorListView.width - nameLabel.width - valueLabel.width - factRow.spacing * 3)
                     wrapMode: Text.Wrap
                     text: factRow.modelFact.shortDescription
                 }

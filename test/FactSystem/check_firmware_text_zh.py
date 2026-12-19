@@ -219,8 +219,17 @@ def main():
     # Only the battery pin selectors use bare A-number labels in the pinned XML.
     for pin in battery_pins:
         assert samples["option", pin] == f"模拟引脚 {pin}"
+    assert samples["option", "RateThrust"] == "推力输出"
+    for option in ("H3_120", "H3_140", "H3_140 CCPM", "H4_45", "H4_90"):
+        assert "倾斜盘" in samples["option", option]
+    # The display helper appends the original once. A displayed label must also fall back unchanged.
+    for (method, raw), label in samples.items():
+        if method == "option":
+            assert not label.endswith((f"（{raw}）", f"({raw})")), raw
+            assert ("option", f"{label} ({raw})") not in samples, raw
     drift = [(method, text + " vNEXT") for method, text in samples]
-    drift += [("group", "NAVL1"), ("group", "MSP "), ("group", "TRQD2"),
+    drift += [("option", "H3_130"), ("option", "全向三轮车 (Omni3)"),
+              ("group", "NAVL1"), ("group", "MSP "), ("group", "TRQD2"),
               ("option", "Pixhawk ADC6 "), ("option", "A3"), ("option", "CubeOrange"),
               ("option", "115200 8N1"), ("option", "PWM 100 Hz"), ("option", "EXT2"),
               ("option", "Motor 1 "), ("option", "115200"), ("airframe", "Crazyflie 2"),

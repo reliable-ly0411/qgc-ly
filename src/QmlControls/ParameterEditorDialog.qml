@@ -137,19 +137,6 @@ QGCPopupDialog {
                     verticalAlignment: Text.AlignVCenter
                 }
                 baselineOffset: contentItem.y + contentItem.baselineOffset
-                delegate: ItemDelegate {
-                    id: enumOption
-                    width: factCombo.width
-                    highlighted: factCombo.highlightedIndex === index
-                    contentItem: QGCLabel {
-                        text: factCombo._itemLabel(index, modelData)
-                        wrapMode: Text.Wrap
-                        color: enumOption.highlighted ? qgcPal.buttonHighlightText : qgcPal.buttonText
-                    }
-                    background: Rectangle {
-                        color: enumOption.highlighted ? qgcPal.buttonHighlight : qgcPal.button
-                    }
-                }
                 visible:    _showCombo
                 focus:      setFocus && visible
 

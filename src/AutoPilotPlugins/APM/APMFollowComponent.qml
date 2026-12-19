@@ -250,6 +250,7 @@ SetupPage {
                             id:                 followPositionCombo
                             Layout.fillWidth:   true
                             model:              [ qsTr("Maintain Current Offsets"), qsTr("Specify Offsets")]
+                            displayLabels:       bilingualOptions(["Maintain Current Offsets", "Specify Offsets"])
 
                             onActivated: {
                                 if (index == 0) {
@@ -269,6 +270,7 @@ SetupPage {
                             id:                     pointVehicleCombo
                             Layout.fillWidth:       true
                             model:                  rgText
+                            displayLabels:       bilingualOptions(["Maintain current vehicle orientation", "Point at ground station location", "Same direction as ground station movement"])
                             visible:                !_roverFirmware
                             onActivated:            _followYawBehavior.rawValue = rgValues[index]
 

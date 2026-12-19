@@ -13,6 +13,7 @@ import QtQuick.Controls         2.4
 import QtQuick.Controls.impl    2.4
 import QtQuick.Templates        2.4 as T
 
+import QGroundControl               1.0
 import QGroundControl.ScreenTools   1.0
 import QGroundControl.Palette       1.0
 import QGroundControl.Controls      1.0
@@ -24,8 +25,14 @@ T.ComboBox {
     spacing:        ScreenTools.defaultFontPixelWidth
     font.pointSize: ScreenTools.defaultFontPointSize
     font.family:    ScreenTools.normalFontFamily
-    implicitWidth:  Math.max(background ? background.implicitWidth : 0,
-                             contentItem.implicitWidth + leftPadding + rightPadding + padding)
+    implicitWidth:  {
+        const minimum = background ? background.implicitWidth : 0
+        if (!_bilingual || alternateText !== "")
+            return Math.max(minimum, contentItem.implicitWidth + leftPadding + rightPadding + padding)
+        // Offer a stable size across selections. Explicit widths and layout constraints still win.
+        const preferred = _largestTextWidth + leftPadding + rightPadding + padding
+        return Math.max(minimum, Math.min(preferred, _windowLimit))
+    }
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              Math.max(contentItem.implicitHeight, indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + selectedLabel.baselineOffset
@@ -39,18 +46,22 @@ T.ComboBox {
 
     property var    _qgcPal:            QGCPalette { colorGroupEnabled: enabled }
     property real   _largestTextWidth:  0
+    property bool   _bilingual:         false
+    readonly property bool _enhancedComboLanguage: typeof QGroundControl !== "undefined"
+                                                  && QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue === 10000
     readonly property real _popupMargin: 6
+    readonly property real _windowLimit: control.Window.width > 0
+                                        ? Math.max(0, control.Window.width - 2 * _popupMargin) : Infinity
     readonly property real _popupWidth: {
-        const measured = Math.ceil(_largestTextWidth) + itemDelegateMetrics.leftPadding + itemDelegateMetrics.rightPadding
-        const preferred = sizeToContents ? Math.max(control.width, measured) : control.width
-        return control.Window.width > 0 ? Math.min(preferred, Math.max(0, control.Window.width - 2 * _popupMargin)) : preferred
+        const measured = _largestTextWidth + itemDelegateMetrics.leftPadding + itemDelegateMetrics.rightPadding
+        const preferred = sizeToContents || _bilingual ? Math.max(control.width, measured) : control.width
+        return Math.min(preferred, _windowLimit)
     }
     property bool   _onCompleted:       false
 
-    TextMetrics {
+    FontMetrics {
         id:                 textMetrics
-        font.family:        control.font.family
-        font.pointSize:     control.font.pointSize
+        font:               control.font
     }
 
     ItemDelegate {
@@ -64,28 +75,77 @@ T.ComboBox {
         return index >= 0 && index < displayLabels.length ? displayLabels[index] : text
     }
 
-    function _adjustSizeToContents() {
-        if (_onCompleted && sizeToContents && model) {
-            _largestTextWidth = 0
-            for (var i = 0; i < model.length; i++){
-                textMetrics.text = _itemLabel(i, model[i])
-                _largestTextWidth = Math.max(textMetrics.width, _largestTextWidth)
-            }
+    // The model remains the source of textAt(), currentText and activation indices.
+    // Static lists supply their English keys. Dynamic lists derive each key from its row.
+    function bilingualOptions(keys, context) {
+        if (!_enhancedComboLanguage || !model)
+            return []
+        const listModel = typeof model.get === "function"
+        const length = listModel ? model.count : model.length
+        const dynamic = typeof keys === "function"
+        if (!dynamic && keys.length !== length)
+            return []
+        const labels = []
+        for (let i = 0; i < length; ++i) {
+            const row = listModel ? model.get(i) : model[i]
+            const key = dynamic ? keys(row) : keys[i]
+            const label = context ? qsTranslate(context, key) : (listModel ? row[textRole] : row)
+            if (typeof label !== "string" || !key)
+                return []
+            labels.push(label === key || label.endsWith("(" + key + ")") ? label : label + " (" + key + ")")
         }
+        return labels
     }
 
-    onModelChanged: _adjustSizeToContents()
-    onSizeToContentsChanged: _adjustSizeToContents()
-    onFontChanged: _adjustSizeToContents()
-    onDisplayLabelsChanged: _adjustSizeToContents()
+    function _adjustSizeToContents() {
+        if (!_onCompleted)
+            return
+        const labels = displayLabels
+        const items = model
+        let bilingual = false
+        // Firmware labels and translated string models both use Chinese (original).
+        // Avoid traversing arbitrary object models or large file lists to infer a layout.
+        const options = labels.length ? labels : items
+        const count = labels.length || (items && items.length ? items.length : 0)
+        const limit = (labels.length || sizeToContents) ? count : Math.min(count, 64)
+        if (_enhancedComboLanguage && delegate === _defaultDelegate && options && (labels.length || !textRole)) {
+            const optionCount = Math.min(limit, options.length)
+            for (let i = 0; i < optionCount; ++i) {
+                const option = options[i]
+                if (typeof option === "string" && /[\u3400-\u9fff].* \(.+\)$/.test(option)) {
+                    bilingual = true
+                    break
+                }
+            }
+        }
+        let largest = 0
+        if ((sizeToContents || bilingual) && items) {
+            for (let i = 0; i < limit; ++i) {
+                const label = i < labels.length ? labels[i] : (textRole ? items[i][textRole] : items[i])
+                largest = Math.max(largest, bilingual ? textMetrics.advanceWidth(label)
+                                                      : textMetrics.boundingRect(label).width)
+            }
+        }
+        _largestTextWidth = Math.ceil(largest)
+        _bilingual = bilingual
+    }
+
+    onModelChanged: Qt.callLater(_adjustSizeToContents)
+    onSizeToContentsChanged: Qt.callLater(_adjustSizeToContents)
+    onFontChanged: Qt.callLater(_adjustSizeToContents)
+    onDisplayLabelsChanged: Qt.callLater(_adjustSizeToContents)
+    on_EnhancedComboLanguageChanged: Qt.callLater(_adjustSizeToContents)
+    onTextRoleChanged: Qt.callLater(_adjustSizeToContents)
+    onDelegateChanged: Qt.callLater(_adjustSizeToContents)
 
     Component.onCompleted: {
         _onCompleted = true
-        _adjustSizeToContents()
+        Qt.callLater(_adjustSizeToContents)
     }
 
     // The items in the popup
-    delegate: ItemDelegate {
+    delegate: _defaultDelegate
+    readonly property Component _defaultDelegate: ItemDelegate {
         width:  _popupWidth
         // Preserve single-line spacing while allowing a wrapped option to grow.
         topPadding: Math.round(popupItemMetrics.height * 0.375)

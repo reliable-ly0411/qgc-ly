@@ -253,6 +253,7 @@ SetupPage {
                             QGCComboBox {
                                 model:              [qsTr("Disabled"), qsTr("Always RTL"),
                                     qsTr("Continue with Mission in Auto Mode"), qsTr("Always Land")]
+                                displayLabels:       bilingualOptions(["Disabled", "Always RTL", "Continue with Mission in Auto Mode", "Always Land"])
                                 currentIndex:       _failsafeThrEnable.value
                                 Layout.fillWidth:   true
 

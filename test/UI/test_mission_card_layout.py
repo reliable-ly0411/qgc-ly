@@ -49,7 +49,7 @@ Item {
                          {name:"最大高度", units:"m", valueString:"100.00", readOnly:false},
                          {name:"水平移动距离上限", units:"m", valueString:"25.00", readOnly:false}],
         nanFacts: [], comboboxFacts: [{name:"退出盘旋的航向", enumIndex:3, enumValues:[0,1,2,3],
-            rawEnumStrings:["禁用","启用","启用并重置","启用并仅重置路线"], enumStrings:["禁用","启用","启用并重置","启用并仅重置路线"]}]})
+            rawEnumStrings:["禁用 (Disable)","启用 (Enable)","启用并重置 (Enable+reset)","启用并仅重置路线 (Enable+reset route only)"], enumStrings:["禁用 (Disable)","启用 (Enable)","启用并重置 (Enable+reset)","启用并仅重置路线 (Enable+reset route only)"]}]})
     property bool current: true
     Item {
         id: _root

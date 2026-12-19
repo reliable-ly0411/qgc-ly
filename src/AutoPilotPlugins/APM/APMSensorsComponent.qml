@@ -83,9 +83,15 @@ SetupPage {
 
             // Keep FactComboBox activation indexed by the original enum order.
             function rotationLabels(rotationFact) {
-                return rotationFact ? rotationFact.enumStrings.map(function(label) {
-                    return label === "None" ? qsTr("None") : label
-                }) : []
+                if (!rotationFact) return []
+                const keys = rotationFact.rawEnumStrings
+                const none = qsTr("None")
+                const enhanced = QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue === 10000
+                return rotationFact.enumStrings.map((label, index) => {
+                    if (keys[index] !== "None") return label
+                    if (!enhanced) return none
+                    return none === "None" ? label : none.endsWith("(None)") ? none : none + " (None)"
+                })
             }
 
             property Fact noFact: Fact { }
@@ -391,6 +397,7 @@ SetupPage {
 
                             QGCComboBox {
                                 model:      [ qsTr("Priority 1"), qsTr("Priority 2"), qsTr("Priority 3"), qsTr("Not Set") ]
+                                displayLabels:       bilingualOptions(["Priority 1", "Priority 2", "Priority 3", "Not Set"])
                                 visible:    _singleCompassSettingsComponentShowPriority && sensorParams.compassPrioFactsAvailable && useCompassCheckBox.visible && useCompassCheckBox.checked
 
                                 property int _compassIndex: index

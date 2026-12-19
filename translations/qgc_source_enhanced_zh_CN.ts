@@ -2152,7 +2152,7 @@
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="254"/>
       <source>Disabled</source>
-      <translation>失效</translation>
+      <translation>禁用</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentCopter.qml" line="254"/>
@@ -2323,7 +2323,7 @@
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="131"/>
       <source>Disabled</source>
-      <translation>失效</translation>
+      <translation>禁用</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSafetyComponentRover.qml" line="131"/>
@@ -3065,19 +3065,19 @@
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="355"/>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="355"/>
       <source>Priority 1</source>
-      <translation>優先級別 1</translation>
+      <translation>优先级 1</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="355"/>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="355"/>
       <source>Priority 2</source>
-      <translation>優先級別 2</translation>
+      <translation>优先级 2</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="355"/>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="355"/>
       <source>Priority 3</source>
-      <translation>優先級別 3</translation>
+      <translation>优先级 3</translation>
     </message>
     <message>
       <location filename="../src/AutoPilotPlugins/APM/APMSensorsComponent.qml" line="355"/>
@@ -5998,6 +5998,14 @@ Click Ok to start the auto-tuning process.
       <location filename="../src/AutoPilotPlugins/Common/ESP8266Component.cc" line="28"/>
       <source>The ESP8266 WiFi Bridge Component is used to setup the WiFi link.</source>
       <translation>ESP8266 WiFi 桥接组件用于设置 WiFi 链接。</translation>
+    </message>
+    <message>
+      <source>Access Point Mode</source>
+      <translation>接入点模式</translation>
+    </message>
+    <message>
+      <source>Station Mode</source>
+      <translation>客户端模式</translation>
     </message>
   </context>
   <context>
@@ -17899,12 +17907,12 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="158"/>
       <source>Start Scan From Bottom</source>
-      <translation>从底部开始扫描</translation>
+      <translation>从底部开始扫描 (Start Scan From Bottom)</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="158"/>
       <source>Start Scan From Top</source>
-      <translation>从顶部开始扫描</translation>
+      <translation>从顶部开始扫描 (Start Scan From Top)</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="164"/>
@@ -18949,78 +18957,78 @@ Confirm change?</source>
       <location filename="../src/Settings/UnitsSettings.cc" line="26"/>
       <location filename="../src/Settings/UnitsSettings.cc" line="57"/>
       <source>Feet</source>
-      <translation>英尺</translation>
+      <translation>英尺 (Feet)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="26"/>
       <location filename="../src/Settings/UnitsSettings.cc" line="57"/>
       <source>Meters</source>
-      <translation>米</translation>
+      <translation>米 (Meters)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>SquareFeet</source>
-      <translation>平方英尺</translation>
+      <translation>平方英尺 (SquareFeet)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>SquareMeters</source>
-      <translation>平方米</translation>
+      <translation>平方米 (SquareMeters)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>SquareKilometers</source>
-      <translation>平方千米</translation>
+      <translation>平方千米 (SquareKilometers)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>Hectares</source>
-      <translation>公顷</translation>
+      <translation>公顷 (Hectares)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>Acres</source>
-      <translation>英亩</translation>
+      <translation>英亩 (Acres)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>SquareMiles</source>
-      <translation>平方英里</translation>
+      <translation>平方英里 (SquareMiles)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="123"/>
       <source>Feet/second</source>
-      <translation>英尺/秒</translation>
+      <translation>英尺/秒 (Feet/second)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="124"/>
       <source>Meters/second</source>
-      <translation>米/秒</translation>
+      <translation>米/秒 (Meters/second)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="125"/>
       <source>Miles/hour</source>
-      <translation>英里/小时</translation>
+      <translation>英里/小时 (Miles/hour)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="126"/>
       <source>Kilometers/hour</source>
-      <translation>千米/小时</translation>
+      <translation>千米/小时 (Kilometers/hour)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="127"/>
       <source>Knots</source>
-      <translation>节</translation>
+      <translation>节 (Knots)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="162"/>
       <source>Celsius</source>
-      <translation>摄氏度</translation>
+      <translation>摄氏度 (Celsius)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="162"/>
       <source>Fahrenheit</source>
-      <translation>华氏度</translation>
+      <translation>华氏度 (Fahrenheit)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="31"/>
@@ -19051,6 +19059,22 @@ Confirm change?</source>
       <location filename="../src/Settings/UnitsSettings.cc" line="196"/>
       <source>Weight units</source>
       <translation>重量单位</translation>
+    </message>
+    <message>
+      <source>Grams</source>
+      <translation>克 (Grams)</translation>
+    </message>
+    <message>
+      <source>Kilograms</source>
+      <translation>千克 (Kilograms)</translation>
+    </message>
+    <message>
+      <source>Ounces</source>
+      <translation>盎司 (Ounces)</translation>
+    </message>
+    <message>
+      <source>Pounds</source>
+      <translation>磅 (Pounds)</translation>
     </message>
   </context>
   <context>
@@ -19837,42 +19861,42 @@ Confirm change?</source>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="22"/>
       <source>No Video Available</source>
-      <translation>无可用视频</translation>
+      <translation>无可用视频 (No Video Available)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="23"/>
       <source>Video Stream Disabled</source>
-      <translation>视频流已停用</translation>
+      <translation>视频流已停用 (Video Stream Disabled)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="24"/>
       <source>RTSP Video Stream</source>
-      <translation>RTSP 视频流</translation>
+      <translation>RTSP 视频流 (RTSP Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="25"/>
       <source>UDP h.264 Video Stream</source>
-      <translation>UDP H.264 视频流</translation>
+      <translation>UDP H.264 视频流 (UDP h.264 Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="26"/>
       <source>UDP h.265 Video Stream</source>
-      <translation>UDP H.265 视频流</translation>
+      <translation>UDP H.265 视频流 (UDP h.265 Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="27"/>
       <source>TCP-MPEG2 Video Stream</source>
-      <translation>TCP-MPEG2 视频流</translation>
+      <translation>TCP-MPEG2 视频流 (TCP-MPEG2 Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="28"/>
       <source>MPEG-TS (h.264) Video Stream</source>
-      <translation>MPEG-TS（H.264）视频流</translation>
+      <translation>MPEG-TS（H.264）视频流 (MPEG-TS (h.264) Video Stream)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="29"/>
       <source>3DR Solo (requires restart)</source>
-      <translation>3DR Solo（需重启）</translation>
+      <translation>3DR Solo（需重启） (3DR Solo (requires restart))</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="30"/>
@@ -19883,6 +19907,14 @@ Confirm change?</source>
       <location filename="../src/Settings/VideoSettings.cc" line="31"/>
       <source>Yuneec Mantis G</source>
       <translation>Yuneec Mantis G</translation>
+    </message>
+    <message>
+      <source>Herelink AirUnit</source>
+      <translation>Herelink 天空端 (Herelink AirUnit)</translation>
+    </message>
+    <message>
+      <source>Herelink Hotspot</source>
+      <translation>Herelink 热点 (Herelink Hotspot)</translation>
     </message>
   </context>
 </TS>

@@ -148,6 +148,7 @@ Item {
                                     id:                     modeField
                                     width:                  _editFieldWidth
                                     model:                  ["Access Point Mode", "Station Mode"]
+                                    displayLabels:       bilingualOptions(model, "ESP8266Component")
                                     currentIndex:           wifiMode ? wifiMode.value : 0
                                     onActivated: {
                                         wifiMode.value = index

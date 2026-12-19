@@ -325,6 +325,7 @@ SetupPage {
                                                 id:             outputChan
                                                 width:          servoPWMMinField.width
                                                 model:          gimbalOutModel
+                                                displayLabels:       bilingualOptions(row => row.value === 0 ? "Disabled" : "Channel " + row.value)
                                                 textRole:       "text"
                                                 currentIndex:   gimbalOutIndex
 

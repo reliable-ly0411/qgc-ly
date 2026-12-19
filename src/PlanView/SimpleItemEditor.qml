@@ -217,7 +217,6 @@ Rectangle {
                                 wrapMode: Text.Wrap
                             }
                             indexModel:         false
-                            model:              object.enumStrings
                             fact:               object
                         }
                     }

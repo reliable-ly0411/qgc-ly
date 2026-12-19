@@ -100,6 +100,38 @@ Item {
         "ROTATION_ROLL_90_PITCH_315"
     ]
 
+    // All three selectors share the same ROTATION_* keys. The bundled PX4 XML
+    // describes these in SENS_BOARD_ROT, not in the individual CAL_MAGn_ROT facts.
+    readonly property var rotationLabels: {
+        if (!sens_board_rot || QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue !== 10000)
+            return []
+
+        const values = sens_board_rot.enumValues
+        const raw = sens_board_rot.rawEnumStrings
+        const labels = sens_board_rot.enumStrings
+        return rotations.map((key, code) => {
+            const row = values.indexOf(code)
+            if (row < 0 || row !== values.lastIndexOf(code) || !raw[row] || !labels[row])
+                return key
+
+            // Require both the numeric code and the exact axes/angles, even for reordered metadata.
+            const source = raw[row]
+            const suffix = " (" + source + ")"
+            if (!labels[row].endsWith(suffix))
+                return key
+            if (source === key)
+                return labels[row]
+
+            const expected = key === "ROTATION_NONE" ? "No rotation"
+                : key.slice("ROTATION_".length).replace(/(ROLL|PITCH|YAW)_(\d+)/g,
+                    (_, axis, angle) => axis[0] + axis.slice(1).toLowerCase() + " " + angle + "°").replace(/_/g, ", ")
+            if (source !== expected)
+                return key
+
+            return labels[row].slice(0, -suffix.length) + " (" + key + ")"
+        })
+    }
+
     property Fact cal_mag0_id:      controller.getParameterFact(-1, "CAL_MAG0_ID")
     property Fact cal_mag1_id:      controller.getParameterFact(-1, "CAL_MAG1_ID")
     property Fact cal_mag2_id:      controller.getParameterFact(-1, "CAL_MAG2_ID")
@@ -291,6 +323,7 @@ Item {
                         FactComboBox {
                             sizeToContents: true
                             model:          rotations
+                            displayLabels:  _root.rotationLabels
                             fact:           sens_board_rot
                         }
 
@@ -348,6 +381,7 @@ Item {
                     FactComboBox {
                         sizeToContents: true
                         model:          rotations
+                        displayLabels:  _root.rotationLabels
                         fact:           sens_board_rot
                     }
                 }
@@ -369,6 +403,7 @@ Item {
                         FactComboBox {
                             sizeToContents: true
                             model:          rotations
+                            displayLabels:  _root.rotationLabels
                             fact:           parent.calMagRotFact
                         }
                     }
