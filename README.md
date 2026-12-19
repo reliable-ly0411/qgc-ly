@@ -1,10 +1,3 @@
-## QGroundControl 4.4.5 简体中文增强版
-
-点击左上角的 **Q → 应用设置 → 常规 → 其它设置 → 语言**，选择 **简体中文（增强）**，然后重启 QGroundControl。
-选择 **跟随系统** 时不会自动启用增强版。
-
----
-
 # QGroundControl Ground Control Station
 
 [![Releases](https://img.shields.io/github/release/mavlink/QGroundControl.svg)](https://github.com/mavlink/QGroundControl/releases)
@@ -25,3 +18,10 @@ Key Links:
 * [Discussion/Support](https://docs.qgroundcontrol.com/en/Support/Support.html)
 * [Contributing](https://dev.qgroundcontrol.com/en/contribute/)
 * [License](https://github.com/mavlink/qgroundcontrol/blob/master/COPYING.md)
+
+---
+
+## QGroundControl 4.4.5 简体中文增强版
+
+点击左上角的 **Q → 应用设置 → 常规 → 其它设置 → 语言**，选择 **简体中文（增强）**，然后重启 QGroundControl。
+选择 **跟随系统** 时不会自动启用增强版。
