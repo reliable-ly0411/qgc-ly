@@ -49,7 +49,7 @@ ColumnLayout {
                 if (localized === label) return label
                 if (QGroundControl.settingsManager.appSettings.qLocaleLanguage.rawValue !== 10000) return localized
                 if (localized === key) return label
-                return localized.endsWith("(" + key + ")") ? localized : localized + " (" + key + ")"
+                return localized.startsWith(key + " (") ? localized : key + " (" + localized + ")"
             }) : []
             sizeToContents:     true
             indexModel:         false

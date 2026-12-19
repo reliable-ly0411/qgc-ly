@@ -16,7 +16,7 @@ QString option(const QString &source);
 inline QString bitmaskOption(const QString &parameter, const QString &source)
 {
     if (parameter == QStringLiteral("FENCE_TYPE") && source == QStringLiteral("Circle")) {
-        return QStringLiteral("圆形围栏 (Circle)");
+        return QStringLiteral("Circle (圆形围栏)");
     }
     return option(source);
 }

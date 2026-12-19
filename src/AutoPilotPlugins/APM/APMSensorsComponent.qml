@@ -84,7 +84,7 @@ SetupPage {
                 return rotationFact.enumStrings.map((label, index) => {
                     if (keys[index] !== "None") return label
                     if (!enhanced) return none
-                    return none === "None" ? label : none.endsWith("(None)") ? none : none + " (None)"
+                    return none === "None" ? label : none.startsWith("None (") ? none : "None (" + none + ")"
                 })
             }
 

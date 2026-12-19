@@ -62,7 +62,13 @@ private:
         if (label == original) {
             return false;
         }
-        // Also match a Chinese-only expression such as ^自稳$ against “自稳 (Stabilize)”.
+        // Also match a Chinese-only expression such as ^自稳$ against “Stabilize (自稳)”.
+        // Options put the key first. Descriptions still put it last.
+        const QString prefix = original + QStringLiteral(" (");
+        if (label.startsWith(prefix) && label.endsWith(QLatin1Char(')')) &&
+            label.mid(prefix.size(), label.size() - prefix.size() - 1).contains(re)) {
+            return true;
+        }
         const QString suffix = QStringLiteral(" (") + original + QLatin1Char(')');
         return label.contains(re) || (label.endsWith(suffix) && label.chopped(suffix.size()).contains(re));
     }
