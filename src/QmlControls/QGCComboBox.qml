@@ -92,7 +92,7 @@ T.ComboBox {
             const label = context ? qsTranslate(context, key) : (listModel ? row[textRole] : row)
             if (typeof label !== "string" || !key)
                 return []
-            labels.push(label === key || label.endsWith("(" + key + ")") ? label : label + " (" + key + ")")
+            labels.push(label === key || label.startsWith(key + " (") ? label : key + " (" + label + ")")
         }
         return labels
     }
@@ -103,7 +103,7 @@ T.ComboBox {
         const labels = displayLabels
         const items = model
         let bilingual = false
-        // Firmware labels and translated string models both use Chinese (original).
+        // Firmware labels and translated string models both use original (Chinese).
         // Avoid traversing arbitrary object models or large file lists to infer a layout.
         const options = labels.length ? labels : items
         const count = labels.length || (items && items.length ? items.length : 0)
@@ -112,7 +112,7 @@ T.ComboBox {
             const optionCount = Math.min(limit, options.length)
             for (let i = 0; i < optionCount; ++i) {
                 const option = options[i]
-                if (typeof option === "string" && /[\u3400-\u9fff].* \(.+\)$/.test(option)) {
+                if (typeof option === "string" && / \([^\n]*[\u3400-\u9fff].*\)$/.test(option)) {
                     bilingual = true
                     break
                 }

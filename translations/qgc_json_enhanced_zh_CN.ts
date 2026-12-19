@@ -7,31 +7,31 @@
       <extracomment>.QGC.MetaData.Facts[offlineEditingFirmwareClass].enumStrings, </extracomment>
       <location filename="../src/Settings/App.SettingsGroup.json"/>
       <source>ArduPilot,PX4 Pro,Mavlink Generic</source>
-      <translation>ArduPilot,PX4 Pro,Mavlink 通用 (Mavlink Generic)</translation>
+      <translation>ArduPilot,PX4 Pro,Mavlink Generic (Mavlink 通用)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[offlineEditingVehicleClass].enumStrings, </extracomment>
       <location filename="../src/Settings/App.SettingsGroup.json"/>
       <source>Fixed Wing,Multi-Rotor,VTOL,Rover,Sub,Mavlink Generic</source>
-      <translation>固定翼 (Fixed Wing),多旋翼 (Multi-Rotor),垂直起降 (VTOL),无人车 (Rover),潜航器 (Sub),通用 MAVLink (Mavlink Generic)</translation>
+      <translation>Fixed Wing (固定翼),Multi-Rotor (多旋翼),VTOL (垂直起降),Rover (无人车),Sub (潜航器),Mavlink Generic (通用 MAVLink)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[gstDebugLevel].enumStrings, </extracomment>
       <location filename="../src/Settings/App.SettingsGroup.json"/>
       <source>Disabled,Error,Warning,FixMe,Info,Debug,Log,Trace</source>
-      <translation>禁用 (Disabled),错误 (Error),警告 (Warning),待修复 (FixMe),信息 (Info),调试 (Debug),日志 (Log),跟踪 (Trace)</translation>
+      <translation>Disabled (禁用),Error (错误),Warning (警告),FixMe (待修复),Info (信息),Debug (调试),Log (日志),Trace (跟踪)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[indoorPalette].enumStrings, </extracomment>
       <location filename="../src/Settings/App.SettingsGroup.json"/>
       <source>Indoor,Outdoor</source>
-      <translation>室内 (Indoor),室外 (Outdoor)</translation>
+      <translation>Indoor (室内),Outdoor (室外)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[followTarget].enumStrings, </extracomment>
       <location filename="../src/Settings/App.SettingsGroup.json"/>
       <source>Never,Always,When in Follow Me Flight Mode</source>
-      <translation>从不 (Never),总是 (Always),处于“跟随我”飞行模式时 (When in Follow Me Flight Mode)</translation>
+      <translation>Never (从不),Always (总是),When in Follow Me Flight Mode (处于“跟随我”飞行模式时)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[qLocaleLanguage].enumStrings, </extracomment>
@@ -514,7 +514,7 @@
       <extracomment>.QGC.MetaData.Facts[apmVehicleType].enumStrings, </extracomment>
       <location filename="../src/Settings/FirmwareUpgrade.SettingsGroup.json"/>
       <source>Multi-Rotor,Helicopter,Plane,Rover,Sub</source>
-      <translation>多旋翼 (Multi-Rotor),直升机 (Helicopter),固定翼 (Plane),无人车 (Rover),潜航器 (Sub)</translation>
+      <translation>Multi-Rotor (多旋翼),Helicopter (直升机),Plane (固定翼),Rover (无人车),Sub (潜航器)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[defaultFirmwareType].shortDesc, </extracomment>
@@ -529,7 +529,7 @@
       <extracomment>.QGC.MetaData.Defines.StreamRateEnumStrings, </extracomment>
       <location filename="../src/Settings/APMMavlinkStreamRate.SettingsGroup.json"/>
       <source>Controlled By Vehicle,0 hz,1 hz,2 hz,3 hz,4 hz,5 hz,6 hz,7 hz,8 hz,9 hz,10 hz,50 hz,100 hz</source>
-      <translation>由飞行器控制 (Controlled By Vehicle),0 Hz,1 Hz,2 Hz,3 Hz,4 Hz,5 Hz,6 Hz,7 Hz,8 Hz,9 Hz,10 Hz,50 Hz,100 Hz</translation>
+      <translation>Controlled By Vehicle (由飞行器控制),0 Hz,1 Hz,2 Hz,3 Hz,4 Hz,5 Hz,6 Hz,7 Hz,8 Hz,9 Hz,10 Hz,50 Hz,100 Hz</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[streamRateRawSensors].shortDesc, </extracomment>
@@ -580,13 +580,13 @@
       <extracomment>.QGC.MetaData.Facts[gridLines].enumStrings, </extracomment>
       <location filename="../src/Settings/Video.SettingsGroup.json"/>
       <source>Hide,Show</source>
-      <translation>隐藏 (Hide),显示 (Show)</translation>
+      <translation>Hide (隐藏),Show (显示)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[videoFit].enumStrings, </extracomment>
       <location filename="../src/Settings/Video.SettingsGroup.json"/>
       <source>Fit Width,Fit Height,Stretch</source>
-      <translation>适合宽度 (Fit Width),适合高度 (Fit Height),拉伸 (Stretch)</translation>
+      <translation>Fit Width (适合宽度),Fit Height (适合高度),Stretch (拉伸)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[recordingFormat].enumStrings, </extracomment>
@@ -598,7 +598,7 @@
       <extracomment>.QGC.MetaData.Facts[forceVideoDecoder].enumStrings, </extracomment>
       <location filename="../src/Settings/Video.SettingsGroup.json"/>
       <source>Default,Force software decoder,Force NVIDIA decoder,Force VA-API decoder,Force DirectX3D 11 decoder,Force VideoToolbox decoder</source>
-      <translation>默认 (Default),强制使用软件解码器 (Force software decoder),强制使用 NVIDIA 解码器 (Force NVIDIA decoder),强制使用 VA-API 解码器 (Force VA-API decoder),强制使用 DirectX3D 11 解码器 (Force DirectX3D 11 decoder),强制使用 VideoToolbox 解码器 (Force VideoToolbox decoder)</translation>
+      <translation>Default (默认),Force software decoder (强制使用软件解码器),Force NVIDIA decoder (强制使用 NVIDIA 解码器),Force VA-API decoder (强制使用 VA-API 解码器),Force DirectX3D 11 decoder (强制使用 DirectX3D 11 解码器),Force VideoToolbox decoder (强制使用 VideoToolbox 解码器)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[videoSource].shortDesc, </extracomment>
@@ -1018,7 +1018,7 @@
       <extracomment>.QGC.MetaData.Facts[Hemisphere].enumStrings, </extracomment>
       <location filename="../src/QmlControls/EditPositionDialog.FactMetaData.json"/>
       <source>North,South</source>
-      <translation>北 (North),南 (South)</translation>
+      <translation>North (北),South (南)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[Latitude].shortDesc, </extracomment>
@@ -1216,7 +1216,7 @@
     <message>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Primary,first gimbal,second gimbal</source>
-      <translation>主云台 (Primary),第一云台 (first gimbal),第二云台 (second gimbal)</translation>
+      <translation>Primary (主云台),first gimbal (第一云台),second gimbal (第二云台)</translation>
     </message>
     <message>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
@@ -1226,7 +1226,7 @@
     <message>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Follow yaw, Lock yaw</source>
-      <translation>偏航跟随 (Follow yaw),偏航锁定 (Lock yaw)</translation>
+      <translation>Follow yaw (偏航跟随),Lock yaw (偏航锁定)</translation>
     </message>
     <message>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
@@ -1291,7 +1291,7 @@
     <message>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Clockwise,Shortest,Counter-Clockwise</source>
-      <translation>顺时针 (Clockwise),最短路径 (Shortest),逆时针 (Counter-Clockwise)</translation>
+      <translation>Clockwise (顺时针),Shortest (最短路径),Counter-Clockwise (逆时针)</translation>
     </message>
     <message>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
@@ -1410,7 +1410,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_LOITER_TURNS].param2.enumStrings, .mavCmdInfo[MAV_CMD_NAV_LOITER_TO_ALT].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Direction of next waypoint,Any direction</source>
-      <translation>朝向下一航点 (Direction of next waypoint),任意方向 (Any direction)</translation>
+      <translation>Direction of next waypoint (朝向下一航点),Any direction (任意方向)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_LOITER_TURNS].param4.label, .mavCmdInfo[MAV_CMD_NAV_LOITER_TIME].param4.label, .mavCmdInfo[MAV_CMD_NAV_LOITER_TO_ALT].param4.label, </extracomment>
@@ -1422,7 +1422,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_LOITER_TURNS].param4.enumStrings, .mavCmdInfo[MAV_CMD_NAV_LOITER_TIME].param4.enumStrings, .mavCmdInfo[MAV_CMD_NAV_LOITER_TO_ALT].param4.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Center,Tangent</source>
-      <translation>中心 (Center),切线 (Tangent)</translation>
+      <translation>Center (中心),Tangent (切线)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_LOITER_TIME].friendlyName, </extracomment>
@@ -1446,7 +1446,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_LOITER_TIME].param2.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Direction of next waypoint,Current direction</source>
-      <translation>朝向下一航点 (Direction of next waypoint),当前方向 (Current direction)</translation>
+      <translation>Direction of next waypoint (朝向下一航点),Current direction (当前方向)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_RETURN_TO_LAUNCH].friendlyName, </extracomment>
@@ -1488,7 +1488,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_LAND].param2.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Disabled,Opportunistic,Required</source>
-      <translation>禁用 (Disabled),条件允许时启用 (Opportunistic),必须使用 (Required)</translation>
+      <translation>Disabled (禁用),Opportunistic (条件允许时启用),Required (必须使用)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_TAKEOFF].friendlyName, </extracomment>
@@ -1548,7 +1548,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_CONTINUE_AND_CHANGE_ALT].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Climb,Neutral,Descend</source>
-      <translation>爬升 (Climb),目标高度 ±5 米内 (Neutral),下降 (Descend)</translation>
+      <translation>Climb (爬升),Neutral (目标高度 ±5 米内),Descend (下降)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_LOITER_TO_ALT].friendlyName, </extracomment>
@@ -1602,7 +1602,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_PATHPLANNING].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Disable,Enable,Enable+reset</source>
-      <translation>禁用 (Disable),启用 (Enable),启用+重置 (Enable+reset)</translation>
+      <translation>Disable (禁用),Enable (启用),Enable+reset (启用+重置)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_PATHPLANNING].param2.label, </extracomment>
@@ -1614,7 +1614,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_PATHPLANNING].param2.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Disable,Enable,Enable+reset,Enable+reset route only</source>
-      <translation>禁用 (Disable),启用 (Enable),启用并重置 (Enable+reset),启用并仅重置路线 (Enable+reset route only)</translation>
+      <translation>Disable (禁用),Enable (启用),Enable+reset (启用并重置),Enable+reset route only (启用并仅重置路线)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_PATHPLANNING].param4.label, </extracomment>
@@ -1662,7 +1662,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_VTOL_TAKEOFF].param2.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Default,Next waypoint,Takeoff,Specified,Any</source>
-      <translation>默认 (Default),朝向下一航点 (Next waypoint),起飞航向 (Takeoff),指定航向 (Specified),任意航向 (Any)</translation>
+      <translation>Default (默认),Next waypoint (朝向下一航点),Takeoff (起飞航向),Specified (指定航向),Any (任意航向)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_VTOL_LAND].friendlyName, </extracomment>
@@ -1704,7 +1704,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_GUIDED_ENABLE].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>On,Off</source>
-      <translation>开启 (On),关闭 (Off)</translation>
+      <translation>On (开启),Off (关闭)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_NAV_DELAY].friendlyName, </extracomment>
@@ -1830,7 +1830,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_CONDITION_YAW].param4.enumStrings, .mavCmdInfo[MAV_CMD_DO_CHANGE_SPEED].param4.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Relative,Absolute</source>
-      <translation>相对 (Relative),绝对 (Absolute)</translation>
+      <translation>Relative (相对),Absolute (绝对)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_MODE].friendlyName, </extracomment>
@@ -1914,7 +1914,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_CHANGE_SPEED].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Airspeed,Ground Speed,Ascend Speed,Descend Speed</source>
-      <translation>空速 (Airspeed),地速 (Ground Speed),爬升速度 (Ascend Speed),下降速度 (Descend Speed)</translation>
+      <translation>Airspeed (空速),Ground Speed (地速),Ascend Speed (爬升速度),Descend Speed (下降速度)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_CHANGE_SPEED].param2.label, </extracomment>
@@ -1944,7 +1944,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_HOME].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Vehicle position,Specified position</source>
-      <translation>无人机位置 (Vehicle position),指定位置 (Specified position)</translation>
+      <translation>Vehicle position (无人机位置),Specified position (指定位置)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_PARAMETER].friendlyName, </extracomment>
@@ -2094,7 +2094,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_REVERSE].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Forward,Reverse</source>
-      <translation>前进 (Forward),后退 (Reverse)</translation>
+      <translation>Forward (前进),Reverse (后退)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_ROI_LOCATION].friendlyName, </extracomment>
@@ -2172,7 +2172,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_ROI].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>None,Next waypoint,Mission item,Location,ROI item</source>
-      <translation>无 (None),下一个航点 (Next waypoint),任务项目 (Mission item),位置 (Location),ROI 项目 (ROI item)</translation>
+      <translation>None (无),Next waypoint (下一个航点),Mission item (任务项目),Location (位置),ROI item (ROI 项目)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_ROI].param2.label, </extracomment>
@@ -2292,7 +2292,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_MOUNT_CONFIGURE].param1.enumStrings, .mavCmdInfo[MAV_CMD_DO_MOUNT_CONTROL].param7.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Retract,Neutral,Mavlink Targeting,RC Targeting,GPS Point</source>
-      <translation>收回 (Retract),中立 (Neutral),Mavlink 定位 (Mavlink Targeting),RC定位 (RC Targeting),GPS 点 (GPS Point)</translation>
+      <translation>Retract (收回),Neutral (中立),Mavlink Targeting (Mavlink 定位),RC Targeting (RC定位),GPS Point (GPS 点)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_MOUNT_CONFIGURE].param2.label, </extracomment>
@@ -2304,7 +2304,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_MOUNT_CONFIGURE].param2.enumStrings, .mavCmdInfo[MAV_CMD_DO_MOUNT_CONFIGURE].param3.enumStrings, .mavCmdInfo[MAV_CMD_DO_MOUNT_CONFIGURE].param4.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>No,Yes</source>
-      <translation>否 (No),是 (Yes)</translation>
+      <translation>No (否),Yes (是)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_MOUNT_CONFIGURE].param3.label, </extracomment>
@@ -2376,7 +2376,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_CAM_TRIGG_DIST].param3.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>No Trigger,Once Immediately</source>
-      <translation>不触发 (No Trigger),立即触发一次 (Once Immediately)</translation>
+      <translation>No Trigger (不触发),Once Immediately (立即触发一次)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_FENCE_ENABLE].friendlyName, </extracomment>
@@ -2400,7 +2400,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_FENCE_ENABLE].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Disable,Disable floor only,Enable</source>
-      <translation>禁用 (Disable),仅禁用高度下限 (Disable floor only),启用 (Enable)</translation>
+      <translation>Disable (禁用),Disable floor only (仅禁用高度下限),Enable (启用)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_PARACHUTE].friendlyName, </extracomment>
@@ -2418,7 +2418,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_PARACHUTE].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Disable,Enable,Release</source>
-      <translation>禁用 (Disable),启用 (Enable),释放 (Release)</translation>
+      <translation>Disable (禁用),Enable (启用),Release (释放)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_MOTOR_TEST].friendlyName, </extracomment>
@@ -2448,7 +2448,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_INVERTED_FLIGHT].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Normal,Inverted</source>
-      <translation>正常飞行 (Normal),倒飞 (Inverted)</translation>
+      <translation>Normal (正常飞行),Inverted (倒飞)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_GRIPPER].friendlyName, </extracomment>
@@ -2478,7 +2478,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_GRIPPER].param2.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Release,Grab</source>
-      <translation>释放 (Release),抓取 (Grab)</translation>
+      <translation>Release (释放),Grab (抓取)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_AUTOTUNE_ENABLE].friendlyName, </extracomment>
@@ -2496,7 +2496,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_AUTOTUNE_ENABLE].param2.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Enable,Disable</source>
-      <translation>启用 (Enable),禁用 (Disable)</translation>
+      <translation>Enable (启用),Disable (禁用)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_GUIDED_LIMITS].friendlyName, </extracomment>
@@ -2628,7 +2628,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_SET_CAMERA_MODE].param2.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Take photos,Record video,Survey photo mode</source>
-      <translation>拍照 (Take photos),录像 (Record video),测绘模式 (Survey photo mode)</translation>
+      <translation>Take photos (拍照),Record video (录像),Survey photo mode (测绘模式)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_IMAGE_START_CAPTURE].friendlyName, </extracomment>
@@ -2736,7 +2736,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_VTOL_TRANSITION].param1.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>Multi Rotor,Fixed Wing</source>
-      <translation>多旋翼 (Multi Rotor),固定翼 (Fixed Wing)</translation>
+      <translation>Multi Rotor (多旋翼),Fixed Wing (固定翼)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_CONDITION_GATE].friendlyName, </extracomment>
@@ -2760,7 +2760,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_CONDITION_GATE].param2.enumStrings, </extracomment>
       <location filename="../src/MissionManager/MavCmdInfoCommon.json"/>
       <source>False,True</source>
-      <translation>否 (False),是 (True)</translation>
+      <translation>False (否),True (是)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_PAYLOAD_PREPARE_DEPLOY].friendlyName, </extracomment>
@@ -2781,13 +2781,13 @@
       <extracomment>.QGC.MetaData.Facts[CameraAction].enumStrings, </extracomment>
       <location filename="../src/MissionManager/CameraSection.FactMetaData.json"/>
       <source>No change,Take photo,Take photos (time),Take photos (distance),Stop taking photos,Start recording video,Stop recording video</source>
-      <translation>不变 (No change),单张拍照 (Take photo),定时拍照 (Take photos (time)),定距拍照 (Take photos (distance)),停止拍照 (Stop taking photos),开始录像 (Start recording video),停止录像 (Stop recording video)</translation>
+      <translation>No change (不变),Take photo (单张拍照),Take photos (time) (定时拍照),Take photos (distance) (定距拍照),Stop taking photos (停止拍照),Start recording video (开始录像),Stop recording video (停止录像)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[CameraMode].enumStrings, </extracomment>
       <location filename="../src/MissionManager/CameraSection.FactMetaData.json"/>
       <source>Photo,Video,Survey</source>
-      <translation>拍照 (Photo),录像 (Video),测绘 (Survey)</translation>
+      <translation>Photo (拍照),Video (录像),Survey (测绘)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[CameraAction].shortDesc, </extracomment>
@@ -2862,7 +2862,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_SET_RELAY].param2.enumStrings, </extracomment>
       <location filename="../src/FirmwarePlugin/APM/APM-MavCmdInfoCommon.json"/>
       <source>On,Off</source>
-      <translation>开启 (On),关闭 (Off)</translation>
+      <translation>On (开启),Off (关闭)</translation>
     </message>
     <message>
       <extracomment>.mavCmdInfo[MAV_CMD_DO_MOUNT_CONTROL].param1.label, </extracomment>
@@ -2892,7 +2892,7 @@
       <extracomment>.mavCmdInfo[MAV_CMD_DO_FENCE_ENABLE].param1.enumStrings, </extracomment>
       <location filename="../src/FirmwarePlugin/APM/APM-MavCmdInfoCommon.json"/>
       <source>Enable,Disable</source>
-      <translation>启用 (Enable),禁用 (Disable)</translation>
+      <translation>Enable (启用),Disable (禁用)</translation>
     </message>
   </context>
   <context>
@@ -3939,7 +3939,7 @@
       <extracomment>.QGC.MetaData.Facts[ControlType].enumStrings, </extracomment>
       <location filename="../src/Settings/GimbalController.SettingsGroup.json"/>
       <source>Click to point, click and drag</source>
-      <translation>点击指向 (Click to point),点击并拖动 (click and drag)</translation>
+      <translation>Click to point (点击指向),click and drag (点击并拖动)</translation>
     </message>
   </context>
   <context>
@@ -4476,49 +4476,49 @@
       <extracomment>.QGC.MetaData.Facts[selfIDType].enumStrings, </extracomment>
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>Free Text,Emergency,Extended Status</source>
-      <translation>自由文本 (Free Text),紧急情况 (Emergency),扩展状态 (Extended Status)</translation>
+      <translation>Free Text (自由文本),Emergency (紧急情况),Extended Status (扩展状态)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[basicIDType].enumStrings, </extracomment>
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>None, SerialNumber(ANSI/CTA-2063), CAA, UTM(RFC4122), Specific</source>
-      <translation>无 (None),序列号（ANSI/CTA-2063） (SerialNumber(ANSI/CTA-2063)),CAA,UTM（RFC4122）,特定标识 (Specific)</translation>
+      <translation>None (无),SerialNumber(ANSI/CTA-2063) (序列号（ANSI/CTA-2063）),CAA,UTM（RFC4122）,Specific (特定标识)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[basicIDUaType].enumStrings, </extracomment>
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>Undefined,Airplane/FixedWing,Helicopter/Multirrotor, Gyroplane, VTOL, Ornithopter, Glider, Kite, Free Ballon, Captive Ballon, Airship, Parachute, Rocket, Tethered powered aircraft, Ground Obstacle, Other</source>
-      <translation>未定义 (Undefined),飞机或固定翼 (Airplane/FixedWing),直升机或多旋翼 (Helicopter/Multirrotor),自转旋翼机 (Gyroplane),垂直起降飞行器 (VTOL),扑翼机 (Ornithopter),滑翔机 (Glider),风筝 (Kite),自由气球 (Free Ballon),系留气球 (Captive Ballon),飞艇 (Airship),降落伞 (Parachute),火箭 (Rocket),系留动力航空器 (Tethered powered aircraft),地面障碍物 (Ground Obstacle),其他 (Other)</translation>
+      <translation>Undefined (未定义),Airplane/FixedWing (飞机或固定翼),Helicopter/Multirrotor (直升机或多旋翼),Gyroplane (自转旋翼机),VTOL (垂直起降飞行器),Ornithopter (扑翼机),Glider (滑翔机),Kite (风筝),Free Ballon (自由气球),Captive Ballon (系留气球),Airship (飞艇),Parachute (降落伞),Rocket (火箭),Tethered powered aircraft (系留动力航空器),Ground Obstacle (地面障碍物),Other (其他)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[region].enumStrings, </extracomment>
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>FAA,EU</source>
-      <translation>FAA,欧盟 (EU)</translation>
+      <translation>FAA,EU (欧盟)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[locationType].enumStrings, </extracomment>
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>Takeoff(Not Supported),Live GNNS, Fixed</source>
-      <translation>起飞点（不支持） (Takeoff(Not Supported)),实时 GNSS (Live GNNS),固定位置 (Fixed)</translation>
+      <translation>Takeoff(Not Supported) (起飞点（不支持）),Live GNNS (实时 GNSS),Fixed (固定位置)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[classificationType].enumStrings, </extracomment>
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>Undefined,EU</source>
-      <translation>未定义 (Undefined),欧盟 (EU)</translation>
+      <translation>Undefined (未定义),EU (欧盟)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[categoryEU].enumStrings, </extracomment>
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>Undeclared,Open, Specific, Certified</source>
-      <translation>未申报 (Undeclared),开放类 (Open),特定类 (Specific),审定类 (Certified)</translation>
+      <translation>Undeclared (未申报),Open (开放类),Specific (特定类),Certified (审定类)</translation>
     </message>
     <message>
       <extracomment>.QGC.MetaData.Facts[classEU].enumStrings, </extracomment>
       <location filename="../src/Settings/RemoteID.SettingsGroup.json"/>
       <source>Undeclared,Class 0, Class 1, Class 2, Class 3, Class 4, Class 5, Class 6</source>
-      <translation>未申报 (Undeclared),0 类 (Class 0),1 类 (Class 1),2 类 (Class 2),3 类 (Class 3),4 类 (Class 4),5 类 (Class 5),6 类 (Class 6)</translation>
+      <translation>Undeclared (未申报),Class 0 (0 类),Class 1 (1 类),Class 2 (2 类),Class 3 (3 类),Class 4 (4 类),Class 5 (5 类),Class 6 (6 类)</translation>
     </message>
   </context>
   <context>

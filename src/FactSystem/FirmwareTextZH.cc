@@ -69,7 +69,9 @@ QString description(const QString &source)
 QString option(const QString &source)
 {
     static const auto catalog = loadCatalog(QStringLiteral("Options.json"));
-    return bilingual(source, catalog);
+    // Options keep their original key first so the firmware spelling is visible in narrow fields.
+    const QString label = catalog.value(source).toString();
+    return label.isEmpty() ? source : source + QStringLiteral(" (") + label + QLatin1Char(')');
 }
 
 } // namespace FirmwareTextZH

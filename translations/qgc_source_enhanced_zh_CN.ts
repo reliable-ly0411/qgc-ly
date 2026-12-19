@@ -17907,12 +17907,12 @@ ROTATION_NONE 表示组件朝向飞行方向。</translation>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="158"/>
       <source>Start Scan From Bottom</source>
-      <translation>从底部开始扫描 (Start Scan From Bottom)</translation>
+      <translation>Start Scan From Bottom (从底部开始扫描)</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="158"/>
       <source>Start Scan From Top</source>
-      <translation>从顶部开始扫描 (Start Scan From Top)</translation>
+      <translation>Start Scan From Top (从顶部开始扫描)</translation>
     </message>
     <message>
       <location filename="../src/PlanView/StructureScanEditor.qml" line="164"/>
@@ -18957,78 +18957,78 @@ Confirm change?</source>
       <location filename="../src/Settings/UnitsSettings.cc" line="26"/>
       <location filename="../src/Settings/UnitsSettings.cc" line="57"/>
       <source>Feet</source>
-      <translation>英尺 (Feet)</translation>
+      <translation>Feet (英尺)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="26"/>
       <location filename="../src/Settings/UnitsSettings.cc" line="57"/>
       <source>Meters</source>
-      <translation>米 (Meters)</translation>
+      <translation>Meters (米)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>SquareFeet</source>
-      <translation>平方英尺 (SquareFeet)</translation>
+      <translation>SquareFeet (平方英尺)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>SquareMeters</source>
-      <translation>平方米 (SquareMeters)</translation>
+      <translation>SquareMeters (平方米)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>SquareKilometers</source>
-      <translation>平方千米 (SquareKilometers)</translation>
+      <translation>SquareKilometers (平方千米)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>Hectares</source>
-      <translation>公顷 (Hectares)</translation>
+      <translation>Hectares (公顷)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>Acres</source>
-      <translation>英亩 (Acres)</translation>
+      <translation>Acres (英亩)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="87"/>
       <source>SquareMiles</source>
-      <translation>平方英里 (SquareMiles)</translation>
+      <translation>SquareMiles (平方英里)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="123"/>
       <source>Feet/second</source>
-      <translation>英尺/秒 (Feet/second)</translation>
+      <translation>Feet/second (英尺/秒)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="124"/>
       <source>Meters/second</source>
-      <translation>米/秒 (Meters/second)</translation>
+      <translation>Meters/second (米/秒)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="125"/>
       <source>Miles/hour</source>
-      <translation>英里/小时 (Miles/hour)</translation>
+      <translation>Miles/hour (英里/小时)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="126"/>
       <source>Kilometers/hour</source>
-      <translation>千米/小时 (Kilometers/hour)</translation>
+      <translation>Kilometers/hour (千米/小时)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="127"/>
       <source>Knots</source>
-      <translation>节 (Knots)</translation>
+      <translation>Knots (节)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="162"/>
       <source>Celsius</source>
-      <translation>摄氏度 (Celsius)</translation>
+      <translation>Celsius (摄氏度)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="162"/>
       <source>Fahrenheit</source>
-      <translation>华氏度 (Fahrenheit)</translation>
+      <translation>Fahrenheit (华氏度)</translation>
     </message>
     <message>
       <location filename="../src/Settings/UnitsSettings.cc" line="31"/>
@@ -19062,19 +19062,19 @@ Confirm change?</source>
     </message>
     <message>
       <source>Grams</source>
-      <translation>克 (Grams)</translation>
+      <translation>Grams (克)</translation>
     </message>
     <message>
       <source>Kilograms</source>
-      <translation>千克 (Kilograms)</translation>
+      <translation>Kilograms (千克)</translation>
     </message>
     <message>
       <source>Ounces</source>
-      <translation>盎司 (Ounces)</translation>
+      <translation>Ounces (盎司)</translation>
     </message>
     <message>
       <source>Pounds</source>
-      <translation>磅 (Pounds)</translation>
+      <translation>Pounds (磅)</translation>
     </message>
   </context>
   <context>
@@ -19861,42 +19861,42 @@ Confirm change?</source>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="22"/>
       <source>No Video Available</source>
-      <translation>无可用视频 (No Video Available)</translation>
+      <translation>No Video Available (无可用视频)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="23"/>
       <source>Video Stream Disabled</source>
-      <translation>视频流已停用 (Video Stream Disabled)</translation>
+      <translation>Video Stream Disabled (视频流已停用)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="24"/>
       <source>RTSP Video Stream</source>
-      <translation>RTSP 视频流 (RTSP Video Stream)</translation>
+      <translation>RTSP Video Stream (RTSP 视频流)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="25"/>
       <source>UDP h.264 Video Stream</source>
-      <translation>UDP H.264 视频流 (UDP h.264 Video Stream)</translation>
+      <translation>UDP h.264 Video Stream (UDP H.264 视频流)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="26"/>
       <source>UDP h.265 Video Stream</source>
-      <translation>UDP H.265 视频流 (UDP h.265 Video Stream)</translation>
+      <translation>UDP h.265 Video Stream (UDP H.265 视频流)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="27"/>
       <source>TCP-MPEG2 Video Stream</source>
-      <translation>TCP-MPEG2 视频流 (TCP-MPEG2 Video Stream)</translation>
+      <translation>TCP-MPEG2 Video Stream (TCP-MPEG2 视频流)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="28"/>
       <source>MPEG-TS (h.264) Video Stream</source>
-      <translation>MPEG-TS（H.264）视频流 (MPEG-TS (h.264) Video Stream)</translation>
+      <translation>MPEG-TS (h.264) Video Stream (MPEG-TS（H.264）视频流)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="29"/>
       <source>3DR Solo (requires restart)</source>
-      <translation>3DR Solo（需重启） (3DR Solo (requires restart))</translation>
+      <translation>3DR Solo (requires restart) (3DR Solo（需重启）)</translation>
     </message>
     <message>
       <location filename="../src/Settings/VideoSettings.cc" line="30"/>
@@ -19910,11 +19910,11 @@ Confirm change?</source>
     </message>
     <message>
       <source>Herelink AirUnit</source>
-      <translation>Herelink 天空端 (Herelink AirUnit)</translation>
+      <translation>Herelink AirUnit (Herelink 天空端)</translation>
     </message>
     <message>
       <source>Herelink Hotspot</source>
-      <translation>Herelink 热点 (Herelink Hotspot)</translation>
+      <translation>Herelink Hotspot (Herelink 热点)</translation>
     </message>
   </context>
 </TS>

@@ -38,6 +38,12 @@ bool matchesLabel(const QRegularExpression& re, const QString& label, const QStr
     if (original.contains(re) || label.contains(re)) {
         return true;
     }
+    // Options put the key first. Descriptions still put it last.
+    const QString prefix = original + QStringLiteral(" (");
+    if (label.startsWith(prefix) && label.endsWith(QLatin1Char(')')) &&
+        label.mid(prefix.size(), label.size() - prefix.size() - 1).contains(re)) {
+        return true;
+    }
     const QString suffix = QStringLiteral(" (") + original + QLatin1Char(')');
     return label.endsWith(suffix) && label.chopped(suffix.size()).contains(re);
 }

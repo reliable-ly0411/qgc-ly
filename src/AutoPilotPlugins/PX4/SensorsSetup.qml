@@ -116,8 +116,8 @@ Item {
 
             // Require both the numeric code and the exact axes/angles, even for reordered metadata.
             const source = raw[row]
-            const suffix = " (" + source + ")"
-            if (!labels[row].endsWith(suffix))
+            const prefix = source + " ("
+            if (!labels[row].startsWith(prefix) || !labels[row].endsWith(")"))
                 return key
             if (source === key)
                 return labels[row]
@@ -128,7 +128,7 @@ Item {
             if (source !== expected)
                 return key
 
-            return labels[row].slice(0, -suffix.length) + " (" + key + ")"
+            return key + labels[row].slice(source.length)
         })
     }
 
