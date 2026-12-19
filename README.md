@@ -1,3 +1,10 @@
+## QGroundControl 5.0.8 简体中文增强版
+
+点击左上角的 **Q → 应用设置 → 常规 → 语言**，选择 **简体中文（增强）**。
+选择 **跟随系统** 时不会自动启用增强版。
+
+---
+
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Dronecode/UX-Design/35d8148a8a0559cd4bcf50bfa2c94614983cce91/QGC/Branding/Deliverables/QGC_RGB_Logo_Horizontal_Positive_PREFERRED/QGC_RGB_Logo_Horizontal_Positive_PREFERRED.svg" alt="QGroundControl Logo" width="500">
@@ -8,14 +15,6 @@
     <img src="https://img.shields.io/github/release/mavlink/QGroundControl.svg" alt="Latest Release">
   </a>
 </p>
-
-## 启用简体中文（增强）
-
-首次启动后，点击左上角的 Q 图标，打开 **应用设置（Application Settings）→ 常规（General）→ 语言（Language）**，选择 **简体中文（增强）**。
-
-“跟随系统（System）”会使用系统语言。即使系统使用简体中文，也需要手动选择增强版。你可以随时在同一位置切回原版简体中文或英语。
-
-## QGroundControl
 
 *QGroundControl* (QGC) is a highly intuitive and powerful Ground Control Station (GCS) designed for UAVs. Whether you're a first-time pilot or an experienced professional, QGC provides a seamless user experience for flight control and mission planning, making it the go-to solution for any *MAVLink-enabled drone*.
 
