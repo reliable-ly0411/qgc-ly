@@ -186,6 +186,9 @@ Rectangle {
                 }
                 FactComboBox {
                     fact:                   QGroundControl.settingsManager.appSettings.offlineEditingFirmwareClass
+                    wrapSelection:          _bilingual
+                    Layout.minimumWidth:    0
+                    Layout.fillWidth:       _bilingual
                     indexModel:             false
                     Layout.preferredWidth:  _fieldWidth
                     visible:                _multipleFirmware && _allowFWVehicleTypeSelection
@@ -204,6 +207,9 @@ Rectangle {
                 }
                 FactComboBox {
                     fact:                   QGroundControl.settingsManager.appSettings.offlineEditingVehicleClass
+                    wrapSelection:          _bilingual
+                    Layout.minimumWidth:    0
+                    Layout.fillWidth:       _bilingual
                     indexModel:             false
                     Layout.preferredWidth:  _fieldWidth
                     visible:                _multipleVehicleTypes && _allowFWVehicleTypeSelection

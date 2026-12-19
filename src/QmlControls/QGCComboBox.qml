@@ -37,6 +37,7 @@ T.ComboBox {
     leftPadding:    padding + (!control.mirrored || !indicator || !indicator.visible ? 0 : indicator.width + spacing)
     rightPadding:   padding + (control.mirrored || !indicator || !indicator.visible ? 0 : indicator.width)
 
+    property bool   wrapSelection: false
     property bool   centeredLabel:  false
     property bool   sizeToContents: false
     property string alternateText:  ""
@@ -192,6 +193,7 @@ T.ComboBox {
         anchors.verticalCenter:     parent.verticalCenter
         anchors.horizontalCenter:   centeredLabel ? parent.horizontalCenter : undefined
         text:                       control.alternateText === "" ? control._itemLabel(control.currentIndex, control.currentText) : control.alternateText
+        wrapMode:                   control.wrapSelection ? Text.Wrap : Text.NoWrap
         // Editors that explicitly wrap the current value must keep its full height.
         elide:                      wrapMode === Text.NoWrap ? Text.ElideRight : Text.ElideNone
         ToolTip.visible:            labelHover.hovered && truncated && !control.popup.visible
