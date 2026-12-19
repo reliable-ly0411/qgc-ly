@@ -16,17 +16,17 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 85
     env:
-      SOURCE_SHA: 5521dc51f9fcb35931c8514c17693bc36999b328
-      QGC_SHA: 5521dc51f9fcb35931c8514c17693bc36999b328
+      SOURCE_SHA: 98bcd8bd5e218a7592ad902d092017a038058e2f
+      QGC_SHA: 98bcd8bd5e218a7592ad902d092017a038058e2f
       BASE: 4.4.5
-      DERIVATIVE: 1.0.0-alpha.25
-      ARTIFACT_PREFIX: QGroundControl-4.4.5-zh-CN-1.0.0-alpha.25
+      DERIVATIVE: 1.0.0-alpha.26
+      ARTIFACT_PREFIX: QGroundControl-4.4.5-zh-CN-1.0.0-alpha.26
       QGC_OUT: qgc-out
       TARGET: qgc44-windows
     steps:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
-        ref: 5521dc51f9fcb35931c8514c17693bc36999b328
+        ref: 98bcd8bd5e218a7592ad902d092017a038058e2f
         fetch-depth: 1
         submodules: recursive
         persist-credentials: false
@@ -68,7 +68,7 @@ jobs:
         call "%QGC_VS%\VC\Auxiliary\Build\vcvarsall.bat" x64 -vcvars_ver=14.29 || exit /b 1
         mkdir "%RUNNER_TEMP%\qgc44-build" || exit /b 1
         cd /d "%RUNNER_TEMP%\qgc44-build" || exit /b 1
-        qmake -r "%GITHUB_WORKSPACE%\source\qgroundcontrol.pro" CONFIG+=installer CONFIG+=StableBuild "QMAKE_CXXFLAGS+=/utf-8" QGC_UPSTREAM_VERSION=4.4.5 QGC_DERIVATIVE_VERSION=1.0.0-alpha.25 || exit /b 1
+        qmake -r "%GITHUB_WORKSPACE%\source\qgroundcontrol.pro" CONFIG+=installer CONFIG+=StableBuild "QMAKE_CXXFLAGS+=/utf-8" QGC_UPSTREAM_VERSION=4.4.5 QGC_DERIVATIVE_VERSION=1.0.0-alpha.26 || exit /b 1
         "%RUNNER_TEMP%\jom\jom.exe" -j2 || exit /b 1
         dumpbin /headers staging\QGroundControl.exe | findstr /c:"machine (x64)" || exit /b 1
         mkdir "%RUNNER_TEMP%\qgc-out" || exit /b 1

@@ -16,12 +16,12 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 85
     env:
-      SOURCE_SHA: 46b62ec887a6e8b2c74f0cc6e5291ce52ce94dd0
+      SOURCE_SHA: 0c214c2fa547fc5d9fabf8de181ae1a96b329a8e
       QT_VERSION: 6.8.3
       LIBEVENTS_SHA: 077677a7d2f48f0af0eb8a4e4a7b6310956728bc
       QT_MODULES: qtcharts qtlocation qtpositioning qtspeech qt5compat qtmultimedia qtserialport qtimageformats qtshadertools qtconnectivity qtquick3d qtsensors
       BASE: 5.0.8
-      DERIVATIVE: 1.0.0-alpha.21
+      DERIVATIVE: 1.0.0-alpha.22
       QGC_OUT: qgc-out
       CMAKE_BUILD_PARALLEL_LEVEL: '3'
       TARGET: qgc50-windows
@@ -29,7 +29,7 @@ jobs:
     - name: Checkout exact public source and recursive submodules
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
-        ref: 46b62ec887a6e8b2c74f0cc6e5291ce52ce94dd0
+        ref: 0c214c2fa547fc5d9fabf8de181ae1a96b329a8e
         fetch-depth: 1
         submodules: recursive
         persist-credentials: false
@@ -105,7 +105,7 @@ jobs:
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
         cmake --install $build --config Release
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
-        Copy-Item "$build\QGroundControl-installer.exe" "$out\QGroundControl-5.0.8-zh-CN-1.0.0-alpha.21-Windows-x64.exe"
+        Copy-Item "$build\QGroundControl-installer.exe" "$out\QGroundControl-5.0.8-zh-CN-1.0.0-alpha.22-Windows-x64.exe"
         "smoke=executable simple boot passed; Authenticode not supplied" >> "$out\build-info.txt"
     - name: Protect candidate for local validation pending voice rights review
       shell: bash
